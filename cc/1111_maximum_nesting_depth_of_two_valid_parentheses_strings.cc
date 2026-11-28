@@ -41,7 +41,7 @@ class Solution {
     std::vector<int> MaxDepthAfterSplit(const string& seq) {
         std::vector<int> ans{};
         std::stack<char> s;
-        for (auto c : seq) {
+        for (auto const c : seq) {
             if (c == '(') {
                 s.emplace(s.size() % 2);
                 ans.emplace_back(s.top());

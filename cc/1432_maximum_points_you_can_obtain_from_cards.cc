@@ -34,11 +34,11 @@ class Solution {
                                                int k) -> int {
             // pass
             if (k <= 0 || left > right) return 0;
-            auto tuple = make_tuple(left, right, k);
+            auto const tuple = make_tuple(left, right, k);
             if (map.count(tuple)) return map[tuple];
 
-            int left_res;
-            int right_res;
+            int left_res = 0;
+            int right_res = 0;
 
             left_res = card_points.at(left) + fun(left + 1, right, k - 1);
             right_res = card_points.at(right) + fun(left, right - 1, k - 1);

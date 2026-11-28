@@ -30,7 +30,7 @@ class Solution {
         string result;
         unsigned n = num;
         while (n) {
-            auto rem = n % 16;
+            auto const rem = n % 16;
             char const value =
                 static_cast<char>(rem >= 10 ? (rem - 10) + 'a' : rem + '0');
             result.push_back(value);
@@ -46,7 +46,7 @@ TEST(ConvertANumberToHexidecimal, t1) {
     std::string const output = "1a";
 
     Solution const s;
-    auto ret = s.ToHex(num);
+    auto const ret = s.ToHex(num);
     EXPECT_EQ(output, ret);
 }
 TEST(ConvertANumberToHexidecimal, t2) {
@@ -55,7 +55,7 @@ TEST(ConvertANumberToHexidecimal, t2) {
     std::string const output = "ffffffff";
 
     Solution const s;
-    auto ret = s.ToHex(num);
+    auto const ret = s.ToHex(num);
     EXPECT_EQ(output, ret);
 }
 }  // namespace

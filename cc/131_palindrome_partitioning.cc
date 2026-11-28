@@ -7,6 +7,7 @@ palindrome. Return all possible palindrome partitioning of s.
 
 A palindrome string is a string that reads the same backward as forward.*/
 
+#include <cstddef>
 #include <string>
 #include <vector>
 
@@ -31,7 +32,7 @@ class Solution {
                     for (auto& ptr : ret1) {
                         ptr.insert(ptr.begin(), s.substr(begin, i - begin + 1));
                     }
-                    for (auto& ptr : ret1) {
+                    for (auto const& ptr : ret1) {
                         ret.push_back(ptr);
                     }
                 } else {
@@ -63,7 +64,7 @@ TEST(palindromeV, t1) {
     vector<vector<string>> const output = {{"a", "a", "b"}, {"aa", "b"}};
 
     Solution sl;
-    auto ret = sl.Partition(s);
+    auto const ret = sl.Partition(s);
     EXPECT_EQ(output, ret);
 }
 
@@ -72,7 +73,7 @@ TEST(palindromeV, t2) {
     vector<vector<string>> const output = {{"a"}};
 
     Solution sl;
-    auto ret = sl.Partition(s);
+    auto const ret = sl.Partition(s);
     EXPECT_EQ(output, ret);
 }
 

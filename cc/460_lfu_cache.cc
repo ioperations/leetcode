@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * Design and implement a data structure for a Least Frequently Used (LFU)
 cache.
@@ -45,7 +49,7 @@ class LFUCacheImpl {
 
     void Put(const K& key, const V& value) {
         if (m_key_table.find(key) != m_key_table.end()) {
-            auto node = m_key_table[key];
+            auto const node = m_key_table[key];
             int freq = node->m_freq;
             m_freq_table[freq].erase(node);
             if (m_freq_table[freq].size() == 0) {
@@ -75,7 +79,7 @@ class LFUCacheImpl {
 
     std::optional<V> Get(const K& key) {
         if (m_key_table.find(key) != m_key_table.end()) {
-            auto node = m_key_table[key];
+            auto const node = m_key_table[key];
             int freq = node->m_freq;
             V val = node->m_val;
             m_freq_table[freq].erase(node);
@@ -118,7 +122,7 @@ class LFUCacheImpl {
 
 template <typename K, typename V>
 class LFUCache {
-    LFUCache(int cap) : m_impl(cap) {}
+    explicit LFUCache(int cap) : m_impl(cap) {}
     void Put(const K& key, const int& value) { m_impl.Put(key, value); }
     std::optional<V> Get(const K& key) { return m_impl.Get(key); }
 
@@ -129,7 +133,7 @@ class LFUCache {
 template <typename K>
 class LFUCache<K, int> {
    public:
-    LFUCache(int cap) : m_impl(cap) {}
+    explicit LFUCache(int cap) : m_impl(cap) {}
     void Put(const K& key, const int& value) { m_impl.Put(key, value); }
     int Get(const K& key) {
         auto ret = m_impl.Get(key);

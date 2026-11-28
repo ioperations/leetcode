@@ -10,6 +10,7 @@ Return true if there is a 132 pattern in nums, otherwise, return false.
 */
 
 #include <algorithm>
+#include <cstddef>
 #include <stack>
 #include <vector>
 
@@ -29,8 +30,10 @@ class Solution {
         }
         stack<int> st;
         for (int j = n - 1; j >= 0; j--) {
-            while (!st.empty() && st.top() <= minval.at(static_cast<size_t>(j)))
+            while (!st.empty() &&
+                   st.top() <= minval.at(static_cast<size_t>(j))) {
                 st.pop();
+            }
             if (!st.empty() && st.top() < nums.at(static_cast<size_t>(j))) {
                 return true;
             }

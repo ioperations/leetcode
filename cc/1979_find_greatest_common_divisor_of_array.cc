@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * Given an integer array nums, return the greatest common divisor of the
  * smallest number and largest number in nums.
@@ -20,7 +24,7 @@ class Solution {
     int FindGcd(vector<int>& nums) {
         int min = std::numeric_limits<int>::max();
         int max = std::numeric_limits<int>::min();
-        for (auto& v : nums) {
+        for (auto const& v : nums) {
             min = std::min(min, v);
             max = std::max(max, v);
         }
@@ -41,9 +45,9 @@ class Solution {
 
 TEST(findGCD, t0) {
     vector<int> nums{2, 5, 6, 9, 10};
-    int output = 2;
+    int const output = 2;
     Solution sl;
-    int ret = sl.FindGcd(nums);
+    int const ret = sl.FindGcd(nums);
     EXPECT_EQ(output, ret);
     /*
      * The smallest number in nums is 2.
@@ -53,9 +57,9 @@ TEST(findGCD, t0) {
 }
 TEST(findGCD, t1) {
     vector<int> nums{7, 5, 6, 8, 3};
-    int output = 1;
+    int const output = 1;
     Solution sl;
-    int ret = sl.FindGcd(nums);
+    int const ret = sl.FindGcd(nums);
     EXPECT_EQ(output, ret);
     /*
      * The smallest number in nums is 3.
@@ -68,9 +72,9 @@ TEST(findGCD, t2) {
         3,
         3,
     };
-    int output = 3;
+    int const output = 3;
     Solution sl;
-    int ret = sl.FindGcd(nums);
+    int const ret = sl.FindGcd(nums);
     EXPECT_EQ(output, ret);
     /*
      * The smallest number in nums is 3.

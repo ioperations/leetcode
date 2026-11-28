@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * You are given a string s consisting of lowercase English letters and the
  * special characters: *, #, and %.
@@ -21,7 +25,7 @@ struct LinkList {
     struct LinkList* pre;
     struct LinkList* next;
 
-    LinkList(char v) : v(v), pre(nullptr), next(nullptr) {}
+    explicit LinkList(char v) : v(v), pre(nullptr), next(nullptr) {}
     LinkList() : v(0), pre(nullptr), next(nullptr) {}
     LinkList(char v, LinkList* pre, LinkList* next)
         : v(v), pre(pre), next(next) {}
@@ -75,7 +79,7 @@ struct DoubleLinkList {
         if (end->pre == head) {
             return;
         }
-        auto* p = end->pre;
+        auto const* p = end->pre;
         auto* z = p->pre;
         z->next = end;
         end->pre = z;
@@ -83,23 +87,23 @@ struct DoubleLinkList {
     }
 
     void DuplicateCurrent() {
-        auto str = BuildString();
-        for (auto& c : str) {
+        auto const str = BuildString();
+        for (auto const& c : str) {
             AddToend(c);
         }
     }
     void FreeList() {
-        LinkList* p = head->next;
+        LinkList const* p = head->next;
 
         while (p != end) {
-            auto* pp = p;
+            auto const* pp = p;
             p = p->next;
             delete pp;
         }
     }
     std::string BuildString() {
         std::string ret;
-        LinkList* p = head->next;
+        LinkList const* p = head->next;
         while (p != end) {
             ret.push_back(p->v);
             p = p->next;
@@ -139,39 +143,39 @@ class Solution {
 #include <gtest/gtest.h>
 
 TEST(processStr, t1) {
-    string s = "a#b%*";
+    string const s = "a#b%*";
 
-    string output = "ba";
+    string const output = "ba";
     Solution sl;
-    auto ret = sl.ProcessStr(s);
+    auto const ret = sl.ProcessStr(s);
     EXPECT_EQ(output, ret);
 
     /*
      * Explanation:
-     * i	s[i]	Operation	Current result
-     * 0	'a'	Append 'a'	"a"
-     * 1	'#'	Duplicate result	"aa"
-     * 2	'b'	Append 'b'	"aab"
-     * 3	'%'	Reverse result	"baa"
-     * 4	'*'	Remove the last character	"ba"
+     * i    s[i]    Operation   Current result
+     * 0    'a' Append 'a'  "a"
+     * 1    '#' Duplicate result    "aa"
+     * 2    'b' Append 'b'  "aab"
+     * 3    '%' Reverse result  "baa"
+     * 4    '*' Remove the last character   "ba"
      * Thus, the final result is "ba".
      */
 }
 
 TEST(processStr, t2) {
-    string s = "a#b%*";
-    string output = "ba";
+    string const s = "a#b%*";
+    string const output = "ba";
     Solution sl;
-    auto ret = sl.ProcessStr(s);
+    auto const ret = sl.ProcessStr(s);
     EXPECT_EQ(output, ret);
     /*
      * Explanation:
-     * i	s[i]	Operation	Current result
-     * 0	'a'	Append 'a'	"a"
-     * 1	'#'	Duplicate result	"aa"
-     * 2	'b'	Append 'b'	"aab"
-     * 3	'%'	Reverse result	"baa"
-     * 4	'*'	Remove the last character	"ba"
+     * i    s[i]    Operation   Current result
+     * 0    'a' Append 'a'  "a"
+     * 1    '#' Duplicate result    "aa"
+     * 2    'b' Append 'b'  "aab"
+     * 3    '%' Reverse result  "baa"
+     * 4    '*' Remove the last character   "ba"
      * Thus, the final result is "ba".
      */
 }

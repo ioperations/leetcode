@@ -46,7 +46,7 @@ class Solution {
 
 
         */
-        auto bubble_sort = [&](vector<void*>& arr, int n) {
+        auto const bubble_sort = [&](vector<void*>& arr, int n) {
             int i = 0, j = 0;
             for (i = 0; i < n - 1; i++) {
                 for (j = 0; j < n - i - 1; j++) {
@@ -98,7 +98,7 @@ TEST(SortTheMatrixDiagonally, t1) {
     vector<vector<int>> const expected = {
         {1, 1, 1, 1}, {1, 2, 2, 2}, {1, 2, 3, 3}};
     Solution sl;
-    auto ret = sl.DiagonalSort(mat);
+    auto const ret = sl.DiagonalSort(mat);
     EXPECT_EQ(expected, ret);
 }
 
@@ -114,7 +114,7 @@ TEST(SortTheMatrixDiagonally, t2) {
                                           {22, 27, 31, 36, 50, 66},
                                           {84, 28, 75, 33, 55, 68}};
     Solution sl;
-    auto ret = sl.DiagonalSort(mat);
+    auto const ret = sl.DiagonalSort(mat);
     EXPECT_EQ(expected, ret);
 }
 

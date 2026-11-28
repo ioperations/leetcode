@@ -39,9 +39,9 @@ class NestedInteger {
     std::vector<NestedInteger> m_vec;
 
    public:
-    NestedInteger(std::vector<int> const& in) {}
+    explicit NestedInteger(std::vector<int> const& in) {}
     NestedInteger() = default;
-    NestedInteger(int i) : m_is_integer(true), m_val(i) {}
+    explicit NestedInteger(int i) : m_is_integer(true), m_val(i) {}
     ~NestedInteger() { m_vec.clear(); }
 
     NestedInteger(const NestedInteger&) = default;
@@ -84,12 +84,12 @@ class NestedIterator {
     }
 
    public:
-    NestedIterator(vector<NestedInteger>& nested_list) : m_i(0) {
+    explicit NestedIterator(vector<NestedInteger>& nested_list) : m_i(0) {
         for (auto& ptr : nested_list) {
             FlatternAdd(m_faltterned, ptr);
         }
     }
-    NestedIterator(NestedInteger& nested_list) : m_i(0) {
+    explicit NestedIterator(NestedInteger& nested_list) : m_i(0) {
         FlatternAdd(m_faltterned, nested_list);
     }
 

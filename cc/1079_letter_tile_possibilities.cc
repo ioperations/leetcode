@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * You have n  tiles, where each tile has one letter tiles[i] printed on it.
  * Return the number of possible non-empty sequences of letters you can make

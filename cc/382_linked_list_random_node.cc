@@ -20,7 +20,7 @@ class Solution {
     std::vector<int> m_vec;
 
    public:
-    Solution(ListNode* head) : m_gen(std::random_device{}()) {
+    explicit Solution(ListNode* head) : m_gen(std::random_device{}()) {
         while (head != nullptr) {
             m_vec.push_back(head->val);
             head = head->next;
@@ -45,7 +45,7 @@ TEST(LinkedListRandomNode, t1) {
         val_count[s->GetRandom()]++;
     }
     std::set<int> const set(rt.begin(), rt.end());
-    for (auto& ptr : val_count) {
+    for (auto const& ptr : val_count) {
         EXPECT_NEAR(ptr.second, count / val_count.size(), 1000);
     }
     delete s;

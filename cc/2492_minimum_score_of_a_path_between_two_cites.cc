@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * You are given a positive integer n representing n cities numbered from 1 to
  * n. You are also given a 2D array roads where roads[i] = [ai, bi, distancei]
@@ -26,6 +30,7 @@
  * There are no repeated edges.
  * There is at least one path between 1 and n.k
  */
+#include <algorithm>
 #include <limits>
 #include <queue>
 #include <unordered_map>
@@ -58,7 +63,7 @@ class Solution {
         queue<int> q;
         q.push(1);
         while (!q.empty()) {
-            int id = q.front();
+            int const id = q.front();
             visited[id] = true;
             q.pop();
             for (auto& next : roads_matrix[id]) {
@@ -84,27 +89,27 @@ class Solution {
 #include <gtest/gtest.h>
 
 TEST(minScore, t0) {
-    int n = 4;
+    int const n = 4;
     vector<vector<int>> roads = {{1, 2, 9}, {2, 3, 6}, {2, 4, 5}, {1, 4, 7}};
-    int output = 5;
+    int const output = 5;
     Solution sl;
     // Explanation: The path from city 1 to 4 with the minimum score is: 1 -> 2
     // -> 4. The score of this path is min(9,5) = 5. It can be shown that no
     // other path has less score.}
 
-    int ret = sl.MinScore(n, roads);
+    int const ret = sl.MinScore(n, roads);
     EXPECT_EQ(output, ret);
 }
 
 TEST(minScore, t1) {
-    int n = 4;
+    int const n = 4;
     vector<vector<int>> roads = {{1, 2, 2}, {1, 3, 4}, {3, 4, 7}};
-    int output = 2;
+    int const output = 2;
     Solution sl;
     // The path from city 1 to 4 with the minimum score is: 1 -> 2 -> 1 -> 3
     // -> 4. The score of this path is min(2,2,4,7) = 2
 
-    int ret = sl.MinScore(n, roads);
+    int const ret = sl.MinScore(n, roads);
     EXPECT_EQ(output, ret);
 }
 

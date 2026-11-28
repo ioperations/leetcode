@@ -28,6 +28,7 @@ class Solution {
             mapp[st].push_back(str);
         }
         vector<vector<string>> ans;
+        ans.reserve(mapp.size());
         for (const auto& x : mapp) {
             ans.push_back(x.second);
         }
@@ -44,7 +45,7 @@ TEST(groupV, t1) {
 
     std::set<vector<string>> const out_set(output.begin(), output.end());
     Solution sl;
-    auto ret = sl.GroupAnagrams(strs);
+    auto const ret = sl.GroupAnagrams(strs);
     EXPECT_EQ(ret, output);
 }
 

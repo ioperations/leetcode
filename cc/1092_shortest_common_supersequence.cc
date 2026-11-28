@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * Given two strings str1 and str2, return the shortest string that has both
  * str1 and str2 as subsequences. If there are multiple valid strings, return
@@ -95,7 +99,7 @@ TEST(T0, t1) {
         */
 
     Solution sl;
-    auto ret = sl.ShortestCommonSupersequence(str1, str2);
+    auto const ret = sl.ShortestCommonSupersequence(str1, str2);
     EXPECT_EQ(output, ret);
 }
 
@@ -111,7 +115,7 @@ TEST(T0, t2) {
         */
 
     Solution sl;
-    auto ret = sl.ShortestCommonSupersequence(str1, str2);
+    auto const ret = sl.ShortestCommonSupersequence(str1, str2);
     EXPECT_EQ(output, ret);
 }
 

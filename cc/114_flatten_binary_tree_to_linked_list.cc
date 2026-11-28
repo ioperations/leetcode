@@ -120,7 +120,7 @@ TreeNode* ConstructTree(const std::vector<int>& elements) {
     return root;
 }
 
-void FreeRoot(TreeNode* root) {
+void FreeRoot(TreeNode const* root) {
     if (root == nullptr) {
         return;
     }
@@ -130,7 +130,8 @@ void FreeRoot(TreeNode* root) {
     delete root;
 }
 
-void ExpectEqRight(TreeNode* const root, const std::vector<int>& elements) {
+void ExpectEqRight(TreeNode const* const root,
+                   const std::vector<int>& elements) {
     TreeNode const* n = root;
     int i = 0;
     while (n != nullptr) {
@@ -144,7 +145,7 @@ void ExpectEqRight(TreeNode* const root, const std::vector<int>& elements) {
 TEST(FlattenBinaryTreeToLinkedList, t1) {
     auto* n = ConstructTree(std::vector<int>{1, 2, 5, 3, 4, 6});
     Solution s;
-    auto ret = s.PreOrder(n);
+    auto const ret = s.PreOrder(n);
     s.Flatten(n);
     ExpectEqRight(n, ret);
     FreeRoot(n);
@@ -153,7 +154,7 @@ TEST(FlattenBinaryTreeToLinkedList, t1) {
 TEST(FlattenBinaryTreeToLinkedList, t2) {
     auto* n = ConstructTree(std::vector<int>{});
     Solution s;
-    auto ret = s.PreOrder(n);
+    auto const ret = s.PreOrder(n);
     s.Flatten(n);
     ExpectEqRight(n, ret);
     FreeRoot(n);
@@ -162,7 +163,7 @@ TEST(FlattenBinaryTreeToLinkedList, t2) {
 TEST(FlattenBinaryTreeToLinkedList, t3) {
     auto* n = ConstructTree(std::vector<int>{0});
     Solution s;
-    auto ret = s.PreOrder(n);
+    auto const ret = s.PreOrder(n);
     s.Flatten(n);
     ExpectEqRight(n, ret);
     FreeRoot(n);

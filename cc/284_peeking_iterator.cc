@@ -32,7 +32,7 @@ class Iterator {
     int m_i{-1};
 
    public:
-    Iterator(const std::vector<int>& nums)
+    explicit Iterator(const std::vector<int>& nums)
         : m_nums(nums), m_size(static_cast<int>(nums.size())) {}
 
     Iterator(const Iterator& iter) = default;
@@ -56,7 +56,7 @@ class PeekingIterator : public Iterator {
     int m_next_val;
 
    public:
-    PeekingIterator(const std::vector<int>& nums)
+    explicit PeekingIterator(const std::vector<int>& nums)
         : Iterator(nums), m_next_val(Iterator::next()) {
         // Initialize any member here.
         // **DO NOT** save a copy of nums and manipulate it directly.

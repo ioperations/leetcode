@@ -39,8 +39,9 @@ class Solution {
 
 using namespace std;
 
-void ExpectEqList(ListNode* const head, const std::vector<int>& elements) {
-    ListNode* m_head = head;
+void ExpectEqList(ListNode const* const head,
+                  const std::vector<int>& elements) {
+    ListNode const* m_head = head;
 
     for (int const element : elements) {
         EXPECT_EQ(element, m_head->val);

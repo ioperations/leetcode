@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * Given an integer n, return true if it is possible to represent n as the sum
  * of distinct powers of three. Otherwise, return false.
@@ -51,21 +55,21 @@ class Solution {
 TEST(T0, t1) {
     int const n = 12;
     Solution sl;
-    auto ret = sl.CheckPowersOfThree(n);
+    auto const ret = sl.CheckPowersOfThree(n);
     EXPECT_EQ(ret, true);
 }
 
 TEST(T0, t2) {
     int const n = 91;
     Solution sl;
-    auto ret = sl.CheckPowersOfThree(n);
+    auto const ret = sl.CheckPowersOfThree(n);
     EXPECT_EQ(ret, true);
 }
 
 TEST(T0, t3) {
     int const n = 21;
     Solution sl;
-    auto ret = sl.CheckPowersOfThree(n);
+    auto const ret = sl.CheckPowersOfThree(n);
     EXPECT_EQ(ret, false);
 }
 

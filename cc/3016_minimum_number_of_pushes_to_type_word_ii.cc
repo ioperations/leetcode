@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * You are given a string word containing lowercase English letters.
  *
@@ -43,7 +47,7 @@ class Solution {
 
         int size = 0;
         while (!node.empty()) {
-            auto top = node.top();
+            auto const top = node.top();
 
             node.pop();
 
@@ -51,7 +55,7 @@ class Solution {
                 ret += top.v * (m_key2Times[top.k]);
                 continue;
             }
-            int value = 1 + size / 8;
+            int const value = 1 + size / 8;
             m_key2Times[top.k] = value;
             ret += top.v * value;
             size++;
@@ -74,10 +78,10 @@ class Solution {
 #include <gtest/gtest.h>
 
 TEST(minimumPushes, t0) {
-    string word = "abcde";
-    int output = 5;
+    string const word = "abcde";
+    int const output = 5;
     Solution sl;
-    int ret = sl.MinimumPushes(word);
+    int const ret = sl.MinimumPushes(word);
     EXPECT_EQ(output, ret);
     /*Explanation: The remapped keypad given in the image provides the minimum
     cost. "a" -> one push on key 2 "b" -> one push on key 3 "c" -> one push on
@@ -87,10 +91,10 @@ TEST(minimumPushes, t0) {
     */
 }
 TEST(minimumPushes, t1) {
-    string word = "xyzxyzxyzxyz";
-    int output = 12;
+    string const word = "xyzxyzxyzxyz";
+    int const output = 12;
     Solution sl;
-    int ret = sl.MinimumPushes(word);
+    int const ret = sl.MinimumPushes(word);
     EXPECT_EQ(output, ret);
     /*
      * The remapped keypad given in the image provides the minimum cost.
@@ -105,10 +109,10 @@ TEST(minimumPushes, t1) {
 }
 
 TEST(minimumPushes, t2) {
-    string word = "aabbccddeeffgghhiiiiii";
-    int output = 24;
+    string const word = "aabbccddeeffgghhiiiiii";
+    int const output = 24;
     Solution sl;
-    int ret = sl.MinimumPushes(word);
+    int const ret = sl.MinimumPushes(word);
     EXPECT_EQ(output, ret);
     /*
      * The remapped keypad given in the image provides the minimum cost.

@@ -8,6 +8,7 @@ You may assume the input array always has a valid answer.*/
 
 #include <algorithm>
 #include <cstddef>
+#include <utility>
 #include <vector>
 
 #include "gtest/gtest.h"
@@ -35,7 +36,7 @@ class Solution {
             }
         }
 
-        nums = sorted;
+        nums = std::move(sorted);
     }
 };
 

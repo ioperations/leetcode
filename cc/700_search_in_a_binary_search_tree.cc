@@ -42,7 +42,7 @@ TEST(SearchInABinarySearchTree, t1) {
 
     TreeNode<int>* node = ConstructTree(v);
     Solution sl;
-    auto* out = sl.SearchBst(node, val);
+    auto const* out = sl.SearchBst(node, val);
 
     (void)out;
     FreeTreeNode(node);

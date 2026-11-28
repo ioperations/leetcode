@@ -26,8 +26,9 @@ class Solution {
             int mn = 0;
             for (int i = 0; i < n2; i++) {
                 if (ans.at(dp.at(i)) * primes.at(i) <
-                    ans.at(dp.at(mn)) * primes.at(mn))
+                    ans.at(dp.at(mn)) * primes.at(mn)) {
                     mn = i;
+                }
             }
 
             ans.push_back(ans.at(dp.at(mn)) * primes.at(mn));

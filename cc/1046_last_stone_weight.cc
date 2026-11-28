@@ -25,7 +25,7 @@ class Solution {
    public:
     int LastStoneWeight(vector<int>& stones) const {
         std::priority_queue<int> q;
-        for (auto& ptr : stones) {
+        for (auto const& ptr : stones) {
             q.push(ptr);
         }
 

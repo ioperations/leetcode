@@ -33,7 +33,8 @@ class Solution {
         }
         vector<int> vec;
 
-        for (auto& ptr : map) {
+        vec.reserve(map.size());
+        for (auto const& ptr : map) {
             vec.push_back(ptr.second);
         }
 
@@ -74,7 +75,7 @@ class Solution {
             charcnt[i - 'a']++;
         }
 
-        for (auto& it : charcnt) {
+        for (auto const& it : charcnt) {
             int x = it.second;
             if (uniquefreq[x] != 0) {
                 while (x > 0 && uniquefreq[x] != 0) {

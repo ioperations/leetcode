@@ -9,6 +9,7 @@ distinct element.
 
 */
 
+#include <cstddef>
 #include <functional>
 #include <queue>
 #include <vector>
@@ -23,7 +24,7 @@ class Solution {
         // pass
         priority_queue<int, vector<int>, greater<>> q;
 
-        for (auto& ptr : nums) {
+        for (auto const& ptr : nums) {
             if (k > static_cast<int>(q.size())) {
                 q.push(ptr);
             } else if (ptr > q.top()) {

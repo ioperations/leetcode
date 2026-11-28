@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * You are given an integer array nums consisting of 2 * n integers.
  *
@@ -19,7 +23,7 @@ class Solution {
          * 1 <= nums[i] <= 500
          */
         unordered_map<int, int> v;
-        for (auto& p : nums) {
+        for (auto const& p : nums) {
             v[p]++;
         }
 

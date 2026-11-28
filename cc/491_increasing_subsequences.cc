@@ -49,7 +49,7 @@ TEST(increasingV, t1) {
                                         {4, 7},    {4, 7, 7}, {6, 7},
                                         {6, 7, 7}, {7, 7}};
     Solution const sl;
-    auto ret = sl.FindSubsequences(nums);
+    auto const ret = sl.FindSubsequences(nums);
     EXPECT_EQ(output, ret);
 }
 
@@ -58,7 +58,7 @@ TEST(increasingV, t2) {
     vector<vector<int>> const output = {{4, 4}};
 
     Solution const sl;
-    auto ret = sl.FindSubsequences(nums);
+    auto const ret = sl.FindSubsequences(nums);
     EXPECT_EQ(output, ret);
 }
 

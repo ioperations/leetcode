@@ -49,7 +49,7 @@ TEST(BinaryTreeRightSideView, t1) {
         1, 2, 3, std::optional<int>(), 5, std::optional<int>(), 4};
     TreeNode<int>* node = ConstructBinaryTree(root);
     Solution sl;
-    auto ret = sl.RightSideView(node);
+    auto const ret = sl.RightSideView(node);
     vector<int> const output = {1, 3, 4};
     EXPECT_EQ(output, ret);
 
@@ -60,7 +60,7 @@ TEST(BinaryTreeRightSideView, t2) {
     vector<optional<int>> const root = {1, std::optional<int>(), 3};
     TreeNode<int>* node = ConstructBinaryTree(root);
     Solution sl;
-    auto ret = sl.RightSideView(node);
+    auto const ret = sl.RightSideView(node);
     vector<int> const output = {1, 3};
     EXPECT_EQ(output, ret);
 
@@ -71,7 +71,7 @@ TEST(BinaryTreeRightSideView, t3) {
     vector<optional<int>> const root = {};
     TreeNode<int>* node = ConstructBinaryTree(root);
     Solution sl;
-    auto ret = sl.RightSideView(node);
+    auto const ret = sl.RightSideView(node);
     vector<int> const output = {};
     EXPECT_EQ(output, ret);
 

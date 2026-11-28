@@ -34,15 +34,15 @@ class Solution {
         if (root == nullptr) return;
         str += std::to_string(root->val);
         if (root->left != nullptr || root->right != nullptr) {
-            str += "(";
+            str += '(';
             Tree2str(root->left, str);
-            str += ")";
+            str += ')';
         }
 
         if (root->right != nullptr) {
-            str += "(";
+            str += '(';
             Tree2str(root->right, str);
-            str += ")";
+            str += ')';
         }
     }
 };
@@ -82,7 +82,7 @@ TEST(ConstructStringFromBinaryTree, t1) {
     // "1(2(4))(3)"
     Solution sl;
     auto* node = ConstructBinaryTree(root);
-    auto ret = sl.Tree2str(node);
+    auto const ret = sl.Tree2str(node);
     EXPECT_EQ(output, ret);
 
     FreeTreeNode(node);
@@ -117,7 +117,7 @@ TEST(ConstructStringFromBinaryTree, t2) {
     // input and the output.
     Solution sl;
     auto* node = ConstructBinaryTree(root);
-    auto ret = sl.Tree2str(node);
+    auto const ret = sl.Tree2str(node);
     EXPECT_EQ(output, ret);
 
     FreeTreeNode(node);

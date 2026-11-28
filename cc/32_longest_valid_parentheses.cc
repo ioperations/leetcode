@@ -16,11 +16,11 @@ using namespace std;
 namespace {
 class Solution {
    public:
-    int LongestValidParentheses(const string& s) const {
+    [[nodiscard]] int LongestValidParentheses(const string& s) const {
         stack<int> st;
         int maxi = 0;
         st.push(-1);
-        for (int i = 0; i < (int)s.size(); i++) {
+        for (int i = 0; i < static_cast<int>(s.size()); i++) {
             if (s[i] == '(') {
                 st.push(i);
             } else {

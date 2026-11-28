@@ -59,10 +59,10 @@ class Solution {
             merged.push_back(nums2.at(j));
             j++;
         }
-        auto middle = merged.size() / 2;
+        auto const middle = merged.size() / 2;
         if (merged.size() % 2 == 0) {
-            auto a = merged.at(middle - 1);
-            auto b = merged.at(middle);
+            auto const a = merged.at(middle - 1);
+            auto const b = merged.at(middle);
 
             return (a + b) / 2.;
         }

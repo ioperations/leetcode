@@ -52,10 +52,10 @@ TEST(mergeV, t1) {
     std::vector<std::vector<int>> const output = {{1, 6}, {8, 10}, {15, 18}};
 
     Solution const sl;
-    auto ret = sl.Merge(intervals);
+    auto const ret = sl.Merge(intervals);
 
-    for (auto& ptr : ret) {
-        for (auto& ptr2 : ptr) {
+    for (auto const& ptr : ret) {
+        for (auto const& ptr2 : ptr) {
             std::cout << ptr2 << " ";
         }
 
@@ -74,10 +74,10 @@ TEST(mergeV, t2) {
     std::vector<std::vector<int>> const output = {{1, 5}};
 
     Solution const sl;
-    auto ret = sl.Merge(intervals);
+    auto const ret = sl.Merge(intervals);
 
-    for (auto& ptr : ret) {
-        for (auto& ptr2 : ptr) {
+    for (auto const& ptr : ret) {
+        for (auto const& ptr2 : ptr) {
             std::cout << ptr2 << '\n';
         }
     }
@@ -93,10 +93,10 @@ TEST(mergeV, t3) {
     std::vector<std::vector<int>> const output = {{1, 4}};
 
     Solution const sl;
-    auto ret = sl.Merge(intervals);
+    auto const ret = sl.Merge(intervals);
 
-    for (auto& ptr : ret) {
-        for (auto& ptr2 : ptr) {
+    for (auto const& ptr : ret) {
+        for (auto const& ptr2 : ptr) {
             std::cout << ptr2 << '\n';
         }
     }

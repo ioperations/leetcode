@@ -24,10 +24,10 @@ namespace {
 class Solution {
    public:
     int MaximumUniqueSubarray(vector<int>& nums) {
-        //	Initially we will keep our i and j pointer at index 0
-        //	keep moving j and add the current no to sum and
-        //	also add the curr no to map
-        //	at each step update the ans
+        //  Initially we will keep our i and j pointer at index 0
+        //  keep moving j and add the current no to sum and
+        //  also add the curr no to map
+        //  at each step update the ans
         //  whenever any element comes which is already in map
         //  then start increasing i pointer and erase nums[i]
         //  from map and also subtract it from sum

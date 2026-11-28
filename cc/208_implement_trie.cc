@@ -16,14 +16,12 @@ prefix prefix, and false otherwise.*/
 
 #include <benchmark/benchmark.h>
 
+#include <array>
 #include <cstddef>
 #include <map>
 #include <string>
-#include <vector>
 
 #include "gtest/gtest.h"
-
-using namespace std;
 
 namespace {
 
@@ -31,24 +29,31 @@ class Trie {
    private:
     class TrieNode {
        public:
-        vector<TrieNode*> m_child;
+        std::array<TrieNode*, 26> m_child{};
         bool m_is_end{false};
-        TrieNode() { m_child.resize(26, nullptr); }
-        ~TrieNode() { m_child.clear(); }
-        TrieNode(const TrieNode&) = default;
-        TrieNode& operator=(const TrieNode&) = default;
-        TrieNode(TrieNode&&) = default;
-        TrieNode& operator=(TrieNode&&) = default;
     };
+
     TrieNode* m_root;
 
-    void DeleteTrieNode(TrieNode* root) {
-        if (root != nullptr) {
-            for (auto& ptr : root->m_child) {
-                DeleteTrieNode(ptr);
-            }
-            delete root;
+    static void DeleteTrieNode(TrieNode* root) {
+        if (root == nullptr) {
+            return;
         }
+        for (TrieNode* const child : root->m_child) {
+            DeleteTrieNode(child);
+        }
+        delete root;
+    }
+
+    TrieNode* FindNode(const std::string& word) {
+        TrieNode* node = m_root;
+        for (char const c : word) {
+            node = node->m_child.at(static_cast<std::size_t>(c - 'a'));
+            if (node == nullptr) {
+                return nullptr;
+            }
+        }
+        return node;
     }
 
    public:
@@ -59,38 +64,26 @@ class Trie {
     Trie(Trie&&) = default;
     Trie& operator=(Trie&&) = default;
 
-    void Insert(string const& word) {
-        TrieNode* c = m_root;
-        for (char const x : word) {
-            if (c->m_child.at(static_cast<size_t>(x - 'a')) == nullptr) {
-                c->m_child.at(static_cast<size_t>(x - 'a')) = new TrieNode();
+    void Insert(const std::string& word) {
+        TrieNode* node = m_root;
+        for (char const c : word) {
+            TrieNode*& child =
+                node->m_child.at(static_cast<std::size_t>(c - 'a'));
+            if (child == nullptr) {
+                child = new TrieNode();
             }
-            c = c->m_child.at(static_cast<size_t>(x - 'a'));
+            node = child;
         }
-        c->m_is_end = true;
+        node->m_is_end = true;
     }
 
-    bool Search(string const& word) {
-        TrieNode* c = m_root;
-        for (char const x : word) {
-            if (c->m_child.at(static_cast<size_t>(x - 'a')) == nullptr) {
-                return false;
-            }
-            c = c->m_child.at(static_cast<size_t>(x - 'a'));
-        }
-        return c->m_is_end;
+    bool Search(const std::string& word) {
+        TrieNode* const node = FindNode(word);
+        return node != nullptr && node->m_is_end;
     }
 
-    bool StartsWith(string const& prefix) {
-        TrieNode* c = m_root;
-        for (char const x : prefix) {
-            if (c->m_child.at(static_cast<size_t>(x - 'a')) == nullptr) {
-                return false;
-            }
-            c = c->m_child.at(static_cast<size_t>(x - 'a'));
-        }
-
-        return true;
+    bool StartsWith(const std::string& prefix) {
+        return FindNode(prefix) != nullptr;
     }
 };
 
@@ -103,60 +96,40 @@ class TrieV1 {
     struct Tree {
         std::map<char, Tree> m_map;
         bool m_end{};
-        Tree() = default;
-        ~Tree() { m_map.clear(); }
-        Tree(const Tree&) = default;
-        Tree& operator=(const Tree&) = default;
-        Tree(Tree&&) = default;
-        Tree& operator=(Tree&&) = default;
     };
 
     Tree m_root;
 
    public:
-    TrieV1() = default;
-    ~TrieV1() = default;
-    TrieV1(const TrieV1&) = default;
-    TrieV1& operator=(const TrieV1&) = default;
-    TrieV1(TrieV1&&) = default;
-    TrieV1& operator=(TrieV1&&) = default;
-
-    void Insert(string const& word) {
-        // pass
-        Tree* z = &m_root;
-        for (char const i : word) {
-            auto& t = z->m_map[i];
-            z = &t;
+    void Insert(const std::string& word) {
+        Tree* node = &m_root;
+        for (char const c : word) {
+            node = &node->m_map[c];
         }
-        z->m_end = true;
+        node->m_end = true;
     }
 
-    bool Search(string const& word) {
-        Tree* z = &m_root;
-        for (char const i : word) {
-            auto t = z->m_map.find(i);
-            if (t != z->m_map.end()) {
-                auto& t = z->m_map[i];
-                z = &t;
-            } else {
+    bool Search(const std::string& word) {
+        const Tree* node = &m_root;
+        for (char const c : word) {
+            auto const it = node->m_map.find(c);
+            if (it == node->m_map.end()) {
                 return false;
             }
+            node = &it->second;
         }
-        return z->m_end;
+        return node->m_end;
     }
 
-    bool StartsWith(string const& prefix) {
-        Tree* z = &m_root;
-        for (char const i : prefix) {
-            auto t = z->m_map.find(i);
-            if (t != z->m_map.end()) {
-                auto& t = z->m_map[i];
-                z = &t;
-            } else {
+    bool StartsWith(const std::string& prefix) {
+        const Tree* node = &m_root;
+        for (char const c : prefix) {
+            auto const it = node->m_map.find(c);
+            if (it == node->m_map.end()) {
                 return false;
             }
+            node = &it->second;
         }
-
         return true;
     }
 };

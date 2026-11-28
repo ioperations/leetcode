@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * You are given a 0-indexed integer array nums and an integer pivot. Rearrange
 nums such that the following conditions are satisfied:
@@ -12,6 +16,7 @@ then pi < pj. Return nums after the rearrangement.
 
 */
 
+#include <cstddef>
 #include <vector>
 using namespace std;
 
@@ -21,7 +26,7 @@ class Solution {
         vector<int> left;
         vector<int> middle;
         vector<int> right;
-        for (auto& n : nums) {
+        for (auto const& n : nums) {
             if (n < pivot) {
                 left.push_back(n);
             } else if (n == pivot) {
@@ -30,11 +35,11 @@ class Solution {
                 right.push_back(n);
             }
         }
-        for (auto& q : middle) {
+        for (auto const& q : middle) {
             left.push_back(q);
         }
 
-        for (auto& q : right) {
+        for (auto const& q : right) {
             left.push_back(q);
         }
 

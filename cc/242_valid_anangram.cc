@@ -11,6 +11,7 @@ word or phrase, typically using all the original letters exactly once.
 */
 #include <algorithm>
 #include <string>
+#include <utility>
 
 #include "gtest/gtest.h"
 
@@ -19,7 +20,7 @@ using namespace std;
 namespace {
 class Solution {
    public:
-    bool IsAnagram(string s, string t) const {
+    [[nodiscard]] bool IsAnagram(string s, string t) const {
         sort(s.begin(), s.end());
         sort(t.begin(), t.end());
         return s == t;

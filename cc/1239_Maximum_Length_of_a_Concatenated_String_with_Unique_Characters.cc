@@ -51,12 +51,12 @@ class Solution {
 
             {
                 pre += arr.at(i);
-                for (auto& ptr : arr.at(i)) {
+                for (auto const& ptr : arr.at(i)) {
                     visisted[ptr]++;
                 }
                 next = fun(pre, i + 1,
                            result + static_cast<int>(arr.at(i).size()));
-                for (auto& ptr : arr.at(i)) {
+                for (auto const& ptr : arr.at(i)) {
                     visisted[ptr]--;
                 }
                 for (int j = 0; j < static_cast<int>(arr.at(i).size()); j++) {

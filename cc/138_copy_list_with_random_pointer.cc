@@ -31,7 +31,7 @@ class Node {
     Node* m_next{nullptr};
     Node* m_random{nullptr};
 
-    Node(int my_val) : m_val(my_val) {}
+    explicit Node(int my_val) : m_val(my_val) {}
 };
 
 class Solution {
@@ -56,7 +56,7 @@ class Solution {
         }
 
         ite_new = &dummy_new;
-        Node* ite_old_dup = dummy_old.m_next;
+        Node const* ite_old_dup = dummy_old.m_next;
         i = 0;
         while (ite_new->m_next != nullptr) {
             if (ite_old_dup->m_random != nullptr) {
@@ -128,7 +128,7 @@ std::vector<std::vector<std::optional<int>>> RestoreNode(Node* node) {
 
     ite = node;
     while (ite != nullptr) {
-        Node* const now = ite;
+        Node const* const now = ite;
         ite = now->m_next;
         delete now;
     }
@@ -144,7 +144,7 @@ TEST(Base, t1) {
         std::vector<std::vector<std::optional<int>>>{
             {7, null}, {13, 0}, {11, 4}, {10, 2}, {1, 0}};
     Node* node = ConstructNode(head);
-    auto vec = RestoreNode(node);
+    auto const vec = RestoreNode(node);
     EXPECT_EQ(vec, output);
 }
 
@@ -160,7 +160,7 @@ TEST(CopyListWithRandomPointer, t1) {
     Solution sl;
     Node* ret = sl.CopyRandomList(node);
     ASSERT_NE(nullptr, ret);
-    auto vec = RestoreNode(ret);
+    auto const vec = RestoreNode(ret);
     RestoreNode(node);  // do the free things
     EXPECT_EQ(vec, output);
 }
@@ -175,7 +175,7 @@ TEST(CopyListWithRandomPointer, t2) {
     Solution sl;
     Node* ret = sl.CopyRandomList(node);
     ASSERT_NE(nullptr, ret);
-    auto vec = RestoreNode(ret);
+    auto const vec = RestoreNode(ret);
     RestoreNode(node);  // do the free things
     EXPECT_EQ(vec, output);
 }
@@ -192,7 +192,7 @@ TEST(CopyListWithRandomPointer, t3) {
     Solution sl;
     Node* ret = sl.CopyRandomList(node);
     ASSERT_NE(nullptr, ret);
-    auto vec = RestoreNode(ret);
+    auto const vec = RestoreNode(ret);
     RestoreNode(node);  // do the free things
     EXPECT_EQ(vec, output);
 }

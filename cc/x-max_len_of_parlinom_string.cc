@@ -15,7 +15,7 @@
 namespace {
 
 int MaxRet(const char* str, int str_len) {
-    auto maxbetween = [&str, str_len](int i, int j) -> int {
+    auto const maxbetween = [&str, str_len](int i, int j) -> int {
         if (j >= str_len) {
             return 0;
         }

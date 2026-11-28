@@ -78,7 +78,7 @@ class Solution {
 
         int running_sum = 0;
 
-        for (int i = 0; i < (int)nums.size(); i++) {
+        for (int i = 0; i < static_cast<int>(nums.size()); i++) {
             running_sum += nums[i];
 
             if (k != 0) running_sum = running_sum % k;

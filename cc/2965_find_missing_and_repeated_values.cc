@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  *
  * You are given a 0-indexed 2D integer matrix grid of size n * n with values in
@@ -17,7 +21,7 @@ using namespace std;
 class Solution {
    public:
     vector<int> FindMissingAndRepeatedValues(vector<vector<int>>& grid) {
-        auto size = grid.size();
+        auto const size = grid.size();
         int const all = (size * size) * (size * size + 1) / 2;
         int sum = 0;
 
@@ -26,8 +30,8 @@ class Solution {
         bool record = true;
         int v = 0;
 
-        for (auto& layer1 : grid) {
-            for (auto& layer2 : layer1) {
+        for (auto const& layer1 : grid) {
+            for (auto const& layer2 : layer1) {
                 if (set.count(layer2) > 0) {
                     v = layer2;
                     record = false;
@@ -50,7 +54,7 @@ TEST(T0, t1) {
     vector<vector<int>> grid = {{1, 3}, {2, 2}};
     std::vector<int> const output{2, 4};
     Solution sl;
-    auto ret = sl.FindMissingAndRepeatedValues(grid);
+    auto const ret = sl.FindMissingAndRepeatedValues(grid);
     // Number 2 is repeated and number 4 is missing so the answer is [2,4].
     EXPECT_EQ(output, ret);
 }
@@ -64,7 +68,7 @@ TEST(T0, t2) {
     // Number 9 is repeated and number 5 is missing so the answer is [9,5].
 
     Solution sl;
-    auto ret = sl.FindMissingAndRepeatedValues(grid);
+    auto const ret = sl.FindMissingAndRepeatedValues(grid);
     EXPECT_EQ(output, ret);
 }
 

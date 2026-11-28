@@ -55,7 +55,7 @@ class Solution {
                     ret += stack.top();
                     stack.pop();
                 }
-                ret += " ";
+                ret += ' ';
                 continue;
             }
             stack.push(s.at(i));
@@ -73,7 +73,7 @@ TEST(ReverseWordsInAStringIii, t1) {
     string const s = "Let's take LeetCode contest";
     string const output = "s'teL ekat edoCteeL tsetnoc";
     Solution sl;
-    auto ret = sl.ReverseWords(s);
+    auto const ret = sl.ReverseWords(s);
     EXPECT_EQ(output, ret);
 }
 
@@ -81,7 +81,7 @@ TEST(ReverseWordsInAStringIii, t2) {
     string const s = "God Ding";
     string const output = "doG gniD";
     Solution sl;
-    auto ret = sl.ReverseWords(s);
+    auto const ret = sl.ReverseWords(s);
     EXPECT_EQ(output, ret);
 }
 
@@ -90,7 +90,7 @@ static void BenchMarkStack(benchmark::State& state) {
     Solution sl;
     string const output = "s'teL ekat edoCteeL tsetnoc";
     for (auto&& _ : state) {
-        auto ret = sl.ReverseWords(s);
+        auto const ret = sl.ReverseWords(s);
         EXPECT_EQ(output, ret);
     }
 }
@@ -101,7 +101,7 @@ static void BenchMarkTwoPointer(benchmark::State& state) {
     Solution sl;
     string const output = "s'teL ekat edoCteeL tsetnoc";
     for (auto&& _ : state) {
-        auto ret = sl.ReverseWordsV1(s);
+        auto const ret = sl.ReverseWordsV1(s);
         EXPECT_EQ(output, ret);
     }
 }

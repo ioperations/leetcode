@@ -1,3 +1,6 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
 
 /*
  *Design an algorithm that accepts a stream of integers and retrieves the
@@ -38,7 +41,7 @@ class ProductOfNumbers {
     }
 
     int GetProduct(int k) {
-        auto size = m_d.size();
+        auto const size = m_d.size();
         return m_d.at(size - k);
     }
 

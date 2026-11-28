@@ -21,7 +21,7 @@ using namespace std;
 namespace {
 class Solution {
    public:
-    bool IsValid(const string& s) const {
+    [[nodiscard]] bool IsValid(const string& s) const {
         std::stack<char> stack;
         for (auto& ptr : s) {
             if (ptr == '(' || ptr == '[' || ptr == '{') {

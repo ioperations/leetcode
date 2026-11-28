@@ -37,7 +37,7 @@ class Solution {
             dp.at(i).at(3) = (dp.at(i - 1).at(2) + dp.at(i - 1).at(4)) % mod;
             dp.at(i).at(4) = (dp.at(i - 1).at(0)) % mod;
         }
-        for (auto num : dp.at(n - 1)) {
+        for (auto const num : dp.at(n - 1)) {
             ans = (ans + num) % mod;
         }
         return ans;

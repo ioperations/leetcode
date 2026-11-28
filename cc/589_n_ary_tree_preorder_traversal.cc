@@ -25,7 +25,7 @@ class Node {
 
     Node() = default;
 
-    Node(int val) : m_val(val) {}
+    explicit Node(int val) : m_val(val) {}
 
     Node(int val, vector<Node*> children)
         : m_val(val), m_children(std::move(children)) {}
@@ -79,7 +79,7 @@ Node* ConstructNode(vector<optional<int>>& elements) {
     return node;
 }
 
-void FreeNode(Node* n) {
+void FreeNode(Node const* n) {
     if (n == nullptr) return;
 
     for (auto& ptr : n->m_children) {
@@ -97,7 +97,7 @@ TEST(NAryTreePreorderTraversal, t1) {
     Node* tree = ConstructNode(root);
     const std::vector<int> output{1, 3, 5, 6, 2, 4};
     Solution sl;
-    auto ret = sl.Preorder(tree);
+    auto const ret = sl.Preorder(tree);
     EXPECT_EQ(output, ret);
 
     FreeNode(tree);
@@ -112,7 +112,7 @@ TEST(NAryTreePreorderTraversal, t2) {
     const std::vector<int> output{1, 2, 3,  6, 7, 11, 14,
                                   4, 8, 12, 5, 9, 13, 10};
     Solution sl;
-    auto ret = sl.Preorder(tree);
+    auto const ret = sl.Preorder(tree);
     EXPECT_EQ(output, ret);
 
     FreeNode(tree);

@@ -66,7 +66,7 @@ class Trie {
     void Insert(string& word, int& idx) {
         Node* temp = m_root;
 
-        for (auto& ch : word) {
+        for (auto const& ch : word) {
             if (!temp->Contains(ch)) {
                 temp->PutNode(ch, new Node());
             }
@@ -79,7 +79,7 @@ class Trie {
     int StartsWith(string& word) {
         Node* temp = m_root;
 
-        for (auto& ch : word) {
+        for (auto const& ch : word) {
             if (!temp->Contains(ch)) {
                 return -1;
             }
@@ -95,7 +95,7 @@ class WordFilter {
     Trie m_trie;
 
    public:
-    WordFilter(vector<string>& words) {
+    explicit WordFilter(vector<string>& words) {
         /*
 
         We are storing word as suffix + '{' + prefix, index
@@ -159,7 +159,7 @@ class WordFilterMy {
     PrefixTree m_root;
 
    public:
-    WordFilterMy(vector<string>& words) {
+    explicit WordFilterMy(vector<string>& words) {
         // 应该是先有一个前缀树
         // 指向一个新的前缀树，前缀树中的节点是一个链表,
         // 在真正构建的时候可以覆盖，后面的index覆盖前面的index，
@@ -192,7 +192,7 @@ class WordFilterMy {
         int const suffix_size = static_cast<int>(suffix.size());
         string s = suffix;
         reverse(s.begin(), s.end());
-        for (auto& ptr : z->m_n) {
+        for (auto const& ptr : z->m_n) {
             if (static_cast<int>(ptr.m_s.size()) >= suffix_size) {
                 if (ptr.m_s.substr(0, suffix_size) == s) {
                     max = std::max(max, ptr.m_index);

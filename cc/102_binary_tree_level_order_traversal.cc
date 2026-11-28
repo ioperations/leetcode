@@ -75,7 +75,7 @@ TEST(BinaryTreeLevelOrderTraversal, t1) {
     vector<vector<int>> const output = {{3}, {9, 20}, {15, 7}};
     Solution sl;
     auto* tree = ConstructBinaryTree(root);
-    auto ret = sl.LevelOrder(tree);
+    auto const ret = sl.LevelOrder(tree);
     EXPECT_EQ(output, ret);
     FreeTreeNode(tree);
 }
@@ -85,7 +85,7 @@ TEST(BinaryTreeLevelOrderTraversal, t2) {
     vector<vector<int>> const output = {{1}};
     Solution sl;
     auto* tree = ConstructBinaryTree(root);
-    auto ret = sl.LevelOrder(tree);
+    auto const ret = sl.LevelOrder(tree);
     EXPECT_EQ(output, ret);
     FreeTreeNode(tree);
 }
@@ -95,7 +95,7 @@ TEST(BinaryTreeLevelOrderTraversal, t3) {
     vector<vector<int>> const output = {};
     Solution sl;
     auto* tree = ConstructBinaryTree(root);
-    auto ret = sl.LevelOrder(tree);
+    auto const ret = sl.LevelOrder(tree);
     EXPECT_EQ(output, ret);
     FreeTreeNode(tree);
 }

@@ -55,7 +55,7 @@ TEST(BinaryTreeZigzagLevelOrderTraversal, t1) {
     auto* binary_tree = Tree::ConstructBinaryTree(elements);
 
     Solution sl;
-    auto ret = sl.ZigzagLevelOrder(binary_tree);
+    auto const ret = sl.ZigzagLevelOrder(binary_tree);
     vector<vector<int>> const output{{3}, {20, 9}, {15, 7}};
     EXPECT_EQ(output, ret);
     Tree::FreeTreeNode(binary_tree);
@@ -66,7 +66,7 @@ TEST(BinaryTreeZigzagLevelOrderTraversal, t2) {
     auto* binary_tree = Tree::ConstructBinaryTree(elements);
 
     Solution sl;
-    auto ret = sl.ZigzagLevelOrder(binary_tree);
+    auto const ret = sl.ZigzagLevelOrder(binary_tree);
     vector<vector<int>> const output{{1}};
     EXPECT_EQ(output, ret);
     Tree::FreeTreeNode(binary_tree);
@@ -77,7 +77,7 @@ TEST(BinaryTreeZigzagLevelOrderTraversal, t3) {
     auto* binary_tree = Tree::ConstructBinaryTree(elements);
 
     Solution sl;
-    auto ret = sl.ZigzagLevelOrder(binary_tree);
+    auto const ret = sl.ZigzagLevelOrder(binary_tree);
     vector<vector<int>> const output{};
     EXPECT_EQ(output, ret);
     Tree::FreeTreeNode(binary_tree);

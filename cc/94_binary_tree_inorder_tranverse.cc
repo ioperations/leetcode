@@ -47,7 +47,7 @@ TEST(BinaryTreeInorderTranverseV2, t0) {
     PrintBt(root);
 
     Solution s;
-    auto ret = s.InorderTraversal(root);
+    auto const ret = s.InorderTraversal(root);
     EXPECT_EQ((std::vector<int>{1, 3, 2}), ret);
 
     FreeTreeNode(root);

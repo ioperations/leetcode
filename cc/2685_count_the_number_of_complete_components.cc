@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  *
  * You are given an integer n. There is an undirected graph with n vertices,
@@ -38,8 +42,8 @@ class Solution {
         vector<vector<int>> connected;
 
         for (auto& edge : edges) {
-            int p = edge[0];
-            int q = edge[1];
+            int const p = edge[0];
+            int const q = edge[1];
             m_matrix[p].emplace(q);
             m_matrix[q].emplace(p);
         }
@@ -59,7 +63,7 @@ class Solution {
     }
 
     int Count(vector<int>& graph) {
-        int size = static_cast<int>(graph.size());
+        int const size = static_cast<int>(graph.size());
         if (size == 1) {
             return 1;
         }
@@ -80,7 +84,7 @@ class Solution {
         vector<int> ret{i};
 
         while (!q.empty()) {
-            int node = q.front();
+            int const node = q.front();
             q.pop();
 
             for (auto& next : m_matrix[node]) {
@@ -102,21 +106,21 @@ class Solution {
 #include <gtest/gtest.h>
 
 TEST(countCompleteComponents, t0) {
-    int n = 6;
+    int const n = 6;
     std::vector<vector<int>> edges = {{0, 1}, {0, 2}, {1, 2}, {3, 4}};
-    int output = 3;
+    int const output = 3;
     // Explanation: From the picture above, one can see that all of the
     // components of this graph are complete.
 
     Solution sl;
-    int ret = sl.CountCompleteComponents(n, edges);
+    int const ret = sl.CountCompleteComponents(n, edges);
     EXPECT_EQ(output, ret);
 }
 
 TEST(countCompleteComponents, t1) {
-    int n = 6;
+    int const n = 6;
     std::vector<vector<int>> edges = {{0, 1}, {0, 2}, {1, 2}, {3, 4}, {3, 5}};
-    int output = 1;
+    int const output = 1;
     // The component containing vertices 0, 1, and 2 is complete since there is
     // an edge between every pair of two vertices. On the other hand, the
     // component containing vertices 3, 4, and 5 is not complete since there is
@@ -124,7 +128,7 @@ TEST(countCompleteComponents, t1) {
     // in this graph is 1.
 
     Solution sl;
-    int ret = sl.CountCompleteComponents(n, edges);
+    int const ret = sl.CountCompleteComponents(n, edges);
     EXPECT_EQ(output, ret);
 }
 int main(int argc, char* argv[]) {

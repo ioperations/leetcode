@@ -42,7 +42,7 @@ class Solution {
         }
 
         int sum = 0;
-        for (auto x : candies) {
+        for (auto const x : candies) {
             sum += x;
         }
         return sum;

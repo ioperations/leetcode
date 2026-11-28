@@ -28,7 +28,7 @@ class Solution {
         // dp[k][1] = max profit you can achieve at most k transactions
         vector<vector<int>> dp(k + 1, vector<int>(2));
         for (int i = 0; i <= k; i++) dp.at(i).at(0) = INT_MAX;
-        for (auto& price : prices) {
+        for (auto const& price : prices) {
             for (int i = 1; i <= k; i++) {
                 dp.at(i).at(0) =
                     std::min(dp.at(i).at(0), price - dp.at(i - 1).at(1));

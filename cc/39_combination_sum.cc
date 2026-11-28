@@ -88,7 +88,7 @@ TEST(combinationV, t1) {
     int const target = 7;
 
     Solution s;
-    auto ret = s.CombinationSum(candidates, target);
+    auto const ret = s.CombinationSum(candidates, target);
 
     EXPECT_EQ((std::vector<std::vector<int>>{{2, 2, 3}, {7}}), ret);
 }
@@ -98,7 +98,7 @@ TEST(combinationV, t2) {
     int const target = 8;
 
     Solution s;
-    auto ret = s.CombinationSum(candidates, target);
+    auto const ret = s.CombinationSum(candidates, target);
 
     EXPECT_EQ(
         (std::vector<std::vector<int>>{{{2, 2, 2, 2}, {2, 3, 3}, {3, 5}}}),
@@ -111,7 +111,7 @@ TEST(combinationV, t3) {
     int const target = 1;
 
     Solution s;
-    auto ret = s.CombinationSum(candidates, target);
+    auto const ret = s.CombinationSum(candidates, target);
 
     EXPECT_EQ((std::vector<std::vector<int>>{}), ret);
 }

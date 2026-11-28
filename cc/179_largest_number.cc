@@ -24,7 +24,8 @@ class Solution {
     bool static Comp(const string& a, const string& b) { return a + b > b + a; }
     string LargestNumber(vector<int>& nums) const {
         vector<string> v;
-        for (auto x : nums) {
+        v.reserve(nums.size());
+        for (auto const x : nums) {
             v.push_back(to_string(x));
         }
         sort(v.begin(), v.end(), Comp);

@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /// you are a professional robber planning to rob houses along a street.
 /// Each house has a certain amount of money stashed. All houses at this place
 /// are arranged in a circle. That means the first house is the neighbor of the
@@ -34,7 +38,7 @@ class Solution {
             return 0;
         }
 
-        auto tuple =
+        auto const tuple =
             make_tuple(previous_robd, current_index, last_can_be_robbed);
         if (previous_robd) {
             m_cache[tuple] =

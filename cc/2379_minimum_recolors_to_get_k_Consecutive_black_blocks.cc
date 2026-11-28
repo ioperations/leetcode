@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * You are given a 0-indexed string blocks of length n, where blocks[i] is
  * either 'W' or 'B', representing the color of the ith block. The characters
@@ -15,6 +19,7 @@
  */
 
 #include <algorithm>
+#include <cstddef>
 #include <string>
 using namespace std;
 
@@ -29,7 +34,7 @@ class Solution {
          * 1 <= k <= n
          */
 
-        auto size = blocks.size();
+        auto const size = blocks.size();
         int white_size = 0;
         for (int i = 0; i < k; i++) {
             if (blocks.at(static_cast<size_t>(i)) == 'W') {
@@ -63,7 +68,7 @@ TEST(T0, t1) {
     int const k = 7;
     int const output = 3;
     Solution sl;
-    auto ret = sl.MinimumRecolors(blocks, k);
+    auto const ret = sl.MinimumRecolors(blocks, k);
     EXPECT_EQ(output, ret);
     // Explanation:
     // One way to achieve 7 consecutive black blocks is to recolor the 0th, 3rd,
@@ -77,7 +82,7 @@ TEST(T0, t2) {
     int const k = 2;
     int const output = 0;
     Solution sl;
-    auto ret = sl.MinimumRecolors(blocks, k);
+    auto const ret = sl.MinimumRecolors(blocks, k);
     EXPECT_EQ(output, ret);
     // Explanation:
     // No changes need to be made, since 2 consecutive black blocks already
@@ -90,7 +95,7 @@ TEST(T0, t3) {
     int const k = 6;
     int const output = 3;
     Solution sl;
-    auto ret = sl.MinimumRecolors(blocks, k);
+    auto const ret = sl.MinimumRecolors(blocks, k);
     EXPECT_EQ(output, ret);
 }
 

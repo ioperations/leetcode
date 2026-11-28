@@ -87,9 +87,9 @@ class Solution {
     }
 };
 
-std::vector<vector<optional<int>>> Flattern(vector<TreeNode*>& vec) {
+std::vector<vector<optional<int>>> Flattern(vector<TreeNode*> const& vec) {
     std::vector<vector<optional<int>>> ret;
-    auto fun = [](TreeNode* root) -> std::vector<optional<int>> {
+    auto const fun = [](TreeNode* root) -> std::vector<optional<int>> {
         std::vector<optional<int>> ret;
 
         if (root == nullptr) {
@@ -119,6 +119,7 @@ std::vector<vector<optional<int>>> Flattern(vector<TreeNode*>& vec) {
         return ret;
     };
 
+    ret.reserve(vec.size());
     for (auto& ptr : vec) {
         ret.emplace_back(fun(ptr));
     }

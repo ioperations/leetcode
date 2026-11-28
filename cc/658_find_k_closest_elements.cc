@@ -55,7 +55,7 @@ TEST(FindKClosestElements, t1) {
     int const k = 4, x = 3;
     vector<int> const output = {1, 2, 3, 4};
     Solution sl;
-    auto ret = sl.FindClosestElements(arr, k, x);
+    auto const ret = sl.FindClosestElements(arr, k, x);
     EXPECT_EQ(output, ret);
 };
 
@@ -64,7 +64,7 @@ TEST(FindKClosestElements, t2) {
     int const k = 4, x = -1;
     vector<int> const output = {1, 2, 3, 4};
     Solution sl;
-    auto ret = sl.FindClosestElements(arr, k, x);
+    auto const ret = sl.FindClosestElements(arr, k, x);
     EXPECT_EQ(output, ret);
 };
 }  // namespace

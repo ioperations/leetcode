@@ -75,8 +75,8 @@ class Solution {
 
     // DFS
     int NumIslandsDFS(vector<vector<char>>& grid) {
-        auto rows = static_cast<int>(grid.size());
-        auto cols = static_cast<int>(grid.at(0).size());
+        auto const rows = static_cast<int>(grid.size());
+        auto const cols = static_cast<int>(grid.at(0).size());
 
         int islands = 0;
 

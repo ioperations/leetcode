@@ -7,6 +7,7 @@
  * two words exist, return 0.*/
 
 #include <algorithm>
+#include <cstddef>
 #include <string>
 #include <vector>
 
@@ -39,7 +40,7 @@ class Solution {
         sort(b.begin(), b.end());
         int const c_b = static_cast<int>(b.size());
         int i = 0;
-        for (auto& ptr_a : a) {
+        for (auto const& ptr_a : a) {
             while (i < c_b && b.at(i) <= ptr_a) {
                 if (b.at(i) == ptr_a) {
                     return true;

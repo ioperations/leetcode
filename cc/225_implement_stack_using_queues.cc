@@ -40,7 +40,7 @@ class MyStack {
 
     void Push(int x) {
         m_q.push(x);
-        for (int i = 0; i < (int)m_q.size() - 1; i++) {
+        for (int i = 0; i < static_cast<int>(m_q.size()) - 1; i++) {
             m_q.push(Pop());
         }
     }
@@ -63,7 +63,7 @@ class MyStackV2 {
     void Push(int x) {
         m_q.push(x);
         int i = 1;
-        while (i < (int)m_q.size()) {
+        while (i < static_cast<int>(m_q.size())) {
             m_q.push(m_q.front());
             m_q.pop();
             i++;

@@ -84,7 +84,7 @@ TEST(KthSmallestInstructions, t1) {
     // "VHVHH", "VVHHH"]
 
     Solution sl;
-    auto ret = sl.KthSmallestPath(destination, k);
+    auto const ret = sl.KthSmallestPath(destination, k);
     EXPECT_EQ(output, ret);
 }
 
@@ -94,7 +94,7 @@ TEST(KthSmallestInstructions, t2) {
     string const output = "HHVHV";
 
     Solution sl;
-    auto ret = sl.KthSmallestPath(destination, k);
+    auto const ret = sl.KthSmallestPath(destination, k);
     EXPECT_EQ(output, ret);
 }
 
@@ -104,7 +104,7 @@ TEST(KthSmallestInstructions, t3) {
     string const output = "HHVVH";
 
     Solution sl;
-    auto ret = sl.KthSmallestPath(destination, k);
+    auto const ret = sl.KthSmallestPath(destination, k);
     EXPECT_EQ(output, ret);
 }
 

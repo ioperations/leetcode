@@ -29,7 +29,7 @@ class Solution {
         vector<int> arr(n + 1, 0);
         vector<int> vec;
 
-        for (auto i : nums) {
+        for (auto const i : nums) {
             arr.at(i)++;
         }
 
@@ -48,7 +48,7 @@ TEST(setV, t1) {
     vector<int> const output = {2, 3};
 
     Solution sl;
-    auto ret = sl.FindErrorNums(nums);
+    auto const ret = sl.FindErrorNums(nums);
     EXPECT_EQ(output, ret);
 }
 
@@ -57,7 +57,7 @@ TEST(setV, t2) {
 
     vector<int> const output = {1, 2};
     Solution sl;
-    auto ret = sl.FindErrorNums(nums);
+    auto const ret = sl.FindErrorNums(nums);
     EXPECT_EQ(output, ret);
 }
 

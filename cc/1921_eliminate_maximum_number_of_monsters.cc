@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * You are playing a video game where you are defending your city from a group
  * of n monsters. You are given a 0-indexed integer array dist of size n, where

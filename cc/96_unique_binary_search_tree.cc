@@ -6,6 +6,7 @@
    search trees) which has exactly n nodes of unique values from 1 to n.
 
 */
+#include <cstddef>
 #include <functional>
 #include <vector>
 

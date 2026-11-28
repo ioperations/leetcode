@@ -133,7 +133,7 @@ TEST(SpiralMatrixIi, t0) {
     std::vector<std::vector<int>> const expected = {
         {1, 2, 3}, {8, 9, 4}, {7, 6, 5}};
     Solution s;
-    auto ret = s.GenerateMatrix(n);
+    auto const ret = s.GenerateMatrix(n);
     EXPECT_EQ(expected, ret);
 }
 
@@ -141,7 +141,7 @@ TEST(SpiralMatrixIi, t1) {
     int const n = 1;
     std::vector<std::vector<int>> const expected = {{1}};
     Solution s;
-    auto ret = s.GenerateMatrix(n);
+    auto const ret = s.GenerateMatrix(n);
     EXPECT_EQ(expected, ret);
 }
 

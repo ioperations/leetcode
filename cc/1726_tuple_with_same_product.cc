@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * Given an array nums of distinct positive integers, return the number of
  * tuples (a, b, c, d) such that a * b = c * d where a, b, c, and d are elements
@@ -43,7 +47,7 @@ class Solution {
         *
         */
 
-        auto size = nums.size();
+        auto const size = nums.size();
         unordered_map<int, int> map;
         int res = 0;
 
@@ -70,7 +74,7 @@ TEST(T0, t1) {
     std::vector<int> nums = {2, 3, 4, 6};
     int const output = 8;
     Solution sl;
-    auto ret = sl.TupleSameProduct(nums);
+    auto const ret = sl.TupleSameProduct(nums);
     EXPECT_EQ(output, ret);
 
     /*
@@ -84,7 +88,7 @@ TEST(T0, t2) {
     std::vector<int> nums = {1, 2, 4, 5, 10};
     int const output = 16;
     Solution sl;
-    auto ret = sl.TupleSameProduct(nums);
+    auto const ret = sl.TupleSameProduct(nums);
     EXPECT_EQ(output, ret);
     /*
      Explanation: There are 16 valid tuples:

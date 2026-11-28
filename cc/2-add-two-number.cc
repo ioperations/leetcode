@@ -3,7 +3,9 @@
 // https://pvs-studio.com
 /* * Definition for singly-linked list. */
 
+#include <cstddef>
 #include <iostream>
+#include <vector>
 
 #include "datastruct_base.hh"
 
@@ -90,7 +92,7 @@ ListNode* CreateList(const std::vector<int>& vals) {
     return head;
 }
 
-std::vector<int> ListToVector(ListNode* head) {
+std::vector<int> ListToVector(ListNode const* head) {
     std::vector<int> result;
     while (head) {
         result.push_back(head->val);
@@ -99,9 +101,9 @@ std::vector<int> ListToVector(ListNode* head) {
     return result;
 }
 
-void FreeList(ListNode* head) {
+void FreeList(ListNode const* head) {
     while (head) {
-        ListNode* const tmp = head;
+        ListNode const* const tmp = head;
         head = head->next;
         delete tmp;
     }

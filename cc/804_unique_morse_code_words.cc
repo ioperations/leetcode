@@ -37,7 +37,7 @@ std::array<char const*, 26> const table = {
 class Solution {
     std::string Convert(std::string& s) {
         string ret;
-        for (auto chars : s) {
+        for (auto const chars : s) {
             ret += table.at(static_cast<std::size_t>(chars - 'a'));
         }
 

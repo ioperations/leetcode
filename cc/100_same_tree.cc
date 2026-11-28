@@ -72,7 +72,7 @@ TEST(sameV, t1) {
     bool const expected = true;
 
     Solution s;
-    auto ret = s.IsSameTree(root1, root2);
+    auto const ret = s.IsSameTree(root1, root2);
     EXPECT_EQ(expected, ret);
 
     FreeTreeNode(root1);
@@ -86,7 +86,7 @@ TEST(sameV, t2) {
     bool const expected = true;
 
     Solution s;
-    auto ret = s.IsSameTree(root1, root2);
+    auto const ret = s.IsSameTree(root1, root2);
     EXPECT_EQ(expected, ret);
 
     FreeTreeNode(root1);
@@ -101,7 +101,7 @@ TEST(sameV, t3) {
     bool const expected = false;
 
     Solution s;
-    auto ret = s.IsSameTree(root1, root2);
+    auto const ret = s.IsSameTree(root1, root2);
     EXPECT_EQ(expected, ret);
 
     FreeTreeNode(root1);
@@ -116,7 +116,7 @@ TEST(sameV, t4) {
     bool const expected = false;
 
     Solution s;
-    auto ret = s.IsSameTree(root1, root2);
+    auto const ret = s.IsSameTree(root1, root2);
     EXPECT_EQ(expected, ret);
 
     FreeTreeNode(root1);
@@ -131,7 +131,7 @@ TEST(sameV, t5) {
     bool const expected = false;
 
     Solution s;
-    auto ret = s.IsSameTree(root1, root2);
+    auto const ret = s.IsSameTree(root1, root2);
     EXPECT_EQ(expected, ret);
 
     FreeTreeNode(root1);

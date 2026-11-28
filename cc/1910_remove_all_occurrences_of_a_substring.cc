@@ -1,3 +1,6 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
 
 /*
  * Given two strings s and part, perform the following operation on s until all
@@ -73,7 +76,7 @@ TEST(T0, t1) {
     string const s = "daabcbaabcbc", part = "abc";
     string const output = "dab";
     Solution const sl;
-    auto ret = sl.RemoveOccurrences(s, part);
+    auto const ret = sl.RemoveOccurrences(s, part);
     EXPECT_EQ(output, ret);
     // Explanation: The following operations are done:
     // - s = "daabcbaabcbc", remove "abc" starting at index 2, so s =
@@ -87,7 +90,7 @@ TEST(T0, t2) {
     string const s = "axxxxyyyyb", part = "xy";
     string const output = "ab";
     Solution const sl;
-    auto ret = sl.RemoveOccurrences(s, part);
+    auto const ret = sl.RemoveOccurrences(s, part);
     EXPECT_EQ(output, ret);
     // Explanation:
     //     The following operations are done:

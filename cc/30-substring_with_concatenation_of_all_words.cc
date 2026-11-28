@@ -42,7 +42,7 @@ class Solution {
 
    private:
     int IsOnlyOnce(const std::string& tofind, const std::string& candidate) {
-        auto it = tofind.find(candidate);
+        auto const it = tofind.find(candidate);
         if (it != std::string::npos) {
             return tofind.substr(it, tofind.size()).find(candidate) !=
                            std::string::npos
@@ -54,7 +54,7 @@ class Solution {
     static std::set<int> AllSubString(const std::string& tofind,
                                       const std::string& candidate,
                                       int index = 0) {
-        auto it = tofind.find(candidate);
+        auto const it = tofind.find(candidate);
         if (it != std::string::npos) {
             const std::string substr = tofind.substr(it + 1, tofind.size());
             auto ret2 = AllSubString(substr, candidate,

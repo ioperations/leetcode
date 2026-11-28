@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * Given a positive integer n, return the punishment number of n.
  * The punishment number of n is defined as the sum of the squares of all
@@ -21,7 +25,7 @@ class Solution {
         int i = 1;
         for (; i <= n; i++) {
             int const double_value = i * i;
-            auto q = Gen(double_value);
+            auto const q = Gen(double_value);
             if (q.count(i) > 0) {
                 ret += double_value;
             }
@@ -49,8 +53,8 @@ class Solution {
             const auto& m_ret = Gen(m);
             const auto& n_ret = Gen(t);
 
-            for (auto mptr : m_ret) {
-                for (auto nptr : n_ret) {
+            for (auto const mptr : m_ret) {
+                for (auto const nptr : n_ret) {
                     ret.emplace(mptr + nptr);
                 }
             }

@@ -29,7 +29,7 @@ class Solution {
         long cur_sum = 0;
         q.push({root, cur_level});
         while (q.size()) {
-            auto& z = q.front();
+            auto const& z = q.front();
             if (z.second == cur_level) {
                 cur_sum += z.first->val;
                 cur_count++;
@@ -70,9 +70,9 @@ TEST(AverageOfLevelsInBinaryTree, t1) {
     // is 14.5, and on level 2 is 11. Hence return [3, 14.5, 11].
     Solution sl;
     auto* rootnode = ConstructBinaryTree(root);
-    auto ret = sl.AverageOfLevels(rootnode);
+    auto const ret = sl.AverageOfLevels(rootnode);
     int i = 0;
-    for (auto ptr1 : ret) {
+    for (auto const ptr1 : ret) {
         EXPECT_DOUBLE_EQ(ptr1, output.at(i));
         i++;
     }
@@ -86,9 +86,9 @@ TEST(AverageOfLevelsInBinaryTree, t2) {
     // is 14.5, and on level 2 is 11. Hence return [3, 14.5, 11].
     Solution sl;
     auto* rootnode = ConstructBinaryTree(root);
-    auto ret = sl.AverageOfLevels(rootnode);
+    auto const ret = sl.AverageOfLevels(rootnode);
     int i = 0;
-    for (auto ptr1 : ret) {
+    for (auto const ptr1 : ret) {
         EXPECT_DOUBLE_EQ(ptr1, output.at(i));
         i++;
     }
@@ -102,9 +102,9 @@ TEST(AverageOfLevelsInBinaryTree, t3) {
     // is 14.5, and on level 2 is 11. Hence return [3, 14.5, 11].
     Solution sl;
     auto* rootnode = ConstructBinaryTree(root);
-    auto ret = sl.AverageOfLevels(rootnode);
+    auto const ret = sl.AverageOfLevels(rootnode);
     int i = 0;
-    for (auto ptr1 : ret) {
+    for (auto const ptr1 : ret) {
         EXPECT_DOUBLE_EQ(ptr1, output.at(i));
         i++;
     }

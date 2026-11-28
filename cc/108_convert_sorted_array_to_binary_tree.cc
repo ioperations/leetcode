@@ -35,7 +35,7 @@ class Solution {
     }
 };
 
-void InorderLeft(TreeNode* root, std::vector<int>& vec) {
+void InorderLeft(TreeNode const* root, std::vector<int>& vec) {
     if (root == nullptr) {
         return;
     }

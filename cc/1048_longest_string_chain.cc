@@ -67,7 +67,7 @@ class Solution {
             }
         }
 
-        int ans = *std::max_element(dp.cbegin(), dp.cend());
+        int const ans = *std::max_element(dp.cbegin(), dp.cend());
         return ans;
     }
 };

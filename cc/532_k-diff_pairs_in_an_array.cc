@@ -45,7 +45,7 @@ class Solution {
         sort(nums.begin(), nums.end());
         int prev = INT_MIN, ret = 0, n = static_cast<int>(nums.size());
         for (int i = 0; i < n; ++i) {
-            auto& v = nums.at(i);
+            auto const& v = nums.at(i);
             if (v != prev) {
                 if (binary_search(nums.begin() + i + 1, nums.end(), v + k)) {
                     ret++;

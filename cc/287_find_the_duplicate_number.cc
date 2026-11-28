@@ -24,7 +24,7 @@ class Solution {
             int const mid = (min + max) / 2;
             int count = 0;
 
-            for (auto k : nums) {
+            for (auto const k : nums) {
                 if (k <= mid) {
                     count++;
                 }

@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*Given a string text, you want to use the characters of text to form as many
  * instances of the word "balloon" as possible.
  *
@@ -10,6 +14,7 @@
  */
 
 #include <algorithm>
+#include <initializer_list>
 #include <string>
 #include <unordered_map>
 
@@ -62,48 +67,48 @@ class SolutionV2 {
 #include <gtest/gtest.h>
 
 TEST(maxNumberOfBalloons, t1) {
-    string text = "nlaebolko";
-    int output = 1;
+    string const text = "nlaebolko";
+    int const output = 1;
     Solution sl;
-    auto ret = sl.MaxNumberOfBalloons(text);
+    auto const ret = sl.MaxNumberOfBalloons(text);
     EXPECT_EQ(output, ret);
 }
 TEST(maxNumberOfBalloons, t2) {
-    string text = "loonbalxballpoon";
-    int output = 2;
+    string const text = "loonbalxballpoon";
+    int const output = 2;
     Solution sl;
-    auto ret = sl.MaxNumberOfBalloons(text);
+    auto const ret = sl.MaxNumberOfBalloons(text);
     EXPECT_EQ(output, ret);
 }
 
 TEST(maxNumberOfBalloons, t3) {
-    string text = "leetcode";
-    int output = 0;
+    string const text = "leetcode";
+    int const output = 0;
     Solution sl;
-    auto ret = sl.MaxNumberOfBalloons(text);
+    auto const ret = sl.MaxNumberOfBalloons(text);
     EXPECT_EQ(output, ret);
 }
 
 TEST(maxNumberOfBalloonsV2, t1) {
-    string text = "nlaebolko";
-    int output = 1;
+    string const text = "nlaebolko";
+    int const output = 1;
     SolutionV2 sl;
-    auto ret = sl.MaxNumberOfBalloons(text);
+    auto const ret = sl.MaxNumberOfBalloons(text);
     EXPECT_EQ(output, ret);
 }
 TEST(maxNumberOfBalloonsV2, t2) {
-    string text = "loonbalxballpoon";
-    int output = 2;
+    string const text = "loonbalxballpoon";
+    int const output = 2;
     SolutionV2 sl;
-    auto ret = sl.MaxNumberOfBalloons(text);
+    auto const ret = sl.MaxNumberOfBalloons(text);
     EXPECT_EQ(output, ret);
 }
 
 TEST(maxNumberOfBalloonsV2, t3) {
-    string text = "leetcode";
-    int output = 0;
+    string const text = "leetcode";
+    int const output = 0;
     SolutionV2 sl;
-    auto ret = sl.MaxNumberOfBalloons(text);
+    auto const ret = sl.MaxNumberOfBalloons(text);
     EXPECT_EQ(output, ret);
 }
 

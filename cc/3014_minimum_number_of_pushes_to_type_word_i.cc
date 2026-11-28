@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * You are given a string word containing distinct lowercase English letters.
  *
@@ -29,8 +33,8 @@ class Solution {
     int MinimumPushes(const string& word) {
         int v = 0;
         int sum = 0;
-        for (char i : word) {
-            auto j = i - 'a';
+        for (char const i : word) {
+            auto const j = i - 'a';
             auto value = m_key2Times[j];
             if (value != 0) {
                 sum += value;
@@ -54,10 +58,10 @@ class Solution {
 #include <gtest/gtest.h>
 
 TEST(minimumPushes, t0) {
-    string word = "abcde";
-    int output = 5;
+    string const word = "abcde";
+    int const output = 5;
     Solution sl;
-    auto ret = sl.MinimumPushes(word);
+    auto const ret = sl.MinimumPushes(word);
     EXPECT_EQ(output, ret);
     /*
      * Explanation: The remapped keypad given in the image provides the minimum
@@ -68,10 +72,10 @@ TEST(minimumPushes, t0) {
      */
 }
 TEST(minimumPushes, t1) {
-    string word = "xycdefghij";
-    int output = 12;
+    string const word = "xycdefghij";
+    int const output = 12;
     Solution sl;
-    auto ret = sl.MinimumPushes(word);
+    auto const ret = sl.MinimumPushes(word);
     EXPECT_EQ(output, ret);
     /*
      * * The remapped keypad given in the image provides the minimum cost.

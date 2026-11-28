@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * You are given a 0-indexed array nums of size n consisting of non-negative
  * integers.
@@ -37,8 +41,9 @@ class Solution {
 
         int j = 0;
         for (int i = 0; i < n; i++) {
-            if (nums.at(static_cast<size_t>(i)) > 0)
+            if (nums.at(static_cast<size_t>(i)) > 0) {
                 nums.at(j++) = nums.at(static_cast<size_t>(i));
+            }
         }
         fill(nums.begin() + j, nums.end(), 0);
 
@@ -54,7 +59,7 @@ TEST(T0, t1) {
     vector<int> const output{1, 4, 2, 0, 0, 0};
 
     Solution sl;
-    auto ret = sl.ApplyOperations(nums);
+    auto const ret = sl.ApplyOperations(nums);
     EXPECT_EQ(output, ret);
 }
 
@@ -63,7 +68,7 @@ TEST(T0, t2) {
     vector<int> const output{1, 0};
 
     Solution sl;
-    auto ret = sl.ApplyOperations(nums);
+    auto const ret = sl.ApplyOperations(nums);
     EXPECT_EQ(output, ret);
 }
 
@@ -74,7 +79,7 @@ TEST(T0, t3) {
                              0,   0,  0,  0,    0,   0,   0,   0};
 
     Solution sl;
-    auto ret = sl.ApplyOperations(nums);
+    auto const ret = sl.ApplyOperations(nums);
     EXPECT_EQ(output, ret);
 }
 

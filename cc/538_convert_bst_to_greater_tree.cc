@@ -88,7 +88,7 @@ std::vector<int> BFS(TreeNode* root) {
     q.push(root);
 
     while (!q.empty()) {
-        auto* c = q.front();
+        auto const* c = q.front();
         if (c != nullptr) {
             q.push(c->left);
             q.push(c->right);
@@ -120,7 +120,7 @@ TEST(ConvertBstToGreaterTree, t1) {
     root = AddToRoot(root, std::vector<int>{1, 6, 0, 2, 5, 7, 3, 8});
 
     {
-        auto ret = BFS(root);
+        auto const ret = BFS(root);
         EXPECT_EQ((std::vector<int>{4, 1, 6, 0, 2, 5, 7, 3, 8}), ret);
     }
 
@@ -130,7 +130,7 @@ TEST(ConvertBstToGreaterTree, t1) {
     }
 
     {
-        auto ret = BFS(root);
+        auto const ret = BFS(root);
         EXPECT_EQ((std::vector<int>{30, 36, 21, 36, 35, 26, 15, 33, 8}), ret);
     }
 
@@ -145,7 +145,7 @@ TEST(ConvertBstToGreaterTree, t2) {
     root = AddToRoot(root, std::vector<int>{1});
 
     {
-        auto ret = BFS(root);
+        auto const ret = BFS(root);
         EXPECT_EQ((std::vector<int>{0, 1}), ret);
     }
     {
@@ -153,7 +153,7 @@ TEST(ConvertBstToGreaterTree, t2) {
         root = s.ConvertBst(root);
     }
     {
-        auto ret = BFS(root);
+        auto const ret = BFS(root);
         EXPECT_EQ((std::vector<int>{1, 1}), ret);
     }
 

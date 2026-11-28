@@ -40,7 +40,7 @@ class Solution {
         stack<TreeNode*> myst;
         myst.push(root);
         while (myst.size()) {
-            TreeNode* curr = myst.top();
+            TreeNode const* curr = myst.top();
             myst.pop();
 
             freq[curr->val]++;
@@ -50,8 +50,9 @@ class Solution {
             if (curr->right) myst.push(curr->right);
         }
 
-        for (auto each : freq)
+        for (auto const each : freq) {
             if (each.second == maxfreq) sol.push_back(each.first);
+        }
 
         return sol;
     }
@@ -74,7 +75,7 @@ TEST(FindModeInBinarySearchTree, t1) {
     TreeNode* node = Tree::ConstructTree(root);
 
     Solution sl;
-    auto ret = sl.FindMode(node);
+    auto const ret = sl.FindMode(node);
 
     EXPECT_EQ(output, ret);
 
@@ -88,7 +89,7 @@ TEST(FindModeInBinarySearchTree, t2) {
     TreeNode* node = Tree::ConstructTree(root);
 
     Solution sl;
-    auto ret = sl.FindMode(node);
+    auto const ret = sl.FindMode(node);
 
     EXPECT_EQ(output, ret);
 

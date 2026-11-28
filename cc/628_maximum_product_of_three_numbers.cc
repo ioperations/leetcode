@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /**
  * Given an integer array nums, find three numbers whose product is maximum and
  * return the maximum product.
@@ -7,6 +11,7 @@
  * */
 
 #include <algorithm>
+#include <functional>
 #include <vector>
 using namespace std;
 
@@ -18,11 +23,11 @@ class Solution {
     int MaximumProduct(vector<int>& nums) {
         sort(nums.begin(), nums.end(), less<>());
 
-        auto size = nums.size();
-        auto left = nums[0] * nums[1] * nums[2];
-        auto left1 = nums[0] * nums[1] * nums[size - 1];
-        auto right = nums[size - 3] * nums[size - 2] * nums[size - 1];
-        auto right1 = nums[0] * nums[size - 2] * nums[size - 1];
+        auto const size = nums.size();
+        auto const left = nums[0] * nums[1] * nums[2];
+        auto const left1 = nums[0] * nums[1] * nums[size - 1];
+        auto const right = nums[size - 3] * nums[size - 2] * nums[size - 1];
+        auto const right1 = nums[0] * nums[size - 2] * nums[size - 1];
 
         auto max = std::max(left, right);
         max = std::max(max, right1);
@@ -38,39 +43,39 @@ class Solution {
 
 TEST(maximumProduct, t1) {
     vector<int> nums{1, 2, 3};
-    int output = 6;
+    int const output = 6;
     Solution sl;
-    int ret = sl.MaximumProduct(nums);
+    int const ret = sl.MaximumProduct(nums);
     EXPECT_EQ(output, ret);
 }
 TEST(maximumProduct, t2) {
     vector<int> nums{1, 2, 3, 4};
-    int output = 24;
+    int const output = 24;
     Solution sl;
-    int ret = sl.MaximumProduct(nums);
+    int const ret = sl.MaximumProduct(nums);
     EXPECT_EQ(output, ret);
 }
 TEST(maximumProduct, t3) {
     vector<int> nums{-1, -2, -3};
-    int output = -6;
+    int const output = -6;
     Solution sl;
-    int ret = sl.MaximumProduct(nums);
+    int const ret = sl.MaximumProduct(nums);
     EXPECT_EQ(output, ret);
 }
 
 TEST(maximumProduct, t4) {
     vector<int> nums{-100, -98, -1, 2, 3, 4};
-    int output = 39200;
+    int const output = 39200;
     Solution sl;
-    int ret = sl.MaximumProduct(nums);
+    int const ret = sl.MaximumProduct(nums);
     EXPECT_EQ(output, ret);
 }
 
 TEST(maximumProduct, t5) {
     vector<int> nums{-1, -2, -3, -4};
-    int output = -6;
+    int const output = -6;
     Solution sl;
-    int ret = sl.MaximumProduct(nums);
+    int const ret = sl.MaximumProduct(nums);
     EXPECT_EQ(output, ret);
 }
 

@@ -36,7 +36,7 @@ class Solution {
         const vector<vector<int>> dir = {{-1, 0}, {1, 0}, {0, 1}, {0, -1}};
         for (int i = 0; i < column; i++) {
             for (int j = 0; j < row; j++) {
-                auto pair = make_pair(i, j);
+                auto const pair = make_pair(i, j);
 
                 if (m_visited.count(pair)) {
                     // pass
@@ -80,8 +80,9 @@ class Solution {
         return ans;
     }
     int Mark(vector<vector<int>>& grid, int x, int y, int m, int n) {
-        if (x < 0 || x >= m || y < 0 || y >= n || grid.at(x).at(y) != 1)
+        if (x < 0 || x >= m || y < 0 || y >= n || grid.at(x).at(y) != 1) {
             return 0;
+        }
         grid.at(x).at(y) = 2;
         int const a = Mark(grid, x + 1, y, m, n);
         int const b = Mark(grid, x, y + 1, m, n);

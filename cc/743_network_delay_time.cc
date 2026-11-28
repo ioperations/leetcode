@@ -41,7 +41,7 @@ class Solution {
             while (sz--) {
                 auto [node, prev] = q.front();
                 q.pop();
-                for (auto& it : adj.at(node)) {
+                for (auto const& it : adj.at(node)) {
                     int const curr_time = prev + it.second;
                     if (dist.at(it.first) > curr_time) {
                         dist.at(it.first) = curr_time;
@@ -52,7 +52,7 @@ class Solution {
         }
 
         int ans = 0;
-        for (auto it : dist) {
+        for (auto const it : dist) {
             if (it == 1e9) return -1;
             ans = max(ans, it);
         }

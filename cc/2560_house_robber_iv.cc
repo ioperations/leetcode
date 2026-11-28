@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * There are several consecutive houses along a street, each of which has some
  * money inside. There is also a robber, who wants to steal money from the

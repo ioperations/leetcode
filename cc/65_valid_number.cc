@@ -27,232 +27,135 @@ Given a string s, return true if s is a valid number.
 */
 
 #include <cctype>
+#include <cstddef>
 #include <string>
-#include <utility>
 #include <vector>
 
 #include "gtest/gtest.h"
 
 using namespace std;
 
-#include <cstddef>
-
 namespace {
+// Recursive-descent parser.
+//
+// Key semantics: each ParseX() just extracts a valid X at the cursor and
+// advances it; it does NOT check that the whole string was consumed. The
+// caller is responsible for the end-of-string checks.
 class Solution {
    public:
-    // recursive descendent parsing? not very strict: losing constraints
-
-    // 0 to 9 sequences
-    // a key semantics: each parseX() will just extract a valid X, not checking
-    // if it is the last one the caller function should do the check!!
-
-    bool ParseDigits(const string& s, int& i) {
-        int j = i;
-        while (j < static_cast<int>(s.size()) && isdigit(s.at(j))) j++;
-        bool ret = false;
-        // j is out of bound or s[j] is not digit anymore
-        if (j - i > 0)  // len of digits
-        {
-            ret = true;
-            i = j;
-        }
-        return ret;
-    }
-
-    bool ParseDecimal(const string& s, int& i) {
-        if (i == static_cast<int>(s.size())) return false;
-
-        // optionally + or -
-        if (s.at(i) == '+' || s.at(i) == '-') i++;
-
-        if (i == static_cast<int>(s.size())) {
+    bool IsNumber(const string& s) {
+        if (s.empty()) {
             return false;
         }
 
-        if (ParseDigits(s, i)) {
-            if (i == static_cast<int>(s.size())) return false;
-            if (s.at(i) == '.') {
-                i++;
-                //  if (i==s.size())  // how to handle 46.e3 ??  conflicting
-                //  semantics
-                //     return true;
-                if (ParseDigits(s, i)) {
-                    return true;
-                }
+        int i = 0;
+        if (ParseDecimal(s, i)) {
+            if (i == static_cast<int>(s.size())) {
                 return true;
             }
-        } else if (s.at(i) == '.') {
-            i++;
-            if (ParseDigits(s, i)) return true;  // mistake return i==s.size();
-        }
-
-        return false;
-    }
-
-    // integer may be a part of the component, followed by more things
-    bool ParseInteger(const string& s, int& i) {
-        if (i == static_cast<int>(s.size())) return false;
-        // optionally + or -
-        if (s.at(i) == '+' || s.at(i) == '-') i++;
-
-        if (ParseDigits(s, i)) {
-            return true;  // return i==s.size(); // mistake!! = vs. == always
-        }
-
-        return false;
-    }
-
-    // this is after decimal or integer: as optional part!!
-    bool ParseExponent(const string& s, int& i) {
-        if (i == static_cast<int>(s.size())) {
-            return false;
-        }
-        if (s.at(i) == 'e' || s.at(i) == 'E') {
-            i++;  // mistake: forgot this!!
-            if (ParseInteger(s, i)) {
-                return true;  // i==s.size();  // mistake; return true // here
-                              // we expect ending of all
+            if (ParseExponent(s, i)) {
+                return i == static_cast<int>(s.size());
             }
-        }
-
-        return false;
-    }
-
-   public:
-    bool IsNumber(const string& s) {
-        int i = 0;
-        if (s.size() == 0) return false;
-
-        if (ParseDecimal(s, i)) {
-            if (i == static_cast<int>(s.size())) return true;
-            if (ParseExponent(s, i)) return i == static_cast<int>(s.size());
         }
 
         i = 0;
         if (ParseInteger(s, i)) {
-            if (i == static_cast<int>(s.size())) return true;
-            if (ParseExponent(s, i)) return i == static_cast<int>(s.size());
+            if (i == static_cast<int>(s.size())) {
+                return true;
+            }
+            if (ParseExponent(s, i)) {
+                return i == static_cast<int>(s.size());
+            }
         }
 
         return false;
     }
 
-    bool IsNumberV2(const string& s) {
-        Tokener tokener(s);
-        /*
+   private:
+    static constexpr char k_plus = '+';
+    static constexpr char k_minus = '-';
+    static constexpr char k_dot = '.';
+    static constexpr char k_e = 'e';
+    static constexpr char k_E = 'E';
 
-        S : (+|-) B
+    static bool IsDigit(char c) {
+        return std::isdigit(static_cast<unsigned char>(c)) != 0;
+    }
 
-        T : (+|-)
-        B : numberZ
-
-        Z : eT
-
-
-         */
-
-        while (true) {
-            auto ret = tokener.Next();
+    // 0 to 9 sequences.
+    static bool ParseDigits(const string& s, int& i) {
+        int j = i;
+        while (j < static_cast<int>(s.size()) && IsDigit(s.at(j))) {
+            j++;
         }
+        if (j == i) {  // Length of the consumed digit run.
+            return false;
+        }
+        i = j;
         return true;
     }
 
-    class Tokener {
-       public:
-        Tokener(std::string s) : m_s(std::move(s)) {}
-        Tokener(const Tokener&) = default;
-        Tokener(Tokener&&) = default;
-        Tokener& operator=(const Tokener&) = default;
-        Tokener& operator=(Tokener&&) = default;
-        virtual ~Tokener() = default;
+    static void ParseSignedPrefix(const string& s, int& i) {
+        if (i < static_cast<int>(s.size()) &&
+            (s.at(i) == k_plus || s.at(i) == k_minus)) {
+            i++;
+        }
+    }
 
-        enum class token_type {
-            PLUS_OR_MINUS,
-            NUMBER_SEQUENCE,
-            DOT,
-            E,
-            ERROR,
-            END,
-        };
-        std::pair<token_type, std::string> Next() { return Next(m_cursor); }
-
-        std::pair<token_type, std::string> Seek(int number) {
-            int z = m_cursor;
-            std::pair<token_type, std::string> ret;
-            for (int i = 0; i < number; i++) {
-                ret = Next(z);
-            }
-            return ret;
+    bool ParseDecimal(const string& s, int& i) {
+        if (i == static_cast<int>(s.size())) {
+            return false;
         }
 
-        bool Consume(int number) {
-            int z = m_cursor;
-            std::pair<token_type, std::string> ret;
-            bool end = false;
-            for (int i = 0; i < number; i++) {
-                if (end) {
-                    return false;  // already end
-                }
-                ret = Next(z);
-                switch (ret.first) {
-                    case token_type::ERROR:
-                        return false;
-                        break;
-                    case token_type::END:
-                        end = true;
-                        break;
-                    default:
-                        break;
-                }
-            }
-            return true;
+        ParseSignedPrefix(s, i);  // Optionally '+' or '-'.
+
+        if (i == static_cast<int>(s.size())) {
+            return false;
         }
 
-        std::pair<token_type, std::string> Next(int& cursor) {
-            if (cursor >= static_cast<int>(m_s.size())) {
-                return make_pair(token_type::END, " ");
+        if (ParseDigits(s, i)) {
+            if (i == static_cast<int>(s.size())) {
+                return false;
             }
-            char const tmp_char = m_s.at(cursor);
-
-            if ('0' <= tmp_char && tmp_char <= '9') {
-                std::string tmp = std::to_string(tmp_char);
-                cursor++;
-                for (size_t i = 0; i < m_s.size(); i++) {
-                    if ('0' <= m_s.at(cursor) && m_s.at(cursor) <= '9') {
-                        tmp += m_s.at(cursor);
-                        cursor++;
-                    }
-                }
-                return make_pair(token_type::NUMBER_SEQUENCE, tmp);
+            if (s.at(i) == k_dot) {
+                i++;
+                // Fractional digits are optional, e.g. "4.".
+                ParseDigits(s, i);
+                return true;
             }
-            if ('+' == tmp_char || '-' == tmp_char) {
-                char const tmp = tmp_char;
-                cursor++;
-                return make_pair(token_type::PLUS_OR_MINUS,
-                                 std::to_string(tmp));
-            }
-            if ('e' == tmp_char || 'E' == tmp_char) {
-                cursor++;
-                return make_pair(token_type::E, std::to_string(tmp_char));
-            }
-            if ('.' == tmp_char) {
-                char const tmp = tmp_char;
-                cursor++;
-                return make_pair(token_type::DOT, std::to_string(tmp));
-            }
-            return make_pair(token_type::ERROR, " ");
+        } else if (s.at(i) == k_dot) {
+            i++;
+            // A dot must be followed by digits, e.g. "-.9" but not ".".
+            return ParseDigits(s, i);
         }
 
-       private:
-        std::string m_s;
-        int m_cursor = 0;
-    };
+        return false;
+    }
+
+    // Integer may be only a part of the component, followed by more things.
+    bool ParseInteger(const string& s, int& i) {
+        if (i == static_cast<int>(s.size())) {
+            return false;
+        }
+        ParseSignedPrefix(s, i);  // Optionally '+' or '-'.
+        return ParseDigits(s, i);
+    }
+
+    // This is the optional part after a decimal number or an integer.
+    bool ParseExponent(const string& s, int& i) {
+        if (i == static_cast<int>(s.size())) {
+            return false;
+        }
+        if (s.at(i) != k_e && s.at(i) != k_E) {
+            return false;
+        }
+        i++;
+        return ParseInteger(s, i);
+    }
 };
 
+// Second solution: a tiny tokenizer-driven parser over a mutable copy.
 class Solution2 {
-    string m_s;
-    string::iterator m_it;
-
    public:
     bool IsNumber(const std::string& s) {
         m_s = s;
@@ -260,10 +163,13 @@ class Solution2 {
         return ParseUntrimmedSignedScientificNum();
     }
 
-    // parsing expressions
+   private:
+    // Parsing expressions.
 
     bool ParseUntrimmedSignedScientificNum() {
-        if (IsEnd()) return false;
+        if (IsEnd()) {
+            return false;
+        }
 
         TakeWhileMatches(' ');
 
@@ -279,11 +185,11 @@ class Solution2 {
     // valid: '1', '1.', '.1', '+.8', '1.1e8', '-1e-10'
     // invalid: '.', ' '
     bool ParseSignedScientificNum() {
-        if (IsEnd()) return false;
-
-        if (Match('+') || Match('-')) {
-            Take();
+        if (IsEnd()) {
+            return false;
         }
+
+        TakeSign();
 
         if (!Match('.')) {
             if (!ParseNum()) {
@@ -308,17 +214,17 @@ class Solution2 {
     }
 
     bool ParseSignedNum() {
-        if (IsEnd()) return false;
-
-        if (Match('+') || Match('-')) {
-            Take();
+        if (IsEnd()) {
+            return false;
         }
+        TakeSign();
         return ParseNum();
     }
 
     bool ParseNum() {
-        if (IsEnd()) return false;
-
+        if (IsEnd()) {
+            return false;
+        }
         if (!Match('0', '9')) {
             return false;
         }
@@ -327,13 +233,25 @@ class Solution2 {
         return true;
     }
 
-    // parser primitives
-    void TakeWhileMatches(char c) { while (TakeIfMatches(c)); }
+    // Parser primitives.
 
-    void TakeWhileMatches(char c, char d) { while (TakeIfMatches(c, d)); }
+    void TakeSign() {
+        if (Match('+') || Match('-')) {
+            Take();
+        }
+    }
+
+    void TakeWhileMatches(char c) {
+        while (TakeIfMatches(c)) {
+        }
+    }
+
+    void TakeWhileMatches(char c, char d) {
+        while (TakeIfMatches(c, d)) {
+        }
+    }
 
     bool TakeIfMatches(char c) {
-        if (IsEnd()) return false;
         if (Match(c)) {
             Take();
             return true;
@@ -342,7 +260,6 @@ class Solution2 {
     }
 
     bool TakeIfMatches(char c, char d) {
-        if (IsEnd()) return false;
         if (Match(c, d)) {
             Take();
             return true;
@@ -350,22 +267,23 @@ class Solution2 {
         return false;
     }
 
-    bool Match(char c) {
-        if (IsEnd()) return false;
-        return *m_it == c;
-    }
+    bool Match(char c) const { return !IsEnd() && *m_it == c; }
 
-    bool Match(char c, char d) {
-        if (IsEnd()) return false;
-        return *m_it >= c && *m_it <= d;
+    bool Match(char c, char d) const {
+        return !IsEnd() && *m_it >= c && *m_it <= d;
     }
 
     char Take() {
-        if (IsEnd()) return 10;
+        if (IsEnd()) {
+            return '\n';
+        }
         return *m_it++;
     }
 
-    bool IsEnd() { return m_it == m_s.end(); }
+    bool IsEnd() const { return m_it == m_s.end(); }
+
+    std::string m_s;
+    std::string::iterator m_it;
 };
 
 TEST(validV, t1) {
@@ -423,26 +341,26 @@ TEST(validnumberV2, t4) {
 }
 
 TEST(validnumberV2, t5) {
-    std::vector<std::string> const s = {
+    std::vector<std::string> const inputs = {
         "2",    "0089",  "-0.1", "+3.14", "4.",      "-.9",
         "2e10", "-90E3", "3e+7", "+6e-1", "53.5e93", "-123.456e789"};
     bool const expected = true;
 
     Solution2 sl;
-    for (auto& ptr : s) {
-        bool const ret = sl.IsNumber(ptr);
+    for (const auto& value : inputs) {
+        bool const ret = sl.IsNumber(value);
         EXPECT_EQ(expected, ret);
     }
 }
 
 TEST(validnumberV2, t6) {
-    std::vector<std::string> const s = {"abc",    "1a",  "1e",  "e3",
-                                        "99e2.5", "--6", "-+3", "95a54e53"};
+    std::vector<std::string> const inputs = {
+        "abc", "1a", "1e", "e3", "99e2.5", "--6", "-+3", "95a54e53"};
     bool const expected = false;
 
     Solution2 sl;
-    for (auto& ptr : s) {
-        bool const ret = sl.IsNumber(ptr);
+    for (const auto& value : inputs) {
+        bool const ret = sl.IsNumber(value);
         EXPECT_EQ(expected, ret);
     }
 }

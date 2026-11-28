@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*.
  * You are given two integers num1 and num2 representing an inclusive range
  *  [num1, num2].
@@ -15,6 +19,7 @@
  */
 #include <cstring>
 #include <string>
+#include <utility>
 using namespace std;
 
 namespace {
@@ -45,8 +50,8 @@ class Solution {
         // are x and y
 
         // pass dfs as the first parameter
-        auto [_, totalSum] = Dfs(0, -1, -1, true, true);
-        return totalSum;
+        auto [_, total_sum] = Dfs(0, -1, -1, true, true);
+        return total_sum;
     };
     string m_s;
     ll m_memo_cnt[16][10][10]{};
@@ -74,15 +79,16 @@ class Solution {
         // calculate the number of schemes and fluctuation value under
         // the current conditions
         ll cnt = 0, sum = 0;
-        int up = is_limit ? m_s[pos] - '0' : 9;
+        int const up = is_limit ? m_s[pos] - '0' : 9;
         for (int digit = 0; digit <= up; ++digit) {
-            bool new_leading = is_leading && (digit == 0);
+            bool const new_leading = is_leading && (digit == 0);
             // the previous number is updated to curr
-            int new_prev = curr;
+            int const new_prev = curr;
             // the current number is updated to digit
-            int new_curr = new_leading ? -1 : digit;
-            auto [subCnt, subSum] = Dfs(pos + 1, new_prev, new_curr,
-                                        is_limit && (digit == up), new_leading);
+            int const new_curr = new_leading ? -1 : digit;
+            auto [sub_cnt, sub_sum] =
+                Dfs(pos + 1, new_prev, new_curr, is_limit && (digit == up),
+                    new_leading);
             // only calculate the fluctuation value when there are no
             // leading zeros
             if (!new_leading && prev >= 0 && curr >= 0) {
@@ -90,12 +96,12 @@ class Solution {
                 // current fluctuation value
                 if ((prev < curr && curr > digit) ||
                     (prev > curr && curr < digit)) {
-                    sum += subCnt;
+                    sum += sub_cnt;
                 }
             }
 
-            cnt += subCnt;
-            sum += subSum;
+            cnt += sub_cnt;
+            sum += sub_sum;
         }
 
         if (!is_limit && !is_leading && prev >= 0 && curr >= 0) {
@@ -114,7 +120,7 @@ class Solution {
 TEST(t0, t1) {
     long long num1 = 120, num2 = 130;
 
-    long long output = 3;
+    long long const output = 3;
     /*
      * Explanation:
      * In the range [120, 130]:
@@ -125,13 +131,13 @@ TEST(t0, t1) {
      * Thus, total waviness is 1 + 1 + 1 = 3.
      */
     Solution sl;
-    long long ret = sl.TotalWaviness(num1, num2);
+    long long const ret = sl.TotalWaviness(num1, num2);
     EXPECT_EQ(output, ret);
 }
 
 TEST(t0, t2) {
     long long num1 = 198, num2 = 202;
-    long long output = 3;
+    long long const output = 3;
     /*
      * Explanation:
      * In the range [198, 202]:
@@ -143,14 +149,14 @@ TEST(t0, t2) {
      **/
 
     Solution sl;
-    long long ret = sl.TotalWaviness(num1, num2);
+    long long const ret = sl.TotalWaviness(num1, num2);
     EXPECT_EQ(output, ret);
 }
 
 TEST(t0, t3) {
     long long num1 = 4848, num2 = 4848;
 
-    long long output = 2;
+    long long const output = 2;
     /*
      * Explanation:
      * Number 4848: the second digit 8 is a peak, and the third digit 4 is a
@@ -158,7 +164,7 @@ TEST(t0, t3) {
      **/
 
     Solution sl;
-    long long ret = sl.TotalWaviness(num1, num2);
+    long long const ret = sl.TotalWaviness(num1, num2);
     EXPECT_EQ(output, ret);
 }
 

@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /**
  * You are given an array of positive integers arr. Perform some operations
  * (possibly none) on arr so that it satisfies these conditions:
@@ -45,9 +49,9 @@ class Solution {
 
 TEST(maximumElementAfterDecrementingAndRearranging, t0) {
     vector<int> arr = {2, 2, 1, 2, 1};
-    int output = 2;
+    int const output = 2;
     Solution sl;
-    int ret = sl.MaximumElementAfterDecrementingAndRearranging(arr);
+    int const ret = sl.MaximumElementAfterDecrementingAndRearranging(arr);
     EXPECT_EQ(output, ret);
     // Explanation:
     // We can satisfy the conditions by rearranging arr so it becomes
@@ -56,9 +60,9 @@ TEST(maximumElementAfterDecrementingAndRearranging, t0) {
 
 TEST(maximumElementAfterDecrementingAndRearranging, t1) {
     vector<int> arr = {100, 1, 100};
-    int output = 3;
+    int const output = 3;
     Solution sl;
-    int ret = sl.MaximumElementAfterDecrementingAndRearranging(arr);
+    int const ret = sl.MaximumElementAfterDecrementingAndRearranging(arr);
     EXPECT_EQ(output, ret);
     // Explanation:
     // ne possible way to satisfy the conditions is by doing the following:
@@ -71,9 +75,9 @@ TEST(maximumElementAfterDecrementingAndRearranging, t1) {
 
 TEST(maximumElementAfterDecrementingAndRearranging, t2) {
     vector<int> arr = {1, 2, 3, 4, 5};
-    int output = 5;
+    int const output = 5;
     Solution sl;
-    int ret = sl.MaximumElementAfterDecrementingAndRearranging(arr);
+    int const ret = sl.MaximumElementAfterDecrementingAndRearranging(arr);
     EXPECT_EQ(output, ret);
     // The array already satisfies the conditions, and the largest element is 5.
 }

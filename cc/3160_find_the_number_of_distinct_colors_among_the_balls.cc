@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /**
  * You are given an integer limit and a 2D array queries of size n x 2.
  * There are limit + 1 balls with distinct labels in the range [0, limit].

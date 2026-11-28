@@ -77,7 +77,7 @@ TEST(ReverseStringIi, t1) {
     int const k = 2;
     std::string const output = "bacdfeg";
     Solution sl;
-    auto ret = sl.ReverseStr(s, k);
+    auto const ret = sl.ReverseStr(s, k);
     EXPECT_EQ(output, ret);
 }
 
@@ -86,7 +86,7 @@ TEST(ReverseStringIiV2, t1) {
     int const k = 2;
     std::string const output = "bacdfeg";
     Solution sl;
-    auto ret = sl.ReverseStrV2(s, k);
+    auto const ret = sl.ReverseStrV2(s, k);
     EXPECT_EQ(output, ret);
 }
 
@@ -95,7 +95,7 @@ TEST(ReverseStringIi, t2) {
     int const k = 2;
     std::string const output = "bacd";
     Solution sl;
-    auto ret = sl.ReverseStr(s, k);
+    auto const ret = sl.ReverseStr(s, k);
 
     EXPECT_EQ(output, ret);
 }
@@ -104,7 +104,7 @@ TEST(ReverseStringIiV2, t2) {
     int const k = 2;
     std::string const output = "bacd";
     Solution sl;
-    auto ret = sl.ReverseStrV2(s, k);
+    auto const ret = sl.ReverseStrV2(s, k);
 
     EXPECT_EQ(output, ret);
 }
@@ -116,7 +116,7 @@ static void BenchV1(benchmark::State& state) {
     Solution sl;
 
     for (auto&& _ : state) {
-        auto ret = sl.ReverseStr(s, k);
+        auto const ret = sl.ReverseStr(s, k);
         EXPECT_EQ(output, ret);
     }
 }
@@ -128,7 +128,7 @@ static void BenchV2(benchmark::State& state) {
     Solution sl;
 
     for (auto&& _ : state) {
-        auto ret = sl.ReverseStrV2(s, k);
+        auto const ret = sl.ReverseStrV2(s, k);
         EXPECT_EQ(output, ret);
     }
 }

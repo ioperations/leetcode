@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 #include "for_each.hh"
 
 #include <gtest/gtest.h>
@@ -23,6 +27,8 @@ inline Statistic& GetStatistic() {
 struct DummyClass {
     int m_v{0};
 
+    // NOLINTNEXTLINE(cppcoreguidelines-explicit-constructor): implicit int
+    // conversion is intentional for brace-init in tests
     DummyClass(int val) : m_v(val) { GetStatistic().m_construct++; }
     DummyClass(const DummyClass& other) : m_v(other.m_v) {
         GetStatistic().m_copy_construct++;

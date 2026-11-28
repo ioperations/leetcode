@@ -21,8 +21,8 @@ namespace {
 class Solution2 {
    public:
     bool IsPalindrome(ListNode* head) {
-        auto* right = head;
-        auto* left = head;
+        auto const* right = head;
+        auto const* left = head;
 
         // Left makes one step when right makes two
         while (right->next) {

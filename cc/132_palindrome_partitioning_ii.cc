@@ -11,7 +11,6 @@
 #include <climits>
 #include <string>
 #include <unordered_map>
-#include <utility>
 
 #include "gtest/gtest.h"
 
@@ -20,9 +19,9 @@ using namespace std;
 namespace {
 class Solution {
    public:
-    int MinCut(string s) {
+    int MinCut(const string& s) {
         unordered_map<string, int> mp;
-        return MinCut(std::move(s), mp) - 1;
+        return MinCut(s, mp) - 1;
     }
     int MinCut(const string& s, unordered_map<string, int>& mp) {
         if (s.size() == 0) return 0;

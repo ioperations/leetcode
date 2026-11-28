@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  *Given an array of strings nums containing n unique binary strings each of
  length n, return a binary string of length n that does not appear in nums. If
@@ -21,7 +25,7 @@ class Solution {
          All the strings of nums are unique.
         */
 
-        auto n = nums.size();
+        auto const n = nums.size();
 
         set<long long> s;
         Get(nums, s);
@@ -62,7 +66,7 @@ class Solution {
 
     long long GetInt(const std::string& v) {
         long long ret = 0;
-        for (auto chars : v) {
+        for (auto const chars : v) {
             ret = ret * 10 + (chars - '0');
         }
         return ret;
@@ -76,7 +80,7 @@ TEST(T0, t1) {
     set<string> const set = {"11", "00"};
     // Explanation: "11" does not appear in nums. "00" would also be correct.
     Solution sl;
-    auto ret = sl.FindDifferentBinaryString(nums);
+    auto const ret = sl.FindDifferentBinaryString(nums);
     EXPECT_TRUE(set.count(ret) > 0);
 }
 
@@ -87,7 +91,7 @@ TEST(T0, t2) {
     // "11" does not appear in nums. "10" would also be correct.
 
     Solution sl;
-    auto ret = sl.FindDifferentBinaryString(nums);
+    auto const ret = sl.FindDifferentBinaryString(nums);
     EXPECT_TRUE(set.count(ret) > 0);
 }
 
@@ -98,7 +102,7 @@ TEST(T0, t3) {
     // "110" would also be correct.
 
     Solution sl;
-    auto ret = sl.FindDifferentBinaryString(nums);
+    auto const ret = sl.FindDifferentBinaryString(nums);
     EXPECT_TRUE(set.count(ret) > 0);
 }
 

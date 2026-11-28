@@ -40,7 +40,7 @@ class Solution {
                                     // schedule job from timepoint i
         int res = 0;
         for (int i = static_cast<int>(start_time.size()) - 1; i >= 0; i--) {
-            auto iter = time_profit.lower_bound(end_time.at(i));
+            auto const iter = time_profit.lower_bound(end_time.at(i));
             int const val =
                 (iter == time_profit.end() ? 0 : iter->second) + profit.at(i);
             time_profit[start_time.at(i)] =

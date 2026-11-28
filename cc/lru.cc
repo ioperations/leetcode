@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 //
 // Created by ioperations on 2023/5/19.
 //
@@ -16,7 +20,7 @@ class LRUCache final {
     LRUCache& operator=(const LRUCache&) = delete;
     LRUCache(LRUCache&&) = delete;
     LRUCache& operator=(LRUCache&&) = delete;
-    LRUCache(int capability)
+    explicit LRUCache(int capability)
         : m_head(new Node()), m_tail(new Node()), m_capability(capability) {
         m_head->m_next = m_tail;
         m_tail->m_pre = m_head;
@@ -25,9 +29,9 @@ class LRUCache final {
     }
 
     ~LRUCache() {
-        Node* p = m_head;
+        Node const* p = m_head;
         while (p) {
-            Node* const q = p;
+            Node const* const q = p;
             p = p->m_next;
             delete q;
         }
@@ -81,7 +85,7 @@ class LRUCache final {
     }
 
     void DelLastNode() {
-        Node* const p = m_tail->m_pre;
+        Node const* const p = m_tail->m_pre;
 
         m_tail->m_pre = p->m_pre;
         p->m_pre->m_next = m_tail;

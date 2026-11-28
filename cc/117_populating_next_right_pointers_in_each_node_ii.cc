@@ -28,7 +28,7 @@ class Node {
 
     Node() : m_val(0), m_left(nullptr), m_right(nullptr), m_next(nullptr) {}
 
-    Node(int val)
+    explicit Node(int val)
         : m_val(val), m_left(nullptr), m_right(nullptr), m_next(nullptr) {}
 
     Node(int val, Node* left, Node* right, Node* next)

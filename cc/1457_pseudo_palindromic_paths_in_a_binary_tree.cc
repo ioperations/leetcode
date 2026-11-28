@@ -8,8 +8,8 @@ node values in the path is a palindrome.
 Return the number of pseudo-palindromic paths going from the root node to leaf
 nodes.*/
 
-// Definition for a binary tree node.
 #include <algorithm>
+#include <optional>
 #include <stack>
 #include <vector>
 
@@ -20,88 +20,37 @@ using namespace std;
 using namespace Tree;
 
 namespace {
+
+// Node values are digits 1..9; index 0 of the counter vector stays unused.
+constexpr int kValueCount = 10;
+// A path can be rearranged into a palindrome iff at most one value occurs an
+// odd number of times.
+constexpr int kMaxOddCounts = 1;
+
 class Solution {
    public:
-    int m_count = 0;
-    template <typename T>
-    void Dfs(TreeNode<T>* root, vector<T> mpp) {
-        if (root->left == nullptr && root->right == nullptr) {
-            mpp.at(root->val)++;
-            int count_odd = 0;
-            for (auto i : mpp) {
-                if (i % 2 == 1) {
-                    count_odd++;
-                }
-            }
-            if (count_odd <= 1) {
-                m_count++;
-            }
-            return;
-        }
-        mpp.at(root->val)++;
-        if (root->left != nullptr) {
-            Dfs(root->left, mpp);
-        }
-        if (root->right != nullptr) {
-            Dfs(root->right, mpp);
-        }
-        mpp.at(root->val) -= mpp.at(root->val);
-    }
     template <typename T>
     int PseudoPalindromicPaths(TreeNode<T>* root) {
         if (root == nullptr) return 0;
-        vector<int> const mpp(10, 0);
-        Dfs(root, mpp);
+        std::vector<int> counts(kValueCount, 0);
+        Dfs(root, counts);
         return m_count;
     }
-    template <typename T>
-    bool IsPalindromic(std::vector<TreeNode<T>*> n) {
-        if (n.size() <= 1) return true;
-        std::sort(n.begin(), n.end(),
-                  [](const TreeNode<T>* lft, const TreeNode<T>* rht) -> bool {
-                      return lft->val > rht->val;
-                  });
 
-        int last = n.at(0)->val;
-
-        int count = 1;
-
-        int const size = n.size();
-        bool allow = true;
-
-        for (int j = 1; j < size; j++) {
-            if (n.at(j)->val == last) {
-                count++;
-                continue;
-            }
-            if (count % 2 == 0) {
-                count = 0;
-                last = n.at(j)->val;
-            } else if (allow) {
-                allow = false;
-
-                count = 1;
-                last = n.at(j)->val;
-            } else {
-                return false;
-            }
-        }
-        return true;
-    }
     template <typename T>
     int PseudoPalindromicPathsV1(TreeNode<T>* root) {
         if (root == nullptr) return 0;
         std::vector<TreeNode<T>*> path;
-        std::stack<TreeNode<T>*> q;
-        q.push(root);
+        std::stack<TreeNode<T>*> pending;
+        pending.push(root);
         int sum = 0;
-        while (q.size()) {
-            auto* top = q.top();
+        while (!pending.empty()) {
+            auto* top = pending.top();
             path.push_back(top);
-            q.pop();
-            if (top->left || top->right) {
-                if (top->left) q.push(top->left);
-                if (top->right) q.push(top->right);
+            pending.pop();
+            if (top->left != nullptr || top->right != nullptr) {
+                if (top->left != nullptr) pending.push(top->left);
+                if (top->right != nullptr) pending.push(top->right);
             } else {
                 if (IsPalindromic(path)) {
                     sum++;
@@ -112,13 +61,73 @@ class Solution {
 
         return sum;
     }
+
+   private:
+    template <typename T>
+    void Dfs(TreeNode<T>* root, std::vector<int>& counts) {
+        counts.at(root->val)++;
+
+        if (root->left == nullptr && root->right == nullptr) {
+            int count_odd = 0;
+            for (const int count : counts) {
+                if (count % 2 == 1) {
+                    count_odd++;
+                }
+            }
+            if (count_odd <= kMaxOddCounts) {
+                m_count++;
+            }
+        } else {
+            if (root->left != nullptr) {
+                Dfs(root->left, counts);
+            }
+            if (root->right != nullptr) {
+                Dfs(root->right, counts);
+            }
+        }
+
+        // undo this node's contribution when backtracking
+        counts.at(root->val)--;
+    }
+
+    // NOTE: sorts its copy of the node list; called with a copy of `path` on
+    // purpose (the caller's path must keep its traversal order).
+    template <typename T>
+    bool IsPalindromic(std::vector<TreeNode<T>*> nodes) {
+        if (nodes.size() <= 1) return true;
+        std::sort(nodes.begin(), nodes.end(),
+                  [](const TreeNode<T>* lft, const TreeNode<T>* rht) -> bool {
+                      return lft->val > rht->val;
+                  });
+
+        int last = nodes.at(0)->val;
+        int count = 1;
+
+        const int size = static_cast<int>(nodes.size());
+        bool allow = true;
+
+        for (int j = 1; j < size; j++) {
+            if (nodes.at(j)->val == last) {
+                count++;
+                continue;
+            }
+            if (count % 2 == 0) {
+                count = 0;
+                last = nodes.at(j)->val;
+            } else if (allow) {
+                allow = false;
+                count = 1;
+                last = nodes.at(j)->val;
+            } else {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    int m_count = 0;
 };
 
-#include <optional>
-
-using namespace std;
-
-#define null std::nullopt
 TEST(PseudoPalindromicPathsInABinaryTree, t1) {
     /*
                              _______
@@ -136,7 +145,7 @@ TEST(PseudoPalindromicPathsInABinaryTree, t1) {
 
 
     */
-    std::vector<optional<int>> const root = {2, 3, 1, 3, 1, null, 1};
+    std::vector<optional<int>> const root = {2, 3, 1, 3, 1, std::nullopt, 1};
     int const output = 2;
     auto* node = ConstructBinaryTree(root);
     ASSERT_NE(nullptr, node);
@@ -154,8 +163,17 @@ TEST(PseudoPalindromicPathsInABinaryTree, t1) {
 }
 
 TEST(PseudoPalindromicPathsInABinaryTree, t2) {
-    std::vector<optional<int>> const root = {2,    1,    1,    1,    3, null,
-                                             null, null, null, null, 1};
+    std::vector<optional<int>> const root = {2,
+                                             1,
+                                             1,
+                                             1,
+                                             3,
+                                             std::nullopt,
+                                             std::nullopt,
+                                             std::nullopt,
+                                             std::nullopt,
+                                             std::nullopt,
+                                             1};
     /*
                              _______
                              |     |
@@ -221,7 +239,7 @@ TEST(PseudoPalindromicPathsInABinaryTreeV2, t1) {
 
 
     */
-    std::vector<optional<int>> const root = {2, 3, 1, 3, 1, null, 1};
+    std::vector<optional<int>> const root = {2, 3, 1, 3, 1, std::nullopt, 1};
     int const output = 2;
     auto* node = ConstructBinaryTree(root);
     ASSERT_NE(nullptr, node);
@@ -239,8 +257,17 @@ TEST(PseudoPalindromicPathsInABinaryTreeV2, t1) {
 }
 
 TEST(PseudoPalindromicPathsInABinaryTreeV2, t2) {
-    std::vector<optional<int>> const root = {2,    1,    1,    1,    3, null,
-                                             null, null, null, null, 1};
+    std::vector<optional<int>> const root = {2,
+                                             1,
+                                             1,
+                                             1,
+                                             3,
+                                             std::nullopt,
+                                             std::nullopt,
+                                             std::nullopt,
+                                             std::nullopt,
+                                             std::nullopt,
+                                             1};
     /*
                              _______
                              |     |

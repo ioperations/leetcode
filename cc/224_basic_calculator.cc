@@ -13,7 +13,6 @@ as mathematical expressions, such as eval().
 
 #include <benchmark/benchmark.h>
 
-#include <cctype>
 #include <cstddef>
 #include <cstdint>
 #include <stack>
@@ -23,47 +22,44 @@ as mathematical expressions, such as eval().
 #include "gtest/gtest.h"
 
 namespace {
+
+constexpr int k_base = 10;
+
+bool IsDigit(char c) { return c >= '0' && c <= '9'; }
+
+// Applies the binary operation `a op b`; unknown operators yield 0.
+int ApplyBinaryOp(int a, int b, char op) {
+    switch (op) {
+        case '+':
+            return a + b;
+        case '-':
+            return a - b;
+        case '*':
+            return a * b;
+        case '/':
+            return a / b;
+        default:
+            return 0;
+    }
+}
+
+// Operator precedence used by the shunting-yard pass in SolutionV3;
+// anything that is not an operator (e.g. '(') has precedence 0.
+int OpPrecedence(char op) {
+    if (op == '+' || op == '-') {
+        return 1;
+    }
+    if (op == '*' || op == '/') {
+        return 2;
+    }
+    return 0;
+}
+
 class Solution {
    public:
-    int Calculate(const std::string& s) {
-        // pass
-        Token token(s);
-
-        auto z = token.CurToken();
-
-        while (z != Token::token_type::EOL) {
-            if (z == Token::token_type::NUMBER) {
-                //    int val = token.GetVal();
-            } else {
-            }
-            token.next();
-        }
-        return 0;
-    }
-    int ApplyOp(int a, int b, char op) {
-        int out = 0;
-
-        switch (op) {
-            case '+':
-                out = a + b;
-                break;
-            case '-':
-                out = a - b;
-                break;
-            case '*':
-                out = a * b;
-                break;
-            case '/':
-                out = a / b;
-                break;
-        }
-        return out;
-    }
-
     class Token {
        public:
         // s consists of digits, '+', '-', '(', ')', and ' '.
-        static constexpr int k_base = 10;
         enum class token_type : std::uint8_t {
             PLUS,
             MINUS,
@@ -73,87 +69,94 @@ class Solution {
             EOL,
         };
 
-        Token(std::string s) : m_s(std::move(s)) { next(); }
+        explicit Token(std::string s) : m_s(std::move(s)) { next(); }
+
+        // Advances to the next token and leaves m_index on the last consumed
+        // character, so the following call simply steps one character ahead.
         void next() {
-            m_index++;
+            ++m_index;
             m_val = 0;
-            bool val_set = false;
-            if (m_index >= m_s.size()) {
-                m_cur_token = token_type::EOL;
-                return;
-            }
             while (m_index < m_s.size()) {
-                if (' ' == m_s.at(m_index)) {
-                    m_index++;
+                const char c = m_s.at(m_index);
+                if (c == ' ') {
+                    ++m_index;
                     continue;
                 }
-                if ('0' <= m_s.at(m_index) && m_s.at(m_index) <= '9') {
-                    val_set = true;
+                if (IsDigit(c)) {
                     m_cur_token = token_type::NUMBER;
-                    m_val = m_val * k_base + m_s.at(m_index) - '0';
-                }
-
-                if (val_set) {
-                    if ((m_index + 1) < m_s.size()) {
-                        if ('0' <= m_s.at(m_index + 1) &&
-                            m_s.at(m_index + 1) <= '9') {
-                            m_index++;
-                            continue;
-                        }
-                        break;
+                    while (m_index < m_s.size() && IsDigit(m_s.at(m_index))) {
+                        m_val = m_val * k_base + (m_s.at(m_index) - '0');
+                        ++m_index;
                     }
-                    break;
+                    --m_index;  // stop on the last digit
+                    return;
                 }
-                if ('+' == m_s.at(m_index)) {
-                    m_cur_token = token_type::PLUS;
-                    break;
-                }
-                if ('-' == m_s.at(m_index)) {
-                    m_cur_token = token_type::MINUS;
-                    break;
-                }
-                if ('(' == m_s.at(m_index)) {
-                    m_cur_token = token_type::LEFT_PARAM;
-                    break;
-                }
-                if (')' == m_s.at(m_index)) {
-                    m_cur_token = token_type::RIGHT_PARAM;
-                    break;
-                }
-                m_cur_token = token_type::EOL;
-                break;
+                m_cur_token = PunctToken(c);
+                return;
             }
+            m_cur_token = token_type::EOL;
         }
-        token_type CurToken() { return m_cur_token; }
 
-        int GetVal() const { return m_val; }
+        [[nodiscard]] token_type CurToken() const { return m_cur_token; }
+
+        [[nodiscard]] int GetVal() const { return m_val; }
 
        private:
+        static token_type PunctToken(char c) {
+            switch (c) {
+                case '+':
+                    return token_type::PLUS;
+                case '-':
+                    return token_type::MINUS;
+                case '(':
+                    return token_type::LEFT_PARAM;
+                case ')':
+                    return token_type::RIGHT_PARAM;
+                default:
+                    return token_type::EOL;
+            }
+        }
+
         std::string m_s;
         int m_val{};
-        size_t m_index{0};
+        std::size_t m_index{0};
         token_type m_cur_token{token_type::EOL};
     };
+
+    // Tokenizer scaffold: it only scans the expression and always returns 0;
+    // the real evaluations live in SolutionV2/SolutionV3.
+    int Calculate(const std::string& s) {
+        Token token(s);
+        while (token.CurToken() != Token::token_type::EOL) {
+            token.next();
+        }
+        return 0;
+    }
+
+    static int ApplyOp(int a, int b, char op) {
+        return ApplyBinaryOp(a, b, op);
+    }
 };
 
 class SolutionV2 {
    public:
+    // One pass over the expression: '+'/'-' set the running sign, '(' pushes
+    // the current result and sign onto the stack, ')' folds them back in.
     int Calculate(const std::string& s) {
-        constexpr int k_base = 10;
         int res = 0;
         int sign = 1;
-        int const n = static_cast<int>(s.size());
         std::stack<int> stk;
-        for (int i = 0; i < n; i++) {
+        const std::size_t n = s.size();
+        for (std::size_t i = 0; i < n; ++i) {
             const char c = s.at(i);
-            if (c >= '0' && c <= '9') {
+            if (IsDigit(c)) {
                 int num = 0;
-                while (i < n && s.at(i) >= '0' && s.at(i) <= '9') {
+                while (i < n && IsDigit(s.at(i))) {
                     num = num * k_base + (s.at(i) - '0');
-                    i++;
+                    ++i;
                 }
                 res += sign * num;
-                i--;
+                --i;
             } else if (c == '+') {
                 sign = 1;
             } else if (c == '-') {
@@ -176,123 +179,72 @@ class SolutionV2 {
 
 class SolutionV3 {
    public:
+    // Shunting-yard evaluator supporting +, -, *, / and parentheses.
     int Calculate(const std::string& s) {
-        constexpr int k_base = 10;
-        // Stack to store numbers
-        std::stack<int> nums;
-
-        // Stack to store operators
-        std::stack<char> ops;
-
-        for (int i = 0; i < static_cast<int>(s.size()); ++i) {
+        std::stack<int> nums;  // operands
+        std::stack<char> ops;  // operators
+        const std::size_t n = s.size();
+        for (std::size_t i = 0; i < n; ++i) {
             const char ch = s.at(i);
-
-            // If current is space, skip it
             if (ch == ' ') {
                 continue;
             }
-
-            // If current is a number
-            if (isdigit(ch)) {
-                // Long type to prevent integer overflow
-                long num = 0;
-
-                while (i < static_cast<int>(s.size()) && isdigit(s.at(i))) {
-                    num = num * k_base + s.at(i) - '0';
-                    ++i;
-                }
-                nums.push(static_cast<int>(num));
-                --i;
-            }
-            // If current is left bracket
-            else if (ch == '(') {
+            if (IsDigit(ch)) {
+                i = ReadNumber(s, i, nums);
+            } else if (ch == '(') {
                 ops.push(ch);
-            }
-
-            // If current is right bracket
-            // Solve entire bracket
-            else if (ch == ')') {
+            } else if (ch == ')') {
+                // Solve the entire bracket, then pop the left bracket.
                 while (!ops.empty() && ops.top() != '(') {
-                    const int num2 = nums.top();
-                    nums.pop();
-                    const int num1 = nums.top();
-                    nums.pop();
-
-                    const int out = ApplyOp(num1, num2, ops.top());
-                    ops.pop();
-                    nums.push(out);
+                    ApplyTopOp(nums, ops);
                 }
-                // Pop left bracket
                 ops.pop();
-
-            }
-            // If current is an operator
-            else {
-                // While top of 'ops' has same or greater
-                // precedence to current token, which
-                // is an operator. Apply operator on top
-                // of 'ops' to top two elements in nums stack.
+            } else {
+                // Apply every pending operator whose precedence is at least
+                // the precedence of ch before pushing ch.
                 while (!ops.empty() &&
-                       Precedence(ops.top()) >= Precedence(ch)) {
-                    const int num2 = nums.top();
-                    nums.pop();
-                    const int num1 = nums.top();
-                    nums.pop();
-
-                    const int out = ApplyOp(num1, num2, ops.top());
-                    ops.pop();
-                    nums.push(out);
+                       OpPrecedence(ops.top()) >= OpPrecedence(ch)) {
+                    ApplyTopOp(nums, ops);
                 }
                 ops.push(ch);
             }
         }
 
-        // Entire expression has been parsed at this
-        // point, apply remaining ops to remaining
-        // values.
+        // The entire expression has been parsed; apply the remaining ops.
         while (!ops.empty()) {
-            const int num2 = nums.top();
-            nums.pop();
-            const int num1 = nums.top();
-            nums.pop();
-
-            const int out = ApplyOp(num1, num2, ops.top());
-            ops.pop();
-
-            nums.push(out);
+            ApplyTopOp(nums, ops);
         }
-
         return nums.top();
     }
 
-    int ApplyOp(int a, int b, char op) {
-        int out = 0;
-
-        switch (op) {
-            case '+':
-                out = a + b;
-                break;
-            case '-':
-                out = a - b;
-                break;
-            case '*':
-                out = a * b;
-                break;
-            case '/':
-                out = a / b;
-                break;
-        }
-        return out;
+    static int ApplyOp(int a, int b, char op) {
+        return ApplyBinaryOp(a, b, op);
     }
 
-    int Precedence(char op) {
-        if (op == '+' || op == '-') {
-            return 1;
+    static int Precedence(char op) { return OpPrecedence(op); }
+
+   private:
+    // Reads the number starting at pos, pushes it onto nums and returns the
+    // index of its last digit.
+    static std::size_t ReadNumber(const std::string& s, std::size_t pos,
+                                  std::stack<int>& nums) {
+        long num = 0;  // Long type to prevent integer overflow.
+        while (pos < s.size() && IsDigit(s.at(pos))) {
+            num = num * k_base + (s.at(pos) - '0');
+            ++pos;
         }
-        if (op == '*' || op == '/') {
-            return 2;
-        }
-        return 0;
+        nums.push(static_cast<int>(num));
+        return pos - 1;
+    }
+
+    static void ApplyTopOp(std::stack<int>& nums, std::stack<char>& ops) {
+        const int num2 = nums.top();
+        nums.pop();
+        const int num1 = nums.top();
+        nums.pop();
+        const char op = ops.top();
+        ops.pop();
+        nums.push(ApplyBinaryOp(num1, num2, op));
     }
 };
 
@@ -348,6 +300,24 @@ TEST(basiccalculatorV2, t3) {
     const int ret = sl.Calculate(s);
 
     EXPECT_EQ(23, ret);
+}
+
+TEST(basiccalculatorV2, precedence) {
+    // V3 is the shunting-yard variant: it honors * and /.
+    SolutionV3 sl;
+    EXPECT_EQ(10, sl.Calculate("2*3+4"));
+    EXPECT_EQ(14, sl.Calculate("2+3*4"));
+    EXPECT_EQ(4, sl.Calculate("(2+6)/2"));
+}
+
+TEST(basicScaffold, calculateScansAndReturnsZero) {
+    // The tokenizer scaffold must terminate on every expression (the old
+    // loop compared a stale token and never ended) and always yield 0.
+    Solution sl;
+    EXPECT_EQ(0, sl.Calculate(""));
+    EXPECT_EQ(0, sl.Calculate(" "));
+    EXPECT_EQ(0, sl.Calculate("1+1"));
+    EXPECT_EQ(0, sl.Calculate("(1+(4+5+2)-3)+(6+8)"));
 }
 
 }  // namespace

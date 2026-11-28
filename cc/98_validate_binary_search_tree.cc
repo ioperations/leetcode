@@ -144,7 +144,7 @@ TreeNode* ConstructTree(const std::vector<int>& elements) {
     return root;
 }
 
-void FreeRoot(TreeNode* root) {
+void FreeRoot(TreeNode const* root) {
     if (root == nullptr) {
         return;
     }

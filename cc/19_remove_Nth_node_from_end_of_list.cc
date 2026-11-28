@@ -26,7 +26,7 @@ class Solution {
         }
 
         ListNode* slow = head;
-        ListNode* fast = head;
+        ListNode const* fast = head;
         for (int i = 0; fast && i < n + 1; ++i) {
             fast = fast->next;
         }
@@ -36,7 +36,7 @@ class Solution {
             slow = slow->next;
         }
 
-        ListNode* tmp = nullptr;
+        ListNode const* tmp = nullptr;
         if (slow->next) {
             tmp = slow->next;
             slow->next = slow->next->next;
@@ -50,9 +50,10 @@ class Solution {
     }
 };
 
-void ExpectEqList(ListNode* const head, const std::vector<int>& elements) {
+void ExpectEqList(ListNode const* const head,
+                  const std::vector<int>& elements) {
     int i = 0;
-    ListNode* m_head = head;
+    ListNode const* m_head = head;
 
     while (m_head != nullptr) {
         EXPECT_EQ(elements[i], m_head->val);

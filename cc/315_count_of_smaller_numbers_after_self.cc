@@ -94,7 +94,7 @@ TEST(CountOfSmallerNumbersAfterSelf, t1) {
     vector<int> nums{5, 2, 6, 1};
     vector<int> const output{2, 1, 1, 0};
     Solution sl;
-    auto ret = sl.CountSmaller(nums);
+    auto const ret = sl.CountSmaller(nums);
     /*To the right of 5 there are 2 smaller elements (2 and 1).
     To the right of 2 there is only 1 smaller element (1).
     To the right of 6 there is 1 smaller element (1).
@@ -107,7 +107,7 @@ TEST(CountOfSmallerNumbersAfterSelf, t2) {
     vector<int> nums{-1};
     vector<int> const output{0};
     Solution sl;
-    auto ret = sl.CountSmaller(nums);
+    auto const ret = sl.CountSmaller(nums);
     EXPECT_EQ(output, ret);
 }
 
@@ -115,7 +115,7 @@ TEST(CountOfSmallerNumbersAfterSelf, t3) {
     vector<int> nums{-1, -1};
     vector<int> const output{0, 0};
     Solution sl;
-    auto ret = sl.CountSmaller(nums);
+    auto const ret = sl.CountSmaller(nums);
     EXPECT_EQ(output, ret);
 }
 

@@ -20,6 +20,7 @@ copy of the given node as a reference to the cloned graph.
 */
 
 #include <algorithm>
+#include <cstddef>
 #include <functional>
 #include <map>
 #include <memory>
@@ -34,48 +35,48 @@ copy of the given node as a reference to the cloned graph.
 using namespace std;
 
 // Definition for a Node.
-#include <cstddef>
-
 namespace {
 class Node {
    public:
     int m_val;
     vector<Node*> m_neighbors;
-    Node() : m_val(0) { m_neighbors = vector<Node*>(); }
-    Node(int my_val) : m_val(my_val) { m_neighbors = vector<Node*>(); }
+    Node() : m_val(0), m_neighbors() {}
+    explicit Node(int my_val) : m_val(my_val), m_neighbors() {}
     Node(int my_val, vector<Node*> my_neighbors)
         : m_val(my_val), m_neighbors(std::move(my_neighbors)) {}
 };
 
 class Solution {
    public:
-    unordered_map<int, Node*> m_track;
-
+    // DFS clone keyed by node value (values are unique per problem statement).
     Node* CloneGraph(Node* node) {
         // node is nullptr then graph is empty
         if (node == nullptr) return nullptr;
 
         // return node object from track if already created
-        if (m_track.count(node->m_val)) return m_track[node->m_val];
+        if (const auto tracked = m_track.find(node->m_val);
+            tracked != m_track.end()) {
+            return tracked->second;
+        }
 
-        // create new node from node value
-        Node* n_node = new Node(node->m_val);
-
-        // store new node object in track
-        m_track[node->m_val] = n_node;
+        // create new node from node value and remember it before recursing so
+        // that cycles terminate
+        auto* cloned = new Node(node->m_val);
+        m_track[node->m_val] = cloned;
 
         // add neighbor node objects of current node in to new node's neighbor
         // from DFS call
-        for (auto& neighbor : node->m_neighbors) {
-            n_node->m_neighbors.push_back(CloneGraph(neighbor));
+        for (Node* const neighbor : node->m_neighbors) {
+            cloned->m_neighbors.push_back(CloneGraph(neighbor));
         }
 
         // return new node object
-        return n_node;
+        return cloned;
     }
 
-    unordered_map<Node*, shared_ptr<Node>> m_visited;
-
+    // BFS clone keyed by the original node pointer. The clones are owned by
+    // shared_ptrs held in m_visited, so the returned raw pointer stays valid
+    // only while the Solution object lives.
     Node* CloneGraphV2(Node* node) {
         if (node == nullptr) {
             return nullptr;
@@ -87,96 +88,102 @@ class Solution {
         m_visited[node] = make_shared<Node>(node->m_val);
 
         while (!q.empty()) {
-            auto* current = q.front();
+            Node* const current = q.front();
             q.pop();
 
-            for (auto* v : current->m_neighbors) {
-                if (m_visited.find(v) == m_visited.end()) {
-                    m_visited[v] = make_shared<Node>(v->m_val);
-                    q.push(v);
+            for (Node* const neighbor : current->m_neighbors) {
+                if (m_visited.find(neighbor) == m_visited.end()) {
+                    m_visited[neighbor] = make_shared<Node>(neighbor->m_val);
+                    q.push(neighbor);
                 }
-                m_visited[current]->m_neighbors.push_back(m_visited[v].get());
+                m_visited[current]->m_neighbors.push_back(
+                    m_visited[neighbor].get());
             }
         }
 
         return m_visited[node].get();
     }
+
+   private:
+    unordered_map<int, Node*> m_track;
+    unordered_map<Node*, shared_ptr<Node>> m_visited;
 };
 
-Node* GetOrInsert(std::map<int, Node*>& map, int v) {
-    if (map.find(v) == map.end()) {
-        Node* n = new Node(v);
-        map[v] = n;
+// Returns the node with value v, creating (and registering) it on demand.
+Node* GetOrInsert(std::map<int, Node*>& nodes, int v) {
+    Node*& slot = nodes[v];
+    if (slot == nullptr) {
+        slot = new Node(v);
     }
-    return map[v];
+    return slot;
 }
 
-Node* BuildNode(vector<std::vector<int>>& adj_list) {
-    std::map<int, Node*> node;
+Node* BuildNode(const vector<vector<int>>& adj_list) {
+    std::map<int, Node*> nodes;
     int count = 1;
-    for (auto& ptr : adj_list) {
-        for (auto& z : ptr) {
-            Node* const to_insert = GetOrInsert(node, z);
-            Node* to_be_insert = GetOrInsert(node, count);
+    for (const auto& neighbors : adj_list) {
+        for (const int neighbor : neighbors) {
+            Node* const to_insert = GetOrInsert(nodes, neighbor);
+            Node* const to_be_insert = GetOrInsert(nodes, count);
             to_be_insert->m_neighbors.push_back(to_insert);
         }
         count++;
     }
-    if (node.size()) {
-        return node[1];
+    if (!nodes.empty()) {
+        return nodes[1];
     }
     return nullptr;
 }
 
-auto FreeGraph(Node* node) -> void {
+void FreeGraph(Node* node) {
     if (node == nullptr) {
         return;
     }
 
     std::function<void(Node*, std::map<int, Node*>&)> impl =
-        [&](Node* node, std::map<int, Node*>& waiting) {
-            if (waiting.find(node->m_val) != waiting.end()) {
+        [&](Node* curr, std::map<int, Node*>& waiting) {
+            if (waiting.find(curr->m_val) != waiting.end()) {
                 return;
             }
-            waiting[node->m_val] = node;
+            waiting[curr->m_val] = curr;
 
-            for (auto& ptr : node->m_neighbors) {
-                impl(ptr, waiting);
+            for (Node* const neighbor : curr->m_neighbors) {
+                impl(neighbor, waiting);
             }
         };
 
-    std::map<int, Node*> map;
-    impl(node, map);
+    std::map<int, Node*> visited;
+    impl(node, visited);
 
-    for (auto& ptr : map) {
-        delete ptr.second;
+    for (const auto& entry : visited) {
+        delete entry.second;
     }
 }
 
-void CheckEqual(Node* node, std::vector<std::vector<int>>& adj_list) {
+void CheckEqual(const Node* node, const vector<vector<int>>& adj_list) {
     if (node == nullptr && adj_list.empty()) return;
     if (node == nullptr) {
         EXPECT_FALSE(adj_list.empty());
         return;
     }
     if (adj_list.empty()) {
-        EXPECT_TRUE(false);
+        ADD_FAILURE() << "cloned graph is non-empty but adj_list is empty";
         return;
     }
 
     std::map<int, std::vector<int>> cloned_adj;
-    std::queue<Node*> q;
+    std::queue<const Node*> q;
     std::set<int> visited;
 
     q.push(node);
     visited.insert(node->m_val);
 
     while (!q.empty()) {
-        Node* const curr = q.front();
+        const Node* const curr = q.front();
         q.pop();
 
         std::vector<int> neighbors;
-        for (auto* n : curr->m_neighbors) {
+        for (const Node* n : curr->m_neighbors) {
             neighbors.push_back(n->m_val);
             if (visited.find(n->m_val) == visited.end()) {
                 q.push(n);
@@ -188,8 +195,11 @@ void CheckEqual(Node* node, std::vector<std::vector<int>>& adj_list) {
 
     EXPECT_EQ(adj_list.size(), cloned_adj.size());
     for (size_t i = 0; i < adj_list.size(); i++) {
-        auto it = cloned_adj.find(static_cast<int>(i) + 1);
-        EXPECT_TRUE(it != cloned_adj.end());
+        const auto it = cloned_adj.find(static_cast<int>(i) + 1);
+        if (it == cloned_adj.end()) {
+            ADD_FAILURE() << "missing node " << i + 1 << " in cloned graph";
+            continue;
+        }
         std::vector<int> expected = adj_list.at(i);
         std::sort(it->second.begin(), it->second.end());
         std::sort(expected.begin(), expected.end());
@@ -198,9 +208,7 @@ void CheckEqual(Node* node, std::vector<std::vector<int>>& adj_list) {
 }
 
 TEST(CloneGraph, t1) {
-    std::vector<std::vector<int>> adj_list = {
-        std::vector<int>{2, 4}, std::vector<int>{1, 3}, std::vector<int>{2, 4},
-        std::vector<int>{1, 3}};
+    vector<vector<int>> adj_list = {{2, 4}, {1, 3}, {2, 4}, {1, 3}};
     Node* node = BuildNode(adj_list);
     Solution sl;
     auto* ret = sl.CloneGraph(node);
@@ -216,7 +224,7 @@ TEST(CloneGraph, t1) {
 }
 
 TEST(CloneGraph, t2) {
-    std::vector<std::vector<int>> adj_list = {std::vector<int>{}};
+    vector<vector<int>> adj_list = {{}};
     Node* node = BuildNode(adj_list);
     Solution sl;
     auto* ret = sl.CloneGraph(node);
@@ -228,7 +236,7 @@ TEST(CloneGraph, t2) {
 }
 
 TEST(CloneGraph, t3) {
-    std::vector<std::vector<int>> adj_list = {};
+    vector<vector<int>> adj_list = {};
     Node* node = BuildNode(adj_list);
     Solution sl;
     auto* ret = sl.CloneGraph(node);
@@ -239,9 +247,7 @@ TEST(CloneGraph, t3) {
 }
 
 TEST(CloneGraphV2, t1) {
-    std::vector<std::vector<int>> adj_list = {
-        std::vector<int>{2, 4}, std::vector<int>{1, 3}, std::vector<int>{2, 4},
-        std::vector<int>{1, 3}};
+    vector<vector<int>> adj_list = {{2, 4}, {1, 3}, {2, 4}, {1, 3}};
     Node* node = BuildNode(adj_list);
     Solution sl;
     auto* ret = sl.CloneGraphV2(node);
@@ -252,7 +258,7 @@ TEST(CloneGraphV2, t1) {
 }
 
 TEST(CloneGraphV2, t2) {
-    std::vector<std::vector<int>> adj_list = {std::vector<int>{}};
+    vector<vector<int>> adj_list = {{}};
     Node* node = BuildNode(adj_list);
     Solution sl;
     auto* ret = sl.CloneGraphV2(node);
@@ -261,7 +267,7 @@ TEST(CloneGraphV2, t2) {
 }
 
 TEST(CloneGraphV2, t3) {
-    std::vector<std::vector<int>> adj_list = {};
+    vector<vector<int>> adj_list = {};
     Node* node = BuildNode(adj_list);
     Solution sl;
     auto* ret = sl.CloneGraphV2(node);

@@ -18,6 +18,7 @@ Your solution must use only constant extra space.
 
 */
 
+#include <cstddef>
 #include <vector>
 
 #include "gtest/gtest.h"
@@ -68,7 +69,7 @@ TEST(TwoSumIiInputArraryIsSorted, t1) {
     // Explanation: The sum of 2 and 7 is 9. Therefore, index1 = 1, index2 = 2.
     // We return [1, 2].
     Solution sl;
-    auto ret = sl.TwoSum(numbers, target);
+    auto const ret = sl.TwoSum(numbers, target);
     EXPECT_EQ(output, ret);
 }
 
@@ -79,7 +80,7 @@ TEST(TwoSumIiInputArraryIsSorted, t2) {
     // Explanation: The sum of 2 and 7 is 9. Therefore, index1 = 1, index2 = 2.
     // We return [1, 2].
     Solution sl;
-    auto ret = sl.TwoSum(numbers, target);
+    auto const ret = sl.TwoSum(numbers, target);
     EXPECT_EQ(output, ret);
 }
 
@@ -90,7 +91,7 @@ TEST(TwoSumIiInputArraryIsSorted, t3) {
     // Explanation: The sum of 2 and 7 is 9. Therefore, index1 = 1, index2 = 2.
     // We return [1, 2].
     Solution sl;
-    auto ret = sl.TwoSum(numbers, target);
+    auto const ret = sl.TwoSum(numbers, target);
     EXPECT_EQ(output, ret);
 }
 
@@ -101,7 +102,7 @@ TEST(TwoSumIiInputArraryIsSorted, t4) {
     // Explanation: The sum of 2 and 7 is 9. Therefore, index1 = 1, index2 = 2.
     // We return [1, 2].
     Solution sl;
-    auto ret = sl.TwoSum(numbers, target);
+    auto const ret = sl.TwoSum(numbers, target);
     EXPECT_EQ(output, ret);
 }
 

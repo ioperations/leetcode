@@ -30,7 +30,7 @@ class Node {
 
     Node() = default;
 
-    Node(int val) : m_val(val) {}
+    explicit Node(int val) : m_val(val) {}
 
     Node(int val, vector<Node*> children)
         : m_val(val), m_children(std::move(children)) {}
@@ -55,8 +55,8 @@ class Solution {
 
 #define null std::nullopt
 
-vector<Node*> ConstructTreeNode(Node* z1, vector<int>& z) {
-    for (auto& ptr : z) {
+vector<Node*> ConstructTreeNode(Node* z1, vector<int> const& z) {
+    for (auto const& ptr : z) {
         Node* const ptrn = new Node(ptr);
         z1->m_children.push_back(ptrn);
     }
@@ -96,7 +96,7 @@ Node* ConstructTreeNode(vector<optional<int>>& elements) {
     return ptr;
 }
 
-void FreeNode(Node* n) {
+void FreeNode(Node const* n) {
     if (n == nullptr) {
         return;
     }
@@ -108,7 +108,7 @@ void FreeNode(Node* n) {
 
 TEST(Memleak, t1) {
     vector<optional<int>> z{1, optional<int>{}, 3, 2, 4, optional<int>{}, 5, 6};
-    Node* n = ConstructTreeNode(z);
+    Node const* n = ConstructTreeNode(z);
     FreeNode(n);
 }
 

@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /**
  * You are given an array of positive integers nums.
  *
@@ -12,6 +16,7 @@
  * 1 <= nums[i] <= 109
  */
 
+#include <algorithm>
 #include <limits>
 #include <unordered_map>
 #include <vector>
@@ -22,14 +27,14 @@ namespace {
 class Solution {
    public:
     int MaximumLength(vector<int>& nums) {
-        for (auto& p : nums) {
+        for (auto const& p : nums) {
             map[p]++;
         }
-        for (auto p : nums) {
+        for (auto const p : nums) {
             Check(p, 0);
         }
 
-        int count1 = map[1];
+        int const count1 = map[1];
         return std::max(m_max, (count1 - 1) / 2 * 2 + 1);
     }
     void Check(int currnum, int max) {
@@ -56,9 +61,9 @@ class Solution {
 
 TEST(maximumLength, t0) {
     vector<int> nums = {5, 4, 1, 2, 2};
-    int output = 3;
+    int const output = 3;
     Solution sl;
-    int ret = sl.MaximumLength(nums);
+    int const ret = sl.MaximumLength(nums);
     EXPECT_EQ(output, ret);
     // We can select the subset {1}, which can be placed in the array as [1]
     // which follows the pattern. Hence the answer is 1. Note that we could have
@@ -68,9 +73,9 @@ TEST(maximumLength, t0) {
 
 TEST(maximumLength, t1) {
     vector<int> nums = {1, 3, 2, 4};
-    int output = 1;
+    int const output = 1;
     Solution sl;
-    int ret = sl.MaximumLength(nums);
+    int const ret = sl.MaximumLength(nums);
     EXPECT_EQ(output, ret);
     // Explanation: We can select the subset {4,2,2}, which can be placed in the
     // array as [2,4,2] which follows the pattern and 22 == 4. Hence the answer
@@ -79,9 +84,9 @@ TEST(maximumLength, t1) {
 
 TEST(maximumLength, t2) {
     vector<int> nums = {1, 1};
-    int output = 1;
+    int const output = 1;
     Solution sl;
-    int ret = sl.MaximumLength(nums);
+    int const ret = sl.MaximumLength(nums);
     EXPECT_EQ(output, ret);
     // Explanation: We can select the subset {4,2,2}, which can be placed in the
     // array as [2,4,2] which follows the pattern and 22 == 4. Hence the answer
@@ -90,9 +95,9 @@ TEST(maximumLength, t2) {
 
 TEST(maximumLength, t3) {
     vector<int> nums = {15, 15, 225, 225, 50625, 50625};
-    int output = 5;
+    int const output = 5;
     Solution sl;
-    int ret = sl.MaximumLength(nums);
+    int const ret = sl.MaximumLength(nums);
     EXPECT_EQ(output, ret);
     // Explanation: We can select the subset {4,2,2}, which can be placed in the
     // array as [2,4,2] which follows the pattern and 22 == 4. Hence the answer
@@ -101,9 +106,9 @@ TEST(maximumLength, t3) {
 TEST(maximumLength, t4) {
     vector<int> nums = {1, 1, 1, 1,  1,  1,  1,   1,   1,   1,
                         2, 4, 8, 16, 32, 64, 128, 256, 512, 1024};
-    int output = 9;
+    int const output = 9;
     Solution sl;
-    int ret = sl.MaximumLength(nums);
+    int const ret = sl.MaximumLength(nums);
     EXPECT_EQ(output, ret);
     // Explanation: We can select the subset {4,2,2}, which can be placed in the
     // array as [2,4,2] which follows the pattern and 22 == 4. Hence the answer

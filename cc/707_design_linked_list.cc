@@ -29,7 +29,7 @@ class Node {
    public:
     int m_val;
     Node* next{nullptr};
-    Node(int val) : m_val(val) {}
+    explicit Node(int val) : m_val(val) {}
 };
 class MyLinkedList {
     void FreeNode(Node* r) {
@@ -46,7 +46,7 @@ class MyLinkedList {
     ~MyLinkedList() { FreeNode(m_head); }
     int Get(int index) {
         if (index < 0 || index >= m_size) return -1;
-        Node* temp = m_head->next;
+        Node const* temp = m_head->next;
         for (int i = 0; i < index; i++) temp = temp->next;
         return temp->m_val;
     }

@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /**
  * You are given a 0-indexed array of n integers differences, which describes
  * the differences between each pair of consecutive integers of a hidden
@@ -33,7 +37,7 @@ class Solution {
         int lowerlst = lower;
         int upperlst = lower;
 
-        for (auto& diff : differences) {
+        for (auto const& diff : differences) {
             start = start + diff;
             lowerlst = std::min(lowerlst, start);
             upperlst = std::max(upperlst, start);

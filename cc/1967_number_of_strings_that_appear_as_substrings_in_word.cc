@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * Given an array of strings patterns and a string word, return the number of
  * strings in patterns that exist as a substring in word.
@@ -21,8 +25,8 @@ class Solution {
    public:
     int NumOfStrings(vector<string>& patterns, const string& word) {
         int ret = 0;
-        for (auto& str : patterns) {
-            auto it = word.find(str);
+        for (auto const& str : patterns) {
+            auto const it = word.find(str);
             if (it != std::string::npos) {
                 ret++;
             }
@@ -36,10 +40,10 @@ class Solution {
 
 TEST(numOfStrings, t0) {
     vector<string> patterns = {"a", "abc", "bc", "d"};
-    string word = "abc";
-    int output = 3;
+    string const word = "abc";
+    int const output = 3;
     Solution sl;
-    int ret = sl.NumOfStrings(patterns, word);
+    int const ret = sl.NumOfStrings(patterns, word);
     EXPECT_EQ(output, ret);
     /*
      * Explanation:
@@ -53,10 +57,10 @@ TEST(numOfStrings, t0) {
 
 TEST(numOfStrings, t2) {
     vector<string> patterns = {"a", "a", "a"};
-    string word = "ab";
-    int output = 3;
+    string const word = "ab";
+    int const output = 3;
     Solution sl;
-    int ret = sl.NumOfStrings(patterns, word);
+    int const ret = sl.NumOfStrings(patterns, word);
     EXPECT_EQ(output, ret);
     /*
      * Explanation:
@@ -66,10 +70,10 @@ TEST(numOfStrings, t2) {
 
 TEST(numOfStrings, t3) {
     vector<string> patterns = {"a", "b", "c"};
-    string word = "aaaaabbbbb";
-    int output = 2;
+    string const word = "aaaaabbbbb";
+    int const output = 2;
     Solution sl;
-    int ret = sl.NumOfStrings(patterns, word);
+    int const ret = sl.NumOfStrings(patterns, word);
     EXPECT_EQ(output, ret);
     /*
      * Explanation:

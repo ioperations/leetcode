@@ -17,7 +17,7 @@ using namespace std;
 struct TreeNode : public Tree::TreeNode<int> {
     bool m_deleted = false;
     TreeNode() : Tree::TreeNode<int>() {}
-    TreeNode(int x) : Tree::TreeNode<int>(x) {}
+    explicit TreeNode(int x) : Tree::TreeNode<int>(x) {}
     TreeNode(int x, TreeNode* left, TreeNode* right)
         : Tree::TreeNode<int>(x, left, right) {}
 };
@@ -54,7 +54,7 @@ class SolutionV2 {
         q.push(nullptr);
         int sum = 0;
         while (q.size() > 1) {
-            auto* curr = q.front();
+            auto const* curr = q.front();
             q.pop();
             if (!curr) {
                 q.push(nullptr);
@@ -102,7 +102,7 @@ TreeNode* InsertLevelOrder(vector<int>& arr, int i) {
 
 // Function to print tree nodes in
 // InOrder fashion
-void FreeTreeNode(TreeNode* root) {
+void FreeTreeNode(TreeNode const* root) {
     if (root == nullptr) return;
 
     FreeTreeNode(dynamic_cast<TreeNode*>(root->left));

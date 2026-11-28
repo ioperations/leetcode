@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * You are given a 0-indexed integer array nums, and an integer k.
  *
@@ -25,15 +29,15 @@ class Solution {
     int MinOperations(vector<int>& nums, int k) {
         // pass
         priority_queue<long long, vector<long long>, std::greater<>> q;
-        for (auto& n : nums) {
+        for (auto const& n : nums) {
             q.emplace(n);
         }
 
         int i = 0;
         for (; q.top() < k; i++) {
-            auto n = q.top();
+            auto const n = q.top();
             q.pop();
-            auto m = q.top();
+            auto const m = q.top();
             q.pop();
 
             q.emplace(min(n, m) * 2 + max(n, m));

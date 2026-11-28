@@ -30,9 +30,8 @@ class Solution {
         pq.emplace(mem.at(n - 1), n - 1);
         for (int i = n - 2; i >= 0; i--) {
             while (!pq.empty()) {
-                std::pair<int, int> const curr = pq.top();
-                int const prev_max_score = curr.first;
-                int const index = curr.second;
+                const auto [prev_max_score, index] = pq.top();
+
                 if (index - i <= k) {
                     mem.at(i) = nums.at(i) + prev_max_score;
                     pq.emplace(mem.at(i), i);

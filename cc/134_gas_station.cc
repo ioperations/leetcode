@@ -65,8 +65,9 @@ class SolutionV {
             }
         }
 
-        if (start < static_cast<size_t>(gas.size()) && total_gas >= 0)
+        if (start < static_cast<size_t>(gas.size()) && total_gas >= 0) {
             return static_cast<int>(start);
+        }
 
         return -1;
     }

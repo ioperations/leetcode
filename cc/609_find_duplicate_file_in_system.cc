@@ -51,7 +51,7 @@ class Solution {
     vector<vector<string>> FindDuplicate(vector<string>& paths) {
         vector<vector<string>> ret;
         std::map<string, vector<string>> content_to_path_list;
-        for (auto& ptr : paths) {
+        for (auto const& ptr : paths) {
             stringstream kk;
             kk << ptr;
             string path;
@@ -74,7 +74,7 @@ class Solution {
             }
         }
 
-        for (auto& ptr : content_to_path_list) {
+        for (auto const& ptr : content_to_path_list) {
             if (ptr.second.size() >= 2) {
                 ret.push_back(ptr.second);
             }
@@ -95,7 +95,7 @@ TEST(FindDuplicateFileInSystem, t1) {
     const set<vector<string>> output_set(output.begin(), output.end());
 
     Solution sl;
-    auto ret = sl.FindDuplicate(paths);
+    auto const ret = sl.FindDuplicate(paths);
 
     const set<vector<string>> ret_set(output.begin(), output.end());
     EXPECT_EQ(output_set, ret_set);
@@ -109,7 +109,7 @@ TEST(FindDuplicateFileInSystem, t2) {
     const set<vector<string>> output_set(output.begin(), output.end());
 
     Solution sl;
-    auto ret = sl.FindDuplicate(paths);
+    auto const ret = sl.FindDuplicate(paths);
 
     const set<vector<string>> ret_set(output.begin(), output.end());
     EXPECT_EQ(output_set, ret_set);

@@ -47,8 +47,9 @@ class Solution {
                 st.pop();
                 string left_part_plus_repeat = st.top();
                 st.pop();
-                for (int i = 0; i < to_repeat; i++)
+                for (int i = 0; i < to_repeat; i++) {
                     left_part_plus_repeat += curr;
+                }
                 curr = left_part_plus_repeat;
             }
         }
@@ -60,7 +61,7 @@ TEST(decodeV, t1) {
     string const s = "3[a]2[bc]";
     string const out = "aaabcbc";
     Solution sl;
-    auto ret = sl.DecodeString(s);
+    auto const ret = sl.DecodeString(s);
     EXPECT_EQ(out, ret);
 }
 
@@ -68,7 +69,7 @@ TEST(decodeV, t2) {
     string const s = "3[a2[c]]";
     string const out = "accaccacc";
     Solution sl;
-    auto ret = sl.DecodeString(s);
+    auto const ret = sl.DecodeString(s);
     EXPECT_EQ(out, ret);
 }
 
@@ -76,7 +77,7 @@ TEST(decodeV, t3) {
     string const s = "2[abc]3[cd]ef";
     string const out = "abcabccdcdcdef";
     Solution sl;
-    auto ret = sl.DecodeString(s);
+    auto const ret = sl.DecodeString(s);
     EXPECT_EQ(out, ret);
 }
 

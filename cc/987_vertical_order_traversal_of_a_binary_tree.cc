@@ -60,7 +60,7 @@ class Solution {
             for (int i = 0; i < n; i++) {
                 pair<TreeNode<T>*, int> const curr = q.front();
                 q.pop();
-                auto* node = curr.first;
+                auto const* node = curr.first;
                 int const col = curr.second;
                 tmp[col].push(node->val);
                 if (node->left) {
@@ -78,7 +78,8 @@ class Solution {
             }
         }
         vector<vector<int>> ans;
-        for (auto& it : mp) {
+        ans.reserve(mp.size());
+        for (auto const& it : mp) {
             ans.push_back(it.second);
         }
         return ans;
@@ -147,7 +148,7 @@ TEST(VerticalOrderTraversalOfABinaryTree, t1) {
     // is in this column.
 
     Solution sl;
-    auto ret = sl.VerticalTraversal(node);
+    auto const ret = sl.VerticalTraversal(node);
     EXPECT_EQ(output, ret);
     FreeTreeNode(node);
 }
@@ -165,7 +166,7 @@ TEST(VerticalOrderTraversalOfABinaryTree, t2) {
     // Column 1: Only node 3 is in this column.
     // Column 2: Only node 7 is in this column.
     Solution sl;
-    auto ret = sl.VerticalTraversal(node);
+    auto const ret = sl.VerticalTraversal(node);
     EXPECT_EQ(output, ret);
     FreeTreeNode(node);
 }
@@ -177,7 +178,7 @@ TEST(VerticalOrderTraversalOfABinaryTree, t3) {
     // Note that the solution remains the same since 5 and 6 are in the same
     // location and should be ordered by their values. Column -2: Only node 4 is
     Solution sl;
-    auto ret = sl.VerticalTraversal(node);
+    auto const ret = sl.VerticalTraversal(node);
     EXPECT_EQ(output, ret);
     FreeTreeNode(node);
 }

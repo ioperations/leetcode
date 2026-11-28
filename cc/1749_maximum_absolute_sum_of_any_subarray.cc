@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*You are given an integer array nums. The absolute sum of a subarray [numsl,
 numsl+1, ..., numsr-1, numsr] is abs(numsl + numsl+1 + ... + numsr-1 + numsr).
 
@@ -58,7 +62,7 @@ TEST(T0, t1) {
     int const output = 5;
     // Explanation: The subarray [2,3] has absolute sum = abs(2+3) = abs(5) = 5.
     Solution sl;
-    auto ret = sl.MaxAbsoluteSum(nums);
+    auto const ret = sl.MaxAbsoluteSum(nums);
     EXPECT_EQ(output, ret);
 }
 
@@ -67,7 +71,7 @@ TEST(T0, t2) {
     int const output = 8;
     //  The subarray [-5,1,-4] has absolute sum = abs(-5+1-4) = abs(-8) = 8.
     Solution sl;
-    auto ret = sl.MaxAbsoluteSum(nums);
+    auto const ret = sl.MaxAbsoluteSum(nums);
     EXPECT_EQ(output, ret);
 }
 

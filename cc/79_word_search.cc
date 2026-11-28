@@ -12,8 +12,6 @@ may not be used more than once.
 
 #include <array>
 #include <cstddef>
-#include <map>
-#include <set>
 #include <stack>
 #include <string>
 #include <string_view>
@@ -25,164 +23,17 @@ may not be used more than once.
 using namespace std;
 
 namespace {
+// m == board.length
+// n = board[i].length
+// 1 <= m, n <= 6
+// 1 <= word.length <= 15
 class Solution {
    public:
-    bool ExistV(vector<vector<char>>& board, const string& word) {
-        /*
-            m == board.length
-            n = board[i].length
-            1 <= m, n <= 6
-            1 <= word.length <= 15
-        */
-        for (size_t i = 0; i < board.size(); i++) {
-            for (size_t j = 0; j < board.at(0).size(); j++) {
-                if (ExistV(board, static_cast<int>(i), static_cast<int>(j),
-                           word)) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    bool ExistV(vector<vector<char>>& board, int x, int y, const string& word) {
-        std::stack<std::pair<int, int>> stack;
-
-        // 这个点的 下一个点 已经走过的位置
-        std::map<std::pair<int, int>, std::set<std::pair<int, int>>> next;
-        // 这个点已经被走过了
-        vector<vector<bool>> route(board.size(),
-                                   vector<bool>(board.at(0).size(), false));
-        const int m = static_cast<int>(board.size());
-        const int n = static_cast<int>(board.at(0).size());
-
-        if (board.at(x).at(y) == word.at(0)) {
-            stack.emplace(x, y);
-            route.at(x).at(y) = true;
-        } else {
-            return false;
-        }
-
-        size_t word_it = 1;
-        while (stack.size() && word_it < word.size()) {
-            // navigate to next
-            bool set = false;
-
-            auto [x, y] = stack.top();
-
-            int readllyx = 0;
-            int readllyy = 0;
-            if (route.at(x).at(y) == false) {
-                if (x > 1) {
-                    if (next.at(make_pair(x, y)).count(make_pair(x - 1, y)) ==
-                            0 &&
-                        board.at(x - 1).at(y) == word.at(word_it)) {
-                        stack.emplace(x - 1, y);
-                        set = true;
-                        word_it++;
-                        readllyx = x - 1;
-                        readllyy = y;
-                    }
-                }
-                if (x < m - 1) {
-                    if (next.at(make_pair(x, y)).count(make_pair(x + 1, y)) ==
-                            0 &&
-                        board.at(x + 1).at(y) == word.at(word_it)) {
-                        // next[make_pair(x, y)].emplace(make_pair(x + 1, y));
-                        stack.emplace(x + 1, y);
-                        set = true;
-
-                        readllyx = x + 1;
-                        readllyy = y;
-                    }
-                }
-                if (y > 1) {
-                    if (next.at(make_pair(x, y)).count(make_pair(x, y - 1)) ==
-                            0 &&
-                        board.at(x).at(y - 1) == word.at(word_it)) {
-                        // next[make_pair(x, y)].emplace(make_pair(x, y - 1));
-                        stack.emplace(x, y - 1);
-                        set = true;
-
-                        readllyx = x;
-                        readllyy = y - 1;
-                    }
-                }
-                if (y < n - 1) {
-                    if (next.at(make_pair(x, y)).count(make_pair(x, y + 1)) ==
-                            0 &&
-                        board.at(x).at(y + 1) == word.at(word_it)) {
-                        // next[make_pair(x, y)].emplace(make_pair(x, y + 1));
-                        stack.emplace(x, y + 1);
-                        set = true;
-
-                        readllyx = x;
-                        readllyy = y + 1;
-                    }
-                }
-            }
-            if (!set) {
-                stack.pop();
-                route.at(x).at(y) = true;
-                word_it--;
-            } else {
-                next.at(make_pair(x, y)).emplace(readllyx, readllyy);
-                word_it++;
-            }
-        }
-
-        if (word_it == word.size()) {
-            return true;
-        }
-        return false;
-    }
-
-   private:
-    vector<char> m_s;
-    int m_expect_size = 0;
-    int m_row{}, m_col{}, m_index = 0;
-    std::array<int, 5> m_dir = {1, 0, -1, 0, 1};
-    bool m_decision = false;
-
-   public:
-    bool IsSafe(int i, int j) {
-        return (i >= 0 && j >= 0 && i < m_row && j < m_col) ? true : false;
-    }
-
-    void Backtrack(int i, int j, vector<vector<char>>& board,
-                   const string& word) {
-        if (m_index >= static_cast<int>(word.size())) {
-            return;
-        }  // base-case
-        if (word.at(m_index) != board.at(i).at(j)) {
-            return;
-        }  // search pruning
-
-        m_s.at(m_index) = board.at(i).at(j);  // make move
-        board.at(i).at(j) = '?';
-        m_index++;
-
-        if (m_index == m_expect_size &&
-            std::string_view(m_s.data(), m_index) == word) {
-            m_decision = true;  // record solution
-        }
-
-        for (int k = 0; k < 4; k++) {
-            if (IsSafe(i + m_dir.at(k), j + m_dir.at(k + 1))) {
-                Backtrack(i + m_dir.at(k), j + m_dir.at(k + 1), board, word);
-            }
-        }
-
-        board.at(i).at(j) = m_s.at(m_index - 1);  // undo move
-        // m_s.pop_back();
-        m_index--;
-    }
-
     bool Exist(vector<vector<char>>& board, const string& word) {
-        // apply dfs from all starting characters in board
+        // Apply DFS from all starting characters in the board.
         m_expect_size = static_cast<int>(word.size());
         m_s.resize(m_expect_size);
-        m_row = static_cast<int>(board.size()),
+        m_row = static_cast<int>(board.size());
         m_col = static_cast<int>(board.at(0).size());
         for (int i = 0; i < m_row; i++) {
             for (int j = 0; j < m_col; j++) {
@@ -192,6 +43,53 @@ class Solution {
             }
         }
         return m_decision;
+    }
+
+   private:
+    // Placeholder written into cells that are on the current path.
+    static constexpr char k_visited_mark = '?';
+    // Interleaved (row_delta, col_delta) pairs: down, left, up, right.
+    static constexpr std::array<int, 5> k_dirs = {1, 0, -1, 0, 1};
+    static constexpr int k_num_dirs = 4;
+
+    vector<char> m_s;
+    int m_expect_size = 0;
+    int m_row{}, m_col{};
+    int m_index = 0;
+    bool m_decision = false;
+
+    bool IsSafe(int i, int j) const {
+        return i >= 0 && j >= 0 && i < m_row && j < m_col;
+    }
+
+    void Backtrack(int i, int j, vector<vector<char>>& board,
+                   const string& word) {
+        if (m_index >= static_cast<int>(word.size())) {
+            return;  // Base case: the whole word has already been matched.
+        }
+        if (word.at(m_index) != board.at(i).at(j)) {
+            return;  // Search pruning: the cell does not continue the word.
+        }
+
+        m_s.at(m_index) = board.at(i).at(j);  // Make move.
+        board.at(i).at(j) = k_visited_mark;
+        m_index++;
+
+        if (m_index == m_expect_size &&
+            std::string_view(m_s.data(), m_index) == word) {
+            m_decision = true;  // Record solution.
+        }
+
+        for (int k = 0; k < k_num_dirs; k++) {
+            const int next_row = i + k_dirs.at(k);
+            const int next_col = j + k_dirs.at(k + 1);
+            if (IsSafe(next_row, next_col)) {
+                Backtrack(next_row, next_col, board, word);
+            }
+        }
+
+        board.at(i).at(j) = m_s.at(m_index - 1);  // Undo move.
+        m_index--;
     }
 };
 
@@ -203,12 +101,14 @@ class SolutionV2 {
             return false;
         }
         const int n = static_cast<int>(board.at(0).size());
+        m_num_rows = m;
+        m_num_cols = n;
 
-        vector<vector<bool>> visited(m, vector<bool>(n, false));
+        m_visited.assign(m, vector<bool>(n, false));
 
         for (int i = 0; i < m; i++) {
             for (int j = 0; j < n; j++) {
-                if (Dfs(i, j, board, visited, word)) {
+                if (Dfs(i, j, board, word)) {
                     return true;
                 }
             }
@@ -216,73 +116,97 @@ class SolutionV2 {
         return false;
     }
 
-    bool Dfs(int i, int j, vector<vector<char>>& board,
-             vector<vector<bool>>& visited, const string& word) {
-        stack<std::array<int, 4>> st;
+   private:
+    // A pending search state: cell (row, col), matched word prefix length
+    // 'pos', and the direction index 'dir' to try next when back to this cell.
+    struct Frame {
+        int row;
+        int col;
+        int pos;
+        int dir;
+    };
+
+    static constexpr int k_num_dirs = 4;
+    // (row_delta, col_delta) indexed by dir: up, left, down, right —
+    // matching the original dir 0..3 chain.
+    static constexpr std::array<std::pair<int, int>, k_num_dirs> k_dirs = {
+        std::make_pair(-1, 0), std::make_pair(0, -1), std::make_pair(1, 0),
+        std::make_pair(0, 1)};
+
+    bool Dfs(int i, int j, const vector<vector<char>>& board,
+             const string& word) {
+        const int last_pos = static_cast<int>(word.size()) - 1;
+        std::stack<Frame> st;
         st.push({i, j, 0, 0});
 
         while (!st.empty()) {
-            const auto& top = st.top();
-            const int i = top.at(0);
-            const int j = top.at(1);
-            const int pos = top.at(2);
-            const int dir = top.at(3);
-            visited.at(i).at(j) = true;
+            const Frame top = st.top();
+            m_visited.at(top.row).at(top.col) = true;
             st.pop();
-            st.push({i, j, pos, dir + 1});
+            // Re-push this cell to resume with the next direction later.
+            st.push({top.row, top.col, top.pos, top.dir + 1});
 
-            if (pos == static_cast<int>(word.size()) - 1 &&
-                word.at(pos) == board.at(i).at(j)) {
-                return true;
-            }
-
-            if (word.at(pos) != board.at(i).at(j)) {
+            if (board.at(top.row).at(top.col) != word.at(top.pos)) {
                 st.pop();
-                visited.at(i).at(j) = false;
+                m_visited.at(top.row).at(top.col) = false;
                 continue;
             }
-
-            if (dir == 0) {
-                if (i - 1 >= 0 && !visited.at(i - 1).at(j)) {
-                    st.push({i - 1, j, pos + 1, 0});
-                }
-            } else if (dir == 1) {
-                if (j - 1 >= 0 && !visited.at(i).at(j - 1)) {
-                    st.push({i, j - 1, pos + 1, 0});
-                }
-            } else if (dir == 2) {
-                if (i + 1 < static_cast<int>(board.size()) &&
-                    !visited.at(i + 1).at(j)) {
-                    st.push({i + 1, j, pos + 1, 0});
-                }
-            } else if (dir == 3) {
-                if (j + 1 < static_cast<int>(board.at(0).size()) &&
-                    !visited.at(i).at(j + 1)) {
-                    st.push({i, j + 1, pos + 1, 0});
-                }
-            } else {
+            if (top.pos == last_pos) {
+                return true;
+            }
+            if (!TryAdvance(top, st, board)) {
                 st.pop();
-                visited.at(i).at(j) = false;
+                m_visited.at(top.row).at(top.col) = false;
             }
         }
 
         return false;
     }
+
+    // Pushes the neighbor cell for top.dir if it is an unvisited in-bounds
+    // cell; returns false when all directions of the cell are exhausted
+    // (dir == k_num_dirs), signalling the caller to backtrack.
+    bool TryAdvance(const Frame& top, std::stack<Frame>& st,
+                    const vector<vector<char>>& board) {
+        if (top.dir >= k_num_dirs) {
+            return false;
+        }
+        const auto step = k_dirs.at(top.dir);
+        const int next_row = top.row + step.first;
+        const int next_col = top.col + step.second;
+        if (next_row < 0 || next_row >= m_num_rows || next_col < 0 ||
+            next_col >= m_num_cols || m_visited.at(next_row).at(next_col)) {
+            return true;  // Direction not viable, but not exhausted yet.
+        }
+        st.push({next_row, next_col, top.pos + 1, 0});
+        return true;
+    }
+
+    vector<vector<bool>> m_visited;
+    int m_num_rows{};
+    int m_num_cols{};
 };
 
 class SolutionV3 {
    public:
     bool Exist(vector<vector<char>>& board, const string& word) {
-        if (board.empty() || word.empty()) return false;
-        m_m = static_cast<int>(board.size());
-        m_n = static_cast<int>(board.at(0).size());
-        if (static_cast<int>(word.size()) > m_m * m_n) return false;
+        if (board.empty() || word.empty()) {
+            return false;
+        }
+        m_num_rows = static_cast<int>(board.size());
+        m_num_cols = static_cast<int>(board.at(0).size());
+        if (static_cast<int>(word.size()) > m_num_rows * m_num_cols) {
+            return false;
+        }
 
-        for (int i = 0; i < m_m; i++) {
-            for (int j = 0; j < m_n; j++) {
+        for (int i = 0; i < m_num_rows; i++) {
+            for (int j = 0; j < m_num_cols; j++) {
                 if (board.at(i).at(j) == word.at(0)) {
-                    vector<vector<bool>> visited(m_m, vector<bool>(m_n, false));
-                    if (Dfs(i, j, 0, board, visited, word)) return true;
+                    m_visited.assign(m_num_rows,
+                                     vector<bool>(m_num_cols, false));
+                    if (Dfs(i, j, 0, board, word)) {
+                        return true;
+                    }
                 }
             }
         }
@@ -290,26 +214,36 @@ class SolutionV3 {
     }
 
    private:
-    int m_m{}, m_n{};
-    std::array<int, 5> m_dirs = {0, 1, 0, -1, 0};
+    // Interleaved (row_delta, col_delta) pairs: right, down, left, up.
+    static constexpr std::array<int, 5> k_dirs = {0, 1, 0, -1, 0};
+    static constexpr int k_num_dirs = 4;
 
-    bool Dfs(int i, int j, int pos, vector<vector<char>>& board,
-             vector<vector<bool>>& visited, const string& word) {
-        if (pos == static_cast<int>(word.size())) return true;
-        if (i < 0 || j < 0 || i >= m_m || j >= m_n) return false;
-        if (visited.at(i).at(j) || board.at(i).at(j) != word.at(pos))
+    bool Dfs(int i, int j, int pos, const vector<vector<char>>& board,
+             const string& word) {
+        if (pos == static_cast<int>(word.size())) {
+            return true;
+        }
+        if (i < 0 || j < 0 || i >= m_num_rows || j >= m_num_cols) {
             return false;
+        }
+        if (m_visited.at(i).at(j) || board.at(i).at(j) != word.at(pos)) {
+            return false;
+        }
 
-        visited.at(i).at(j) = true;
-        for (int k = 0; k < 4; k++) {
-            if (Dfs(i + m_dirs.at(k), j + m_dirs.at(k + 1), pos + 1, board,
-                    visited, word)) {
+        m_visited.at(i).at(j) = true;
+        for (int k = 0; k < k_num_dirs; k++) {
+            if (Dfs(i + k_dirs.at(k), j + k_dirs.at(k + 1), pos + 1, board,
+                    word)) {
                 return true;
             }
         }
-        visited.at(i).at(j) = false;
+        m_visited.at(i).at(j) = false;
         return false;
     }
+
+    vector<vector<bool>> m_visited;
+    int m_num_rows{};
+    int m_num_cols{};
 };
 
 TEST(wordV, t1) {
@@ -385,6 +319,7 @@ TEST(wordsearchV2, t2) {
     const bool ret = s.Exist(board, word);
     EXPECT_EQ(true, ret);
 }
+
 TEST(wordV, t3) {
     /*
          ___ ___ ___ ___
@@ -403,6 +338,7 @@ TEST(wordV, t3) {
     const bool ret = s.Exist(board, word);
     EXPECT_EQ(false, ret);
 }
+
 TEST(wordsearchV2, t3) {
     /*
          ___ ___ ___ ___
@@ -433,6 +369,7 @@ TEST(wordV, t4) {
     const bool ret = s.Exist(board, word);
     EXPECT_EQ(false, ret);
 }
+
 TEST(wordsearchV2, t4) {
     std::vector<vector<char>> board =
 
@@ -457,13 +394,17 @@ int main(int argc, char* argv[]) {
 #include <benchmark/benchmark.h>
 
 namespace {
+// 6x6 board and a word one character longer than any path can spell.
+std::vector<std::vector<char>> MakeBenchmarkBoard() {
+    return {{'A', 'A', 'A', 'A', 'A', 'A'}, {'A', 'A', 'A', 'A', 'A', 'A'},
+            {'A', 'A', 'A', 'A', 'A', 'A'}, {'A', 'A', 'A', 'A', 'A', 'A'},
+            {'A', 'A', 'A', 'A', 'A', 'A'}, {'A', 'A', 'A', 'A', 'A', 'A'}};
+}
+
 static void BenchMarkSolution(benchmark::State& state) {
-    std::vector<std::vector<char>> board = {
-        {'A', 'A', 'A', 'A', 'A', 'A'}, {'A', 'A', 'A', 'A', 'A', 'A'},
-        {'A', 'A', 'A', 'A', 'A', 'A'}, {'A', 'A', 'A', 'A', 'A', 'A'},
-        {'A', 'A', 'A', 'A', 'A', 'A'}, {'A', 'A', 'A', 'A', 'A', 'A'}};
+    std::vector<std::vector<char>> board = MakeBenchmarkBoard();
     const std::string word = "AAAAAAAAAAAAAAB";
-    for (auto&& _ : state) {
+    for (auto _ : state) {
         Solution s;
         s.Exist(board, word);
     }
@@ -471,12 +412,9 @@ static void BenchMarkSolution(benchmark::State& state) {
 BENCHMARK(BenchMarkSolution);
 
 static void BenchMarkSolutionV2(benchmark::State& state) {
-    std::vector<std::vector<char>> board = {
-        {'A', 'A', 'A', 'A', 'A', 'A'}, {'A', 'A', 'A', 'A', 'A', 'A'},
-        {'A', 'A', 'A', 'A', 'A', 'A'}, {'A', 'A', 'A', 'A', 'A', 'A'},
-        {'A', 'A', 'A', 'A', 'A', 'A'}, {'A', 'A', 'A', 'A', 'A', 'A'}};
+    std::vector<std::vector<char>> board = MakeBenchmarkBoard();
     const std::string word = "AAAAAAAAAAAAAAB";
-    for (auto&& _ : state) {
+    for (auto _ : state) {
         SolutionV2 s;
         s.Exist(board, word);
     }
@@ -484,12 +422,9 @@ static void BenchMarkSolutionV2(benchmark::State& state) {
 BENCHMARK(BenchMarkSolutionV2);
 
 static void BenchMarkSolutionV3(benchmark::State& state) {
-    std::vector<std::vector<char>> board = {
-        {'A', 'A', 'A', 'A', 'A', 'A'}, {'A', 'A', 'A', 'A', 'A', 'A'},
-        {'A', 'A', 'A', 'A', 'A', 'A'}, {'A', 'A', 'A', 'A', 'A', 'A'},
-        {'A', 'A', 'A', 'A', 'A', 'A'}, {'A', 'A', 'A', 'A', 'A', 'A'}};
+    std::vector<std::vector<char>> board = MakeBenchmarkBoard();
     const std::string word = "AAAAAAAAAAAAAAB";
-    for (auto&& _ : state) {
+    for (auto _ : state) {
         SolutionV3 s;
         s.Exist(board, word);
     }

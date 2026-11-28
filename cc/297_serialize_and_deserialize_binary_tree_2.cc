@@ -40,7 +40,7 @@ class Codec {
         std::string ret;
         q.push(root);
         while (q.size()) {
-            TreeNode<T>* n = q.front();
+            TreeNode<T> const* n = q.front();
 
             if (n == nullptr) {
                 ret += "#,";

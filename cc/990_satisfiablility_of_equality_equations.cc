@@ -9,6 +9,7 @@ necessarily different) that represent one-letter variable names.
 
 Return true if it is possible to assign integers to variable names so as to
 satisfy all the given equations, or false otherwise.*/
+#include <array>
 #include <string>
 #include <vector>
 

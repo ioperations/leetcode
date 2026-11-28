@@ -21,7 +21,7 @@ void Func(const std::string& less, const std::string& more) {
 
     int const less_set_size = static_cast<int>(less_set.size());
     for (int i = 0; i < less_set_size; ++i) {
-        auto z = std::find_if(
+        auto const z = std::find_if(
             more.begin(), more.end(),
             [target = less_set.at(i)](const char& c) { return c == target; });
         if (z == std::end(more)) {

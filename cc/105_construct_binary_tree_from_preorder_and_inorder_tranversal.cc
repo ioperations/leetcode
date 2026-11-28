@@ -6,6 +6,7 @@
  * tree, construct and return the binary tree.*/
 
 //* Definition for a binary tree node.
+#include <cstddef>
 #include <unordered_map>
 #include <vector>
 

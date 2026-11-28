@@ -24,7 +24,7 @@ class Solution {
         // 1 <= nums.length <= 5 * 10^5
         // -2^31 <= nums[i] <= 2^31 - 1
         map<int, int> m;
-        for (auto i : nums) m[i]++;
+        for (auto const i : nums) m[i]++;
 
         for (size_t i = 1; i <= nums.size(); i++) {
             if (m[static_cast<int>(i)] == 0) return static_cast<int>(i);

@@ -91,7 +91,7 @@ class Solution {
         int cnt = 0;
         for (int i = 0; i < n; i++) pq.push({matrix.at(i).at(0), {i, 0}});
         while (pq.size() != 0) {
-            auto t = pq.top();
+            auto const t = pq.top();
             pq.pop();
             int val = t.first, i = t.second.first, j = t.second.second;
             if (++cnt == k) return val;

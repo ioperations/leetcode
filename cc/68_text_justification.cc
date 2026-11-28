@@ -54,7 +54,7 @@ class Solution {
                 if (static_cast<int>(str.size()) < max_width) {
                     for (int i = static_cast<int>(str.size()); i < max_width;
                          i++) {
-                        str += " ";
+                        str += ' ';
                     }
                 }
 
@@ -68,7 +68,7 @@ class Solution {
             std::string str = BuildAliagnToLeft(q);
             if (static_cast<int>(str.size()) < max_width) {
                 for (int i = static_cast<int>(str.size()); i < max_width; i++) {
-                    str += " ";
+                    str += ' ';
                 }
             }
             ret.push_back(str);
@@ -101,7 +101,7 @@ class Solution {
     std::string BuildAliagnToLeft(std::queue<std::string>& q) {
         std::string ret;
         while (q.size()) {
-            auto tmp = q.front();
+            auto const tmp = q.front();
             ret += tmp;
             q.pop();
             if (q.size()) {
@@ -134,7 +134,7 @@ class Solution {
 
 TEST(Test, t0) {
     Solution s;
-    auto ret = s.SaperateEvenly(11, 3);
+    auto const ret = s.SaperateEvenly(11, 3);
 
     EXPECT_EQ((std::vector<int>{4, 4, 3}), ret);
 }
@@ -145,7 +145,7 @@ TEST(Test, t1) {
     q.emplace("hello");
     q.emplace("world");
     q.emplace("i");
-    auto ret = s.BuildAliagnToLeft(q);
+    auto const ret = s.BuildAliagnToLeft(q);
 
     EXPECT_EQ("hello world i", ret);
 }
@@ -156,7 +156,7 @@ TEST(Test, t2) {
     q.emplace("hello");
     q.emplace("world");
     q.emplace("i");
-    auto ret = s.BuildMaxLeft(q, 5);
+    auto const ret = s.BuildMaxLeft(q, 5);
 
     EXPECT_EQ("hello   world  i", ret);
 }
@@ -168,7 +168,7 @@ TEST(textV, t1) {
                                   "justification.  "};
 
     Solution s;
-    auto ret = s.FullJustify(words, max_width);
+    auto const ret = s.FullJustify(words, max_width);
     EXPECT_EQ(expected, ret);
 }
 
@@ -180,7 +180,7 @@ TEST(textV, t2) {
     int const max_width = 16;
 
     Solution s;
-    auto ret = s.FullJustify(words, max_width);
+    auto const ret = s.FullJustify(words, max_width);
     EXPECT_EQ(expected, ret);
 }
 
@@ -197,7 +197,7 @@ TEST(textV, t3) {
     int const max_width = 20;
 
     Solution s;
-    auto ret = s.FullJustify(words, max_width);
+    auto const ret = s.FullJustify(words, max_width);
     EXPECT_EQ(expected, ret);
 }
 
@@ -210,7 +210,7 @@ TEST(textV, t4) {
     int const max_width = 6;
 
     Solution s;
-    auto ret = s.FullJustify(words, max_width);
+    auto const ret = s.FullJustify(words, max_width);
     EXPECT_EQ(expected, ret);
 }
 

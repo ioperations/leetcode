@@ -25,7 +25,7 @@ class Solution {
 
     void ReverseStringV2(std::vector<char>& s) const {
         std::stack<char> sk;
-        for (auto& ptr : s) {
+        for (auto const& ptr : s) {
             sk.push(ptr);
         }
 

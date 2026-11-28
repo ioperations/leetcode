@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * You are given a string s.
  * Your task is to remove all digits by doing this operation repeatedly:
@@ -48,7 +52,7 @@ TEST(T0, t1) {
 
     std::string const output = "abc";
     Solution sl;
-    auto ret = sl.ClearDigits(s);
+    auto const ret = sl.ClearDigits(s);
     EXPECT_EQ(output, ret);
 
     // Explanation:
@@ -60,7 +64,7 @@ TEST(T0, t2) {
 
     std::string const output = "";
     Solution sl;
-    auto ret = sl.ClearDigits(s);
+    auto const ret = sl.ClearDigits(s);
     EXPECT_EQ(output, ret);
     /*
      * First, we apply the operation on s[2], and s becomes "c4".

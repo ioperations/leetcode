@@ -33,13 +33,14 @@ class Solution {
         int const n = static_cast<int>(env.size());
         vector<pair<int, int>> vec;
         vec.reserve(n);
-        for (int i = 0; i < n; i++)
+        for (int i = 0; i < n; i++) {
             vec.emplace_back(env.at(i).at(0), env.at(i).at(1));
+        }
         sort(vec.begin(), vec.end(), Comp);
         vector<int> t;
 
         for (int i = 0; i < n; i++) {
-            auto it = lower_bound(t.begin(), t.end(), vec.at(i).second);
+            auto const it = lower_bound(t.begin(), t.end(), vec.at(i).second);
             if (it == t.end()) {
                 t.push_back(vec.at(i).second);
             } else {

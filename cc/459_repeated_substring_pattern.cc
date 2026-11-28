@@ -24,11 +24,13 @@ class Solution {
         vector<ll> prefix(static_cast<size_t>(n), 0);
         for (ll i = 1; i < n; i++) {
             ll j = prefix.at(static_cast<size_t>(i) - 1);
-            while (j > 0 and
-                   p.at(static_cast<size_t>(i)) != p.at(static_cast<size_t>(j)))
+            while (j > 0 and p.at(static_cast<size_t>(i)) !=
+                                 p.at(static_cast<size_t>(j))) {
                 j = prefix.at(static_cast<size_t>(j) - 1);
-            if (p.at(static_cast<size_t>(i)) == p.at(static_cast<size_t>(j)))
+            }
+            if (p.at(static_cast<size_t>(i)) == p.at(static_cast<size_t>(j))) {
                 j++;
+            }
             prefix.at(static_cast<size_t>(i)) = j;
         }
         if (prefix.at(static_cast<size_t>(n) - 1) == 0) return false;

@@ -23,7 +23,7 @@ class Solution {
         if (nums.empty()) {
             return ans;
         }
-        auto it = std::lower_bound(nums.begin(), nums.end(), target);
+        auto const it = std::lower_bound(nums.begin(), nums.end(), target);
         // NOLINTNEXTLINE: llvm-use-ranges
         if (it == nums.end() || *it != target) {
             return ans;
@@ -43,7 +43,7 @@ class Solution {
 TEST(FindFirstAndLastPositionOfElementInSortedArray, t1) {
     vector<int> elements{5, 7, 7, 8, 8, 10};
     Solution sl;
-    auto ret = sl.SearchRange(elements, 8);
+    auto const ret = sl.SearchRange(elements, 8);
     vector<int> const output{3, 4};
     EXPECT_EQ(output, ret);
 }
@@ -51,7 +51,7 @@ TEST(FindFirstAndLastPositionOfElementInSortedArray, t1) {
 TEST(FindFirstAndLastPositionOfElementInSortedArray, t2) {
     vector<int> elements{5, 7, 7, 8, 8, 10};
     Solution sl;
-    auto ret = sl.SearchRange(elements, 6);
+    auto const ret = sl.SearchRange(elements, 6);
     vector<int> const output{-1, -1};
     EXPECT_EQ(output, ret);
 }
@@ -59,7 +59,7 @@ TEST(FindFirstAndLastPositionOfElementInSortedArray, t2) {
 TEST(FindFirstAndLastPositionOfElementInSortedArray, t3) {
     vector<int> elements{};
     Solution sl;
-    auto ret = sl.SearchRange(elements, 0);
+    auto const ret = sl.SearchRange(elements, 0);
     vector<int> const output{-1, -1};
     EXPECT_EQ(output, ret);
 }

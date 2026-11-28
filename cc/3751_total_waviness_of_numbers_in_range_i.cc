@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * You are given two integers num1 and num2 representing an inclusive range
  * [num1, num2].
@@ -54,7 +58,7 @@ class Solution {
 
 TEST(totalWaviness, t1) {
     int num1 = 120, num2 = 130;
-    int output = 3;
+    int const output = 3;
     /*Input:
      * Explanation:
      *
@@ -67,13 +71,13 @@ TEST(totalWaviness, t1) {
      */
 
     Solution sl;
-    int ret = sl.TotalWaviness(num1, num2);
+    int const ret = sl.TotalWaviness(num1, num2);
     EXPECT_EQ(output, ret);
 }
 
 TEST(totalWaviness, t2) {
     int num1 = 198, num2 = 202;
-    int output = 3;
+    int const output = 3;
     /*
      * Explanation:
      *
@@ -87,13 +91,13 @@ TEST(totalWaviness, t2) {
      */
 
     Solution sl;
-    int ret = sl.TotalWaviness(num1, num2);
+    int const ret = sl.TotalWaviness(num1, num2);
     EXPECT_EQ(output, ret);
 }
 
 TEST(totalWaviness, t3) {
     int num1 = 4848, num2 = 4848;
-    int output = 2;
+    int const output = 2;
     /*
      * Explanation:
      * Number 4848: the second digit 8 is a peak, and the third digit 4 is a
@@ -101,16 +105,16 @@ TEST(totalWaviness, t3) {
      */
 
     Solution sl;
-    int ret = sl.TotalWaviness(num1, num2);
+    int const ret = sl.TotalWaviness(num1, num2);
     EXPECT_EQ(output, ret);
 }
 
 TEST(totalWaviness, t4) {
     int num1 = 449, num2 = 451;
-    int output = 2;
+    int const output = 2;
 
     Solution sl;
-    int ret = sl.TotalWaviness(num1, num2);
+    int const ret = sl.TotalWaviness(num1, num2);
     EXPECT_EQ(output, ret);
 }
 

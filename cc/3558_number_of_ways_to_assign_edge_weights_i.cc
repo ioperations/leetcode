@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * There is an undirected tree with n nodes labeled from 1 to n, rooted at
  * node 1. The tree is represented by a 2D integer array edges of length n - 1,
@@ -37,8 +41,8 @@ class Solution {
     int AssignEdgeWeights(vector<vector<int>>& edges) {
         BuildDepth(edges);
 
-        int z = 1;
-        int depth = 0;
+        int const z = 1;
+        int const depth = 0;
         set<int> visited{z};
         Dfs(z, depth, visited);
 
@@ -60,8 +64,8 @@ class Solution {
 
     void BuildDepth(vector<vector<int>>& edges) {
         for (const auto& pair : edges) {
-            auto p = pair[0];
-            auto q = pair[1];
+            auto const p = pair[0];
+            auto const q = pair[1];
 
             m_nodes.emplace(p);
             m_nodes.emplace(q);
@@ -98,9 +102,9 @@ class Solution {
 TEST(assignEdgeWeights, t1) {
     vector<vector<int>> edges = {{1, 2}};
 
-    int output = 1;
+    int const output = 1;
     Solution sl;
-    int ret = sl.AssignEdgeWeights(edges);
+    int const ret = sl.AssignEdgeWeights(edges);
     EXPECT_EQ(output, ret);
     /*
      * Explanation:
@@ -113,9 +117,9 @@ TEST(assignEdgeWeights, t1) {
 TEST(assignEdgeWeights, t2) {
     vector<vector<int>> edges = {{1, 2}, {1, 3}, {3, 4}, {3, 5}};
 
-    int output = 2;
+    int const output = 2;
     Solution sl;
-    int ret = sl.AssignEdgeWeights(edges);
+    int const ret = sl.AssignEdgeWeights(edges);
     EXPECT_EQ(output, ret);
     /*
      * Explanation:

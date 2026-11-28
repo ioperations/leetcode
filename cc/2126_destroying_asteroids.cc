@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /**
  * You are given an integer mass, which represents the original mass of a
  *  planet. You are further given an integer array asteroids, where asteroids[i]
@@ -29,7 +33,7 @@ class Solution {
         auto& p = asteroids;
         sort(p.begin(), p.end(), std::less<>());
 
-        for (auto& asteroid : p) {
+        for (auto const& asteroid : p) {
             if (mass < asteroid) {
                 return false;
             }
@@ -47,11 +51,11 @@ class Solution {
 #include <gtest/gtest.h>
 
 TEST(asteroidsDestroyed, t1) {
-    int mass = 10;
+    int const mass = 10;
     vector<int> asteroids = {3, 9, 19, 5, 21};
-    bool output = true;
+    bool const output = true;
     Solution sl;
-    bool ret = sl.AsteroidsDestroyed(mass, asteroids);
+    bool const ret = sl.AsteroidsDestroyed(mass, asteroids);
     EXPECT_EQ(output, ret);
     /*
      Explanation: One way to order the asteroids is [9,19,5,3,21]:
@@ -69,11 +73,11 @@ TEST(asteroidsDestroyed, t1) {
 }
 
 TEST(asteroidsDestroyed, t2) {
-    int mass = 5;
+    int const mass = 5;
     vector<int> asteroids = {3, 9, 19, 5, 21};
-    bool output = true;
+    bool const output = true;
     Solution sl;
-    bool ret = sl.AsteroidsDestroyed(mass, asteroids);
+    bool const ret = sl.AsteroidsDestroyed(mass, asteroids);
     EXPECT_EQ(output, ret);
     /*
      * One way to order the asteroids is [9,19,5,3,21]:
@@ -91,11 +95,11 @@ TEST(asteroidsDestroyed, t2) {
 }
 
 TEST(asteroidsDestroyed, t3) {
-    int mass = 5;
+    int const mass = 5;
     vector<int> asteroids = {4, 9, 23, 4};
-    bool output = false;
+    bool const output = false;
     Solution sl;
-    bool ret = sl.AsteroidsDestroyed(mass, asteroids);
+    bool const ret = sl.AsteroidsDestroyed(mass, asteroids);
     EXPECT_EQ(output, ret);
     /*
      * The planet cannot ever gain enough mass to destroy the asteroid with a
@@ -107,7 +111,7 @@ TEST(asteroidsDestroyed, t3) {
 }
 
 TEST(asteroidsDestroyed, t4) {
-    int mass = 81583;
+    int const mass = 81583;
     vector<int> asteroids = {
         61306, 91054, 887,   68678,  7913,  14692, 23188, 54826, 96142, 5895,
         37112, 77999, 71775, 13598,  83836, 49415, 35075, 13390, 23975, 93690,
@@ -4956,9 +4960,9 @@ TEST(asteroidsDestroyed, t4) {
         34497, 7475,  79553, 14244,  40119, 43259, 58039, 24329, 34247, 34634,
         64276, 59676, 72937, 32623,  99330, 78211, 89652, 1595,  96703, 23523,
         56267, 44675, 15639, 11944,  64601, 96978, 83330};
-    bool output = true;
+    bool const output = true;
     Solution sl;
-    bool ret = sl.AsteroidsDestroyed(mass, asteroids);
+    bool const ret = sl.AsteroidsDestroyed(mass, asteroids);
     EXPECT_EQ(output, ret);
 }
 

@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*You have intercepted a secret message encoded as a string of numbers. The
  * message is decoded via the following mapping:
  *
@@ -49,16 +53,18 @@ class Solution {
         return s.empty() ? 0 : NumDecodings(0, s);
     }
     int NumDecodings(int p, const string& s) {
-        int n = s.size();
+        int const n = s.size();
         if (p == n) return 1;
-        if (s[p] == '0')
+        if (s[p] == '0') {
             return 0;  // sub string starting with 0 is not a valid encoding
+        }
         if (m_cache[p] != -1) {
             return m_cache[p];
         }
         int res = NumDecodings(p + 1, s);
-        if (p < n - 1 && (s[p] == '1' || (s[p] == '2' && s[p + 1] < '7')))
+        if (p < n - 1 && (s[p] == '1' || (s[p] == '2' && s[p + 1] < '7'))) {
             res += NumDecodings(p + 2, s);
+        }
         m_cache[p] = res;
         return res;
     }
@@ -71,33 +77,33 @@ class Solution {
 #include <gtest/gtest.h>
 
 TEST(numDecodings, t1) {
-    std::string s = "12";
+    std::string const s = "12";
 
-    int output = 2;
-    Solution sl;
-    auto ret = sl.NumDecodings(s);
+    int const output = 2;
+    Solution sl{};
+    auto const ret = sl.NumDecodings(s);
     EXPECT_EQ(output, ret);
 
     // "12" could be decoded as "AB" (1 2) or "L" (12).
 }
 
 TEST(numDecodings, t2) {
-    std::string s = "226";
+    std::string const s = "226";
 
-    int output = 3;
-    Solution sl;
-    auto ret = sl.NumDecodings(s);
+    int const output = 3;
+    Solution sl{};
+    auto const ret = sl.NumDecodings(s);
     EXPECT_EQ(output, ret);
 
     // "226" could be decoded as "BZ" (2 26), "VF" (22 6), or "BBF" (2 2 6).
 }
 
 TEST(numDecodings, t3) {
-    std::string s = "06";
+    std::string const s = "06";
 
-    int output = 0;
-    Solution sl;
-    auto ret = sl.NumDecodings(s);
+    int const output = 0;
+    Solution sl{};
+    auto const ret = sl.NumDecodings(s);
     EXPECT_EQ(output, ret);
 
     // "06" cannot be mapped to "F" because of the leading zero ("6" is
@@ -105,11 +111,11 @@ TEST(numDecodings, t3) {
     // so return 0.
 }
 TEST(numDecodings, t4) {
-    std::string s = "1";
+    std::string const s = "1";
 
-    int output = 1;
-    Solution sl;
-    auto ret = sl.NumDecodings(s);
+    int const output = 1;
+    Solution sl{};
+    auto const ret = sl.NumDecodings(s);
     EXPECT_EQ(output, ret);
 
     // "06" cannot be mapped to "F" because of the leading zero ("6" is

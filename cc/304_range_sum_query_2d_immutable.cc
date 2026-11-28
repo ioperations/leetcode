@@ -23,7 +23,7 @@ using namespace std;
 namespace {
 class NumMatrix {
    public:
-    NumMatrix(vector<vector<int>>& matrix) : m_matrix(matrix) {
+    explicit NumMatrix(vector<vector<int>>& matrix) : m_matrix(matrix) {
         // pass
     }
 
@@ -47,7 +47,7 @@ class NumMatrixV1 {
     vector<vector<int>> m_sum;
 
    public:
-    NumMatrixV1(vector<vector<int>>& matrix) {
+    explicit NumMatrixV1(vector<vector<int>>& matrix) {
         int const m = static_cast<int>(matrix.size()),
                   n = static_cast<int>(matrix.at(0).size());
         m_sum = vector<vector<int>>(

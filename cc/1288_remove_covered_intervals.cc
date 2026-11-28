@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  *
  * Given an array intervals where intervals[i] = [li, ri] represent the
@@ -23,7 +27,7 @@ namespace {
 class Solution {
    public:
     int RemoveCoveredIntervals(vector<vector<int>>& intervals) {
-        int size = intervals.size();
+        int const size = intervals.size();
         int remain = size;
 
         sort(intervals.begin(), intervals.end(),
@@ -60,27 +64,27 @@ class Solution {
 
 TEST(removeCoveredIntervals, t1) {
     vector<vector<int>> intervals = {{1, 4}, {3, 6}, {2, 8}};
-    int output = 2;
+    int const output = 2;
     // Explanation: Interval [3,6] is covered by [2,8], therefore it is removed.
     Solution sl;
-    int ret = sl.RemoveCoveredIntervals(intervals);
+    int const ret = sl.RemoveCoveredIntervals(intervals);
     EXPECT_EQ(output, ret);
 }
 
 TEST(removeCoveredIntervals, t2) {
     vector<vector<int>> intervals = {{1, 4}, {3, 6}, {2, 8}};
-    int output = 2;
+    int const output = 2;
     // Explanation: Interval [3,6] is covered by [2,8], therefore it is removed.
     Solution sl;
-    int ret = sl.RemoveCoveredIntervals(intervals);
+    int const ret = sl.RemoveCoveredIntervals(intervals);
     EXPECT_EQ(output, ret);
 }
 TEST(removeCoveredIntervals, t3) {
     vector<vector<int>> intervals = {{1, 2}, {1, 4}, {3, 4}};
-    int output = 1;
+    int const output = 1;
     // Explanation: Interval [3,6] is covered by [2,8], therefore it is removed.
     Solution sl;
-    int ret = sl.RemoveCoveredIntervals(intervals);
+    int const ret = sl.RemoveCoveredIntervals(intervals);
     EXPECT_EQ(output, ret);
 }
 

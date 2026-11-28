@@ -128,7 +128,7 @@ class SolutionV2 {
             if (stk.empty() || stk.top().first != s.at(i)) {
                 stk.emplace(s.at(i), 1);
             } else {
-                auto prev = stk.top();
+                auto const prev = stk.top();
                 stk.pop();
                 stk.emplace(s.at(i), prev.second + 1);
             }

@@ -19,7 +19,7 @@ class Solution {
    public:
     int FindKthLargest(vector<int>& nums, int k) {
         priority_queue<int> q;
-        for (auto& ptr : nums) {
+        for (auto const& ptr : nums) {
             q.push(ptr);
         }
 

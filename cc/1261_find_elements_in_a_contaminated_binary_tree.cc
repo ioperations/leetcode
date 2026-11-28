@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /**
  *
  * Given a binary tree with the following rules:
@@ -42,7 +46,7 @@ namespace {
  */
 class FindElements {
    public:
-    FindElements(TreeNode* root) { Gen(root, 0); }
+    explicit FindElements(TreeNode* root) { Gen(root, 0); }
 
     bool Find(int target) { return m_s.count(target) > 0; }
 

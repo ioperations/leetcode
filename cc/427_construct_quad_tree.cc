@@ -124,7 +124,7 @@ vector<optional<vector<int>>> FlattenQuadTree(Node* n) {
     q.push(n);
     vector<optional<vector<int>>> ret;
     while (q.size()) {
-        auto* n = q.front();
+        auto const* n = q.front();
         if (n == nullptr) {
             for (int i = 0; i < 4; i++) {
                 ret.emplace_back(null);
@@ -164,7 +164,7 @@ TEST(ConstructQuadTree, t1) {
 
     Solution const sl;
     auto* ret = sl.Construct(grid);
-    auto flattern = FlattenQuadTree(ret);
+    auto const flattern = FlattenQuadTree(ret);
     EXPECT_EQ(output, flattern);
 }
 
@@ -206,7 +206,7 @@ TEST(ConstructQuadTree, t2) {
 
     Solution const sl;
     auto* ret = sl.Construct(grid);
-    auto flattern = FlattenQuadTree(ret);
+    auto const flattern = FlattenQuadTree(ret);
     EXPECT_EQ(output, flattern);
 }
 

@@ -52,7 +52,7 @@ TEST(TopKFrequentWords, t1) {
     */
 
     Solution sl;
-    auto ret = sl.TopKFrequent(words, k);
+    auto const ret = sl.TopKFrequent(words, k);
     EXPECT_EQ(output, ret);
 }
 
@@ -65,7 +65,7 @@ TEST(TopKFrequentWords, t2) {
     // words, with the number of occurrence being 4, 3, 2 and 1 respectively.
 
     Solution sl;
-    auto ret = sl.TopKFrequent(words, k);
+    auto const ret = sl.TopKFrequent(words, k);
     EXPECT_EQ(output, ret);
 }
 

@@ -123,7 +123,7 @@ class Solution {
     }
 };
 
-void ExpectEqList(ListNode* list, const std::vector<int>& elemets) {
+void ExpectEqList(ListNode const* list, const std::vector<int>& elemets) {
     int count = 0;
     const ListNode* ptr = list;
     while (ptr != nullptr) {

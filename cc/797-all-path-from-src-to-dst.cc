@@ -21,7 +21,7 @@ class Solution {
 
         auto tmp = ImplV1(graph);
         end = clock();
-        std::cout << "impl_v1 cost time " << end - start << std::endl;
+        std::cout << "impl_v1 cost time " << end - start << '\n';
 
         return tmp;
     }

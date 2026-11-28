@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * Given the root of a binary tree, return the number of nodes where the value
  * of the node is equal to the average of the values in its subtree.
@@ -12,6 +16,7 @@
 #include <gtest/gtest.h>
 
 #include <optional>
+#include <tuple>
 #include <vector>
 
 #include "datastruct_base.hh"
@@ -22,7 +27,7 @@ class Solution {
    public:
     int AverageOfSubtree(TN* root) {
         Tranverse(root);
-        return result;
+        return m_result;
     }
 
     std::tuple<int, int> Tranverse(TN* root) {
@@ -44,24 +49,24 @@ class Solution {
 
         if ((leftsum + rightsum + root->val) / (leftcount + rightcount + 1) ==
             root->val) {
-            result++;
+            m_result++;
         }
 
         return {leftsum + rightsum + root->val, leftcount + rightcount + 1};
     }
 
    private:
-    int result = 0;
+    int m_result = 0;
 };
 }  // namespace
 
 #define null std::nullopt
 TEST(AverageOfSubtree, t1) {
-    std::vector<std::optional<int>> root = {4, 8, 5, 0, 1, null, 6};
+    std::vector<std::optional<int>> const root = {4, 8, 5, 0, 1, null, 6};
     auto* tree = Tree::ConstructBinaryTree(root);
-    int output = 5;
+    int const output = 5;
     Solution sl;
-    int ret = sl.AverageOfSubtree(tree);
+    int const ret = sl.AverageOfSubtree(tree);
     EXPECT_EQ(output, ret);
     Tree::FreeTreeNode(tree);
     /* For the node with value 4: The average of its subtree is (4 + 8 + 5 + 0 +
@@ -73,11 +78,11 @@ TEST(AverageOfSubtree, t1) {
 }
 
 TEST(AverageOfSubtree, t2) {
-    std::vector<std::optional<int>> root = {1};
+    std::vector<std::optional<int>> const root = {1};
     auto* tree = Tree::ConstructBinaryTree(root);
-    int output = 1;
+    int const output = 1;
     Solution sl;
-    int ret = sl.AverageOfSubtree(tree);
+    int const ret = sl.AverageOfSubtree(tree);
     EXPECT_EQ(output, ret);
     Tree::FreeTreeNode(tree);
 }

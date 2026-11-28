@@ -38,7 +38,7 @@ class Codec {
         std::queue<TreeNode<T>*> q;
         q.push(root);
         while (!q.empty()) {
-            TreeNode<T>* const cur = q.front();
+            TreeNode<T> const* const cur = q.front();
             q.pop();
             if (cur == nullptr) {
                 s.append("#,");

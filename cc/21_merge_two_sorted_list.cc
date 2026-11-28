@@ -124,7 +124,7 @@ TEST(MergeTwoSortedList, t3) {
     l1.val = 0;
 
     Solution sl;
-    auto* it = sl.MergeTwoLists(nullptr, &l1);
+    auto const* it = sl.MergeTwoLists(nullptr, &l1);
 
     EXPECT_EQ(0, it->val);
     EXPECT_EQ(nullptr, it->next);
@@ -132,7 +132,7 @@ TEST(MergeTwoSortedList, t3) {
 
 TEST(MergeTwoSortedList, t2) {
     Solution sl;
-    auto* it = sl.MergeTwoLists(nullptr, nullptr);
+    auto const* it = sl.MergeTwoLists(nullptr, nullptr);
 
     if (it != nullptr) {
         assert(false);
@@ -160,7 +160,7 @@ void Benchmakrv1(benchmark::State& state) {
         auto* it = solution.MergeTwoLists(s1, l1);
         auto* it2 = it;
 
-        for (auto& ptr : expected) {
+        for (auto const& ptr : expected) {
             EXPECT_EQ(it->val, ptr);
             it = it->next;
         }
@@ -193,7 +193,7 @@ void Benchmakrv2(benchmark::State& state) {
 
         auto* it2 = it;
 
-        for (auto& ptr : expected) {
+        for (auto const& ptr : expected) {
             EXPECT_EQ(it->val, ptr);
             it = it->next;
         }

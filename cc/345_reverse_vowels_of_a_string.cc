@@ -48,7 +48,7 @@ TEST(ReverseVowelsOfAString, t1) {
     std::string const s = "hello";
     std::string const output = "holle";
     Solution const sl;
-    auto ret = sl.ReverseVowels(s);
+    auto const ret = sl.ReverseVowels(s);
     EXPECT_EQ(output, ret);
 }
 
@@ -56,7 +56,7 @@ TEST(ReverseVowelsOfAString, t2) {
     std::string const s = "leetcode";
     std::string const output = "leotcede";
     Solution const sl;
-    auto ret = sl.ReverseVowels(s);
+    auto const ret = sl.ReverseVowels(s);
     EXPECT_EQ(output, ret);
 }
 

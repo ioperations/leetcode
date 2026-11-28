@@ -54,7 +54,7 @@ TEST(MinimumIndexSumOfTwoLists, t1) {
     vector<string> const output = {"Shogun"};
     // Explanation: The only restaurant they both like is "Shogun".
     Solution const sl;
-    auto ret = sl.FindRestaurant(list1, list2);
+    auto const ret = sl.FindRestaurant(list1, list2);
     EXPECT_EQ(output, ret);
 }
 
@@ -65,7 +65,7 @@ TEST(MinimumIndexSumOfTwoLists, t2) {
     // The restaurant they both like and have the least index sum is "Shogun"
     // with index sum 1 (0+1).
     Solution const sl;
-    auto ret = sl.FindRestaurant(list1, list2);
+    auto const ret = sl.FindRestaurant(list1, list2);
     EXPECT_EQ(output, ret);
 }
 

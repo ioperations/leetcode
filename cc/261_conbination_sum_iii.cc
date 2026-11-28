@@ -46,7 +46,7 @@ TEST(ConbinationSumIii, t1) {
     std::vector<vector<int>> const output = {{1, 2, 4}};
 
     Solution sl;
-    auto ret = sl.CombinationSum3(k, n);
+    auto const ret = sl.CombinationSum3(k, n);
     // Explanation:
     EXPECT_EQ(output, ret);
 
@@ -57,7 +57,7 @@ TEST(ConbinationSumIii, t2) {
     int const k = 3, n = 9;
     std::vector<vector<int>> const output = {{1, 2, 6}, {1, 3, 5}, {2, 3, 4}};
     Solution sl;
-    auto ret = sl.CombinationSum3(k, n);
+    auto const ret = sl.CombinationSum3(k, n);
     EXPECT_EQ(output, ret);
 
     /* Explanation: */
@@ -71,7 +71,7 @@ TEST(ConbinationSumIii, t3) {
     int const k = 4, n = 1;
     std::vector<vector<int>> const output = {};
     Solution sl;
-    auto ret = sl.CombinationSum3(k, n);
+    auto const ret = sl.CombinationSum3(k, n);
 
     EXPECT_EQ(output, ret);
     // Explanation: There are no valid combinations.

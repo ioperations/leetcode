@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  *
  * You are maintaining a project that has n methods numbered from 0 to n - 1.
@@ -30,7 +34,7 @@ class Solution {
     vector<int> RemainingMethods(int n, int k,
                                  vector<vector<int>>& invocations) {
         vector<int> ret;
-        auto size = n;
+        auto const size = n;
         std::vector<int> visited(size, 0);
 
         unordered_map<int, std::set<int>> adjusted;
@@ -46,7 +50,7 @@ class Solution {
         q.emplace(k);
 
         while (!q.empty()) {
-            auto p = q.front();
+            auto const p = q.front();
             visited[p] = 1;
             visitedset.emplace(p);
 
@@ -62,7 +66,7 @@ class Solution {
         for (auto& v : visitedset) {
             for (auto& f : adjustedfather[v]) {
                 if (visitedset.find(f) == visitedset.end()) {
-                    return fullset(n);
+                    return Fullset(n);
                 }
             }
         }
@@ -76,7 +80,7 @@ class Solution {
         return ret;
     }
 
-    vector<int> fullset(int n) {
+    vector<int> Fullset(int n) {
         vector<int> ret;
         ret.reserve(n);
         for (int i = 0; i < n; i++) {
@@ -90,36 +94,36 @@ class Solution {
 #include <gtest/gtest.h>
 
 TEST(remainingMethods, t0) {
-    int n = 4;
-    int k = 1;
+    int const n = 4;
+    int const k = 1;
     vector<vector<int>> invocations{{1, 2}, {0, 1}, {3, 2}};
     Solution sl;
-    auto ret = sl.RemainingMethods(n, k, invocations);
-    vector<int> output{0, 1, 2, 3};
+    auto const ret = sl.RemainingMethods(n, k, invocations);
+    vector<int> const output{0, 1, 2, 3};
     EXPECT_EQ(output, ret);
     // Method 2 and method 1 are suspicious, but they are directly invoked by
     // methods 3 and 0, which are not suspicious. We return all elements without
     // removing anything.
 }
 TEST(remainingMethods, t1) {
-    int n = 5;
-    int k = 0;
+    int const n = 5;
+    int const k = 0;
     vector<vector<int>> invocations{{1, 2}, {0, 2}, {0, 1}, {3, 4}};
     Solution sl;
-    auto ret = sl.RemainingMethods(n, k, invocations);
-    vector<int> output{3, 4};
+    auto const ret = sl.RemainingMethods(n, k, invocations);
+    vector<int> const output{3, 4};
     EXPECT_EQ(output, ret);
     // Methods 0, 1, and 2 are suspicious and they are not directly invoked by
     // any other method. We can remove them.
 }
 
 TEST(remainingMethods, t2) {
-    int n = 3;
-    int k = 2;
+    int const n = 3;
+    int const k = 2;
     vector<vector<int>> invocations{{1, 2}, {0, 1}, {2, 0}};
     Solution sl;
-    auto ret = sl.RemainingMethods(n, k, invocations);
-    vector<int> output{};
+    auto const ret = sl.RemainingMethods(n, k, invocations);
+    vector<int> const output{};
     EXPECT_EQ(output, ret);
     // All methods are suspicious. We can remove them.
 }

@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * You are given a palindromic string s.
  * Return the lexicographically smallest palindromic permutation of s.
@@ -15,8 +19,8 @@ namespace {
 class Solution {
    public:
     string SmallestPalindrome(const string& s) {
-        auto size = s.size();
-        auto half = size / 2;
+        auto const size = s.size();
+        auto const half = size / 2;
         string p = s.substr(0, half);
         sort(p.begin(), p.end());
         auto q = p;
@@ -32,10 +36,10 @@ class Solution {
 #include <gtest/gtest.h>
 
 TEST(smallestPalindrome, t0) {
-    string s = "z";
+    string const s = "z";
     Solution sl;
-    string output = "z";
-    auto ret = sl.SmallestPalindrome(s);
+    string const output = "z";
+    auto const ret = sl.SmallestPalindrome(s);
     EXPECT_EQ(output, ret);
     /*
      * A string of only one character is already the lexicographically
@@ -44,10 +48,10 @@ TEST(smallestPalindrome, t0) {
 }
 
 TEST(smallestPalindrome, t1) {
-    string s = "babab";
+    string const s = "babab";
     Solution sl;
-    string output = "abbba";
-    auto ret = sl.SmallestPalindrome(s);
+    string const output = "abbba";
+    auto const ret = sl.SmallestPalindrome(s);
     EXPECT_EQ(output, ret);
     /*
      * Rearranging "babab" → "abbba" gives the smallest lexicographic
@@ -56,10 +60,10 @@ TEST(smallestPalindrome, t1) {
 }
 
 TEST(smallestPalindrome, t2) {
-    string s = "daccad";
+    string const s = "daccad";
     Solution sl;
-    string output = "acddca";
-    auto ret = sl.SmallestPalindrome(s);
+    string const output = "acddca";
+    auto const ret = sl.SmallestPalindrome(s);
     EXPECT_EQ(output, ret);
     /*
      * Rearranging "daccad" → "acddca" gives the smallest

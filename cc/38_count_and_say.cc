@@ -8,7 +8,7 @@
 namespace {
 class Solution {
    public:
-    std::string CountAndSay(int n) const {
+    [[nodiscard]] std::string CountAndSay(int n) const {
         std::string ret = "1";
         for (int i = 0; i < (n - 1); i++) {
             CountAndSay(ret);
@@ -55,7 +55,7 @@ TEST(CountAndSay, t1) {
     int const n = 4;
     std::string const output = "1211";
     Solution const s;
-    auto ret = s.CountAndSay(n);
+    auto const ret = s.CountAndSay(n);
 
     EXPECT_EQ(output, ret);
     // countAndSay(1) = "1"
@@ -68,7 +68,7 @@ TEST(CountAndSay, t2) {
     int const n = 1;
     std::string const output = "1";
     Solution const s;
-    auto ret = s.CountAndSay(n);
+    auto const ret = s.CountAndSay(n);
 
     EXPECT_EQ(output, ret);
     // Explanation : This is the base case.

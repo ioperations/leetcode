@@ -10,6 +10,7 @@ order.
 */
 
 #include <set>
+#include <utility>
 #include <vector>
 
 #include "gtest/gtest.h"
@@ -36,7 +37,7 @@ class Solution {
         temp.push_back(ele);
         Solve(ans, std::move(temp), ind + 1, nums);
     }
-    vector<vector<int>> Subsets(vector<int> const& nums) const {
+    [[nodiscard]] vector<vector<int>> Subsets(vector<int> const& nums) const {
         vector<vector<int>> ans;
         vector<int> const temp;
         Solve(ans, temp, 0, nums);

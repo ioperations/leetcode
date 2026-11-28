@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * Design a number container system that can do the following:
  *
@@ -31,7 +35,7 @@ class NumberContainers {
 
     void Change(int index, int number) {
         if (m_table.count(index) != 0) {
-            auto n = m_table[index];
+            auto const n = m_table[index];
             auto& z = m_hm[n];
             z.erase(std::remove_if(z.begin(), z.end(),
                                    [&](auto i) { return (i == index); }),
@@ -45,11 +49,11 @@ class NumberContainers {
     }
 
     int Find(int number) {
-        auto it = m_hm.find(number);
+        auto const it = m_hm.find(number);
         if (it != m_hm.end()) {
             int idx{std::numeric_limits<int>::max()};
-            auto& all = it->second;
-            for (auto& ptr : all) {
+            auto const& all = it->second;
+            for (auto const& ptr : all) {
                 if (ptr < idx) {
                     idx = ptr;
                 }

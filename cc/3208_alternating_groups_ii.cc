@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * There is a circle of red and blue tiles. You are given an array of integers
  * colors and an integer k. The color of tile i is represented by colors[i]:

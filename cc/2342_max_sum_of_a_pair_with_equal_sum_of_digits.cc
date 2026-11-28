@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /**
  * You are given a 0-indexed array nums consisting of positive integers. You can
  * choose two indices i and j, such that i != j, and the sum of digits of the
@@ -21,7 +25,7 @@ class Solution {
         // 1 <= nums[i] <= 109
         unordered_map<int, priority_queue<int>> map;
 
-        for (auto& ptr : nums) {
+        for (auto const& ptr : nums) {
             map[GetDigitSum(ptr)].emplace(ptr);
         }
 

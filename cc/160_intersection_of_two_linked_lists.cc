@@ -45,7 +45,7 @@ class Solution {
             return nullptr;
         }
         ListNode* a = head_a;
-        ListNode* b = head_b;
+        ListNode const* b = head_b;
 
         while (a != b) {
             a = a == nullptr ? head_b : a->next;
@@ -58,7 +58,7 @@ class Solution {
         int size_a = 0;
         int size_b = 0;
 
-        ListNode* temp = head_a;
+        ListNode const* temp = head_a;
         while (temp != nullptr) {
             size_a++;
             temp = temp->next;
@@ -130,7 +130,7 @@ TEST(IntersectionOfTwoLinkedLists, t1) {
     second_it->next = first_it;
 
     Solution s;
-    auto* ret = s.GetIntersectionNodeV2(first, second);
+    auto const* ret = s.GetIntersectionNodeV2(first, second);
     EXPECT_EQ(8, ret->val);
     second_it->next = nullptr;
 
@@ -178,7 +178,7 @@ TEST(IntersectionOfTwoLinkedLists, t2) {
     second_it->next = first_it;
 
     Solution s;
-    auto* ret = s.GetIntersectionNodeV2(first, second);
+    auto const* ret = s.GetIntersectionNodeV2(first, second);
     EXPECT_EQ(2, ret->val);
     second_it->next = nullptr;
 

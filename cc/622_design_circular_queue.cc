@@ -47,7 +47,7 @@ class MyCircularQueue {
     int m_start = 0, m_len = 0;
 
    public:
-    MyCircularQueue(int k) : m_v(k) {}
+    explicit MyCircularQueue(int k) : m_v(k) {}
     bool EnQueue(int value) {
         if (IsFull()) return false;
         m_v.at((m_start + m_len++) % static_cast<int>(m_v.size())) = value;

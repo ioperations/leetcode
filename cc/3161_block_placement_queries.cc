@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  *
 There exists an infinite number line, with its origin at 0 and extending
@@ -44,23 +48,23 @@ class Solution {
                 continue;
             }
 
-            auto type = ppp[0];
+            auto const type = ppp[0];
             if (type == 1) {
                 Buildobstacle(ppp[1]);
             } else if (type == 2) {
-                auto res = DoQuery(ppp[1], ppp[2]);
+                auto const res = DoQuery(ppp[1], ppp[2]);
                 ret.emplace_back(res);
             }
         }
 
-        for (auto kss : m_distance_after_x) {
-            std::cout << kss << std::endl;
+        for (auto const kss : m_distance_after_x) {
+            std::cout << kss << '\n';
         }
         return ret;
     }
 
     void Buildobstacle(int x) {
-        auto currentsize = static_cast<int>(m_distance_after_x.size());
+        auto const currentsize = static_cast<int>(m_distance_after_x.size());
         if (x < currentsize) {
             for (int i = x - 1; i >= 0; i--) {
                 if (m_distance_after_x[i] == 1) {
@@ -78,7 +82,7 @@ class Solution {
     bool DoQuery(int x, int sz) {
         // For each query of type 2, we just need to check if max(d[0], d[1],
         // d[2], …d[x - sz]) > sz.
-        auto currentsize = static_cast<int>(m_distance_after_x.size());
+        auto const currentsize = static_cast<int>(m_distance_after_x.size());
         if (x > currentsize) {
             if (x - currentsize >= sz) {
                 return true;
@@ -104,9 +108,9 @@ TEST(getResult, t0) {
     std::vector<vector<int>> queries = std::vector<std::vector<int>>{
         std::vector<int>{1, 2}, std::vector<int>{2, 3, 3},
         std::vector<int>{2, 3, 1}, std::vector<int>{2, 2, 2}};
-    std::vector<bool> output = std::vector<bool>{false, true, true};
+    std::vector<bool> const output = std::vector<bool>{false, true, true};
     Solution sl;
-    auto ret = sl.GetResults(queries);
+    auto const ret = sl.GetResults(queries);
     EXPECT_EQ(output, ret);
 }
 
@@ -115,9 +119,9 @@ TEST(getResult, t1) {
         std::vector<int>{1, 7}, std::vector<int>{2, 7, 6},
         std::vector<int>{1, 2}, std::vector<int>{2, 7, 5},
         std::vector<int>{2, 7, 6}};
-    std::vector<bool> output = std::vector<bool>{true, true, false};
+    std::vector<bool> const output = std::vector<bool>{true, true, false};
     Solution sl;
-    auto ret = sl.GetResults(queries);
+    auto const ret = sl.GetResults(queries);
     EXPECT_EQ(output, ret);
 }
 
@@ -125,28 +129,28 @@ TEST(getResult, t2) {
     std::vector<vector<int>> queries = std::vector<std::vector<int>>{
         std::vector<int>{1, 1}, std::vector<int>{1, 11}, std::vector<int>{1, 4},
         std::vector<int>{1, 8}, std::vector<int>{2, 13, 7}};
-    std::vector<bool> output = std::vector<bool>{false};
+    std::vector<bool> const output = std::vector<bool>{false};
     Solution sl;
-    auto ret = sl.GetResults(queries);
+    auto const ret = sl.GetResults(queries);
     EXPECT_EQ(output, ret);
 }
 
 TEST(getResult, t3) {
     std::vector<vector<int>> queries = std::vector<std::vector<int>>{
         std::vector<int>{1, 1}, std::vector<int>{2, 4, 3}};
-    std::vector<bool> output = std::vector<bool>{true};
+    std::vector<bool> const output = std::vector<bool>{true};
     Solution sl;
-    auto ret = sl.GetResults(queries);
+    auto const ret = sl.GetResults(queries);
     EXPECT_EQ(output, ret);
 }
 
 TEST(getResult, t4) {
     std::vector<vector<int>> queries = std::vector<std::vector<int>>{
         std::vector<int>{1, 4}, std::vector<int>{2, 1, 2}};
-    std::vector<bool> output = std::vector<bool>{true};  // wrong answer
+    std::vector<bool> const output = std::vector<bool>{true};  // wrong answer
 
     Solution sl;
-    auto ret = sl.GetResults(queries);
+    auto const ret = sl.GetResults(queries);
     EXPECT_EQ(output, ret);
 }
 int main(int argc, char* argv[]) {

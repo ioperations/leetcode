@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /**
  * A shop is selling candies at a discount. For every two candies sold, the shop
  * gives a third candy for free.
@@ -16,6 +20,7 @@
  */
 
 #include <algorithm>
+#include <functional>
 #include <vector>
 
 using namespace std;
@@ -41,9 +46,9 @@ class Solution {
 
 TEST(minimumCost, t1) {
     vector<int> cost{1, 2, 3};
-    int output = 5;
+    int const output = 5;
     Solution sl;
-    int ret = sl.MinimumCost(cost);
+    int const ret = sl.MinimumCost(cost);
     EXPECT_EQ(output, ret);
     /*
      * Explanation: We buy the candies with costs 2 and 3, and take the candy
@@ -57,9 +62,9 @@ TEST(minimumCost, t1) {
 
 TEST(minimumCost, t2) {
     vector<int> cost{6, 5, 7, 9, 2, 2};
-    int output = 23;
+    int const output = 23;
     Solution sl;
-    int ret = sl.MinimumCost(cost);
+    int const ret = sl.MinimumCost(cost);
     EXPECT_EQ(output, ret);
     /*
      * The way in which we can get the minimum cost is described below:
@@ -73,9 +78,9 @@ TEST(minimumCost, t2) {
 
 TEST(minimumCost, t3) {
     vector<int> cost{5, 5};
-    int output = 10;
+    int const output = 10;
     Solution sl;
-    int ret = sl.MinimumCost(cost);
+    int const ret = sl.MinimumCost(cost);
     EXPECT_EQ(output, ret);
     /*
      * Since there are only 2 candies, we buy both of them. There is not a third

@@ -22,7 +22,7 @@ functions get and put must each run in O(1) average time complexity.
 namespace {
 class LRUCache {
    public:
-    LRUCache(int capacity)
+    explicit LRUCache(int capacity)
         : m_capacity(capacity),
           m_p_cache_list_head(new CacheNode()),
           m_p_cache_list_near(new CacheNode()) {
@@ -33,7 +33,7 @@ class LRUCache {
     }
 
     ~LRUCache() {
-        CacheNode* p = nullptr;
+        CacheNode const* p = nullptr;
         p = m_p_cache_list_head->m_next;
 
         while (p != nullptr) {
@@ -59,8 +59,8 @@ class LRUCache {
     void Put(int key, int value) {
         if (m_map.find(key) != m_map.end()) {
             m_map[key]->m_value = value;
-            DetachNode((CacheNode*)m_map[key]);
-            AddFristNode((CacheNode*)m_map[key]);
+            DetachNode(static_cast<CacheNode*>(m_map[key]));
+            AddFristNode(static_cast<CacheNode*>(m_map[key]));
             if (m_map.size() > m_capacity) {
                 DelEndNode();
             }

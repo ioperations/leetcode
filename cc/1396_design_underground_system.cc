@@ -26,7 +26,6 @@ then checks out at time t2, then t1 < t2. All events happen in chronological
 order.
 */
 
-#include <algorithm>
 #include <map>
 #include <string>
 #include <unordered_map>
@@ -35,53 +34,46 @@ order.
 
 #include "gtest/gtest.h"
 
-using namespace std;
-
 namespace {
+
 class UndergroundSystem {
    public:
     UndergroundSystem() = default;
 
-    void CheckIn(int id, string station_name, int t) {
-        // auto it = find_if( m_wait.begin(), m_wait.end(), [&](const
-        // std::pair<int, Node>& n) { return id == n.first; }); if (it !=
-        // m_wait.end()) return;
-
-        Node tmp;
-        tmp.m_station = std::move(station_name);
-        tmp.m_time = t;
-        m_wait[id] = tmp;
+    void CheckIn(int id, const std::string& station_name, int t) {
+        m_wait.insert_or_assign(id, Node{station_name, t});
     }
 
-    void CheckOut(int id, const string& station_name, int t) {
-        auto it = std::find_if(
-            m_wait.begin(), m_wait.end(),
-            [&](const std::pair<int, Node>& n) { return id == n.first; });
-        if (it == m_wait.end()) return;
-        Node const& n = it->second;
-        std::string const s =
+    void CheckOut(int id, const std::string& station_name, int t) {
+        auto const it = m_wait.find(id);
+        if (it == m_wait.end()) {
+            return;
+        }
+
+        const Node& n = it->second;
+        const std::string& s =
             n.m_station >= station_name ? n.m_station : station_name;
-        std::string const d =
+        const std::string& d =
             n.m_station < station_name ? n.m_station : station_name;
-
-        m_already[make_pair(s, d)].push_back(t - n.m_time);
+        m_already[std::make_pair(s, d)].push_back(t - n.m_time);
     }
 
-    double GetAverageTime(const string& start_station,
-                          const string& end_station) {
-        std::string const s =
+    double GetAverageTime(const std::string& start_station,
+                          const std::string& end_station) {
+        const std::string& s =
             start_station >= end_station ? start_station : end_station;
-        std::string const d =
+        const std::string& d =
             start_station < end_station ? start_station : end_station;
-        double sum = 0;
-        auto& z = m_already[make_pair(s, d)];
-        std::for_each(z.begin(), z.end(), [&](int n) { sum += n; });
+        std::vector<int>& durations = m_already[std::make_pair(s, d)];
 
-        return z.size() ? sum / z.size() : 0;
-    }
-    ~UndergroundSystem() {
-        m_wait.clear();
-        m_already.clear();
+        double sum = 0.0;
+        for (int const duration : durations) {
+            sum += duration;
+        }
+        if (durations.empty()) {
+            return 0.0;
+        }
+        return sum / static_cast<double>(durations.size());
     }
 
    private:
@@ -89,52 +81,39 @@ class UndergroundSystem {
         std::string m_station;
         int m_time{};
     };
-    std::map<int, Node> m_wait;
 
+    std::map<int, Node> m_wait;
     std::map<std::pair<std::string, std::string>, std::vector<int>> m_already;
 };
 
 class Solution2 {
    public:
-    // startStation:endStation -> {totalTime, numberOfTrips}
-    unordered_map<string, pair<long long, int>> m_station_times;
-    // customerId -> startStation
-    unordered_map<int, pair<string, int>> m_in_transit;
-    Solution2() {
-        m_station_times.clear();
-        m_in_transit.clear();
+    void CheckIn(int id, const std::string& station_name, int t) {
+        m_in_transit.emplace(id, std::make_pair(station_name, t));
     }
 
-    void CheckIn(int id, const string& station_name, int t) {
-        if (m_in_transit.find(id) != m_in_transit.end()) return;
-        m_in_transit[id] = {station_name, t};
-    }
-
-    void CheckOut(int id, const string& station_name, int t) {
-        auto& info = m_in_transit[id];
-        string const& start_station = info.first;
-        int const start_time = info.second;
-        string const key = start_station + ":" + station_name;
-        int const time = t - start_time;
-
-        if (m_station_times.find(key) != m_station_times.end()) {
-            auto& old_times = m_station_times[key];
-            old_times.first += time;
-            old_times.second++;
-        } else {
-            m_station_times[key] = {time, 1};
-        }
+    void CheckOut(int id, const std::string& station_name, int t) {
+        auto& [start_station, start_time] = m_in_transit[id];
+        auto& [total_time, trip_count] =
+            m_station_times[start_station + ":" + station_name];
+        total_time += t - start_time;
+        ++trip_count;
         m_in_transit.erase(id);
     }
 
-    double GetAverageTime(const string& start_station,
-                          const string& end_station) {
-        string const key = start_station + ":" + end_station;
-        auto& info = m_station_times[key];
-        double const avg =
-            static_cast<double>(info.first) / static_cast<double>(info.second);
-        return avg;
+    double GetAverageTime(const std::string& start_station,
+                          const std::string& end_station) {
+        const auto& [total_time, trip_count] =
+            m_station_times[start_station + ":" + end_station];
+        return static_cast<double>(total_time) /
+               static_cast<double>(trip_count);
     }
+
+   private:
+    // startStation:endStation -> {totalTime, numberOfTrips}
+    std::unordered_map<std::string, std::pair<long long, int>> m_station_times;
+    // customerId -> {startStation, checkInTime}
+    std::unordered_map<int, std::pair<std::string, int>> m_in_transit;
 };
 
 /**
@@ -272,4 +251,5 @@ TEST(DesignUndergroundSystem, t3) {
 
     delete rgs;
 }
+
 }  // namespace

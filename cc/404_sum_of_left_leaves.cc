@@ -67,14 +67,14 @@ TreeNode* ConstructTree(const std::vector<int>& elements) {
 
     auto* root = new TreeNode(elements[0]);
 
-    for (int i = 1; i < (int)elements.size(); i++) {
+    for (int i = 1; i < static_cast<int>(elements.size()); i++) {
         root = AddToRoot(root, elements[i]);
     }
 
     return root;
 }
 
-void FreeRoot(TreeNode* root) {
+void FreeRoot(TreeNode const* root) {
     if (root == nullptr) {
         return;
     }

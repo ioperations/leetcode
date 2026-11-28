@@ -39,7 +39,7 @@ class Solution {
     int NumMatchingSubseqV1(const string& s, vector<string>& words) {
         // pass
         int sum = 0;
-        for (auto& ptr : words) {
+        for (auto const& ptr : words) {
             sum += (IsSubsequence(ptr, s) ? 1 : 0);
         }
         return sum;
@@ -52,7 +52,8 @@ class Solution {
         int count = 0;
 
         int i = 0;
-        for (auto c : s) {  // pushing char and its index into unordered_map
+        for (auto const c :
+             s) {  // pushing char and its index into unordered_map
             ump[c].push_back(i);
             i++;
         }
@@ -63,7 +64,7 @@ class Solution {
                       // prove it is correct or not. If it is not, then don't
                       // worry, we are going to decrement the count later
             for (const auto& c : word) {  // for each character in the word
-                auto it = upper_bound(
+                auto const it = upper_bound(
                     ump[c].begin(), ump[c].end(),
                     prev_index);  // take upper_bound of prevIndex, this is the
                                   // most important line as we gradually

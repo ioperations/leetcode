@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * Given an m x n binary matrix mat, return the distance of the nearest 0 for
 each cell.
@@ -64,7 +68,7 @@ TEST(V, t1) {
     std::vector<std::vector<int>> const output = {
         {0, 0, 0}, {0, 1, 0}, {0, 0, 0}};
     Solution sl;
-    auto ret = sl.UpdateMatrix(mat);
+    auto const ret = sl.UpdateMatrix(mat);
     EXPECT_EQ(ret, output);
 }
 
@@ -74,7 +78,7 @@ TEST(V, t2) {
     std::vector<std::vector<int>> const output = {
         {0, 0, 0}, {0, 1, 0}, {1, 2, 1}};
     Solution sl;
-    auto ret = sl.UpdateMatrix(mat);
+    auto const ret = sl.UpdateMatrix(mat);
     EXPECT_EQ(ret, output);
 }
 

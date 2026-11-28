@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * In a linked list of size n, where n is even, the ith node (0-indexed) of the
  * linked list is known as the twin of the (n-1-i)th node, if 0 <= i <= (n / 2)
@@ -15,6 +19,7 @@
  *
  */
 
+#include <algorithm>
 #include <limits>
 #include <vector>
 
@@ -27,7 +32,7 @@ class Solution {
    public:
     int PairSum(ListNode* head) {
         int count = 0;
-        ListNode* n = head;
+        ListNode const* n = head;
         while (n) {
             count++;
             n = n->next;
@@ -53,12 +58,12 @@ class Solution {
 #include <gtest/gtest.h>
 
 TEST(pairSum, t0) {
-    vector<int> head = {5, 4, 2, 1};
+    vector<int> const head = {5, 4, 2, 1};
     ListNode* n = List::ConstructList(head);
 
-    int output = 6;
+    int const output = 6;
     Solution sl;
-    int ret = sl.PairSum(n);
+    int const ret = sl.PairSum(n);
     EXPECT_EQ(output, ret);
     List::FreeList(n);
     /*
@@ -69,12 +74,12 @@ TEST(pairSum, t0) {
      */
 }
 TEST(pairSum, t1) {
-    vector<int> head = {4, 2, 2, 3};
+    vector<int> const head = {4, 2, 2, 3};
     ListNode* n = List::ConstructList(head);
 
-    int output = 7;
+    int const output = 7;
     Solution sl;
-    int ret = sl.PairSum(n);
+    int const ret = sl.PairSum(n);
     EXPECT_EQ(output, ret);
     List::FreeList(n);
     /*
@@ -86,12 +91,12 @@ TEST(pairSum, t1) {
      */
 }
 TEST(pairSum, t2) {
-    vector<int> head = {1, 100000};
+    vector<int> const head = {1, 100000};
     ListNode* n = List::ConstructList(head);
 
-    int output = 100001;
+    int const output = 100001;
     Solution sl;
-    int ret = sl.PairSum(n);
+    int const ret = sl.PairSum(n);
     EXPECT_EQ(output, ret);
     List::FreeList(n);
     /*

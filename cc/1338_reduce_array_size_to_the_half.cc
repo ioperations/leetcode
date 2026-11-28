@@ -22,7 +22,7 @@ class Solution {
         int const n = static_cast<int>(arr.size());
 
         unordered_map<int, int> mp;
-        for (auto i : arr) mp[i]++;
+        for (auto const i : arr) mp[i]++;
 
         priority_queue<int> pq;
         for (auto& [val, cnt] : mp) pq.push(cnt);

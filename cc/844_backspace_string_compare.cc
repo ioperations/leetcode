@@ -19,7 +19,8 @@ using namespace std;
 namespace {
 class Solution {
    public:
-    [[nodiscard]] bool BackspaceCompare(const string& s, const string& t) const {
+    [[nodiscard]] bool BackspaceCompare(const string& s,
+                                        const string& t) const {
         return Real(s) == Real(t);
     }
 

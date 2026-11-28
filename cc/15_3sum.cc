@@ -62,8 +62,9 @@ class Solution {
                                         nums.at(back)};
                     res.push_back(temp);
 
-                    while (front < back && nums.at(front) == temp.at(1))
+                    while (front < back && nums.at(front) == temp.at(1)) {
                         front++;
+                    }
                     while (front < back && nums.at(back) == temp.at(2)) back--;
                 }
             }

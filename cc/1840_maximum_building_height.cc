@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /**
  * @file 1840_maximum_building_height.cc
  * @brief
@@ -42,16 +46,16 @@ class Solution {
     // 取右边有限制的楼， 最高值， 看左边的楼能不能满足右边的楼的要求
     void PropagateLeftToRight(
         std::vector<std::vector<int>>& restrictions) const {
-        for (int i = 0; i + 1 < (int)restrictions.size(); i++) {
+        for (int i = 0; i + 1 < static_cast<int>(restrictions.size()); i++) {
             const auto& now = restrictions[i];
-            int now_index = now[0];
-            int now_max_height = now[1];
+            int const now_index = now[0];
+            int const now_max_height = now[1];
 
             auto& right_restri = restrictions[i + 1];
-            int right_index = right_restri[0];
+            int const right_index = right_restri[0];
             int& right_max_height = right_restri[1];
 
-            int length = right_index - now_index;
+            int const length = right_index - now_index;
             if (right_max_height > now_max_height) {
                 if (now_max_height + length < right_max_height) {
                     right_max_height = now_max_height + length;
@@ -64,16 +68,16 @@ class Solution {
     // 看右边的楼能不能满足右边的楼的要求
     void PropagateRightToLeft(
         std::vector<std::vector<int>>& restrictions) const {
-        for (int i = (int)restrictions.size() - 1; i > 0; i--) {
+        for (int i = static_cast<int>(restrictions.size()) - 1; i > 0; i--) {
             const auto& now = restrictions[i];
-            int now_index = now[0];
-            int now_max_height = now[1];
+            int const now_index = now[0];
+            int const now_max_height = now[1];
 
             auto& left_restri = restrictions[i - 1];
-            int left_index = left_restri[0];
+            int const left_index = left_restri[0];
             int& left_max_height = left_restri[1];
 
-            int length = now_index - left_index;
+            int const length = now_index - left_index;
             if (left_max_height > now_max_height) {
                 if (now_max_height + length < left_max_height) {
                     left_max_height = now_max_height + length;
@@ -87,17 +91,17 @@ class Solution {
         if (restrictions.empty()) return n - 1;
 
         int max = std::max(restrictions[0][1], restrictions.back()[1]);
-        for (int i = 0; i + 1 < (int)restrictions.size(); i++) {
+        for (int i = 0; i + 1 < static_cast<int>(restrictions.size()); i++) {
             const auto& now = restrictions[i];
-            int now_index = now[0];
-            int now_max_height = now[1];
+            int const now_index = now[0];
+            int const now_max_height = now[1];
 
             auto& right_restri = restrictions[i + 1];
-            int right_index = right_restri[0];
-            int& right_max_height = right_restri[1];
+            int const right_index = right_restri[0];
+            int const& right_max_height = right_restri[1];
 
-            int length = right_index - now_index;
-            int best = (length + right_max_height + now_max_height) / 2;
+            int const length = right_index - now_index;
+            int const best = (length + right_max_height + now_max_height) / 2;
             max = std::max(max, best);
         }
         return max;
@@ -105,7 +109,7 @@ class Solution {
 
     void BuildAndSort(int n, std::vector<std::vector<int>>& restrictions) {
         restrictions.insert(restrictions.begin(), std::vector<int>{1, 0});
-        auto it = std::find_if(
+        auto const it = std::find_if(
             restrictions.begin(), restrictions.end(),
             [n](const std::vector<int>& p) { return p[0] == n - 1; });
         if (it == restrictions.end()) {
@@ -129,11 +133,11 @@ class Solution {
 #include <gtest/gtest.h>
 
 TEST(maxBuilding, t1) {
-    int n = 5;
+    int const n = 5;
     std::vector<std::vector<int>> restrictions = {{2, 1}, {4, 1}};
-    int output = 2;
+    int const output = 2;
     Solution sl;
-    int ret = sl.MaxBuilding(n, restrictions);
+    int const ret = sl.MaxBuilding(n, restrictions);
     EXPECT_EQ(output, ret);
     // The green area in the image indicates the maximum allowed
     // height for each building. We can build the buildings with heights
@@ -141,11 +145,11 @@ TEST(maxBuilding, t1) {
 }
 
 TEST(maxBuilding, t2) {
-    int n = 6;
+    int const n = 6;
     std::vector<std::vector<int>> restrictions = {};
-    int output = 5;
+    int const output = 5;
     Solution sl;
-    int ret = sl.MaxBuilding(n, restrictions);
+    int const ret = sl.MaxBuilding(n, restrictions);
     EXPECT_EQ(output, ret);
     // The green area in the image indicates the maximum allowed height for
     // each building.
@@ -154,12 +158,12 @@ TEST(maxBuilding, t2) {
 }
 
 TEST(maxBuilding, t3) {
-    int n = 10;
+    int const n = 10;
     std::vector<std::vector<int>> restrictions = {
         {5, 3}, {2, 5}, {7, 4}, {10, 3}};
-    int output = 5;
+    int const output = 5;
     Solution sl;
-    int ret = sl.MaxBuilding(n, restrictions);
+    int const ret = sl.MaxBuilding(n, restrictions);
     EXPECT_EQ(output, ret);
     // The green area in the image indicates the maximum allowed height for each
     // building.
@@ -168,13 +172,13 @@ TEST(maxBuilding, t3) {
 }
 
 TEST(maxBuilding, t4) {
-    int n = 10;
+    int const n = 10;
     std::vector<std::vector<int>> restrictions = {{6, 0}, {5, 2}, {7, 0},
                                                   {9, 1}, {2, 4}, {3, 4},
                                                   {4, 0}, {8, 2}, {10, 0}};
-    int output = 1;
+    int const output = 1;
     Solution sl;
-    int ret = sl.MaxBuilding(n, restrictions);
+    int const ret = sl.MaxBuilding(n, restrictions);
     EXPECT_EQ(output, ret);
     // The green area in the image indicates the maximum allowed height for each
     // building.

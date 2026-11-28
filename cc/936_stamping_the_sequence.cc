@@ -30,8 +30,10 @@ class Solution {
     bool CanReplace(const string& stamp, string& target, int pos) {
         int const m = static_cast<int>(stamp.size());
         for (int i = 0; i < m; i++) {
-            if (target.at(i + pos) != '?' and target.at(i + pos) != stamp.at(i))
+            if (target.at(i + pos) != '?' and
+                target.at(i + pos) != stamp.at(i)) {
                 return false;
+            }
         }
         return true;
     }
@@ -86,7 +88,7 @@ TEST(StampingTheSequence, t1) {
     [1,0,2] would also be accepted as an answer, as well as some other answers.
     */
     Solution sl;
-    auto ret = sl.MovesToStamp(stamp, target);
+    auto const ret = sl.MovesToStamp(stamp, target);
     EXPECT_EQ(output, ret);
 }
 
@@ -100,7 +102,7 @@ TEST(StampingTheSequence, t2) {
     - Place stamp at index 1 to get "aabcaca".
     */
     Solution sl;
-    auto ret = sl.MovesToStamp(stamp, target);
+    auto const ret = sl.MovesToStamp(stamp, target);
     EXPECT_EQ(output, ret);
 }
 

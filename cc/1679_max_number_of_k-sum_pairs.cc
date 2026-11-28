@@ -26,9 +26,9 @@ class Solution {
         for (int const e : nums) freq[e]++;
         int ans = 0;
         for (auto& [k, v] : freq) {
-            if (2 * k == sum)
+            if (2 * k == sum) {
                 ans += v / 2, v -= v / 2 * 2;
-            else if (v > 0 && freq.count(sum - k) && freq[sum - k] > 0) {
+            } else if (v > 0 && freq.count(sum - k) && freq[sum - k] > 0) {
                 int const pair_cnt = min(v, freq[sum - k]);
                 ans += pair_cnt;
                 v -= pair_cnt;
@@ -41,13 +41,14 @@ class Solution {
     int MaxOperationsV2(vector<int>& nums, int k) const {
         unordered_map<int, int> freq;
         int ans = 0;
-        for (auto cur : nums) {
+        for (auto const cur : nums) {
             int const complement = k - cur;
             if (freq[complement] > 0) {
                 ans++;
                 freq[complement]--;
-            } else
+            } else {
                 freq[cur]++;
+            }
         }
         return ans;
     }
@@ -55,7 +56,7 @@ class Solution {
     int MaxOperationsV3(vector<int>& nums, int k) const {
         unordered_map<int, int> freq;
         int ans = 0;
-        for (auto cur : nums) {
+        for (auto const cur : nums) {
             int const complement = k - cur;
             if (freq[complement] > 0) {
                 ans++;

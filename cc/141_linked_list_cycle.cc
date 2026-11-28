@@ -31,8 +31,8 @@ class Solution {
             return false;
         }
 
-        ListNode* fast = head;
-        ListNode* slow = head;
+        ListNode const* fast = head;
+        ListNode const* slow = head;
 
         while (fast->next != nullptr && fast->next->next != nullptr) {
             fast = fast->next->next;

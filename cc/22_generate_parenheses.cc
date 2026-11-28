@@ -8,6 +8,7 @@ well-formed parentheses.
 
 #include <set>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "gtest/gtest.h"
@@ -21,9 +22,9 @@ class Solution {
         if (n == 1) {
             return vector<string>{"()"};
         } else {
-            auto ret_sub = GenerateParenthesis(n - 1);
+            auto const ret_sub = GenerateParenthesis(n - 1);
             std::set<string> t;
-            for (auto& ptr : ret_sub) {
+            for (auto const& ptr : ret_sub) {
                 AddAnotherPair(ptr, t);
             }
 
@@ -43,7 +44,7 @@ class Solution {
         // pass
     }
 
-    void Parentheses(vector<string>& pvec, string s, int l, int r) {
+    void Parentheses(vector<string>& pvec, const string& s, int l, int r) {
         // pvec: result
         // s: current string
         // l: left parentheses number
@@ -52,12 +53,12 @@ class Solution {
         string temp1 = s;
         string temp2 = s;
         if (l > 0) {
-            temp1 += "(";
-            Parentheses(pvec, std::move(temp1), l - 1, r + 1);
+            temp1 += '(';
+            Parentheses(pvec, temp1, l - 1, r + 1);
         }
         if (r > 0) {
-            temp2 += ")";
-            Parentheses(pvec, std::move(temp2), l, r - 1);
+            temp2 += ')';
+            Parentheses(pvec, temp2, l, r - 1);
         } else if (l == 0 && r == 0) {
             pvec.push_back(s);
         }

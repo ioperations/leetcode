@@ -38,7 +38,7 @@ TEST(plusV, t1) {
     std::vector<int> digits = {1, 2, 3};
 
     Solution s;
-    auto ret = s.PlusOne(digits);
+    auto const ret = s.PlusOne(digits);
     EXPECT_EQ((std::vector<int>{1, 2, 4}), ret);
 }
 
@@ -46,7 +46,7 @@ TEST(plusV, t2) {
     std::vector<int> digits = {4, 3, 2, 1};
 
     Solution s;
-    auto ret = s.PlusOne(digits);
+    auto const ret = s.PlusOne(digits);
     EXPECT_EQ((std::vector<int>{4, 3, 2, 2}), ret);
 }
 
@@ -54,7 +54,7 @@ TEST(plusV, t3) {
     std::vector<int> digits = {9};
 
     Solution s;
-    auto ret = s.PlusOne(digits);
+    auto const ret = s.PlusOne(digits);
     EXPECT_EQ((std::vector<int>{1, 0}), ret);
 }
 

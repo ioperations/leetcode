@@ -26,8 +26,8 @@ class Solution {
         std::string_view res = "";
         auto const sv = std::string_view(s.c_str(), s.length());
         for (int i = 0; i < len - 1; i++) {
-            auto s1 = Palindrome(sv, i, i);
-            auto s2 = Palindrome(sv, i, i + 1);
+            auto const s1 = Palindrome(sv, i, i);
+            auto const s2 = Palindrome(sv, i, i + 1);
             res = res.length() > s1.length() ? res : s1;
             res = res.length() > s2.length() ? res : s2;
         }
@@ -59,7 +59,7 @@ TEST(LongestPalindromicSubstring, t1) {
     std::string const s("babad");
     Solution const sl;
 
-    auto ret = sl.LongestPalindrome(s);
+    auto const ret = sl.LongestPalindrome(s);
 
     EXPECT_TRUE(ret == "bab" || ret == "aba");
 }
@@ -68,7 +68,7 @@ TEST(LongestPalindromicSubstring, t2) {
     std::string const s("cbbd");
     Solution const sl;
 
-    auto ret = sl.LongestPalindrome(s);
+    auto const ret = sl.LongestPalindrome(s);
     EXPECT_EQ("bb", ret);
 }
 
@@ -76,7 +76,7 @@ TEST(LongestPalindromicSubstring, t3) {
     std::string const s("ac");
     Solution const sl;
 
-    auto ret = sl.LongestPalindrome(s);
+    auto const ret = sl.LongestPalindrome(s);
     EXPECT_TRUE(ret == "a" || ret == "c");
 }
 
@@ -84,7 +84,7 @@ TEST(LongestPalindromicSubstring, t4) {
     std::string const s("cbbd");
     Solution const sl;
 
-    auto ret = sl.LongestPalindrome(s);
+    auto const ret = sl.LongestPalindrome(s);
     EXPECT_EQ("bb", ret);
 }
 }  // namespace

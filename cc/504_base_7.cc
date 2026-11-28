@@ -33,7 +33,7 @@ TEST(Base7, t1) {
     int const num = 100;
     string const output = "202";
     Solution sl;
-    auto ret = sl.ConvertToBase7(num);
+    auto const ret = sl.ConvertToBase7(num);
     EXPECT_EQ(output, ret);
 }
 
@@ -41,7 +41,7 @@ TEST(Base7, t2) {
     int const num = -7;
     string const output = "-10";
     Solution sl;
-    auto ret = sl.ConvertToBase7(num);
+    auto const ret = sl.ConvertToBase7(num);
     EXPECT_EQ(output, ret);
 }
 

@@ -27,8 +27,8 @@ class Solution {
             if (str.at(i) == '+' || str.at(i) == '-' || str.at(i) == '*') {
                 vector<int> const left = DiffWaysToCompute(str.substr(0, i));
                 vector<int> const right = DiffWaysToCompute(str.substr(i + 1));
-                for (auto x : left) {
-                    for (auto y : right) {
+                for (auto const x : left) {
+                    for (auto const y : right) {
                         if (str.at(i) == '+') {
                             ans.push_back(x + y);
                         }

@@ -23,7 +23,7 @@ class Solution {
     /// * arrangement is wrong
     vector<char> GetPositionCandidate(int i, int j);
     bool SolveSudokuHelper(vector<vector<char>>& board);
-    vector<vector<char>> board;
+    vector<vector<char>> m_board;
 };
 
 /// 横着没有重复 竖着没有重复 九宫格内没有重复
@@ -57,16 +57,16 @@ vector<char> Solution::GetPositionCandidate(int i, int j) {
     vector<char> candidates;
     std::set<char> used;
     for (int col = 0; col < 9; col++) {
-        if (board.at(i).at(col) != '.') used.insert(board.at(i).at(col));
+        if (m_board.at(i).at(col) != '.') used.insert(m_board.at(i).at(col));
     }
     for (int row = 0; row < 9; row++) {
-        if (board.at(row).at(j) != '.') used.insert(board.at(row).at(j));
+        if (m_board.at(row).at(j) != '.') used.insert(m_board.at(row).at(j));
     }
-    int const boxRow = 3 * (i / 3);
-    int const boxCol = 3 * (j / 3);
-    for (int r = boxRow; r < boxRow + 3; r++) {
-        for (int c = boxCol; c < boxCol + 3; c++) {
-            if (board.at(r).at(c) != '.') used.insert(board.at(r).at(c));
+    int const box_row = 3 * (i / 3);
+    int const box_col = 3 * (j / 3);
+    for (int r = box_row; r < box_row + 3; r++) {
+        for (int c = box_col; c < box_col + 3; c++) {
+            if (m_board.at(r).at(c) != '.') used.insert(m_board.at(r).at(c));
         }
     }
     for (char d = '1'; d <= '9'; d++) {
@@ -78,7 +78,7 @@ bool Solution::SolveSudokuHelper(vector<vector<char>>& board) {
     for (int i = 0; i < 9; i++) {
         for (int j = 0; j < 9; j++) {
             if (board.at(i).at(j) == '.') {
-                auto candidates = GetPositionCandidate(i, j);
+                auto const candidates = GetPositionCandidate(i, j);
                 for (char const c : candidates) {
                     board.at(i).at(j) = c;
                     if (SolveSudokuHelper(board)) return true;
@@ -91,9 +91,9 @@ bool Solution::SolveSudokuHelper(vector<vector<char>>& board) {
     return true;
 }
 bool Solution::SolveSudoku(vector<vector<char>>& board) {
-    this->board = board;
-    bool const ret = SolveSudokuHelper(this->board);
-    board = this->board;
+    this->m_board = board;
+    bool const ret = SolveSudokuHelper(this->m_board);
+    board = this->m_board;
     return ret;
 }
 
@@ -109,7 +109,7 @@ TEST(sudokuV, t1) {
         {'.', '.', '.', '4', '1', '9', '.', '.', '5'},
         {'.', '.', '.', '.', '8', '.', '.', '7', '9'}};
     Solution sl;
-    auto ret = sl.SolveSudoku(board);
+    auto const ret = sl.SolveSudoku(board);
     EXPECT_TRUE(ret);
 }
 

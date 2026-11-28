@@ -86,7 +86,7 @@ TEST(MinimiumWindowSubstring, t1) {
     // Explanation: The minimum window substring "BANC" includes 'A', 'B', and
     // 'C' from string t.
     Solution sl;
-    auto ret = sl.MinWindow(s, t);
+    auto const ret = sl.MinWindow(s, t);
     EXPECT_EQ(output, ret);
 }
 
@@ -98,7 +98,7 @@ TEST(MinimiumWindowSubstring, t2) {
     // The entire string s is the minimum window.
     // 'C' from string t.
     Solution sl;
-    auto ret = sl.MinWindow(s, t);
+    auto const ret = sl.MinWindow(s, t);
     EXPECT_EQ(output, ret);
 }
 
@@ -111,7 +111,7 @@ TEST(MinimiumWindowSubstring, t3) {
     // Since the largest window of s only has one 'a', return empty string.
 
     Solution sl;
-    auto ret = sl.MinWindow(s, t);
+    auto const ret = sl.MinWindow(s, t);
     EXPECT_EQ(output, ret);
 }
 }  // namespace

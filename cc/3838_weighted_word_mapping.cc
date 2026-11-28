@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * You are given an array of strings words, where each string represents a word
  * containing lowercase English letters.
@@ -36,10 +40,10 @@ class Solution {
     string MapWordWeights(vector<string>& words, vector<int>& weights) {
         std::string ret = "";
         ret.reserve(words.size());
-        for (auto& p : words) {
+        for (auto const& p : words) {
             int v = 0;
-            for (auto& q : p) {
-                int w = weights[q - 'a'];
+            for (auto const& q : p) {
+                int const w = weights[q - 'a'];
                 v += w;
             }
             v = v % 26;
@@ -54,7 +58,7 @@ class Solution {
             m_array[i] = 'z' - i;
         }
     }
-    std::array<char, 26> m_array;
+    std::array<char, 26> m_array{};
 };
 
 }  // namespace
@@ -66,9 +70,9 @@ TEST(mapWordWeights, t0) {
     std::vector<int> weights = {5, 3, 12, 14, 1, 2, 3, 2, 10, 6, 6, 9, 7,
                                 8, 7, 10, 8,  9, 6, 9, 9, 8,  3, 7, 7, 2};
 
-    string output = "rij";
+    string const output = "rij";
     Solution sl;
-    auto ret = sl.MapWordWeights(words, weights);
+    auto const ret = sl.MapWordWeights(words, weights);
     EXPECT_EQ(output, ret);
 
     /*Explanation:
@@ -86,9 +90,9 @@ TEST(mapWordWeights, t1) {
     std::vector<int> weights = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
                                 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1};
 
-    string output = "yyy";
+    string const output = "yyy";
     Solution sl;
-    auto ret = sl.MapWordWeights(words, weights);
+    auto const ret = sl.MapWordWeights(words, weights);
     EXPECT_EQ(output, ret);
 
     /* Explanation:
@@ -103,9 +107,9 @@ TEST(mapWordWeights, t2) {
     std::vector<int> weights = {7, 5, 3,  4, 3, 5, 4, 9, 4, 2, 2, 7, 10,
                                 2, 5, 10, 6, 1, 2, 2, 4, 1, 3, 4, 4, 5};
 
-    string output = "g";
+    string const output = "g";
     Solution sl;
-    auto ret = sl.MapWordWeights(words, weights);
+    auto const ret = sl.MapWordWeights(words, weights);
     EXPECT_EQ(output, ret);
 
     /* Explanation:

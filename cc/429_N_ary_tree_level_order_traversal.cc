@@ -22,7 +22,7 @@ class Node {
 
     Node() = default;
 
-    Node(int val) : m_val(val) {}
+    explicit Node(int val) : m_val(val) {}
 
     Node(int val, vector<Node*> children)
         : m_val(val), m_children(std::move(children)) {}
@@ -96,7 +96,7 @@ Node* ConstructNode(vector<optional<int>>& elements) {
     return node;
 }
 
-void FreeNode(Node* n) {
+void FreeNode(Node const* n) {
     if (n == nullptr) return;
 
     for (auto& ptr : n->m_children) {
@@ -113,7 +113,7 @@ TEST(NaryTreeLevelOrderTraversal, t1) {
 
     Node* tree = ConstructNode(root);
     Solution sl;
-    auto ret = sl.LevelOrder(tree);
+    auto const ret = sl.LevelOrder(tree);
     EXPECT_EQ(output, ret);
     FreeNode(tree);
 }
@@ -128,7 +128,7 @@ TEST(NaryTreeLevelOrderTraversal, t2) {
 
     Node* tree = ConstructNode(root);
     Solution sl;
-    auto ret = sl.LevelOrder(tree);
+    auto const ret = sl.LevelOrder(tree);
     EXPECT_EQ(output, ret);
     FreeNode(tree);
 }

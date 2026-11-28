@@ -1,3 +1,6 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
 
 /**
  * In this problem, a tree is an undirected graph that is connected and has no
@@ -74,7 +77,7 @@ class Solution {
         */
         unordered_map<int, vector<int>> graph;
 
-        auto is_connected = [&](int u, int v) {
+        auto const is_connected = [&](int u, int v) {
             unordered_set<int> visited;
             stack<int> stack;
             stack.push(u);

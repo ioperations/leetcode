@@ -17,6 +17,7 @@ character, and 'c' is smaller than 'd'.
 
 */
 
+#include <cstddef>
 #include <string>
 
 #include "gtest/gtest.h"

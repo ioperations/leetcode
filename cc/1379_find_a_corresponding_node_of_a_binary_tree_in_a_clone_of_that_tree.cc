@@ -111,7 +111,7 @@ TEST(Memleak, t1) {
     auto* head = ConstructRight(v);
     auto* head2 = ConstructRight(v);
     int const target = 3;
-    auto* target_node = FindNodeInBinaryTree(head, target);
+    auto const* target_node = FindNodeInBinaryTree(head, target);
     EXPECT_EQ(target, target_node->val);
     std::vector<int> vec;
     BfsSearch(head, vec);

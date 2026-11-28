@@ -64,7 +64,7 @@ TEST(CriticalConnectionsInANetwork, t1) {
     std::vector<vector<int>> const output = {{1, 3}};
 
     Solution sl;
-    auto ret = sl.CriticalConnections(n, connections);
+    auto const ret = sl.CriticalConnections(n, connections);
 
     EXPECT_EQ(ret, output);
 
@@ -76,7 +76,7 @@ TEST(CriticalConnectionsInANetwork, t2) {
     std::vector<vector<int>> const output = {{0, 1}};
 
     Solution sl;
-    auto ret = sl.CriticalConnections(n, connections);
+    auto const ret = sl.CriticalConnections(n, connections);
 
     // const set<vector<int>> ret_set(ret.begin(), ret.end());
 

@@ -21,8 +21,8 @@ using namespace std;
 namespace {
 class Solution {
    public:
-    void Solve(vector<vector<char> >& v, vector<string>& ans, const string& digits,
-               int pos, string s) {
+    void Solve(vector<vector<char> >& v, vector<string>& ans,
+               const string& digits, int pos, string s) {
         if (pos == static_cast<int>(digits.size())) {
             if (s != "") {
                 ans.push_back(s);

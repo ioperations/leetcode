@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * Your music player contains n different songs. You want to listen to goal
  * songs (not necessarily different) during your trip. To avoid boredom, you

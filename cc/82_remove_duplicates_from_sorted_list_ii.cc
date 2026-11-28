@@ -21,7 +21,7 @@ class Solution {
         std::vector<int> vec;
         head = DeleteDuplicatesV1(head, vec);
 
-        for (auto& ptr : vec) {
+        for (auto const& ptr : vec) {
             head = RemoveNodeByValue(head, ptr);
         }
 
@@ -35,7 +35,7 @@ class Solution {
 
         ListNode* ret = head;
         if (head->val == v) {
-            ListNode* const tmp = head;
+            ListNode const* const tmp = head;
             ret = head->next;
             delete tmp;
         } else {
@@ -54,7 +54,7 @@ class Solution {
         while (fast != nullptr) {
             if (fast->val == slow->val) {
                 // remove current fast
-                ListNode* const tmp = fast;
+                ListNode const* const tmp = fast;
                 fast = fast->next;
                 slow->next = fast;
                 val.push_back(tmp->val);
@@ -70,9 +70,10 @@ class Solution {
     }
 };
 
-void ExpectEqList(ListNode* const head, const std::vector<int>& elements) {
+void ExpectEqList(ListNode const* const head,
+                  const std::vector<int>& elements) {
     int i = 0;
-    ListNode* m_head = head;
+    ListNode const* m_head = head;
 
     while (m_head != nullptr) {
         EXPECT_EQ(elements.at(i), m_head->val);

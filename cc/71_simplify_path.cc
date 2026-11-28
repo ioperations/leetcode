@@ -114,7 +114,7 @@ TEST(simplifyV, t1) {
     // directory name.*
 
     Solution const s;
-    auto ret = s.SimplifyPath(path);
+    auto const ret = s.SimplifyPath(path);
     EXPECT_EQ(output, ret);
 }
 
@@ -124,7 +124,7 @@ TEST(simplifyV, t2) {
     // Explanation: Going one level up from the root directory is a no-op, as
     // the root level is the highest level you can go.
     Solution const s;
-    auto ret = s.SimplifyPath(path);
+    auto const ret = s.SimplifyPath(path);
     EXPECT_EQ(output, ret);
 }
 
@@ -134,7 +134,7 @@ TEST(simplifyV, t3) {
     // Explanation: In the canonical path, multiple consecutive slashes are
     // replaced by a single one.
     Solution const s;
-    auto ret = s.SimplifyPath(path);
+    auto const ret = s.SimplifyPath(path);
     EXPECT_EQ(output, ret);
 }
 
@@ -145,7 +145,7 @@ TEST(simplifypathV2, t1) {
     // directory name.*
 
     SolutionV2 s;
-    auto ret = s.SimplifyPath(path);
+    auto const ret = s.SimplifyPath(path);
     EXPECT_EQ(output, ret);
 }
 
@@ -155,7 +155,7 @@ TEST(simplifypathV2, t2) {
     // Explanation: Going one level up from the root directory is a no-op, as
     // the root level is the highest level you can go.
     SolutionV2 s;
-    auto ret = s.SimplifyPath(path);
+    auto const ret = s.SimplifyPath(path);
     EXPECT_EQ(output, ret);
 }
 
@@ -165,7 +165,7 @@ TEST(simplifypathV2, t3) {
     // Explanation: In the canonical path, multiple consecutive slashes are
     // replaced by a single one.
     SolutionV2 s;
-    auto ret = s.SimplifyPath(path);
+    auto const ret = s.SimplifyPath(path);
     EXPECT_EQ(output, ret);
 }
 }  // namespace

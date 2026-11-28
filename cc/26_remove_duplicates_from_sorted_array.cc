@@ -52,7 +52,7 @@ class Solution {
         priority_queue<int, vector<int>, std::greater<>> q;
         int last = 0;
         bool last_set = false;
-        for (auto& ptr : nums) {
+        for (auto const& ptr : nums) {
             if (last_set) {
                 if (ptr != last) {
                     last = ptr;

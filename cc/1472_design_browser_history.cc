@@ -21,9 +21,8 @@ current url after forwarding in history at most steps.*/
 
 #include "gtest/gtest.h"
 
-using namespace std;
-
 namespace {
+
 class BrowserHistory {
     /*
         1 <= homepage.length <= 20
@@ -33,102 +32,91 @@ class BrowserHistory {
         At most 5000 calls will be made to visit, back, and forward.
     */
    public:
-    struct Node {
-        struct Node* m_next{nullptr};
-        std::string m_url;
-        struct Node* m_prev{nullptr};
+    explicit BrowserHistory(const std::string& homepage)
+        : m_home_page(new Node(homepage)), m_curr_page(m_home_page) {}
 
-        explicit Node(std::string u) : m_url(std::move(u)) {}
+    ~BrowserHistory() { DeleteNode(m_home_page); }
+
+    void Visit(const std::string& url) {
+        Node* const new_page = new Node(url);
+        DeleteNode(m_curr_page->m_next);
+        new_page->m_prev = m_curr_page;
+        m_curr_page->m_next = new_page;
+        m_curr_page = new_page;
+    }
+
+    std::string Back(int steps) {
+        while (steps > 0 && m_curr_page->m_prev != nullptr) {
+            m_curr_page = m_curr_page->m_prev;
+            --steps;
+        }
+        return m_curr_page->m_url;
+    }
+
+    std::string Forward(int steps) {
+        while (steps > 0 && m_curr_page->m_next != nullptr) {
+            m_curr_page = m_curr_page->m_next;
+            --steps;
+        }
+        return m_curr_page->m_url;
+    }
+
+   private:
+    struct Node {
+        explicit Node(std::string url) : m_url(std::move(url)) {}
+
+        Node* m_next{nullptr};
+        std::string m_url;
+        Node* m_prev{nullptr};
     };
+
+    static void DeleteNode(Node* head) {
+        while (head != nullptr) {
+            Node* const next = head->m_next;
+            delete head;
+            head = next;
+        }
+    }
 
     Node* m_home_page;
     Node* m_curr_page;
-
-    void DeleteNode(Node* head) {
-        if (head == nullptr) {
-            return;
-        }
-        DeleteNode(head->m_next);
-        delete head;
-    }
-
-   public:
-    ~BrowserHistory() { DeleteNode(m_home_page); }
-    explicit BrowserHistory(const string& homepage)
-        : m_home_page(new Node(homepage)), m_curr_page(m_home_page) {}
-
-    void Visit(const string& url) {
-        Node* new_page = new Node(url);
-        if (m_curr_page->m_next) {
-            DeleteNode(m_curr_page->m_next);
-        }
-        m_curr_page->m_next = new_page;
-        new_page->m_prev = m_curr_page;
-        m_curr_page = new_page;
-        //       if (zz) {
-        //           zz->prev = new_page;
-        //           new_page->next = zz;
-        //       }
-    }
-
-    string Back(int steps) {
-        int cnt = 0;
-        while (m_curr_page->m_prev) {
-            m_curr_page = m_curr_page->m_prev;
-            cnt++;
-            if (cnt == steps) return m_curr_page->m_url;
-        }
-        return m_curr_page->m_url;
-    }
-
-    string Forward(int steps) {
-        int cnt = 0;
-        while (m_curr_page->m_next) {
-            m_curr_page = m_curr_page->m_next;
-            cnt++;
-            if (cnt == steps) return m_curr_page->m_url;
-        }
-        return m_curr_page->m_url;
-    }
 };
 
-using namespace std;
 class BrowserHistorySysV2 {
    public:
-    BrowserHistorySysV2(const string& homepage, int max_count)
-        : m_current_size(1), m_capability(max_count) {
-        m_p_head = new Node("head");
-        m_p_end = new Node("end");
-        m_p_head->m_next = m_p_end;
-        m_p_end->m_prev = m_p_head;
-        m_p_head->m_prev = nullptr;
-        m_p_end->m_next = nullptr;
+    BrowserHistorySysV2(const std::string& homepage, int max_count)
+        : m_head(new Node("head")),
+          m_tail(new Node("end")),
+          m_current_size(1),
+          m_capability(max_count) {
+        m_head->m_next = m_tail;
+        m_tail->m_prev = m_head;
 
-        auto* p = new Node(homepage);
-        AddToHead(p);
-        m_p_currnet = p;
+        Node* const page = new Node(homepage);
+        AddToHead(page);
+        m_current = page;
     }
 
     ~BrowserHistorySysV2() {
-        Node* p = m_p_head;
-        while (p != nullptr) {
-            Node* const tmp = p;
-            p = p->m_next;
-            delete tmp;
+        Node* node = m_head;
+        while (node != nullptr) {
+            Node* const next = node->m_next;
+            delete node;
+            node = next;
         }
     }
 
-    int Visit(const string& url) {
-        if (m_p_currnet->m_url == url) {
+    int Visit(const std::string& url) {
+        if (m_current->m_url == url) {
             return m_current_size;
         }
 
         CleanNodeToHead();
 
-        auto* p = new Node(url);
-        AddToHead(p);
-        m_current_size++;
-        m_p_currnet = p;
+        Node* const page = new Node(url);
+        AddToHead(page);
+        ++m_current_size;
+        m_current = page;
 
         if (m_current_size > m_capability) {
             DeleteLastNode();
@@ -136,67 +124,61 @@ class BrowserHistorySysV2 {
         return m_current_size;
     }
 
-    string Back() {
-        Node* p = m_p_currnet;
-        if (p->m_next != m_p_end) {
-            p = p->m_next;
+    std::string Back() {
+        if (m_current->m_next != m_tail) {
+            m_current = m_current->m_next;
         }
-        m_p_currnet = p;
-        return p->m_url;
+        return m_current->m_url;
     }
 
-    string Forward() {
-        Node* p = m_p_currnet;
-        if (p->m_prev != m_p_head) {
-            p = p->m_prev;
+    std::string Forward() {
+        if (m_current->m_prev != m_head) {
+            m_current = m_current->m_prev;
         }
-        m_p_currnet = p;
-        return p->m_url;
+        return m_current->m_url;
     }
 
    private:
     struct Node {
-        struct Node* m_next{nullptr};
-        std::string m_url;
-        struct Node* m_prev{nullptr};
+        explicit Node(std::string url) : m_url(std::move(url)) {}
 
-        explicit Node(std::string u) : m_url(std::move(u)) {}
+        Node* m_next{nullptr};
+        std::string m_url;
+        Node* m_prev{nullptr};
     };
 
     void CleanNodeToHead() {
-        Node* p = m_p_currnet->m_prev;
-        while (p != m_p_head) {
-            Node* tmp = p->m_prev;
-            delete p;
-            p = tmp;
-            m_current_size--;
+        Node* node = m_current->m_prev;
+        while (node != m_head) {
+            Node* const prev = node->m_prev;
+            delete node;
+            node = prev;
+            --m_current_size;
         }
 
-        p = m_p_currnet;
-        m_p_head->m_next = p;
-        p->m_prev = m_p_head;
+        m_head->m_next = m_current;
+        m_current->m_prev = m_head;
     }
 
-    void AddToHead(struct Node* n) {
-        m_p_head->m_next->m_prev = n;
-        n->m_next = m_p_head->m_next;
-        n->m_prev = m_p_head;
-        m_p_head->m_next = n;
+    void AddToHead(Node* n) {
+        m_head->m_next->m_prev = n;
+        n->m_next = m_head->m_next;
+        n->m_prev = m_head;
+        m_head->m_next = n;
     }
 
     void DeleteLastNode() {
-        Node const* const target = m_p_end->m_prev;
+        Node* const target = m_tail->m_prev;
         target->m_prev->m_next = target->m_next;
         target->m_next->m_prev = target->m_prev;
         delete target;
-        m_current_size--;
+        --m_current_size;
     }
 
-    struct Node* m_p_currnet;
-    struct Node* m_p_head;
-    struct Node* m_p_end;
+    Node* m_current = nullptr;
+    Node* m_head;
+    Node* m_tail;
     int m_current_size = 0;
-
     int m_capability;
 };
 
@@ -231,7 +213,7 @@ TEST(DesignBrowserHistoryV2, t2) {
     EXPECT_EQ(ret, 2);
     ret = br.Visit("w4.huawei.com");
     EXPECT_EQ(ret, 3);
-    auto r = br.Back();
+    auto const r = br.Back();
     EXPECT_EQ(r, "w3.huawei.com");
     ret = br.Visit("www.huawei.com");
     EXPECT_EQ(ret, 3);
@@ -257,22 +239,22 @@ TEST(DesignBrowserHistory, t1) {
     browser_history->Visit("google.com");
     browser_history->Visit("facebook.com");
 
-    auto ret = browser_history->Back(2);
+    auto const ret = browser_history->Back(2);
     EXPECT_EQ("leetcode.com", ret);
 
     browser_history->Visit("linkedin.com");
 
     // You are in "linkedin.com", you cannot move forward any steps.
-    auto ret1 = browser_history->Forward(2);
+    auto const ret1 = browser_history->Forward(2);
     EXPECT_EQ("linkedin.com", ret1);
 
     // "google.com". return "google.com"
-    auto ret2 = browser_history->Back(2);
+    auto const ret2 = browser_history->Back(2);
 
     EXPECT_EQ("leetcode.com", ret2);
     // You are in "google.com", you can move back only one step to
     // "leetcode.com". return "leetcode.com"
-    auto ret3 = browser_history->Back(7);
+    auto const ret3 = browser_history->Back(7);
 
     EXPECT_EQ("leetcode.com", ret3);
     delete browser_history;
@@ -295,16 +277,16 @@ TEST(DesignBrowserHistory, t2) {
     browser_history->Visit("youtube.com");
     // You are in "youtube.com", move back to "facebook.com" return
     // "facebook.com"
-    auto ret = browser_history->Back(1);
+    auto const ret = browser_history->Back(1);
     EXPECT_EQ("facebook.com", ret);
 
     // You are in "facebook.com", move back to "google.com" return "google.com"
-    auto ret1 = browser_history->Back(1);
+    auto const ret1 = browser_history->Back(1);
     EXPECT_EQ("google.com", ret1);
 
     // You are in "google.com", move forward to "facebook.com" return
     // "facebook.com"
-    auto ret2 = browser_history->Forward(1);
+    auto const ret2 = browser_history->Forward(1);
 
     EXPECT_EQ("facebook.com", ret2);
 
@@ -312,15 +294,15 @@ TEST(DesignBrowserHistory, t2) {
     browser_history->Visit("linkedin.com");
 
     // You are in "linkedin.com", you cannot move forward any steps.
-    auto ret3 = browser_history->Forward(2);
+    auto const ret3 = browser_history->Forward(2);
     // You are in "linkedin.com", move back two steps to "facebook.com" then to
     // "google.com". return "google.com"
-    auto ret4 = browser_history->Back(2);
+    auto const ret4 = browser_history->Back(2);
 
     EXPECT_EQ("google.com", ret4);
     // You are in "google.com", you can move back only one step to
     // "leetcode.com". return "leetcode.com"
-    auto ret5 = browser_history->Back(7);
+    auto const ret5 = browser_history->Back(7);
 
     EXPECT_EQ("leetcode.com", ret5);
     delete browser_history;

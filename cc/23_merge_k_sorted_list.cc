@@ -3,6 +3,9 @@
 // https://pvs-studio.com
 
 #include <cmath>
+#include <cstddef>
+#include <limits>
+#include <optional>
 #include <queue>
 #include <utility>
 #include <vector>
@@ -11,83 +14,79 @@
 #include "gtest/gtest.h"
 
 using namespace List;
-using namespace std;
 
 using MyListNode = List::ListNode<int>;
 
 namespace {
-enum class inf { val = 0x7fffffff };
-}  // namespace
 
-namespace {
+// 败者树哨兵值:表示该叶子已经耗尽 (Loser-tree sentinel: the leaf is spent)
+constexpr int k_sentinel = std::numeric_limits<int>::max();
+
 class LoserTree {
    private:
     // 以下存ls的下标
-    int m_leaves_ls_st;
-    //  int leaves_ls_ed;
     // 败者树根节点为ls[1]
-    vector<int> m_ls;
+    int m_leaves_ls_st{0};
+    std::vector<int> m_ls;
 
-    vector<int>* m_base;  // 数组副本(叶节点数据)
+    // 叶节点数据;构造时会把它就地扩容到 leaves_num
+    std::vector<int>* m_base;
+
    public:
-    LoserTree(vector<int>& nums) {
-        int const nums_size = static_cast<int>(nums.size());
-        if (nums_size == 0) return;
-        int const power_num = static_cast<int>(ceil(log2(nums_size)));
-        int const leaves_num = 1 << power_num;
-        this->m_base = &nums;
-        this->m_leaves_ls_st = leaves_num;
-        this->m_ls.resize(leaves_num << 1, -1);
-        (*this->m_base).resize(leaves_num, static_cast<int>(inf::val));
-        // 左闭右开
-        for (int i = 0; i < leaves_num; i++) {
-            this->m_ls.at(this->m_leaves_ls_st + i) = i;
+    explicit LoserTree(std::vector<int>& nums) : m_base(&nums) {
+        const int nums_size = static_cast<int>(nums.size());
+        if (nums_size == 0) {
+            return;
         }
-        this->m_ls.at(0) = this->Build(1);
+        const int power_num = static_cast<int>(std::ceil(std::log2(nums_size)));
+        const int leaves_num = 1 << power_num;
+        m_leaves_ls_st = leaves_num;
+        m_ls.resize(static_cast<std::size_t>(leaves_num) << 1, -1);
+        m_base->resize(static_cast<std::size_t>(leaves_num), k_sentinel);
+        // 左闭右开
+        for (int i = 0; i < leaves_num; ++i) {
+            m_ls.at(static_cast<std::size_t>(m_leaves_ls_st + i)) = i;
+        }
+        m_ls.at(0) = Build(1);
     }
 
     // node_idx为ls中的下标
-    //  返回:winner_id为base中的下标
+    // 返回:winner_idx为base中的下标
     int Build(int node_idx) {
-        if (node_idx >= this->m_leaves_ls_st) {
-            return this->m_ls.at(node_idx);
+        if (node_idx >= m_leaves_ls_st) {
+            return m_ls.at(node_idx);
         }
-        int const lwinner_idx = Build(node_idx << 1);
-        int const rwinner_idx = Build(node_idx << 1 | 1);
-        int winner_idx;
+        const int lwinner_idx = Build(node_idx << 1);
+        const int rwinner_idx = Build(node_idx << 1 | 1);
         // 父节点存loser
-        if ((*this->m_base).at(lwinner_idx) < (*this->m_base).at(rwinner_idx)) {
-            this->m_ls.at(node_idx) = rwinner_idx;
-            winner_idx = lwinner_idx;
-        } else {
-            this->m_ls.at(node_idx) = lwinner_idx;
-            winner_idx = rwinner_idx;
+        if (m_base->at(lwinner_idx) < m_base->at(rwinner_idx)) {
+            m_ls.at(node_idx) = rwinner_idx;
+            return lwinner_idx;
         }
-        return winner_idx;
+        m_ls.at(node_idx) = lwinner_idx;
+        return rwinner_idx;
     }
 
     int GetMin() {
-        int const ans{(*this->m_base).at(m_ls.at(0))};
+        const int ans{m_base->at(m_ls.at(0))};
         // modify_fa_idx为ls的下标
-        int const leaves_idx{this->m_leaves_ls_st + m_ls.at(0)};
-        (*this->m_base).at(this->m_ls.at(leaves_idx)) =
-            static_cast<int>(inf::val);
-        this->Sort(leaves_idx >> 1, this->m_ls.at(0));
+        const int leaves_idx{m_leaves_ls_st + m_ls.at(0)};
+        m_base->at(m_ls.at(leaves_idx)) = k_sentinel;
+        Sort(leaves_idx >> 1, m_ls.at(0));
         return ans;
     }
 
     // node_idx:ls的index
     // winner_idx:base的下标
-    // 自底上更新败者树
+    // 自底向上更新败者树
     void Sort(int node_idx, int winner_idx) {
-        while (node_idx) {
-            if ((*this->m_base).at(winner_idx) >
-                (*this->m_base).at(this->m_ls.at(node_idx))) {
-                swap(this->m_ls.at(node_idx), winner_idx);
+        while (node_idx != 0) {
+            if (m_base->at(winner_idx) > m_base->at(m_ls.at(node_idx))) {
+                std::swap(m_ls.at(node_idx), winner_idx);
             }
             node_idx >>= 1;
         }
-        this->m_ls.at(0) = winner_idx;
+        m_ls.at(0) = winner_idx;
     }
 };
 
@@ -98,18 +97,19 @@ class Solution {
    public:
     std::vector<int> GetLeastNumbers(std::vector<int>& arr, int k) {
         std::vector<int> ans;
-        auto* lstree = new LoserTree(arr);
-        for (int i = 0; i < k; i++) {
-            const int min = lstree->GetMin();
-            ans.push_back(min);
+        if (k > 0) {
+            ans.reserve(static_cast<std::size_t>(k));
         }
-        delete (lstree);
+        LoserTree lstree(arr);
+        for (int i = 0; i < k; ++i) {
+            ans.push_back(lstree.GetMin());
+        }
         return ans;
     }
 
-    MyListNode* MergeTwoLists(MyListNode* a, MyListNode* b) {
+    static MyListNode* MergeTwoLists(MyListNode* a, MyListNode* b) {
         MyListNode head, *tail = &head;
-        while (a && b) {
+        while (a != nullptr && b != nullptr) {
             if (a->val < b->val) {
                 tail->next = a;
                 a = a->next;
@@ -119,13 +119,13 @@ class Solution {
             }
             tail = tail->next;
         }
-        tail->next = (a ? a : b);
+        tail->next = a != nullptr ? a : b;
         return head.next;
     }
 
-    MyListNode* MergeKListsv1(vector<MyListNode*>& lists) {
+    MyListNode* MergeKListsv1(std::vector<MyListNode*>& lists) {
         MyListNode* ans = nullptr;
-        for (auto& list : lists) {
+        for (MyListNode* list : lists) {
             ans = MergeTwoLists(ans, list);
         }
         return ans;
@@ -134,66 +134,76 @@ class Solution {
     struct Status {
         int m_val;
         MyListNode* m_ptr;
-        bool operator<(const Status& rhs) const { return m_val > rhs.m_val; }
     };
 
-    std::priority_queue<Status> m_q;
+    // 小顶堆:优先弹出 m_val 更小的 Status
+    // (the old code inverted Status::operator< for the same effect)
+    struct StatusGreater {
+        bool operator()(const Status& lhs, const Status& rhs) const {
+            return lhs.m_val > rhs.m_val;
+        }
+    };
 
-    //  最小堆实现k路归并排序
+    // 最小堆实现k路归并排序
     MyListNode* MergeKListsPriorityQueue(std::vector<MyListNode*>& lists) {
-        for (auto* node : lists) {
-            if (node) m_q.push({node->val, node});
+        // 堆改成函数内的局部变量:原来的成员变量会把一次调用的残留
+        // 状态带进下一次调用(且泄漏节点所有权)
+        std::priority_queue<Status, std::vector<Status>, StatusGreater> q;
+        for (MyListNode* node : lists) {
+            if (node != nullptr) {
+                q.push({node->val, node});
+            }
         }
         MyListNode head, *tail = &head;
-        while (!m_q.empty()) {
-            auto f = m_q.top();
-            m_q.pop();
-            tail->next = f.m_ptr;
+        while (!q.empty()) {
+            const Status top = q.top();
+            q.pop();
+            tail->next = top.m_ptr;
             tail = tail->next;
-            if (f.m_ptr->next) m_q.push({f.m_ptr->next->val, f.m_ptr->next});
+            if (tail->next != nullptr) {
+                q.push({tail->next->val, tail->next});
+            }
         }
         return head.next;
     }
 
     ///* k路归并排序 升序
     ///* 听说用最小堆,还可以用败者树
-    MyListNode* MergeKLists(vector<MyListNode*>& lists) {
-        // 我们记录这一路 走到了什么位置
+    MyListNode* MergeKLists(std::vector<MyListNode*>& lists) {
+        // 我们记录每一路走到了什么位置;
         // 用一份本地副本,避免把调用方的 lists 游标全部耗尽
         std::vector<MyListNode*> cursors = lists;
 
-        // 对于每一路我们拿出值最小的那个值(这个node !=
-        // nullptr)，并将这一路的游标向右移动一格
-
+        // 对于每一路我们拿出值最小的那个(node != nullptr),
+        // 并将这一路的游标向右移动一格
         MyListNode head, *tail = &head;
-
-        while (true) {
-            // 所以现在的问题是怎样确定这个candidate
-            MyListNode* candidate = nullptr;
-            std::size_t chosen = 0;
-            for (std::size_t i = 0; i < cursors.size(); ++i) {
-                if (cursors.at(i) == nullptr) {
-                    continue;
-                }
-                if (candidate == nullptr ||
-                    cursors.at(i)->val < candidate->val) {
-                    candidate = cursors.at(i);
-                    chosen = i;
-                }
-            }
-
-            if (candidate == nullptr) {
-                break;
-            }
-
-            // 现在当前的candidate的node需要向下一格
+        while (const auto chosen = FindMinCursor(cursors)) {
+            MyListNode* candidate = cursors.at(*chosen);
             tail->next = candidate;
             tail = tail->next;
-            cursors.at(chosen) = candidate->next;
+            cursors.at(*chosen) = candidate->next;
         }
 
         tail->next = nullptr;
         return head.next;
+    }
+
+   private:
+    // 返回游标值最小的一路的下标(平手时取靠前的路);
+    // 所有路都耗尽时返回 std::nullopt
+    static std::optional<std::size_t> FindMinCursor(
+        const std::vector<MyListNode*>& cursors) {
+        std::optional<std::size_t> chosen;
+        for (std::size_t i = 0; i < cursors.size(); ++i) {
+            const MyListNode* node = cursors.at(i);
+            if (node == nullptr) {
+                continue;
+            }
+            if (!chosen.has_value() || node->val < cursors.at(*chosen)->val) {
+                chosen = i;
+            }
+        }
+        return chosen;
     }
 };
 }  // namespace
@@ -243,17 +253,17 @@ TEST(MergeKSortedListV2, t11) {
     FreeList(ret);
 }
 
-void ExpectEqList(MyListNode* list, std::vector<int> const& elemets) {
+void ExpectEqList(MyListNode const* list, std::vector<int> const& elements) {
     int count = 0;
     MyListNode const* ptr = list;
     while (ptr != nullptr) {
-        ASSERT_LT(static_cast<size_t>(count), elemets.size())
+        ASSERT_LT(static_cast<std::size_t>(count), elements.size())
             << "actual list is longer than expected";
-        EXPECT_EQ(elemets.at(static_cast<size_t>(count)), ptr->val);
+        EXPECT_EQ(elements.at(static_cast<std::size_t>(count)), ptr->val);
         ptr = ptr->next;
         count++;
     }
-    EXPECT_EQ(static_cast<size_t>(count), elemets.size())
+    EXPECT_EQ(static_cast<std::size_t>(count), elements.size())
         << "actual list is shorter than expected";
 }
 
@@ -277,6 +287,27 @@ TEST(MergeKSortedListV2, priorityQueue) {
     std::vector<int> const expected{1, 1, 2, 3, 4, 4, 5, 6};
     ExpectEqList(ret, expected);
     FreeList(ret);
+}
+
+TEST(MergeKSortedListV2, priorityQueueReusable) {
+    // 队列改为局部变量后,同一个 Solution 可以再次调用
+    std::vector<int> const list1{1, 4};
+    std::vector<int> const list2{2, 3};
+
+    std::vector<MyListNode*> merge_list{ConstructList(list1),
+                                        ConstructList(list2)};
+
+    Solution s;
+    auto* ret1 = s.MergeKListsPriorityQueue(merge_list);
+    std::vector<int> const expected{1, 2, 3, 4};
+    ExpectEqList(ret1, expected);
+    FreeList(ret1);
+
+    merge_list.at(0) = ConstructList(list1);
+    merge_list.at(1) = ConstructList(list2);
+    auto* ret2 = s.MergeKListsPriorityQueue(merge_list);
+    ExpectEqList(ret2, expected);
+    FreeList(ret2);
 }
 
 TEST(MergeKSortedListV2, null) {

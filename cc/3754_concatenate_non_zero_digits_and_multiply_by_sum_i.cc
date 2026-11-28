@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * You are given an integer n.
  *
@@ -18,7 +22,7 @@ class Solution {
         int x = 0;
         int rate = 1;
         while (n > 0) {
-            int tmp = n % 10;
+            int const tmp = n % 10;
             n = n / 10;
             if (tmp > 0) {
                 x = x + tmp * rate;
@@ -35,10 +39,10 @@ class Solution {
 #include <gtest/gtest.h>
 
 TEST(sumAndMultiply, t0) {
-    int n = 10203004;
-    int output = 12340;
+    int const n = 10203004;
+    int const output = 12340;
     Solution sl;
-    int ret = sl.SumAndMultiply(n);
+    int const ret = sl.SumAndMultiply(n);
     EXPECT_EQ(output, ret);
     /*
      * The non-zero digits are 1, 2, 3, and 4. Thus, x = 1234.
@@ -48,10 +52,10 @@ TEST(sumAndMultiply, t0) {
 }
 
 TEST(sumAndMultiply, t1) {
-    int n = 10203004;
-    int output = 12340;
+    int const n = 10203004;
+    int const output = 12340;
     Solution sl;
-    int ret = sl.SumAndMultiply(n);
+    int const ret = sl.SumAndMultiply(n);
     EXPECT_EQ(output, ret);
     /*
      * The non-zero digit is 1, so x = 1 and sum = 1.

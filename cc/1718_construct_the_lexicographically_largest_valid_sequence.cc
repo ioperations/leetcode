@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * Construct the Lexicographically Largest Valid Sequence
  * Given an integer n, find a sequence that satisfies all of the following:
@@ -47,7 +51,7 @@ class Solution {
              vector<bool>& exists, bool number_one_used, int index = 0,
              int fillsize = 0) {
         // 复杂度为O(n!)
-        auto result_size = results.size();
+        auto const result_size = results.size();
         if (fillsize == result_size) {
             return true;
         }
@@ -104,7 +108,7 @@ TEST(T0, t1) {
     // lexicographically largest valid sequence.
 
     Solution sl;
-    auto ret = sl.ConstructDistancedSequence(n);
+    auto const ret = sl.ConstructDistancedSequence(n);
     EXPECT_EQ(output, ret);
 }
 
@@ -115,7 +119,7 @@ TEST(T0, t2) {
     // lexicographically largest valid sequence.
 
     Solution sl;
-    auto ret = sl.ConstructDistancedSequence(n);
+    auto const ret = sl.ConstructDistancedSequence(n);
     EXPECT_EQ(output, ret);
 }
 
@@ -124,7 +128,7 @@ TEST(T0, t3) {
     std::vector<int> const output = {6, 4, 2, 5, 2, 4, 6, 3, 5, 1, 3};
 
     Solution sl;
-    auto ret = sl.ConstructDistancedSequence(n);
+    auto const ret = sl.ConstructDistancedSequence(n);
     EXPECT_EQ(output, ret);
 }
 

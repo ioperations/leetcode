@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * Given an array nums sorted in non-decreasing order, return the maximum
 between the number of positive integers and the number of negative integers.
@@ -25,7 +29,7 @@ class Solution {
         // NOLINTNEXTLINE: llvm-use-ranges
         auto it = lower_bound(nums.begin(), nums.end(), 0);
 
-        auto n = static_cast<int>(it - nums.begin());
+        auto const n = static_cast<int>(it - nums.begin());
         // NOLINTNEXTLINE: llvm-use-ranges
         it = upper_bound(nums.begin(), nums.end(), 0);
 

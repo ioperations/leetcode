@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /* You are given two 2D integer arrays nums1 and nums2.
  * nums1[i] = [idi, vali] indicate that the number with the id idi has a value
  * equal to vali. nums2[i] = [idi, vali] indicate that the number with the id
@@ -72,7 +76,7 @@ TEST(T0, t1) {
     vector<vector<int>> const output = {{1, 6}, {2, 3}, {3, 2}, {4, 6}};
 
     Solution sl;
-    auto ret = sl.MergeArrays(nums1, nums2);
+    auto const ret = sl.MergeArrays(nums1, nums2);
     EXPECT_EQ(output, ret);
 
     // Explanation: The resulting array contains the following:
@@ -87,7 +91,7 @@ TEST(T0, t2) {
     vector<vector<int>> const output = {{1, 3}, {2, 4}, {3, 6}, {4, 3}, {5, 5}};
 
     Solution sl;
-    auto ret = sl.MergeArrays(nums1, nums2);
+    auto const ret = sl.MergeArrays(nums1, nums2);
     EXPECT_EQ(output, ret);
 
     // There are no common ids, so we just include each id with its value in the

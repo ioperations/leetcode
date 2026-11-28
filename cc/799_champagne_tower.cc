@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /**
  * We stack glasses in a pyramid, where the first row has 1 glass, the second
  * row has 2 glasses, and so on until the 100th row.  Each glass holds one cup

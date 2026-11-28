@@ -5,6 +5,7 @@
 #include <cstdlib>
 #include <limits>
 #include <string>
+#include <utility>
 
 #include "gtest/gtest.h"
 
@@ -41,7 +42,7 @@ class Solution {
 
     int Reverse(int x) {
         if (x < 0) {
-            auto ret = Reverse(std::to_string(std::abs(x)));
+            auto const ret = Reverse(std::to_string(std::abs(x)));
             if (OutOfRange(ret)) {
                 return 0;
             }
@@ -49,7 +50,7 @@ class Solution {
         }
 
         auto str = std::to_string(std::abs(x));
-        auto ret = Reverse(std::move(str));
+        auto const ret = Reverse(std::move(str));
 
         if (OutOfRange(ret)) {
             return 0;
@@ -96,70 +97,70 @@ class Solution {
 
 TEST(reverseV, t1) {
     Solution s;
-    auto ret = s.Reverse(100);
+    auto const ret = s.Reverse(100);
 
     EXPECT_EQ(1, ret);
 }
 
 TEST(reverseIntegerV2, t1) {
     Solution s;
-    auto ret = s.ReverseV1(100);
+    auto const ret = s.ReverseV1(100);
 
     EXPECT_EQ(1, ret);
 }
 
 TEST(reverseV, t2) {
     Solution s;
-    auto ret = s.Reverse(-101);
+    auto const ret = s.Reverse(-101);
 
     EXPECT_EQ(-101, ret);
 }
 
 TEST(reverseIntegerV2, t2) {
     Solution s;
-    auto ret = s.ReverseV1(-101);
+    auto const ret = s.ReverseV1(-101);
 
     EXPECT_EQ(-101, ret);
 }
 
 TEST(reverseV, t3) {
     Solution s;
-    auto ret = s.Reverse(1534236469);
+    auto const ret = s.Reverse(1534236469);
 
     EXPECT_EQ(0, ret);
 }
 
 TEST(reverseIntegerV2, t3) {
     Solution s;
-    auto ret = s.ReverseV1(1534236469);
+    auto const ret = s.ReverseV1(1534236469);
 
     EXPECT_EQ(0, ret);
 }
 
 TEST(reverseV, t4) {
     Solution s;
-    auto ret = s.Reverse(-2147483412);
+    auto const ret = s.Reverse(-2147483412);
 
     EXPECT_EQ(-2143847412, ret);
 }
 
 TEST(reverseV, t5) {
     Solution s;
-    auto ret = s.Reverse(-2147483648);
+    auto const ret = s.Reverse(-2147483648);
 
     EXPECT_EQ(0, ret);
 }
 
 TEST(reverseIntegerV2, t4) {
     Solution s;
-    auto ret = s.ReverseV1(-2147483412);
+    auto const ret = s.ReverseV1(-2147483412);
 
     EXPECT_EQ(-2143847412, ret);
 }
 
 TEST(reverseIntegerV2, t5) {
     Solution s;
-    auto ret = s.ReverseV1(-2147483648);
+    auto const ret = s.ReverseV1(-2147483648);
 
     EXPECT_EQ(0, ret);
 }

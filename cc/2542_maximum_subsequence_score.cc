@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * You are given two 0-indexed integer arrays nums1 and nums2 of equal length n
 and a positive integer k. You must choose a subsequence of indices from nums1 of

@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*Given a 0-indexed n x n integer matrix grid, return the number of pairs (ri,
 cj) such that row ri and column cj are equal.
 
@@ -5,6 +9,7 @@ A row and column pair is considered equal if they contain the same elements in
 the same order (i.e., an equal array).
 
 */
+#include <cstddef>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -30,17 +35,19 @@ class Solution {
         unordered_map<string, int> mp;
 
         // mapping the rows with the help of mapping function to create keys
-        for (int i = 0; i < n; i++)
+        for (int i = 0; i < n; i++) {
             mp[Mapping(grid.at(static_cast<size_t>(i)))]++;
+        }
 
         for (int i = 0; i < n; i++) {
             string ans = "";
 
             // Traversing the matrix column wise and generating new key
-            for (int j = 0; j < n; j++)
+            for (int j = 0; j < n; j++) {
                 ans += to_string(grid.at(static_cast<size_t>(j))
                                      .at(static_cast<size_t>(i))) +
                        "#";
+            }
 
             // adding the number of occurences of the key generated
             count += mp[ans];

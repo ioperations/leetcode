@@ -29,7 +29,7 @@ class Solution {
         constexpr int k_alphabet_size = 26;
         int const max = (1 << k_alphabet_size) - 1;
         int temp = 0;
-        for (auto& ptr : sentence) {
+        for (auto const& ptr : sentence) {
             temp |= 1 << (ptr - 'a');
             if (temp == max) {
                 return true;

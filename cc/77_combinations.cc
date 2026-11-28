@@ -8,6 +8,7 @@ You may return the answer in any order.
 
 */
 
+#include <cstddef>
 #include <vector>
 
 #include "gtest/gtest.h"

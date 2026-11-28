@@ -1,3 +1,6 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
 
 #include <list>
 #include <optional>
@@ -10,7 +13,7 @@ namespace {
 template <typename K, typename V>
 class LfuCache {
    public:
-    LfuCache(int capablity);
+    explicit LfuCache(int capablity);
     LfuCache(LfuCache&&) = default;
     LfuCache(const LfuCache&) = default;
     ~LfuCache();
@@ -25,7 +28,7 @@ class LfuCache {
         Node(K key, V value, int freq)
             : m_key(key), m_value(value), m_freq(freq) {}
     };
-    int min_freq{1};
+    int m_min_freq{1};
     int m_capablity;
     std::unordered_map<K, typename std::list<Node>::iterator>
         m_key_to_list_head;
@@ -48,12 +51,12 @@ template <typename K, typename V>
 void LfuCache<K, V>::Set(const K& key, const V& value) {
     if (m_key_to_list_head.find(key) != m_key_to_list_head.end()) {
         // key_to_list_head
-        auto& node = m_key_to_list_head[key];
+        auto const& node = m_key_to_list_head[key];
         int freq = node->m_freq;
         m_freq_to_list[freq].erase(node);
         if (m_freq_to_list[freq].size() == 0) {
             m_freq_to_list.erase(freq);
-            if (freq == min_freq) ++min_freq;
+            if (freq == m_min_freq) ++m_min_freq;
         }
         Node const tmp(key, value, freq);
         freq++;
@@ -62,31 +65,31 @@ void LfuCache<K, V>::Set(const K& key, const V& value) {
 
     } else {
         if (m_key_to_list_head.size() >= m_capablity) {
-            m_key_to_list_head.erase(m_freq_to_list[min_freq].back().m_key);
-            m_freq_to_list[min_freq].pop_back();
+            m_key_to_list_head.erase(m_freq_to_list[m_min_freq].back().m_key);
+            m_freq_to_list[m_min_freq].pop_back();
 
-            if (m_freq_to_list[min_freq].size() == 0) {
-                m_freq_to_list.erase(min_freq);
+            if (m_freq_to_list[m_min_freq].size() == 0) {
+                m_freq_to_list.erase(m_min_freq);
             }
         }
         Node const node{key, value, 1};
         m_freq_to_list[1].push_front(node);
         m_key_to_list_head[key] = m_freq_to_list[1].begin();
-        min_freq = 1;
+        m_min_freq = 1;
     }
 }
 
 template <typename K, typename V>
 std::optional<V> LfuCache<K, V>::Get(const K& key) {
     if (m_key_to_list_head.find(key) != m_key_to_list_head.end()) {
-        auto& n = m_key_to_list_head[key];
+        auto const& n = m_key_to_list_head[key];
         V value = n->m_value;
         int freq = n->m_freq;
 
         m_freq_to_list[freq].erase(n);
         if (m_freq_to_list[freq].size() == 0) {
             m_freq_to_list.erase(freq);
-            if (min_freq == freq) min_freq++;
+            if (m_min_freq == freq) m_min_freq++;
         }
         freq++;
         m_freq_to_list[freq].push_front(Node(key, value, freq));

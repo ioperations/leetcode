@@ -24,7 +24,7 @@ void Processing(const std::vector<int>& nums) {
 }
 
 TEST(XHuaweiExampleTestv2, t2) {
-    std::vector<int> t{1, 2, 4, 5, 5, 6, 6, 7, 7, 7, 3};
+    std::vector<int> const t{1, 2, 4, 5, 5, 6, 6, 7, 7, 7, 3};
     testing::internal::CaptureStdout();
     Processing(t);
     std::string const s = testing::internal::GetCapturedStdout();

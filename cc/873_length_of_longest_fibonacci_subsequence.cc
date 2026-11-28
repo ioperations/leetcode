@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*A sequence x1, x2, ..., xn is Fibonacci-like if:
 
 n >= 3
@@ -26,7 +30,7 @@ class Solution {
             m_value_to_index[arr.at(i)] = i;
         }
         this->m_arr = arr;
-        auto v = Next(0, 0, 0, 0);
+        auto const v = Next(0, 0, 0, 0);
         if (v <= 2) {
             return 0;
         }
@@ -48,7 +52,7 @@ class Solution {
                 Next(index + 1, now, next, 1));
         }
 
-        auto it = m_value_to_index.find(next);
+        auto const it = m_value_to_index.find(next);
         if (it == m_value_to_index.end()) {
             return curr_len;
         }
@@ -67,7 +71,7 @@ TEST(T0, t1) {
     vector<int> arr = {1, 2, 3, 4, 5, 6, 7, 8};
     int const output = 5;
     Solution sl;
-    auto ret = sl.LenLongestFibSubseq(arr);
+    auto const ret = sl.LenLongestFibSubseq(arr);
     EXPECT_EQ(output, ret);
     // Explanation: The longest subsequence that is fibonacci-like: [1,2,3,5,8].
 }
@@ -76,7 +80,7 @@ TEST(T0, t2) {
     vector<int> arr = {1, 3, 7, 11, 12, 14, 18};
     int const output = 3;
     Solution sl;
-    auto ret = sl.LenLongestFibSubseq(arr);
+    auto const ret = sl.LenLongestFibSubseq(arr);
     EXPECT_EQ(output, ret);
     // The longest subsequence that is fibonacci-like: [1,11,12], [3,11,14] or
 }
@@ -85,7 +89,7 @@ TEST(T0, t3) {
     vector<int> arr = {2392, 2545, 2666, 5043, 5090, 5869, 6978, 7293, 7795};
     int const output = 0;
     Solution sl;
-    auto ret = sl.LenLongestFibSubseq(arr);
+    auto const ret = sl.LenLongestFibSubseq(arr);
     EXPECT_EQ(output, ret);
     // The longest subsequence that is fibonacci-like: [1,11,12], [3,11,14] or
 }

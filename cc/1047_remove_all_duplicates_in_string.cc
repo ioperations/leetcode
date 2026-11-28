@@ -65,7 +65,7 @@ TEST(RemoveAllDuplicatesInString, t1) {
     // possible, so the final string is "ca".
 
     Solution const sl;
-    auto ret = sl.RemoveDuplicates(s);
+    auto const ret = sl.RemoveDuplicates(s);
     EXPECT_EQ(expected, ret);
 }
 
@@ -78,7 +78,7 @@ TEST(RemoveAllDuplicatesInString, t2) {
     // possible, so the final string is "ca".
 
     Solution const sl;
-    auto ret = sl.RemoveDuplicates(s);
+    auto const ret = sl.RemoveDuplicates(s);
     EXPECT_EQ(expected, ret);
 }
 

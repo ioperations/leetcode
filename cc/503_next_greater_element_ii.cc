@@ -14,6 +14,7 @@
 
 */
 
+#include <cstddef>
 #include <vector>
 
 #include "gtest/gtest.h"
@@ -48,7 +49,7 @@ TEST(NextGreaterElementIi, t1) {
     vector<int> nums = {1, 2, 1};
     vector<int> const output = {2, -1, 2};
     Solution sl;
-    auto ret = sl.NextGreaterElements(nums);
+    auto const ret = sl.NextGreaterElements(nums);
     EXPECT_EQ(output, ret);
     // Explanation: The first 1's next greater number is 2;
     // The number 2 can't find next greater number.
@@ -60,7 +61,7 @@ TEST(NextGreaterElementIi, t2) {
     vector<int> nums = {1, 2, 3, 4, 3};
     vector<int> const output = {2, 3, 4, -1, 4};
     Solution sl;
-    auto ret = sl.NextGreaterElements(nums);
+    auto const ret = sl.NextGreaterElements(nums);
     EXPECT_EQ(output, ret);
 }
 

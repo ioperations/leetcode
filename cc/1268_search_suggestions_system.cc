@@ -81,7 +81,7 @@ class Solution {
     void Build() {
         for (int i = 0; i < static_cast<int>(m_product.size()); i++) {
             Trie* t = &m_root;
-            for (auto& ptr : m_product.at(i)) {
+            for (auto const& ptr : m_product.at(i)) {
                 t = &t->m_ndoe[ptr];
                 t->index_array.push_back(i);
             }
@@ -128,8 +128,9 @@ class SolutionV2 {
         vector<int> Search(const string& s) {
             TrieNode const* node = m_root;
             for (int i = 0; i < static_cast<int>(s.length()); i++) {
-                if (!node->m_links.at(static_cast<size_t>(s.at(i) - 'a')))
+                if (!node->m_links.at(static_cast<size_t>(s.at(i) - 'a'))) {
                     return {};
+                }
                 node = node->m_links.at(static_cast<size_t>(s.at(i) - 'a'));
             }
             return node->m_idx;

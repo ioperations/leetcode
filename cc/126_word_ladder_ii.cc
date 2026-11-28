@@ -64,7 +64,7 @@ class Solution {
             paths.push_back(path);
             return;
         }
-        for (auto u : parent.at(node)) {
+        for (auto const u : parent.at(node)) {
             path.push_back(u);
             ShortestPaths(paths, path, parent, u);
             path.pop_back();
@@ -135,7 +135,7 @@ TEST(WordLadderIi, t2) {
     // Explanation: The endWord "cog" is not in wordList, therefore there is no
     // valid transformation sequence.
     Solution sl;
-    auto ret = sl.FindLadders(begin_word, end_word, word_list);
+    auto const ret = sl.FindLadders(begin_word, end_word, word_list);
     EXPECT_EQ(output, ret);
 }
 
@@ -213,7 +213,7 @@ TEST(WordLadderIi, t3) {
     // Explanation: The endWord "cog" is not in wordList, therefore there
     // is no valid transformation sequence.
     Solution sl;
-    auto ret = sl.FindLadders(begin_word, end_word, word_list);
+    auto const ret = sl.FindLadders(begin_word, end_word, word_list);
     EXPECT_EQ(output, ret);
 }
 

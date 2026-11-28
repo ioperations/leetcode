@@ -28,7 +28,7 @@ class Node {
 
     Node() = default;
 
-    Node(int i_val) : m_val(i_val) {}
+    explicit Node(int i_val) : m_val(i_val) {}
 
     Node(int i_val, vector<Node*> i_children)
         : m_val(i_val), m_children(std::move(i_children)) {}
@@ -51,8 +51,8 @@ class Solution {
     }
 };
 
-vector<Node*> ConstructTreeNode(Node* z1, vector<int>& z) {
-    for (auto& ptr : z) {
+vector<Node*> ConstructTreeNode(Node* z1, vector<int> const& z) {
+    for (auto const& ptr : z) {
         Node* const ptrn = new Node(ptr);
         z1->m_children.push_back(ptrn);
     }
@@ -90,7 +90,7 @@ Node* ConstructTreeNode(vector<optional<int>>& elements) {
     return ptr;
 }
 
-void FreeNode(Node* n) {
+void FreeNode(Node const* n) {
     if (n == nullptr) {
         return;
     }
@@ -107,7 +107,7 @@ TEST(NAryTreePostorderTraversal, t1) {
     const vector<int> output = {5, 6, 3, 2, 4, 1};
     Solution sl;
     auto* tree = ConstructTreeNode(root);
-    auto ret = sl.Postorder(tree);
+    auto const ret = sl.Postorder(tree);
     EXPECT_EQ(output, ret);
     FreeNode(tree);
 }
@@ -120,7 +120,7 @@ TEST(NAryTreePostorderTraversal, t2) {
     const vector<int> output = {2, 6, 14, 11, 7, 3, 12, 8, 4, 13, 9, 10, 5, 1};
     Solution sl;
     auto* tree = ConstructTreeNode(root);
-    auto ret = sl.Postorder(tree);
+    auto const ret = sl.Postorder(tree);
     EXPECT_EQ(output, ret);
     FreeNode(tree);
 }

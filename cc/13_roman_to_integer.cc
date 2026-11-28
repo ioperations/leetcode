@@ -8,7 +8,7 @@
 namespace {
 class Solution {
    public:
-    int RomanToInt(const std::string& s) const {
+    [[nodiscard]] int RomanToInt(const std::string& s) const {
         int i = 0;
         int sum = 0;
         int const len = static_cast<int>(s.length());
@@ -37,7 +37,7 @@ class Solution {
         return sum;
     }
 
-    int Basic(char c) const {
+    [[nodiscard]] int Basic(char c) const {
         switch (c) {
             case 'I':
                 return 1;

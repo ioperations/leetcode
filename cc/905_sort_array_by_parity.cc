@@ -43,7 +43,7 @@ class Solution {
     vector<int> SortArrayByParity(vector<int>& nums) {
         priority_queue<int, std::vector<int>, Fun> q;
 
-        for (auto& ptr : nums) {
+        for (auto const& ptr : nums) {
             q.push(ptr);
         }
 
@@ -85,7 +85,7 @@ TEST(SortArrayByParity, t1) {
     std::set<std::vector<int>> const output = {
         {4, 2, 3, 1}, {2, 4, 1, 3}, {4, 2, 1, 3}, {2, 4, 3, 1}};
     Solution sl;
-    auto ret = sl.SortArrayByParity(nums);
+    auto const ret = sl.SortArrayByParity(nums);
 
     EXPECT_TRUE(output.count(ret) == true);
 }
@@ -95,7 +95,7 @@ TEST(SortArrayByParityV2, t1) {
     std::set<std::vector<int>> const output = {
         {4, 2, 3, 1}, {2, 4, 1, 3}, {4, 2, 1, 3}, {2, 4, 3, 1}};
     SolutionV2 sl;
-    auto ret = sl.SortArrayByParity(nums);
+    auto const ret = sl.SortArrayByParity(nums);
 
     EXPECT_TRUE(output.count(ret) == true);
 }
@@ -104,7 +104,7 @@ TEST(SortArrayByParity, t2) {
     std::vector<int> nums = {0};
     std::vector<int> const output = {0};
     Solution sl;
-    auto ret = sl.SortArrayByParity(nums);
+    auto const ret = sl.SortArrayByParity(nums);
 
     EXPECT_EQ(output, ret);
 }
@@ -113,7 +113,7 @@ TEST(SortArrayByParityV2, t2) {
     std::vector<int> nums = {0};
     std::vector<int> const output = {0};
     SolutionV2 sl;
-    auto ret = sl.SortArrayByParity(nums);
+    auto const ret = sl.SortArrayByParity(nums);
 
     EXPECT_EQ(output, ret);
 }

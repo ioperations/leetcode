@@ -59,10 +59,11 @@ class Solution {
         while (target != 1) {
             if (md == 0) return ops + target - 1;
 
-            if (target % 2 == 0 && md > 0)
+            if (target % 2 == 0 && md > 0) {
                 target /= 2, md--;
-            else
+            } else {
                 target -= 1;
+            }
 
             ops++;
         }

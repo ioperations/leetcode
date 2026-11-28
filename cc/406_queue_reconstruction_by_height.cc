@@ -48,7 +48,7 @@ TEST(QueueReconstructionByHeight, t1) {
     std::vector<vector<int>> const output = {{5, 0}, {7, 0}, {5, 2},
                                              {6, 1}, {4, 4}, {7, 1}};
     Solution sl;
-    auto ert = sl.ReconstructQueue(people);
+    auto const ert = sl.ReconstructQueue(people);
     /*Explanation:
     Person 0 has height 5 with no other people taller or the same height in
     front. Person 1 has height 7 with no other people taller or the same
@@ -68,7 +68,7 @@ TEST(QueueReconstructionByHeight, t2) {
     std::vector<vector<int>> const output = {{4, 0}, {5, 0}, {2, 2},
                                              {3, 2}, {1, 4}, {6, 0}};
     Solution sl;
-    auto ert = sl.ReconstructQueue(people);
+    auto const ert = sl.ReconstructQueue(people);
     EXPECT_EQ(output, ert);
 }
 

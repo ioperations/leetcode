@@ -109,7 +109,7 @@ class Solution {
 
 void ExpectEqList(ListNode* const head, const std::vector<int>& elements) {
     int i = 0;
-    ListNode* m_head = head;
+    ListNode const* m_head = head;
 
     while (m_head != nullptr) {
         EXPECT_EQ(elements.at(i), m_head->val);

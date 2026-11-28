@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /**
  * It is a sweltering summer day, and a boy wants to buy some ice cream bars.
  *
@@ -19,6 +23,7 @@
  *
  */
 #include <algorithm>
+#include <functional>
 #include <vector>
 using namespace std;
 
@@ -29,7 +34,7 @@ class Solution {
     int MaxIceCream(vector<int>& costs, int coins) {
         sort(costs.begin(), costs.end(), std::less<>());
         int count = 0;
-        for (auto& p : costs) {
+        for (auto const& p : costs) {
             if (p <= coins) {
                 coins -= p;
                 count++;
@@ -45,10 +50,10 @@ class Solution {
 
 TEST(maxIceCream, t0) {
     vector<int> costs = {1, 3, 2, 4, 1};
-    int coins = 7;
-    int output = 4;
+    int const coins = 7;
+    int const output = 4;
     Solution sl;
-    auto ret = sl.MaxIceCream(costs, coins);
+    auto const ret = sl.MaxIceCream(costs, coins);
     EXPECT_EQ(output, ret);
     // Explanation: The boy can buy ice cream bars at indices 0,1,2,4 for a
     // total price of 1 + 3 + 2 + 1 = 7.
@@ -56,20 +61,20 @@ TEST(maxIceCream, t0) {
 
 TEST(maxIceCream, t1) {
     vector<int> costs = {10, 6, 8, 7, 7, 8};
-    int coins = 5;
-    int output = 0;
+    int const coins = 5;
+    int const output = 0;
     Solution sl;
-    auto ret = sl.MaxIceCream(costs, coins);
+    auto const ret = sl.MaxIceCream(costs, coins);
     EXPECT_EQ(output, ret);
     // The boy cannot afford any of the ice cream bars.
 }
 
 TEST(maxIceCream, t2) {
     vector<int> costs = {1, 6, 3, 1, 2, 5};
-    int coins = 20;
-    int output = 6;
+    int const coins = 20;
+    int const output = 6;
     Solution sl;
-    auto ret = sl.MaxIceCream(costs, coins);
+    auto const ret = sl.MaxIceCream(costs, coins);
     EXPECT_EQ(output, ret);
     // The boy can buy all the ice cream bars for a total price of 1 + 6 + 3 + 1
     // + 2 + 5 = 18.

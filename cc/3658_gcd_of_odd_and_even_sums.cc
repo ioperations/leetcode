@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /**
  * You are given an integer n. Your task is to compute the GCD (greatest common
  * divisor) of two values:
@@ -31,11 +35,11 @@ class Solution {
 #include <gtest/gtest.h>
 
 TEST(gcdOfOddEvenSums, t0) {
-    int n = 4;
+    int const n = 4;
 
-    int output = 4;
+    int const output = 4;
     Solution sl;
-    int ret = sl.GcdOfOddEvenSums(n);
+    int const ret = sl.GcdOfOddEvenSums(n);
     EXPECT_EQ(output, ret);
 
     // Explanation:
@@ -44,11 +48,11 @@ TEST(gcdOfOddEvenSums, t0) {
     // Hence, GCD(sumOdd, sumEven) = GCD(16, 20) = 4.
 }
 TEST(gcdOfOddEvenSums, t1) {
-    int n = 5;
+    int const n = 5;
 
-    int output = 5;
+    int const output = 5;
     Solution sl;
-    int ret = sl.GcdOfOddEvenSums(n);
+    int const ret = sl.GcdOfOddEvenSums(n);
     EXPECT_EQ(output, ret);
 
     // Explanation:

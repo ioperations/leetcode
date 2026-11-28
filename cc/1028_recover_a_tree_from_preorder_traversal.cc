@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  * We run a preorder depth-first search (DFS) on the root of a binary tree.
 
@@ -84,7 +88,7 @@ class Solution {
 #include <gtest/gtest.h>
 
 namespace {
-void PreOrder(TreeNode* node, string& out, int depth = 0) {
+void PreOrder(TreeNode const* node, string& out, int depth = 0) {
     if (depth == 0) {
         out.clear();
     }

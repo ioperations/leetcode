@@ -35,7 +35,7 @@ class NestedInteger {
     NestedInteger() = default;
 
     // Constructor initializes a single integer.
-    NestedInteger(int value) : m_val(value) {}
+    explicit NestedInteger(int value) : m_val(value) {}
 
     // Return true if this NestedInteger holds a single integer, rather than a
     // nested list.
@@ -81,7 +81,7 @@ class Solution {
         for (auto it = s.begin(); it != s.end();) {
             const char& c = (*it);
             if (isnumber(c)) {
-                auto it2 = std::find_if_not(it, s.end(), isnumber);
+                auto const it2 = std::find_if_not(it, s.end(), isnumber);
                 const int val = std::stoi(std::string(it, it2));
                 stk.top().Add(NestedInteger(val));
                 it = it2;
@@ -187,13 +187,13 @@ TEST(miniV, t2) {
 
     Solution const sl;
     // Output: [123,[456,[789]]]
-    auto ret = sl.Deserialize(s);
+    auto const ret = sl.Deserialize(s);
 
     std::vector<int> vec;
     Flattern(ret, vec);
 
     EXPECT_EQ((std::vector<int>{123, 456, 789}), vec);
-    auto ret1 = sl.DeserializeV1(s);
+    auto const ret1 = sl.DeserializeV1(s);
 
     vec.clear();
     Flattern(ret, vec);
@@ -215,7 +215,7 @@ void BenchV1(benchmark::State& state) {
 
         Solution const sl;
         // Output: [123,[456,[789]]]
-        auto ret = sl.Deserialize(s);
+        auto const ret = sl.Deserialize(s);
 
         std::vector<int> vec;
         Flattern(ret, vec);
@@ -239,7 +239,7 @@ void BenchV2(benchmark::State& state) {
 
         Solution const sl;
         // Output: [123,[456,[789]]]
-        auto ret = sl.DeserializeV1(s);
+        auto const ret = sl.DeserializeV1(s);
 
         std::vector<int> vec;
         Flattern(ret, vec);

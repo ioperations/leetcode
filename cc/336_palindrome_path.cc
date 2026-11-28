@@ -10,9 +10,11 @@ words[j] is a palindrome.
 */
 
 #include <algorithm>
+#include <cstddef>
 #include <set>
 #include <string>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 #include "gtest/gtest.h"
@@ -20,17 +22,23 @@ words[j] is a palindrome.
 using namespace std;
 
 namespace {
+
+// Lowercase English alphabet size; also the branching factor of the trie.
+constexpr int kAlphabetSize = 26;
+
 class Solution {
    public:
-    vector<vector<int>> PalindromePairs(vector<string>& words) {
+    // Brute force: try every index pair in both orders.
+    vector<vector<int>> PalindromePairs(const vector<string>& words) {
         vector<vector<int>> ret;
 
-        for (int i = 0; i < static_cast<int>(words.size()) - 1; i++) {
-            for (int j = i + 1; j < static_cast<int>(words.size()); j++) {
-                if (IsPalindromePairs(words, i, j)) {
+        const int count = static_cast<int>(words.size());
+        for (int i = 0; i < count - 1; i++) {
+            for (int j = i + 1; j < count; j++) {
+                if (IsPalindromeJoin(words, i, j)) {
                     ret.push_back({i, j});
                 }
-                if (IsPalindromePairs(words, j, i)) {
+                if (IsPalindromeJoin(words, j, i)) {
                     ret.push_back({j, i});
                 }
             }
@@ -38,53 +46,57 @@ class Solution {
 
         return ret;
     }
-    bool IsPalindromePairs(vector<string>& words, int i, int j) {
-        // pass
 
-        string tmp = words.at(i) + words.at(j);
+    // Trie of reversed words. NOTE: results accumulate in m_res across calls
+    // (the tests rely on comparing as sets), so use a fresh Solution instance
+    // per query for a clean result.
+    vector<vector<int>> PalindromePairsV1(const vector<string>& words) {
+        auto* root = new TrieNode();
 
-        int begin = 0;
-        int end = static_cast<int>(tmp.size()) - 1;
-
-        while (begin < end) {
-            if (tmp.at(begin) == tmp.at(end)) {
-                begin++;
-                end--;
-            } else {
-                return false;
-            }
+        // Create Trie with reversed words
+        const int count = static_cast<int>(words.size());
+        for (int i = 0; i < count; ++i) {
+            string reversed_word = words.at(i);
+            reverse(reversed_word.begin(), reversed_word.end());
+            Insert(root, reversed_word, i);
         }
 
-        return true;
+        for (int i = 0; i < count; ++i) {
+            const string& word = words.at(i);
+            // word is palindrome
+            if (root->m_word_index != -1 && !word.empty() &&
+                IsPalindrome(word)) {
+                m_res.push_back({i, root->m_word_index});
+            }
+            Find(root, word, i);
+        }
+
+        delete root;
+        return m_res;
+    }
+
+    // Hash map of reversed word -> index, matching every split point.
+    vector<vector<int>> PalindromePairsV2(const vector<string>& words) {
+        unordered_map<string, int> rev;
+        const int count = static_cast<int>(words.size());
+        for (int i = 0; i < count; i++) {
+            string temp = words.at(i);
+            reverse(temp.begin(), temp.end());
+            rev[std::move(temp)] = i;
+        }
+
+        vector<vector<int>> ans;
+        AppendPairsWithEmptyWord(words, rev, ans);
+        AppendPairsAtSplitPoints(words, rev, ans);
+        return ans;
     }
 
    private:
-    vector<vector<int>> m_res;
-    struct TrieNode {
-        TrieNode() : m_children(26, nullptr) {}
-        int m_word_index{-1};
-        vector<TrieNode*> m_children;
-        ~TrieNode() {
-            for (auto& ptr : m_children) {
-                delete ptr;
-            }
-        }
-    };
-
-    void Insert(TrieNode* root, string& word, int word_index) {
-        for (auto c : word) {
-            int const index = c - 'a';
-            if (root->m_children.at(static_cast<size_t>(index)) == nullptr) {
-                root->m_children.at(static_cast<size_t>(index)) =
-                    new TrieNode();
-            }
-            root = root->m_children.at(static_cast<size_t>(index));
-        }
-
-        root->m_word_index = word_index;
+    bool IsPalindromeJoin(const vector<string>& words, int i, int j) const {
+        return IsPalindrome(words.at(i) + words.at(j));
     }
 
-    bool IsPalindrome(const string& s) {
+    bool IsPalindrome(const string& s) const {
         int i = 0;
         int j = static_cast<int>(s.size()) - 1;
 
@@ -99,6 +111,32 @@ class Solution {
         return true;
     }
 
+    struct TrieNode {
+        TrieNode() : m_children(kAlphabetSize, nullptr) {}
+        int m_word_index{-1};
+        vector<TrieNode*> m_children;
+        ~TrieNode() {
+            for (auto* ptr : m_children) {
+                delete ptr;
+            }
+        }
+    };
+
+    void Insert(TrieNode* root, const string& word, int word_index) {
+        for (const char c : word) {
+            const auto index = static_cast<size_t>(c - 'a');
+            TrieNode*& child = root->m_children.at(index);
+            if (child == nullptr) {
+                child = new TrieNode();
+            }
+            root = child;
+        }
+
+        root->m_word_index = word_index;
+    }
+
+    // Collect indices of trie words that extend the current node with a
+    // palindromic remainder (reverse_word + palindrome case).
     void Dfs(TrieNode* root, vector<int>& long_word_indices, string& str) {
         if (root == nullptr) {
             return;
@@ -109,7 +147,7 @@ class Solution {
             long_word_indices.push_back(root->m_word_index);
         }
 
-        for (int i = 0; i < 26; ++i) {
+        for (int i = 0; i < kAlphabetSize; ++i) {
             str.push_back(static_cast<char>('a' + i));
             Dfs(root->m_children.at(static_cast<size_t>(i)), long_word_indices,
                 str);
@@ -117,17 +155,17 @@ class Solution {
         }
     }
 
-    void Find(TrieNode* root, string& word, int word_index) {
+    void Find(TrieNode* root, const string& word, int word_index) {
         // word is longer than its corresponding word.
         int index = 0;
         while (index < static_cast<int>(word.length()) && root != nullptr) {
-            root = root->m_children.at(static_cast<size_t>(
-                word.at(static_cast<size_t>(index++)) - 'a'));
-            if (root != nullptr && root->m_word_index != -1) {
-                if (root->m_word_index != word_index &&
-                    IsPalindrome(word.substr(index))) {
-                    m_res.push_back({word_index, root->m_word_index});
-                }
+            const auto child_index = static_cast<size_t>(
+                word.at(static_cast<size_t>(index++)) - 'a');
+            root = root->m_children.at(child_index);
+            if (root != nullptr && root->m_word_index != -1 &&
+                root->m_word_index != word_index &&
+                IsPalindrome(word.substr(static_cast<size_t>(index)))) {
+                m_res.push_back({word_index, root->m_word_index});
             }
         }
 
@@ -142,103 +180,59 @@ class Solution {
         }
     }
 
-   public:
-    vector<vector<int>> PalindromePairsV1(vector<string>& words) {
-        auto* root = new TrieNode();
-
-        // Create Trie with reversed words
-        for (int i = 0; i < static_cast<int>(words.size()); ++i) {
-            string reversed_word = words.at(i);
-            reverse(reversed_word.begin(), reversed_word.end());
-            Insert(root, reversed_word, i);
+    // An empty word in the list pairs with every other palindromic word.
+    void AppendPairsWithEmptyWord(const vector<string>& words,
+                                  const unordered_map<string, int>& rev,
+                                  vector<vector<int>>& ans) const {
+        const auto empty_it = rev.find("");
+        if (empty_it == rev.end()) {
+            return;
         }
+        const int empty_index = empty_it->second;
 
-        for (int i = 0; i < static_cast<int>(words.size()); ++i) {
-            string& word = words.at(i);
-            // word is palindrome
-            if (root->m_word_index != -1 && !word.empty() &&
-                IsPalindrome(word)) {
-                m_res.push_back({i, root->m_word_index});
+        const int count = static_cast<int>(words.size());
+        for (int i = 0; i < count; i++) {
+            if (empty_index == i) {
+                continue;
             }
-            Find(root, word, i);
+            if (IsPalindrome(words.at(i))) {
+                ans.push_back({i, empty_index});
+            }
         }
-
-        delete root;
-        return m_res;
     }
 
-   private:
-    bool CheckPalindrome(string& s) {
-        int left = 0;
-        int right = static_cast<int>(s.size()) - 1;
+    // For each split of a word into left+right, pair it with the word whose
+    // reverse equals one side when the other side is palindromic.
+    void AppendPairsAtSplitPoints(const vector<string>& words,
+                                  const unordered_map<string, int>& rev,
+                                  vector<vector<int>>& ans) const {
+        const int count = static_cast<int>(words.size());
+        for (int i = 0; i < count; i++) {
+            const string& word = words.at(i);
 
-        while (left < right) {
-            if (s.at(left) != s.at(right)) {
-                return false;
-            }
-            left++;
-            right--;
-        }
+            string left;
+            string right = word;
 
-        return true;
-    }
-
-   public:
-    vector<vector<int>> PalindromePairsV2(vector<string>& words) {
-        unordered_map<string, int> rev;
-        string temp;
-
-        const int n = static_cast<int>(words.size());
-
-        for (int i = 0; i < n; i++) {
-            temp = words.at(i);
-            reverse(temp.begin(), temp.end());
-
-            rev[temp] = i;
-        }
-
-        vector<vector<int>> ans;
-
-        if (rev.find("") != rev.end()) {
-            for (int i = 0; i < n; i++) {
-                if (rev.at("") == i) {
-                    continue;
-                }
-
-                if (CheckPalindrome(words.at(i))) {
-                    ans.push_back({i, rev.at("")});
-                }
-            }
-        }
-
-        string left, right, word;
-
-        for (int i = 0; i < n; i++) {
-            word = words.at(i);
-
-            left = "";
-            right = word;
-
-            const int sz = static_cast<int>(word.size());
-
-            for (int j = 0; j < sz; j++) {
-                left.push_back(word.at(j));
+            for (const char c : word) {
+                left.push_back(c);
                 right.erase(0, 1);
 
-                if (rev.find(left) != rev.end() && rev.at(left) != i &&
-                    CheckPalindrome(right)) {
-                    ans.push_back({i, rev.at(left)});
+                const auto left_it = rev.find(left);
+                if (left_it != rev.end() && left_it->second != i &&
+                    IsPalindrome(right)) {
+                    ans.push_back({i, left_it->second});
                 }
 
-                if (rev.find(right) != rev.end() && rev.at(right) != i &&
-                    CheckPalindrome(left)) {
-                    ans.push_back({rev.at(right), i});
+                const auto right_it = rev.find(right);
+                if (right_it != rev.end() && right_it->second != i &&
+                    IsPalindrome(left)) {
+                    ans.push_back({right_it->second, i});
                 }
             }
         }
-
-        return ans;
     }
+
+    vector<vector<int>> m_res;
 };
 
 TEST(palindromeV, t1) {

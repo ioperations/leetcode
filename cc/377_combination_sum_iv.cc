@@ -37,7 +37,7 @@ class Solution {
         dp.at(0) = 1;
 
         for (int i = 1; i < tar + 1; i++) {
-            for (auto num : nums) {
+            for (auto const num : nums) {
                 if (i - num >= 0) dp.at(i) = dp.at(i) + dp.at(i - num);
             }
         }

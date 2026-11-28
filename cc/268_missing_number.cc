@@ -18,7 +18,7 @@ class Solution {
         int sum = 0;
 
         int max = 0;
-        for (auto& ptr : nums) {
+        for (auto const& ptr : nums) {
             sum += ptr;
             max = std::max(max, ptr);
         }

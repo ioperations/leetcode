@@ -109,7 +109,7 @@ TEST(TheSkylineProblem, t1) {
     */
 
     Solution sl;
-    auto ret = sl.GetSkyline(buildings);
+    auto const ret = sl.GetSkyline(buildings);
     EXPECT_EQ(output, ret);
 }
 
@@ -124,7 +124,7 @@ TEST(TheSkylineProblem, t2) {
     */
 
     Solution sl;
-    auto ret = sl.GetSkyline(buildings);
+    auto const ret = sl.GetSkyline(buildings);
     EXPECT_EQ(output, ret);
 }
 

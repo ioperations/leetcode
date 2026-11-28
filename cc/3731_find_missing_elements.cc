@@ -1,3 +1,7 @@
+// This is a personal academic project. Dear PVS-Studio, please check it.
+// PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
+// https://pvs-studio.com
+
 /*
  *  You are given an integer array nums consisting of unique integers.
  *
@@ -25,8 +29,8 @@ class Solution {
         sort(nums.begin(), nums.end());
         vector<int> ret;
 
-        int start = nums[0];
-        auto size = nums.size();
+        int const start = nums[0];
+        auto const size = nums.size();
 
         int expect = start;
         for (int i = 0; i < size;) {
@@ -48,7 +52,7 @@ class Solution {
 TEST(findMissingElements, t0) {
     vector<int> nums = {1, 4, 2, 5};
 
-    vector<int> output = {3};
+    vector<int> const output = {3};
 
     /*
      * Explanation:
@@ -56,14 +60,14 @@ TEST(findMissingElements, t0) {
      * range should be [1,2,3,4,5]. Among these, only 3 is missing.
      */
     Solution sl;
-    auto ret = sl.FindMissingElements(nums);
+    auto const ret = sl.FindMissingElements(nums);
     EXPECT_EQ(output, ret);
 }
 
 TEST(findMissingElements, t1) {
     vector<int> nums = {7, 8, 6, 9};
 
-    vector<int> output = {};
+    vector<int> const output = {};
 
     /*
      * Explanation:
@@ -72,21 +76,21 @@ TEST(findMissingElements, t1) {
      * so no integer is missing.
      */
     Solution sl;
-    auto ret = sl.FindMissingElements(nums);
+    auto const ret = sl.FindMissingElements(nums);
     EXPECT_EQ(output, ret);
 }
 
 TEST(findMissingElements, t2) {
     vector<int> nums = {5, 1};
 
-    vector<int> output = {2, 3, 4};
+    vector<int> const output = {2, 3, 4};
 
     /*
      * The smallest integer is 1 and the largest is 5, so the full
      * range should be [1,2,3,4,5]. The missing integers are 2, 3, and 4
      */
     Solution sl;
-    auto ret = sl.FindMissingElements(nums);
+    auto const ret = sl.FindMissingElements(nums);
     EXPECT_EQ(output, ret);
 }
 

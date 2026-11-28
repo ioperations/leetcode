@@ -32,7 +32,8 @@ class Solution {
         return ret;
     }
     [[nodiscard]]
-    std::string Multiply(const std::string& num1, const std::string& num2) const {
+    std::string Multiply(const std::string& num1,
+                         const std::string& num2) const {
         if (num1 == "0" || num2 == "0") {
             return "0";
         }
@@ -61,7 +62,7 @@ TEST(multiplyV, t1) {
     std::string const expected = "6";
 
     Solution const s;
-    auto ret = s.Multiply(num1, num2);
+    auto const ret = s.Multiply(num1, num2);
     EXPECT_EQ(expected, ret);
 }
 
@@ -70,7 +71,7 @@ TEST(multiplyV, t2) {
     std::string const expected = "56088";
 
     Solution const s;
-    auto ret = s.Multiply(num1, num2);
+    auto const ret = s.Multiply(num1, num2);
     EXPECT_EQ(expected, ret);
 }
 TEST(multiplyV, t3) {
@@ -78,7 +79,7 @@ TEST(multiplyV, t3) {
     std::string const expected = "121932631112635269";
 
     Solution const s;
-    auto ret = s.Multiply(num1, num2);
+    auto const ret = s.Multiply(num1, num2);
     EXPECT_EQ(expected, ret);
 }
 TEST(multiplyV, t4) {
@@ -86,7 +87,7 @@ TEST(multiplyV, t4) {
     std::string const expected = "419254329864656431168468";
 
     Solution const s;
-    auto ret = s.Multiply(num1, num2);
+    auto const ret = s.Multiply(num1, num2);
     EXPECT_EQ(expected, ret);
 }
 

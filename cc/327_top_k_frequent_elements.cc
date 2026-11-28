@@ -23,7 +23,7 @@ class Solution {
 
         std::sort(nums.begin(), nums.end());
         std::map<int, int> map;
-        for (auto ptr : nums) {
+        for (auto const ptr : nums) {
             map[ptr]++;
         }
 
@@ -36,7 +36,7 @@ class Solution {
         std::priority_queue<std::pair<int, int>,
                             std::vector<std::pair<int, int>>, Cmp>
             q;
-        for (auto& ptr : map) {
+        for (auto const& ptr : map) {
             q.emplace(ptr);
         }
 
@@ -53,7 +53,7 @@ class Solution {
         for (int const i : nums) {
             ++mp[i];
         }
-        for (auto it : mp) {
+        for (auto const it : mp) {
             pq.emplace(it.second, it.first);
         }
 
@@ -74,7 +74,7 @@ TEST(TopKFrequentElements, t1) {
     std::vector<int> const output = {1, 2};
 
     Solution sl;
-    auto ret = sl.TopKFrequent(nums, k);
+    auto const ret = sl.TopKFrequent(nums, k);
 
     EXPECT_EQ(output, ret);
 }
@@ -85,7 +85,7 @@ TEST(TopKFrequentElementsV2, t1) {
     std::vector<int> const output = {1, 2};
 
     Solution sl;
-    auto ret = sl.TopKFrequentV1(nums, k);
+    auto const ret = sl.TopKFrequentV1(nums, k);
 
     EXPECT_EQ(output, ret);
 }
@@ -96,7 +96,7 @@ TEST(TopKFrequentElements, t2) {
     std::vector<int> const output = {1};
 
     Solution sl;
-    auto ret = sl.TopKFrequent(nums, k);
+    auto const ret = sl.TopKFrequent(nums, k);
 
     EXPECT_EQ(output, ret);
 }
@@ -107,7 +107,7 @@ TEST(TopKFrequentElementsV2, t2) {
     std::vector<int> const output = {1};
 
     Solution sl;
-    auto ret = sl.TopKFrequentV1(nums, k);
+    auto const ret = sl.TopKFrequentV1(nums, k);
 
     EXPECT_EQ(output, ret);
 }
@@ -129,7 +129,7 @@ static void BenchMarkV0(benchmark::State& state) {
         std::vector<int> const output = {1, 2};
 
         Solution sl;
-        auto ret = sl.TopKFrequent(nums, k);
+        auto const ret = sl.TopKFrequent(nums, k);
 
         EXPECT_EQ(output, ret);
     }
@@ -153,7 +153,7 @@ static void BenchMarkV1(benchmark::State& state) {
         std::vector<int> const output = {1, 2};
 
         Solution sl;
-        auto ret = sl.TopKFrequentV1(nums, k);
+        auto const ret = sl.TopKFrequentV1(nums, k);
 
         EXPECT_EQ(output, ret);
     }

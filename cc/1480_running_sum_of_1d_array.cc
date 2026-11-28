@@ -40,7 +40,7 @@ TEST(RunningSumOf1dArray, t1) {
     std::vector<int> const output{1, 3, 6, 10};
 
     Solution const sl;
-    auto ret = sl.RunningSum(p);
+    auto const ret = sl.RunningSum(p);
     EXPECT_EQ(output, ret);
 }
 
@@ -49,7 +49,7 @@ TEST(RunningSumOf1dArray, t2) {
     std::vector<int> const output{1, 2, 3, 4, 5};
 
     Solution const sl;
-    auto ret = sl.RunningSum(p);
+    auto const ret = sl.RunningSum(p);
     EXPECT_EQ(output, ret);
 }
 
@@ -58,7 +58,7 @@ TEST(RunningSumOf1dArray, t3) {
     std::vector<int> const output{3, 4, 6, 16, 17};
 
     Solution const sl;
-    auto ret = sl.RunningSum(p);
+    auto const ret = sl.RunningSum(p);
     EXPECT_EQ(output, ret);
 }
 
@@ -68,7 +68,7 @@ static void BenchV1(benchmark::State& state) {
         std::vector<int> const output{3, 4, 6, 16, 17};
 
         Solution const sl;
-        auto ret = sl.RunningSum(p);
+        auto const ret = sl.RunningSum(p);
         EXPECT_EQ(output, ret);
     }
 }
@@ -80,7 +80,7 @@ static void BenchV2(benchmark::State& state) {
         std::vector<int> const output{3, 4, 6, 16, 17};
 
         Solution const sl;
-        auto ret = sl.RunningSumV1(p);
+        auto const ret = sl.RunningSumV1(p);
         EXPECT_EQ(output, ret);
     }
 }

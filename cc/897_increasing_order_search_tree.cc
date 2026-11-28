@@ -82,7 +82,7 @@ std::vector<int> BFS(TreeNode* root) {
     q.push(root);
 
     while (!q.empty()) {
-        auto* c = q.front();
+        auto const* c = q.front();
         if (c != nullptr) {
             q.push(c->left);
             q.push(c->right);
@@ -112,7 +112,7 @@ TEST(IncreasingOrderSearchTree, t1) {
     root = AddToRoot(root, (std::vector<int>{3, 6, 2, 4, 8, 1, 7, 9}));
     Solution s;
     root = s.IncreasingBst(root);
-    auto ret = BFS(root);
+    auto const ret = BFS(root);
     EXPECT_EQ((std::vector<int>{1, 2, 3, 4, 5, 6, 7, 8, 9}), ret);
 
     Tree::FreeTreeNode(root);
@@ -124,7 +124,7 @@ TEST(IncreasingOrderSearchTree, t2) {
     root = AddToRoot(root, (std::vector<int>{1, 7}));
     Solution s;
     root = s.IncreasingBst(root);
-    auto ret = BFS(root);
+    auto const ret = BFS(root);
     EXPECT_EQ((std::vector<int>{1, 5, 7}), ret);
 
     Tree::FreeTreeNode(root);

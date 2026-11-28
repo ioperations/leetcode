@@ -50,7 +50,7 @@ TEST(AddBinaryv2, t0) {
     string const b = "10101";
 
     Solution sl;
-    auto ret = sl.AddBinary(s, b);
+    auto const ret = sl.AddBinary(s, b);
 
     EXPECT_EQ("100100", ret);
 }
@@ -60,7 +60,7 @@ TEST(AddBinaryv2, t1) {
     string const b = "1";
 
     Solution sl;
-    auto ret = sl.AddBinary(s, b);
+    auto const ret = sl.AddBinary(s, b);
 
     EXPECT_EQ("100", ret);
 }

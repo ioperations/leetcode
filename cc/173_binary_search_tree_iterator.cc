@@ -41,10 +41,10 @@ class BSTIterator {
     }
     // pushed the left subtree to the stack
    public:
-    BSTIterator(TreeNode<T>* root) : m_pt(root) { PushStack(m_pt); }
+    explicit BSTIterator(TreeNode<T>* root) : m_pt(root) { PushStack(m_pt); }
 
     int next() {
-        TreeNode<T>* temp = nullptr;
+        TreeNode<T> const* temp = nullptr;
         temp = m_s.top();
         m_s.pop();
         PushStack(temp->right);

@@ -81,7 +81,7 @@ class Solution {
         }
 
         int ans = 0;
-        for (auto i : dp) ans = (ans + i) % m_mod;
+        for (auto const i : dp) ans = (ans + i) % m_mod;
         return ans;
     }
 };
