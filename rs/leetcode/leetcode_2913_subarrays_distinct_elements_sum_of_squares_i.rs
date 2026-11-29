@@ -23,8 +23,8 @@ impl Solution {
         let mut res = 0;
         for i in 0..n {
             let mut s = HashSet::new();
-            for j in i..n {
-                s.insert(nums[j]);
+            for &num in &nums[i..] {
+                s.insert(num);
                 res += (s.len() * s.len()) as i32;
             }
         }

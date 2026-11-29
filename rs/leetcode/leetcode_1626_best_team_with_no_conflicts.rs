@@ -66,7 +66,7 @@ impl Solution {
         fn f(
             i: usize,
             minscore: i32,
-            zipped: &Vec<(i32, i32)>,
+            zipped: &[(i32, i32)],
             cache: &mut HashMap<(usize, i32), i32>,
         ) -> i32 {
             if let Some(&res) = cache.get(&(i, minscore)) {

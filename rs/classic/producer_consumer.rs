@@ -19,13 +19,15 @@ impl Producer {
     #[allow(unused)]
     pub fn start(&self) {
         let pair = self.cvar.clone();
-        thread::spawn(move || loop {
-            let (lock, cvar) = &*pair;
-            std::thread::sleep(time::Duration::from_millis(100));
-            let mut status = lock.lock().unwrap();
-            *status = true;
-            cvar.notify_all();
-            *status = false;
+        thread::spawn(move || {
+            loop {
+                let (lock, cvar) = &*pair;
+                std::thread::sleep(time::Duration::from_millis(100));
+                let mut status = lock.lock().unwrap();
+                *status = true;
+                cvar.notify_all();
+                *status = false;
+            }
         });
     }
 }

@@ -1,4 +1,4 @@
-use std::collections::{linked_list, LinkedList};
+use std::collections::{LinkedList, linked_list};
 
 #[allow(unused)]
 fn list_usage() {

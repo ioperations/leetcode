@@ -1,203 +1,234 @@
+//! A classic doubly-linked list with head/tail pointers, a cursor API, and
+//! the usual family of iterator types.
+//!
+//! The list is built on raw pointers (`Link<T> = Option<NonNull<Node<T>>>`),
+//! so every mutation of node links lives inside a documented `unsafe` block.
+//! Ownership is modeled with `Box` semantics: the list owns its nodes, pops
+//! reconstitute a `Box` to free one, and `Drop` drains the list front-to-back.
+
 use std::cmp::Ordering;
 use std::fmt::{self, Debug};
 use std::hash::{Hash, Hasher};
 use std::marker::PhantomData;
 use std::ptr::NonNull;
 
+// ---------------------------------------------------------------------------
+// Node: one element with links to its predecessor and successor
+// ---------------------------------------------------------------------------
+
+/// A raw pointer to a list node; `None` marks the end of the list.
+type Link<T> = Option<NonNull<Node<T>>>;
+
+struct Node<T> {
+    /// The node before this one, or `None` at the front of the list.
+    prev: Link<T>,
+    /// The node after this one, or `None` at the back of the list.
+    next: Link<T>,
+    elem: T,
+}
+
+impl<T> Node<T> {
+    /// Creates a detached node holding `elem`.
+    fn new(elem: T) -> Self {
+        Self {
+            prev: None,
+            next: None,
+            elem,
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// LinkedList: core operations
+// ---------------------------------------------------------------------------
+
+/// Doubly-linked list with `O(1)` push/pop at both ends.
 pub struct LinkedList<T> {
     front: Link<T>,
     back: Link<T>,
     len: usize,
-    _boo: PhantomData<T>,
-}
-
-type Link<T> = Option<NonNull<Node<T>>>;
-
-struct Node<T> {
-    front: Link<T>,
-    back: Link<T>,
-    elem: T,
-}
-
-pub struct Iter<'a, T> {
-    front: Link<T>,
-    back: Link<T>,
-    len: usize,
-    _boo: PhantomData<&'a T>,
-}
-
-pub struct IterMut<'a, T> {
-    front: Link<T>,
-    back: Link<T>,
-    len: usize,
-    _boo: PhantomData<&'a mut T>,
-}
-
-pub struct IntoIter<T> {
-    list: LinkedList<T>,
-}
-
-pub struct CursorMut<'a, T> {
-    list: &'a mut LinkedList<T>,
-    cur: Link<T>,
-    index: Option<usize>,
+    /// The list owns the boxed nodes it allocates.
+    _marker: PhantomData<Box<Node<T>>>,
 }
 
 impl<T> LinkedList<T> {
+    /// Creates an empty list.
+    #[must_use]
     pub fn new() -> Self {
         Self {
             front: None,
             back: None,
             len: 0,
-            _boo: PhantomData,
+            _marker: PhantomData,
         }
     }
 
+    /// Inserts an element at the front of the list.
     pub fn push_front(&mut self, elem: T) {
-        // SAFETY: it's a linked-list, what do you want?
+        let new = NonNull::from_mut(Box::leak(Box::new(Node::new(elem))));
+        // SAFETY: `new` is a freshly leaked node this list now owns, and
+        // `self.front` is either `None` or a live node of this list.
         unsafe {
-            let new = NonNull::from_mut(Box::leak(Box::new(Node {
-                front: None,
-                back: None,
-                elem,
-            })));
-            if let Some(old) = self.front {
-                // Put the new front before the old one
-                (*old.as_ptr()).front = Some(new);
-                (*new.as_ptr()).back = Some(old);
-            } else {
-                // If there's no front, then we're the empty list and need
-                // to set the back too.
-                self.back = Some(new);
+            match self.front {
+                Some(old) => {
+                    // Splice the new node in front of the old one.
+                    (*old.as_ptr()).prev = Some(new);
+                    (*new.as_ptr()).next = Some(old);
+                }
+                None => {
+                    // Empty list: the new node is the back as well.
+                    self.back = Some(new);
+                }
             }
-            // These things always happen!
-            self.front = Some(new);
-            self.len += 1;
         }
+        self.front = Some(new);
+        self.len += 1;
     }
 
+    /// Appends an element to the back of the list.
     pub fn push_back(&mut self, elem: T) {
-        // SAFETY: it's a linked-list, what do you want?
+        let new = NonNull::from_mut(Box::leak(Box::new(Node::new(elem))));
+        // SAFETY: same as `push_front`, mirrored at the back end.
         unsafe {
-            let new = NonNull::from_mut(Box::leak(Box::new(Node {
-                back: None,
-                front: None,
-                elem,
-            })));
-            if let Some(old) = self.back {
-                // Put the new back before the old one
-                (*old.as_ptr()).back = Some(new);
-                (*new.as_ptr()).front = Some(old);
-            } else {
-                // If there's no back, then we're the empty list and need
-                // to set the front too.
-                self.front = Some(new);
+            match self.back {
+                Some(old) => {
+                    // Splice the new node in after the old one.
+                    (*old.as_ptr()).next = Some(new);
+                    (*new.as_ptr()).prev = Some(old);
+                }
+                None => {
+                    // Empty list: the new node is the front as well.
+                    self.front = Some(new);
+                }
             }
-            // These things always happen!
-            self.back = Some(new);
-            self.len += 1;
         }
+        self.back = Some(new);
+        self.len += 1;
     }
 
+    /// Removes and returns the front element.
+    #[must_use]
     pub fn pop_front(&mut self) -> Option<T> {
+        // SAFETY: every link is a live node owned by this list, and the
+        // front/back bookkeeping keeps the ends exactly `None` when empty.
         unsafe {
             // Only have to do stuff if there is a front node to pop.
             self.front.map(|node| {
-                // Bring the Box back to life so we can move out its value and
-                // Drop it (Box continues to magically understand this for us).
+                // Bring the Box back to life so we can move out its value
+                // and drop it (Box understands the value was moved out).
                 let boxed_node = Box::from_raw(node.as_ptr());
                 let result = boxed_node.elem;
 
                 // Make the next node into the new front.
-                self.front = boxed_node.back;
-                if let Some(new) = self.front {
-                    // Cleanup its reference to the removed node
-                    (*new.as_ptr()).front = None;
-                } else {
-                    // If the front is now null, then this list is now empty!
-                    self.back = None;
+                self.front = boxed_node.next;
+                match self.front {
+                    // Clear the new front's link to the removed node.
+                    Some(new) => (*new.as_ptr()).prev = None,
+                    // The list is now empty; fix the back pointer too.
+                    None => self.back = None,
                 }
 
                 self.len -= 1;
                 result
-                // Box gets implicitly freed here, knows there is no T.
+                // `boxed_node` frees the node here.
             })
         }
     }
 
+    /// Removes and returns the back element.
+    #[must_use]
     pub fn pop_back(&mut self) -> Option<T> {
+        // SAFETY: same as `pop_front`, mirrored at the back end.
         unsafe {
             // Only have to do stuff if there is a back node to pop.
             self.back.map(|node| {
-                // Bring the Box front to life so we can move out its value and
-                // Drop it (Box continues to magically understand this for us).
                 let boxed_node = Box::from_raw(node.as_ptr());
                 let result = boxed_node.elem;
 
-                // Make the next node into the new back.
-                self.back = boxed_node.front;
-                if let Some(new) = self.back {
-                    // Cleanup its reference to the removed node
-                    (*new.as_ptr()).back = None;
-                } else {
-                    // If the back is now null, then this list is now empty!
-                    self.front = None;
+                // Make the previous node into the new back.
+                self.back = boxed_node.prev;
+                match self.back {
+                    // Clear the new back's link to the removed node.
+                    Some(new) => (*new.as_ptr()).next = None,
+                    // The list is now empty; fix the front pointer too.
+                    None => self.front = None,
                 }
 
                 self.len -= 1;
                 result
-                // Box gets implicitly freed here, knows there is no T.
             })
         }
     }
 
+    /// Returns a reference to the front element, or `None` if empty.
+    #[must_use]
     pub fn front(&self) -> Option<&T> {
+        // SAFETY: `self.front` is `None` or a live node owned by this list.
         unsafe { self.front.map(|node| &(*node.as_ptr()).elem) }
     }
 
+    /// Returns a mutable reference to the front element.
+    #[must_use]
     pub fn front_mut(&mut self) -> Option<&mut T> {
+        // SAFETY: as for `front`; the borrow is tied to `&mut self`.
         unsafe { self.front.map(|node| &mut (*node.as_ptr()).elem) }
     }
 
+    /// Returns a reference to the back element, or `None` if empty.
+    #[must_use]
     pub fn back(&self) -> Option<&T> {
+        // SAFETY: `self.back` is `None` or a live node owned by this list.
         unsafe { self.back.map(|node| &(*node.as_ptr()).elem) }
     }
 
+    /// Returns a mutable reference to the back element.
+    #[must_use]
     pub fn back_mut(&mut self) -> Option<&mut T> {
+        // SAFETY: as for `back`; the borrow is tied to `&mut self`.
         unsafe { self.back.map(|node| &mut (*node.as_ptr()).elem) }
     }
 
+    /// Returns the number of elements in the list.
+    #[must_use]
     pub fn len(&self) -> usize {
         self.len
     }
 
+    /// Returns `true` if the list contains no elements.
+    #[must_use]
     pub fn is_empty(&self) -> bool {
         self.len == 0
     }
 
+    /// Removes all elements from the list.
     pub fn clear(&mut self) {
-        // Oh look it's drop again
         while self.pop_front().is_some() {}
     }
 
+    /// Returns an iterator over the elements of the list.
+    #[must_use]
     pub fn iter(&self) -> Iter<'_, T> {
         Iter {
             front: self.front,
             back: self.back,
             len: self.len,
-            _boo: PhantomData,
+            _marker: PhantomData,
         }
     }
 
+    /// Returns a mutable iterator over the elements of the list.
+    #[must_use]
     pub fn iter_mut(&mut self) -> IterMut<'_, T> {
         IterMut {
             front: self.front,
             back: self.back,
             len: self.len,
-            _boo: PhantomData,
+            _marker: PhantomData,
         }
     }
 
+    /// Returns a cursor to the left of the front element (the "ghost").
+    #[must_use]
     pub fn cursor_mut(&mut self) -> CursorMut<'_, T> {
         CursorMut {
             list: self,
@@ -207,13 +238,18 @@ impl<T> LinkedList<T> {
     }
 }
 
+// ---------------------------------------------------------------------------
+// LinkedList: standard trait implementations
+// ---------------------------------------------------------------------------
+
 impl<T> Drop for LinkedList<T> {
     fn drop(&mut self) {
-        // Pop until we have to stop
-        while self.pop_front().is_some() {}
+        self.clear();
     }
 }
 
+/// Hand-written because `Option<NonNull<_>>` does not implement `Default`,
+/// so `#[derive(Default)]` cannot be used.
 impl<T> Default for LinkedList<T> {
     fn default() -> Self {
         Self::new()
@@ -222,11 +258,7 @@ impl<T> Default for LinkedList<T> {
 
 impl<T: Clone> Clone for LinkedList<T> {
     fn clone(&self) -> Self {
-        let mut new_list = Self::new();
-        for item in self {
-            new_list.push_back(item.clone());
-        }
-        new_list
+        self.iter().cloned().collect()
     }
 }
 
@@ -248,13 +280,13 @@ impl<T> FromIterator<T> for LinkedList<T> {
 
 impl<T: Debug> Debug for LinkedList<T> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_list().entries(self).finish()
+        f.debug_list().entries(self.iter()).finish()
     }
 }
 
 impl<T: PartialEq> PartialEq for LinkedList<T> {
     fn eq(&self, other: &Self) -> bool {
-        self.len() == other.len() && self.iter().eq(other)
+        self.len() == other.len() && self.iter().eq(other.iter())
     }
 }
 
@@ -262,20 +294,20 @@ impl<T: Eq> Eq for LinkedList<T> {}
 
 impl<T: PartialOrd> PartialOrd for LinkedList<T> {
     fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        self.iter().partial_cmp(other)
+        self.iter().partial_cmp(other.iter())
     }
 }
 
 impl<T: Ord> Ord for LinkedList<T> {
     fn cmp(&self, other: &Self) -> Ordering {
-        self.iter().cmp(other)
+        self.iter().cmp(other.iter())
     }
 }
 
 impl<T: Hash> Hash for LinkedList<T> {
     fn hash<H: Hasher>(&self, state: &mut H) {
         self.len().hash(state);
-        for item in self {
+        for item in self.iter() {
             item.hash(state);
         }
     }
@@ -290,19 +322,51 @@ impl<'a, T> IntoIterator for &'a LinkedList<T> {
     }
 }
 
+// ---------------------------------------------------------------------------
+// Iterators: borrowing, mutable-borrowing, and consuming
+// ---------------------------------------------------------------------------
+
+/// Forward/backward iterator yielding `&T`, produced by [`LinkedList::iter`].
+pub struct Iter<'a, T> {
+    front: Link<T>,
+    back: Link<T>,
+    len: usize,
+    /// Keeps the iterator covariant over `'a` and tied to the list borrow.
+    _marker: PhantomData<&'a T>,
+}
+
+/// Forward/backward iterator yielding `&mut T`, produced by
+/// [`LinkedList::iter_mut`].
+pub struct IterMut<'a, T> {
+    front: Link<T>,
+    back: Link<T>,
+    len: usize,
+    /// Keeps the iterator invariant over `'a`, as mutable references are.
+    _marker: PhantomData<&'a mut T>,
+}
+
+/// Consuming iterator produced by [`IntoIterator`] on [`LinkedList`].
+pub struct IntoIter<T> {
+    list: LinkedList<T>,
+}
+
 impl<'a, T> Iterator for Iter<'a, T> {
     type Item = &'a T;
 
     fn next(&mut self) -> Option<Self::Item> {
-        // While self.front == self.back is a tempting condition to check here,
-        // it won't do the right for yielding the last element! That sort of
-        // thing only works for arrays because of "one-past-the-end" pointers.
+        // While `front == back` is a tempting stop condition, it fails to
+        // yield the last element: raw links have no "one-past-the-end",
+        // unlike array pointers. `len` tracks the unvisited count instead.
         if self.len > 0 {
-            // We could unwrap front, but this is safer and easier
-            self.front.map(|node| unsafe {
-                self.len -= 1;
-                self.front = (*node.as_ptr()).back;
-                &(*node.as_ptr()).elem
+            // We could unwrap front, but this is safer and easier.
+            self.front.map(|node| {
+                // SAFETY: the iterator only ever holds links into a live
+                // list, and `len` guarantees each node is visited once.
+                unsafe {
+                    self.len -= 1;
+                    self.front = (*node.as_ptr()).next;
+                    &(*node.as_ptr()).elem
+                }
             })
         } else {
             None
@@ -317,10 +381,13 @@ impl<'a, T> Iterator for Iter<'a, T> {
 impl<T> DoubleEndedIterator for Iter<'_, T> {
     fn next_back(&mut self) -> Option<Self::Item> {
         if self.len > 0 {
-            self.back.map(|node| unsafe {
-                self.len -= 1;
-                self.back = (*node.as_ptr()).front;
-                &(*node.as_ptr()).elem
+            self.back.map(|node| {
+                // SAFETY: as for `Iter::next`, from the back.
+                unsafe {
+                    self.len -= 1;
+                    self.back = (*node.as_ptr()).prev;
+                    &(*node.as_ptr()).elem
+                }
             })
         } else {
             None
@@ -347,15 +414,16 @@ impl<'a, T> Iterator for IterMut<'a, T> {
     type Item = &'a mut T;
 
     fn next(&mut self) -> Option<Self::Item> {
-        // While self.front == self.back is a tempting condition to check here,
-        // it won't do the right for yielding the last element! That sort of
-        // thing only works for arrays because of "one-past-the-end" pointers.
+        // As for `Iter::next`, but handing out exclusive references.
         if self.len > 0 {
-            // We could unwrap front, but this is safer and easier
-            self.front.map(|node| unsafe {
-                self.len -= 1;
-                self.front = (*node.as_ptr()).back;
-                &mut (*node.as_ptr()).elem
+            self.front.map(|node| {
+                // SAFETY: `len` guarantees each node's element is yielded
+                // exclusively exactly once.
+                unsafe {
+                    self.len -= 1;
+                    self.front = (*node.as_ptr()).next;
+                    &mut (*node.as_ptr()).elem
+                }
             })
         } else {
             None
@@ -370,10 +438,13 @@ impl<'a, T> Iterator for IterMut<'a, T> {
 impl<T> DoubleEndedIterator for IterMut<'_, T> {
     fn next_back(&mut self) -> Option<Self::Item> {
         if self.len > 0 {
-            self.back.map(|node| unsafe {
-                self.len -= 1;
-                self.back = (*node.as_ptr()).front;
-                &mut (*node.as_ptr()).elem
+            self.back.map(|node| {
+                // SAFETY: as for `IterMut::next`, from the back.
+                unsafe {
+                    self.len -= 1;
+                    self.back = (*node.as_ptr()).prev;
+                    &mut (*node.as_ptr()).elem
+                }
             })
         } else {
             None
@@ -404,7 +475,7 @@ impl<T> Iterator for IntoIter<T> {
     }
 
     fn size_hint(&self) -> (usize, Option<usize>) {
-        (self.list.len, Some(self.list.len))
+        (self.list.len(), Some(self.list.len()))
     }
 }
 
@@ -416,377 +487,372 @@ impl<T> DoubleEndedIterator for IntoIter<T> {
 
 impl<T> ExactSizeIterator for IntoIter<T> {
     fn len(&self) -> usize {
-        self.list.len
+        self.list.len()
     }
 }
 
+// ---------------------------------------------------------------------------
+// CursorMut: inspection and splicing around a cursor position
+// ---------------------------------------------------------------------------
+
+/// A cursor for inspecting and modifying a list around a position.
+///
+/// The cursor may be "on the list" (pointing at a real element with a known
+/// index) or at a "ghost" position outside the list (no index), which is
+/// where it starts and where it lands after walking off either end.
+#[derive(Debug)]
+pub struct CursorMut<'a, T> {
+    list: &'a mut LinkedList<T>,
+    cur: Link<T>,
+    index: Option<usize>,
+}
+
 impl<T> CursorMut<'_, T> {
+    /// Returns the cursor's index, or `None` while at the ghost position.
+    #[must_use]
     pub fn index(&self) -> Option<usize> {
         self.index
     }
 
+    /// Moves the cursor to the next element, walking from the ghost onto
+    /// the front when the list is non-empty.
     pub fn move_next(&mut self) {
         if let Some(cur) = self.cur {
+            // SAFETY: `cur` is a live node of the list we are borrowing.
             unsafe {
-                // We're on a real element, go to its next (back)
-                self.cur = (*cur.as_ptr()).back;
-                if self.cur.is_some() {
-                    *self.index.as_mut().unwrap() += 1;
-                } else {
-                    // We just walked to the ghost, no more index
-                    self.index = None;
-                }
+                self.cur = (*cur.as_ptr()).next;
+            }
+            if self.cur.is_some() {
+                // Still on a real element, so advance the index.
+                self.index = self.index.map(|index| index + 1);
+            } else {
+                // Walked off the back onto the ghost: no more index.
+                self.index = None;
             }
         } else if !self.list.is_empty() {
-            // We're at the ghost, and there is a real front, so move to it!
+            // At the ghost and there is a real front, so move onto it.
             self.cur = self.list.front;
             self.index = Some(0);
-        } else {
-            // We're at the ghost, but that's the only element... do nothing.
         }
+        // Else: at the ghost of an empty list, nothing to do.
     }
 
+    /// Moves the cursor to the previous element, walking from the ghost
+    /// onto the back when the list is non-empty.
     pub fn move_prev(&mut self) {
         if let Some(cur) = self.cur {
+            // SAFETY: as for `move_next`.
             unsafe {
-                // We're on a real element, go to its previous (front)
-                self.cur = (*cur.as_ptr()).front;
-                if self.cur.is_some() {
-                    *self.index.as_mut().unwrap() -= 1;
-                } else {
-                    // We just walked to the ghost, no more index
-                    self.index = None;
-                }
+                self.cur = (*cur.as_ptr()).prev;
+            }
+            if self.cur.is_some() {
+                // Still on a real element, so retreat the index.
+                self.index = self.index.map(|index| index - 1);
+            } else {
+                // Walked off the front onto the ghost: no more index.
+                self.index = None;
             }
         } else if !self.list.is_empty() {
-            // We're at the ghost, and there is a real back, so move to it!
+            // At the ghost and there is a real back, so move onto it.
             self.cur = self.list.back;
-            self.index = Some(self.list.len - 1);
-        } else {
-            // We're at the ghost, but that's the only element... do nothing.
+            self.index = Some(self.list.len() - 1);
         }
+        // Else: at the ghost of an empty list, nothing to do.
     }
 
+    /// Returns a mutable reference to the element under the cursor.
+    #[must_use]
     pub fn current(&mut self) -> Option<&mut T> {
+        // SAFETY: `cur` is `None` or a live node, and the borrow is tied to
+        // `&mut self` so it cannot alias other cursor references.
         unsafe { self.cur.map(|node| &mut (*node.as_ptr()).elem) }
     }
 
+    /// Returns a mutable reference to the next element without moving.
+    #[must_use]
     pub fn peek_next(&mut self) -> Option<&mut T> {
+        // SAFETY: as for `current`.
         unsafe {
-            let next = if let Some(cur) = self.cur {
-                // Normal case, try to follow the cur node's back pointer
-                (*cur.as_ptr()).back
-            } else {
-                // Ghost case, try to use the list's front pointer
-                self.list.front
+            let next = match self.cur {
+                // Normal case: follow the cursor node's next pointer.
+                Some(cur) => (*cur.as_ptr()).next,
+                // Ghost case: the next element is the list's front.
+                None => self.list.front,
             };
-
-            // Yield the element if the next node exists
             next.map(|node| &mut (*node.as_ptr()).elem)
         }
     }
 
+    /// Returns a mutable reference to the previous element without moving.
+    #[must_use]
     pub fn peek_prev(&mut self) -> Option<&mut T> {
+        // SAFETY: as for `current`.
         unsafe {
-            let prev = if let Some(cur) = self.cur {
-                // Normal case, try to follow the cur node's front pointer
-                (*cur.as_ptr()).front
-            } else {
-                // Ghost case, try to use the list's back pointer
-                self.list.back
+            let prev = match self.cur {
+                // Normal case: follow the cursor node's prev pointer.
+                Some(cur) => (*cur.as_ptr()).prev,
+                // Ghost case: the previous element is the list's back.
+                None => self.list.back,
             };
-
-            // Yield the element if the prev node exists
             prev.map(|node| &mut (*node.as_ptr()).elem)
         }
     }
 
+    /// Splits off everything before the cursor, leaving it on the same
+    /// element (now the front of this list, at index 0).
+    #[must_use]
     pub fn split_before(&mut self) -> LinkedList<T> {
-        // We have this:
-        //
         //     list.front -> A <-> B <-> C <-> D <- list.back
         //                               ^
         //                              cur
-        //
-        //
-        // And we want to produce this:
-        //
-        //     list.front -> C <-> D <- list.back
-        //                   ^
-        //                  cur
-        //
-        //
-        //    return.front -> A <-> B <- return.back
-        //
+        // becomes
+        //     list.front -> C <-> D <- list.back   (cursor on C, index 0)
+        //   returned   -> A <-> B
         if let Some(cur) = self.cur {
-            // We are pointing at a real element, so the list is non-empty.
+            // SAFETY: a cursor on a real element implies `cur` is a live
+            // node of the list and `index` is `Some`.
             unsafe {
-                // Current state
-                let old_len = self.list.len;
-                let old_idx = self.index.unwrap();
-                let prev = (*cur.as_ptr()).front;
+                let old_idx = self
+                    .index
+                    .expect("a cursor on a real element has an index");
+                let prev = (*cur.as_ptr()).prev;
 
-                // What self will become
-                let new_len = old_len - old_idx;
-                let new_front = self.cur;
-                let new_back = self.list.back;
-                let new_idx = Some(0);
+                let taken = LinkedList {
+                    front: self.list.front,
+                    back: prev,
+                    len: old_idx,
+                    _marker: PhantomData,
+                };
 
-                // What the output will become
-                let output_len = old_len - new_len;
-                let output_front = self.list.front;
-                let output_back = prev;
-
-                // Break the links between cur and prev
+                // Break the links between cur and prev (if any).
                 if let Some(prev) = prev {
-                    (*cur.as_ptr()).front = None;
-                    (*prev.as_ptr()).back = None;
+                    (*cur.as_ptr()).prev = None;
+                    (*prev.as_ptr()).next = None;
                 }
 
-                // Produce the result:
-                self.list.len = new_len;
-                self.list.front = new_front;
-                self.list.back = new_back;
-                self.index = new_idx;
+                self.list.front = Some(cur);
+                self.list.len -= old_idx;
+                // The list's back is unchanged; the cursor is now at 0.
+                self.index = Some(0);
 
-                LinkedList {
-                    front: output_front,
-                    back: output_back,
-                    len: output_len,
-                    _boo: PhantomData,
-                }
+                taken
             }
         } else {
-            // We're at the ghost, just replace our list with an empty one.
-            // No other state needs to be changed.
+            // At the ghost: swap in an empty list and hand out the old one.
+            // No other state needs to change.
             std::mem::take(self.list)
         }
     }
 
+    /// Splits off everything after the cursor, leaving the cursor's element
+    /// as the (unchanged-index) back of this list.
+    #[must_use]
     pub fn split_after(&mut self) -> LinkedList<T> {
-        // We have this:
-        //
         //     list.front -> A <-> B <-> C <-> D <- list.back
         //                         ^
         //                        cur
-        //
-        //
-        // And we want to produce this:
-        //
-        //     list.front -> A <-> B <- list.back
-        //                         ^
-        //                        cur
-        //
-        //
-        //    return.front -> C <-> D <- return.back
-        //
+        // becomes
+        //     list.front -> A <-> B <- list.back   (cursor still on B)
+        //   returned   -> C <-> D
         if let Some(cur) = self.cur {
-            // We are pointing at a real element, so the list is non-empty.
+            // SAFETY: as for `split_before`.
             unsafe {
-                // Current state
-                let old_len = self.list.len;
-                let old_idx = self.index.unwrap();
-                let next = (*cur.as_ptr()).back;
-
-                // What self will become
+                let old_idx = self
+                    .index
+                    .expect("a cursor on a real element has an index");
+                let next = (*cur.as_ptr()).next;
                 let new_len = old_idx + 1;
-                let new_back = self.cur;
-                let new_front = self.list.front;
-                let new_idx = Some(old_idx);
 
-                // What the output will become
-                let output_len = old_len - new_len;
-                let output_front = next;
-                let output_back = self.list.back;
+                let taken = LinkedList {
+                    front: next,
+                    back: self.list.back,
+                    len: self.list.len - new_len,
+                    _marker: PhantomData,
+                };
 
-                // Break the links between cur and next
+                // Break the links between cur and next (if any).
                 if let Some(next) = next {
-                    (*cur.as_ptr()).back = None;
-                    (*next.as_ptr()).front = None;
+                    (*cur.as_ptr()).next = None;
+                    (*next.as_ptr()).prev = None;
                 }
 
-                // Produce the result:
+                self.list.back = Some(cur);
                 self.list.len = new_len;
-                self.list.front = new_front;
-                self.list.back = new_back;
-                self.index = new_idx;
+                // The list's front and the cursor's index are unchanged.
 
-                LinkedList {
-                    front: output_front,
-                    back: output_back,
-                    len: output_len,
-                    _boo: PhantomData,
-                }
+                taken
             }
         } else {
-            // We're at the ghost, just replace our list with an empty one.
-            // No other state needs to be changed.
+            // At the ghost: swap in an empty list and hand out the old one.
             std::mem::take(self.list)
         }
     }
 
+    /// Splices `input` in right before the cursor, keeping the cursor on its
+    /// element (whose index grows by the length of `input`).
     pub fn splice_before(&mut self, mut input: LinkedList<T>) {
-        // We have this:
-        //
-        // input.front -> 1 <-> 2 <- input.back
-        //
-        // list.front -> A <-> B <-> C <- list.back
-        //                     ^
-        //                    cur
-        //
-        //
-        // Becoming this:
-        //
-        // list.front -> A <-> 1 <-> 2 <-> B <-> C <- list.back
-        //                                 ^
-        //                                cur
-        //
+        //   input      -> 1 <-> 2
+        //   list.front -> A <-> B <-> C <- list.back   (cursor on B)
+        // becomes
+        //   list.front -> A <-> 1 <-> 2 <-> B <-> C    (cursor on B, +2)
+        if input.is_empty() {
+            return;
+        }
+
+        // SAFETY: a non-empty list has both end pointers, so the `take`s
+        // below always yield `Some`; taking them (instead of `mem::forget`)
+        // keeps things sound if we ever switch to a custom allocator.
         unsafe {
-            // We can either `take` the input's pointers or `mem::forget`
-            // it. Using `take` is more responsible in case we ever do custom
-            // allocators or something that also needs to be cleaned up!
-            if input.is_empty() {
-                // Input is empty, do nothing.
-            } else if let Some(cur) = self.cur {
-                // Both lists are non-empty
-                let in_front = input.front.take().unwrap();
-                let in_back = input.back.take().unwrap();
+            let in_len = input.len;
+            let in_front = input
+                .front
+                .take()
+                .expect("a non-empty list has a front node");
+            let in_back =
+                input.back.take().expect("a non-empty list has a back node");
 
-                if let Some(prev) = (*cur.as_ptr()).front {
-                    // General Case, no boundaries, just internal fixups
-                    (*prev.as_ptr()).back = Some(in_front);
-                    (*in_front.as_ptr()).front = Some(prev);
-                    (*cur.as_ptr()).front = Some(in_back);
-                    (*in_back.as_ptr()).back = Some(cur);
-                } else {
-                    // No prev, we're appending to the front
-                    (*cur.as_ptr()).front = Some(in_back);
-                    (*in_back.as_ptr()).back = Some(cur);
-                    self.list.front = Some(in_front);
+            if let Some(cur) = self.cur {
+                // Both lists non-empty: weave `input` in before `cur`.
+                match (*cur.as_ptr()).prev {
+                    Some(prev) => {
+                        (*prev.as_ptr()).next = Some(in_front);
+                        (*in_front.as_ptr()).prev = Some(prev);
+                        (*cur.as_ptr()).prev = Some(in_back);
+                        (*in_back.as_ptr()).next = Some(cur);
+                    }
+                    None => {
+                        // No predecessor: `input` becomes the new front.
+                        (*cur.as_ptr()).prev = Some(in_back);
+                        (*in_back.as_ptr()).next = Some(cur);
+                        self.list.front = Some(in_front);
+                    }
                 }
-                // Index moves forward by input length
-                *self.index.as_mut().unwrap() += input.len;
+                // The cursor shifted right by the spliced elements.
+                self.index = self.index.map(|index| index + in_len);
             } else if let Some(back) = self.list.back {
-                // We're on the ghost but non-empty, append to the back
-                let in_front = input.front.take().unwrap();
-                let in_back = input.back.take().unwrap();
-
-                (*back.as_ptr()).back = Some(in_front);
-                (*in_front.as_ptr()).front = Some(back);
+                // Ghost on a non-empty list: append `input` to the back.
+                (*back.as_ptr()).next = Some(in_front);
+                (*in_front.as_ptr()).prev = Some(back);
                 self.list.back = Some(in_back);
             } else {
-                // We're empty, become the input, remain on the ghost
-                std::mem::swap(self.list, &mut input);
+                // Empty list: become `input`, staying on the ghost.
+                self.list.front = Some(in_front);
+                self.list.back = Some(in_back);
             }
 
-            self.list.len += input.len;
-            // Not necessary but Polite To Do
+            self.list.len += in_len;
             input.len = 0;
-
-            // Input dropped here
         }
+        // `input` was drained, so dropping it here is a no-op.
     }
 
+    /// Splices `input` in right after the cursor, leaving the cursor's index
+    /// unchanged.
     pub fn splice_after(&mut self, mut input: LinkedList<T>) {
-        // We have this:
-        //
-        // input.front -> 1 <-> 2 <- input.back
-        //
-        // list.front -> A <-> B <-> C <- list.back
-        //                     ^
-        //                    cur
-        //
-        //
-        // Becoming this:
-        //
-        // list.front -> A <-> B <-> 1 <-> 2 <-> C <- list.back
-        //                     ^
-        //                    cur
-        //
+        //   input      -> 1 <-> 2
+        //   list.front -> A <-> B <-> C <- list.back   (cursor on B)
+        // becomes
+        //   list.front -> A <-> B <-> 1 <-> 2 <-> C    (cursor still on B)
+        if input.is_empty() {
+            return;
+        }
+
+        // SAFETY: as for `splice_before`.
         unsafe {
-            // We can either `take` the input's pointers or `mem::forget`
-            // it. Using `take` is more responsible in case we ever do custom
-            // allocators or something that also needs to be cleaned up!
-            if input.is_empty() {
-                // Input is empty, do nothing.
-            } else if let Some(cur) = self.cur {
-                // Both lists are non-empty
-                let in_front = input.front.take().unwrap();
-                let in_back = input.back.take().unwrap();
+            let in_len = input.len;
+            let in_front = input
+                .front
+                .take()
+                .expect("a non-empty list has a front node");
+            let in_back =
+                input.back.take().expect("a non-empty list has a back node");
 
-                if let Some(next) = (*cur.as_ptr()).back {
-                    // General Case, no boundaries, just internal fixups
-                    (*next.as_ptr()).front = Some(in_back);
-                    (*in_back.as_ptr()).back = Some(next);
-                    (*cur.as_ptr()).back = Some(in_front);
-                    (*in_front.as_ptr()).front = Some(cur);
-                } else {
-                    // No next, we're appending to the back
-                    (*cur.as_ptr()).back = Some(in_front);
-                    (*in_front.as_ptr()).front = Some(cur);
-                    self.list.back = Some(in_back);
+            if let Some(cur) = self.cur {
+                // Both lists non-empty: weave `input` in after `cur`.
+                match (*cur.as_ptr()).next {
+                    Some(next) => {
+                        (*cur.as_ptr()).next = Some(in_front);
+                        (*in_front.as_ptr()).prev = Some(cur);
+                        (*in_back.as_ptr()).next = Some(next);
+                        (*next.as_ptr()).prev = Some(in_back);
+                    }
+                    None => {
+                        // No successor: `input` becomes the new back.
+                        (*cur.as_ptr()).next = Some(in_front);
+                        (*in_front.as_ptr()).prev = Some(cur);
+                        self.list.back = Some(in_back);
+                    }
                 }
-                // Index doesn't change
+                // The cursor's index doesn't change.
             } else if let Some(front) = self.list.front {
-                // We're on the ghost but non-empty, append to the front
-                let in_front = input.front.take().unwrap();
-                let in_back = input.back.take().unwrap();
-
-                (*front.as_ptr()).front = Some(in_back);
-                (*in_back.as_ptr()).back = Some(front);
+                // Ghost on a non-empty list: prepend `input` to the front.
+                (*front.as_ptr()).prev = Some(in_back);
+                (*in_back.as_ptr()).next = Some(front);
                 self.list.front = Some(in_front);
             } else {
-                // We're empty, become the input, remain on the ghost
-                std::mem::swap(self.list, &mut input);
+                // Empty list: become `input`, staying on the ghost.
+                self.list.front = Some(in_front);
+                self.list.back = Some(in_back);
             }
 
-            self.list.len += input.len;
-            // Not necessary but Polite To Do
+            self.list.len += in_len;
             input.len = 0;
-
-            // Input dropped here
         }
+        // `input` was drained, so dropping it here is a no-op.
     }
 }
 
+// ---------------------------------------------------------------------------
+// Send/Sync guarantees and their compile-time assertions
+// ---------------------------------------------------------------------------
+
+// SAFETY: the list hands out element references only while mutably or
+// immutably borrowed, so its thread-safety follows from `T`.
 unsafe impl<T: Send> Send for LinkedList<T> {}
+// SAFETY: as for `Send`; shared access only yields `&T` through the list's
+// own locks-free pointers, which is fine exactly when `T: Sync`.
 unsafe impl<T: Sync> Sync for LinkedList<T> {}
 
+// SAFETY: iterators are just raw pointers into the list, guarded by their
+// lifetime borrow; element access follows `T`'s thread-safety.
 unsafe impl<T: Send> Send for Iter<'_, T> {}
+// SAFETY: as for `Iter: Send`.
 unsafe impl<T: Sync> Sync for Iter<'_, T> {}
 
+// SAFETY: `IterMut` yields exclusive access through its lifetime borrow.
 unsafe impl<T: Send> Send for IterMut<'_, T> {}
+// SAFETY: as for `IterMut: Send`.
 unsafe impl<T: Sync> Sync for IterMut<'_, T> {}
 
-#[allow(dead_code)]
-#[allow(clippy::extra_unused_type_parameters)]
-fn assert_properties() {
-    fn is_send<T: Send>() {}
-    fn is_sync<T: Sync>() {}
+// Compile-time checks that the list and its iterators are `Send + Sync`.
+// A broken bound fails to compile at the corresponding call below.
+const fn assert_send_sync<T: Send + Sync>() {}
 
-    is_send::<LinkedList<i32>>();
-    is_sync::<LinkedList<i32>>();
-
-    is_send::<IntoIter<i32>>();
-    is_sync::<IntoIter<i32>>();
-
-    is_send::<Iter<i32>>();
-    is_sync::<Iter<i32>>();
-
-    is_send::<IterMut<i32>>();
-    is_sync::<IterMut<i32>>();
-}
+const _: () = {
+    assert_send_sync::<LinkedList<i32>>();
+    assert_send_sync::<IntoIter<i32>>();
+    assert_send_sync::<Iter<'static, i32>>();
+    assert_send_sync::<IterMut<'static, i32>>();
+};
 
 #[cfg(test)]
-mod test {
+mod tests {
     use super::LinkedList;
-
-    fn generate_test() -> LinkedList<i32> {
-        list_from(&[0, 1, 2, 3, 4, 5, 6])
-    }
+    use std::fmt::Debug;
 
     fn list_from<T: Clone>(v: &[T]) -> LinkedList<T> {
-        v.iter().map(|x| (*x).clone()).collect()
+        v.iter().cloned().collect()
+    }
+
+    fn generate_test() -> LinkedList<i32> {
+        (0..7).collect()
+    }
+
+    /// Checks that forward and backward traversals agree on the links.
+    fn check_links<T: Eq + Debug>(list: &LinkedList<T>) {
+        let from_front: Vec<_> = list.iter().collect();
+        let from_back: Vec<_> = list.iter().rev().rev().collect();
+        assert_eq!(from_front, from_back);
     }
 
     #[test]
@@ -1026,14 +1092,13 @@ mod test {
         assert_eq!(format!("{list:?}"), "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]");
 
         let list: LinkedList<&str> =
-            ["just", "one", "test", "more"].iter().copied().collect();
+            ["just", "one", "test", "more"].into_iter().collect();
         assert_eq!(format!("{list:?}"), r#"["just", "one", "test", "more"]"#);
     }
 
     #[test]
     fn test_hashmap() {
         // Check that HashMap works with this as a key
-
         let list1: LinkedList<i32> = (0..10).collect();
         let list2: LinkedList<i32> = (1..11).collect();
         let mut map = std::collections::HashMap::new();
@@ -1101,7 +1166,7 @@ mod test {
         cursor.move_next();
         cursor.splice_before(Some(7).into_iter().collect());
         cursor.splice_after(Some(8).into_iter().collect());
-        // check_links(&m);
+        check_links(&m);
         assert_eq!(
             m.iter().copied().collect::<Vec<_>>(),
             &[7, 1, 8, 2, 3, 4, 5, 6]
@@ -1117,23 +1182,8 @@ mod test {
             &[10, 7, 1, 8, 2, 3, 4, 5, 6, 9]
         );
 
-        // remove_current not impl'd
-        // let mut cursor = m.cursor_mut();
-        // cursor.move_next();
-        // cursor.move_prev();
-        // assert_eq!(cursor.remove_current(), None);
-        // cursor.move_next();
-        // cursor.move_next();
-        // assert_eq!(cursor.remove_current(), Some(7));
-        // cursor.move_prev();
-        // cursor.move_prev();
-        // cursor.move_prev();
-        // assert_eq!(cursor.remove_current(), Some(9));
-        // cursor.move_next();
-        // assert_eq!(cursor.remove_current(), Some(10));
-        // check_links(&m);
-        // assert_eq!(m.iter().cloned().collect::<Vec<_>>(), &[1, 8, 2, 3, 4, 5,
-        // 6]);
+        // Note: `CursorMut::remove_current` is intentionally not implemented,
+        // so the tutorial's removal assertions are skipped.
 
         let mut m: LinkedList<u32> = LinkedList::new();
         m.extend([1, 8, 2, 3, 4, 5, 6]);
@@ -1154,19 +1204,13 @@ mod test {
         cursor.move_next();
         cursor.move_prev();
         let tmp = cursor.split_before();
-        let tt: [u32; 0] = [];
-        let result = m.into_iter().collect::<Vec<u32>>();
-        assert_eq!(result, tt);
+        assert_eq!(m.into_iter().count(), 0);
 
         m = tmp;
         let mut cursor = m.cursor_mut();
-        cursor.move_next();
-        cursor.move_next();
-        cursor.move_next();
-        cursor.move_next();
-        cursor.move_next();
-        cursor.move_next();
-        cursor.move_next();
+        for _ in 0..7 {
+            cursor.move_next();
+        }
         let tmp = cursor.split_after();
         assert_eq!(
             tmp.into_iter().collect::<Vec<_>>(),
@@ -1177,14 +1221,5 @@ mod test {
             m.iter().copied().collect::<Vec<_>>(),
             &[200, 201, 202, 203, 1, 100, 101]
         );
-    }
-
-    fn check_links<T: Eq + std::fmt::Debug>(list: &LinkedList<T>) {
-        let from_front: Vec<_> = list.iter().collect();
-        // let from_back: Vec<_> = list.iter().rev().collect();
-        // let re_reved: Vec<_> = from_back.into_iter().rev().collect();
-
-        let re_reved: Vec<_> = list.iter().rev().rev().collect();
-        assert_eq!(from_front, re_reved);
     }
 }

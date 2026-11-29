@@ -4,6 +4,19 @@ use std::{cell::RefCell, collections::VecDeque, rc::Rc};
 
 use super::leetcode_binary_tree::TreeNode;
 
+/// Builds a binary tree from level-order values, where `-1` marks a missing
+/// child.
+#[cfg(test)]
+fn build_tree(values: &[i32]) -> Option<Rc<RefCell<TreeNode<i32>>>> {
+    let values = values
+        .iter()
+        .copied()
+        .map(|value| (value != -1).then_some(value))
+        .collect::<Vec<_>>();
+
+    super::leetcode_binary_tree::build_binary_tree(&values)
+}
+
 #[allow(unused)]
 struct Solution;
 
@@ -13,52 +26,58 @@ impl Solution {
     where
         T: Copy + std::cmp::PartialEq,
     {
-        /// expect binary tree equal to input
+        /// Flattens a tree level by level into its values, `None` for a missing
+        /// child. `LEFT_TO_RIGHT` picks the child order, so that a mirrored
+        /// tree flattens to the very same sequence.
+        ///
+        /// The tree handed in is consumed: children are taken out of each node
+        /// to keep the queue moving without cloning `Rc`s.
         fn flatten_binary_tree<T, const LEFT_TO_RIGHT: bool>(
             root: Option<Rc<RefCell<TreeNode<T>>>>,
         ) -> Vec<Option<T>>
         where
-            T: std::cmp::PartialEq + Copy,
+            T: Copy,
         {
-            let mut q: VecDeque<Option<Rc<RefCell<TreeNode<T>>>>> =
-                VecDeque::new();
-            let mut ret: Vec<Option<T>> = vec![];
+            let mut q = VecDeque::new();
+            let mut ret = Vec::new();
             q.push_back(root);
-            while !q.is_empty() {
-                let n1 = q.pop_front().unwrap();
-                if let Some(n) = &n1 {
-                    ret.push(Some(n.as_ref().borrow().val));
-                    if LEFT_TO_RIGHT {
-                        q.push_back(n.as_ref().borrow_mut().left.take());
-                        q.push_back(n.as_ref().borrow_mut().right.take());
-                    } else {
-                        q.push_back(n.as_ref().borrow_mut().right.take());
-                        q.push_back(n.as_ref().borrow_mut().left.take());
-                    }
-                } else {
+
+            while let Some(node) = q.pop_front() {
+                let Some(node) = node else {
                     ret.push(None);
+                    continue;
+                };
+
+                let mut node = node.borrow_mut();
+                ret.push(Some(node.val));
+                let (left, right) = (node.left.take(), node.right.take());
+                if LEFT_TO_RIGHT {
+                    q.extend([left, right]);
+                } else {
+                    q.extend([right, left]);
                 }
             }
 
-            ret.into_iter()
-                .rev()
-                .skip_while(std::option::Option::is_none)
-                .collect::<Vec<Option<T>>>()
-                .into_iter()
-                .rev()
-                .collect::<Vec<Option<T>>>()
+            // The trailing gaps are only the missing children of the last
+            // level; both sides may have a different amount of them.
+            let last_value = ret.iter().rposition(|value| value.is_some());
+            ret.truncate(last_value.map_or(0, |last| last + 1));
+
+            ret
         }
 
-        if let Some(v) = root {
-            let left = flatten_binary_tree::<T, true>(
-                v.as_ref().borrow_mut().left.take(),
-            );
-            let right = flatten_binary_tree::<T, false>(
-                v.as_ref().borrow_mut().right.take(),
-            );
-            return left == right;
-        }
-        true
+        let Some(root) = root else {
+            return true;
+        };
+
+        let left = flatten_binary_tree::<T, true>(
+            root.as_ref().borrow_mut().left.take(),
+        );
+        let right = flatten_binary_tree::<T, false>(
+            root.as_ref().borrow_mut().right.take(),
+        );
+
+        left == right
     }
 
     #[allow(unused)]
@@ -75,8 +94,7 @@ impl Solution {
             match (p, q) {
                 (None, None) => true,
                 (Some(p), Some(q)) => {
-                    let p = p.borrow();
-                    let q = q.borrow();
+                    let (p, q) = (p.borrow(), q.borrow());
                     p.val == q.val
                         && f(p.left.as_ref(), q.right.as_ref())
                         && f(p.right.as_ref(), q.left.as_ref())
@@ -102,86 +120,70 @@ impl Solution {
     where
         T: Copy + std::cmp::PartialEq,
     {
+        /// Returns the value that stands in for this subtree (its own root, as
+        /// long as it is "symmetric") plus whether it really is.
         fn is_symmetric_internal<T>(
             root: Option<Rc<RefCell<TreeNode<T>>>>,
         ) -> (Option<T>, bool)
         where
             T: Copy + std::cmp::PartialEq,
         {
-            if let Some(v) = root {
-                let (left_value, left_ok) =
-                    is_symmetric_internal(v.as_ref().borrow_mut().left.take());
-                if !left_ok {
-                    return (None, false);
-                }
-                let (right_value, right_ok) =
-                    is_symmetric_internal(v.as_ref().borrow_mut().right.take());
+            let Some(node) = root else {
+                return (None, true);
+            };
 
-                if !right_ok {
-                    return (None, false);
-                }
-                return match (left_value, right_value) {
-                    (Some(left), Some(right)) => {
-                        (Some(v.as_ref().borrow_mut().val), left == right)
-                    }
-                    (Some(_), None) | (None, Some(_)) => (None, false),
-                    (None, None) => (Some(v.as_ref().borrow_mut().val), true),
-                };
+            let mut node = node.borrow_mut();
+            let (left_value, left_ok) = is_symmetric_internal(node.left.take());
+            if !left_ok {
+                return (None, false);
             }
-            (None, true)
+            let (right_value, right_ok) =
+                is_symmetric_internal(node.right.take());
+            if !right_ok {
+                return (None, false);
+            }
+
+            match (left_value, right_value) {
+                (Some(left), Some(right)) if left == right => {
+                    (Some(node.val), true)
+                }
+                (None, None) => (Some(node.val), true),
+                _ => (None, false),
+            }
         }
+
         is_symmetric_internal(root).1
     }
 }
 
 #[cfg(test)]
 mod tests {
-    use super::super::leetcode_binary_tree::build_binary_tree;
     use super::*;
     extern crate test;
 
     #[test]
     fn case1_test() {
-        let root = [1, 2, 2, 3, 4, 4, 3];
         let output = true;
-        let root = root.iter().map(|i| Some(*i)).collect::<Vec<Option<i32>>>();
-        let root = build_binary_tree(&root);
+        let root = build_tree(&[1, 2, 2, 3, 4, 4, 3]);
         let ret = Solution::is_symmetric(root);
         assert_eq!(ret, output);
     }
 
     #[test]
     fn case2_test() {
-        let root = [1, 2, 2, -1, 3, -1, 3];
         let output = false;
-        let root = root
-            .iter()
-            .map(|i| {
-                if *i == -1 {
-                    return None;
-                }
-                Some(*i)
-            })
-            .collect::<Vec<Option<i32>>>();
-        let root = build_binary_tree(&root);
+        let root = build_tree(&[1, 2, 2, -1, 3, -1, 3]);
         let ret = Solution::is_symmetric(root);
         assert_eq!(ret, output);
     }
+
     #[bench]
     fn bench_v1(b: &mut test::Bencher) {
-        let root = [1, 2, 2, -1, 3, -1, 3];
         let output = false;
-        let root = root
-            .iter()
-            .map(|i| {
-                if *i == -1 {
-                    return None;
-                }
-                Some(*i)
-            })
-            .collect::<Vec<Option<i32>>>();
+        // `is_symmetric` owns the tree, so every round rebuilds it.
+        let values = [1, 2, 2, -1, 3, -1, 3];
         b.iter(|| {
-            let root = build_binary_tree(&root);
+            let root = build_tree(&values);
             let ret = Solution::is_symmetric(root);
             assert_eq!(ret, output);
         });
@@ -190,53 +192,32 @@ mod tests {
 
 #[cfg(test)]
 mod tests_v2 {
-    use super::super::leetcode_binary_tree::build_binary_tree;
     use super::*;
     extern crate test;
 
     #[test]
     fn case1_test() {
-        let root = [1, 2, 2, 3, 4, 4, 3];
         let output = true;
-        let root = root.iter().map(|i| Some(*i)).collect::<Vec<Option<i32>>>();
-        let root = build_binary_tree(&root);
+        let root = build_tree(&[1, 2, 2, 3, 4, 4, 3]);
         let ret = Solution::is_symmetric_v2(root);
         assert_eq!(ret, output);
     }
 
     #[test]
     fn case2_test() {
-        let root = [1, 2, 2, -1, 3, -1, 3];
         let output = false;
-        let root = root
-            .iter()
-            .map(|i| {
-                if *i == -1 {
-                    return None;
-                }
-                Some(*i)
-            })
-            .collect::<Vec<Option<i32>>>();
-        let root = build_binary_tree(&root);
+        let root = build_tree(&[1, 2, 2, -1, 3, -1, 3]);
         let ret = Solution::is_symmetric_v2(root);
         assert_eq!(ret, output);
     }
 
     #[bench]
     fn bench_v2(b: &mut test::Bencher) {
-        let root = [1, 2, 2, -1, 3, -1, 3];
         let output = false;
-        let root = root
-            .iter()
-            .map(|i| {
-                if *i == -1 {
-                    return None;
-                }
-                Some(*i)
-            })
-            .collect::<Vec<Option<i32>>>();
+        // `is_symmetric_v2` owns the tree, so every round rebuilds it.
+        let values = [1, 2, 2, -1, 3, -1, 3];
         b.iter(|| {
-            let root = build_binary_tree(&root);
+            let root = build_tree(&values);
             let ret = Solution::is_symmetric_v2(root);
             assert_eq!(ret, output);
         });
@@ -245,52 +226,32 @@ mod tests_v2 {
 
 #[cfg(test)]
 mod tests_my_defination {
-    use super::super::leetcode_binary_tree::build_binary_tree;
     use super::*;
     extern crate test;
 
     #[test]
     fn case1_test() {
-        let root = [1, 2, 2, 4, 4, 3, 3];
         let output = true;
-        let root = root.iter().map(|i| Some(*i)).collect::<Vec<Option<i32>>>();
-        let root = build_binary_tree(&root);
+        let root = build_tree(&[1, 2, 2, 4, 4, 3, 3]);
         let ret = Solution::is_symmetric_my_defination(root);
         assert_eq!(ret, output);
     }
 
     #[test]
     fn case2_test() {
-        let root = [1, 2, 2, -1, 3, -1, 3];
         let output = false;
-        let root = root
-            .iter()
-            .map(|i| {
-                if *i == -1 {
-                    return None;
-                }
-                Some(*i)
-            })
-            .collect::<Vec<Option<i32>>>();
-        let root = build_binary_tree(&root);
+        let root = build_tree(&[1, 2, 2, -1, 3, -1, 3]);
         let ret = Solution::is_symmetric_my_defination(root);
         assert_eq!(ret, output);
     }
 
     #[bench]
     fn bench_my_defination(b: &mut test::Bencher) {
-        let root = [1, 2, 2, -1, 3, -1, 3];
         let output = false;
-        let root = IntoIterator::into_iter(root)
-            .map(|i| {
-                if i == -1 {
-                    return None;
-                }
-                Some(i)
-            })
-            .collect::<Vec<Option<i32>>>();
+        // `is_symmetric_my_defination` owns the tree, so it is rebuilt.
+        let values = [1, 2, 2, -1, 3, -1, 3];
         b.iter(|| {
-            let root = build_binary_tree(&root);
+            let root = build_tree(&values);
             let ret = Solution::is_symmetric_my_defination(root);
             assert_eq!(ret, output);
         });

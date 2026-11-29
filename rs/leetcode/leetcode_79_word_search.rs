@@ -55,8 +55,8 @@ impl Solution {
         context: &mut Context,
         i: usize,
         j: usize,
-        board: &mut Vec<Vec<char>>,
-        word: &Vec<char>,
+        board: &mut [Vec<char>],
+        word: &[char],
     ) {
         if context.index >= word.len() as i32 {
             return;
@@ -69,7 +69,7 @@ impl Solution {
         board[i][j] = '?';
         context.index += 1;
 
-        if context.s == *word {
+        if context.s.as_slice() == word {
             context.decision = true; // record solotion
         }
 

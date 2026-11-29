@@ -15,88 +15,34 @@ struct Solution;
 impl Solution {
     #[allow(unused)]
     pub fn compress(chars: &mut [char]) -> i32 {
-        macro_rules! size_dispatch {
-            ($number_of_same:ident, $current_size:ident, $current_index:ident, $current_char:ident , $chars:ident) => {
-                let vec =
-                    ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
-                if $number_of_same == 1 {
-                    $current_size += 1;
-                    $chars[$current_index] = $current_char;
-                    $current_index += 1;
-                } else if $number_of_same < 10 {
-                    $current_size += 2;
-                    $chars[$current_index] = $current_char;
-                    $chars[$current_index + 1] =
-                        vec[($number_of_same) as usize];
-                    $current_index += 2;
-                } else if $number_of_same < 100 {
-                    $current_size += (2 + 1);
-                    $chars[$current_index] = $current_char;
-                    $chars[$current_index + 1] =
-                        vec[($number_of_same / 10 % 10) as usize];
-                    $chars[$current_index + 2] =
-                        vec[($number_of_same % 10) as usize];
-                    $current_index += 3;
-                } else if $number_of_same < 1000 {
-                    $current_size += (2 + 2);
-                    $chars[$current_index] = $current_char;
-                    $chars[$current_index + 1] =
-                        vec[($number_of_same / 100 % 10) as usize];
-                    $chars[$current_index + 2] =
-                        vec[($number_of_same / 10 % 10) as usize];
-                    $chars[$current_index + 3] =
-                        vec[($number_of_same % 10) as usize];
-                    $current_index += 4;
-                } else if $number_of_same < 10000 {
-                    $current_size += (2 + 3);
-                    $chars[$current_index] = $current_char;
-                    $chars[$current_index + 1] =
-                        vec[($number_of_same / 1000) as usize];
-                    $chars[$current_index + 2] =
-                        vec[($number_of_same / 100 % 10) as usize];
-                    $chars[$current_index + 3] =
-                        vec[($number_of_same / 10 % 10) as usize];
-                    $chars[$current_index + 4] =
-                        vec[($number_of_same % 10) as usize];
-                    $current_index += 5;
+        let mut read = 0;
+        let mut write = 0;
+
+        while read < chars.len() {
+            let current = chars[read];
+            let run =
+                chars[read..].iter().take_while(|&&c| c == current).count();
+            read += run;
+
+            // A group of `run` characters always compresses to at most `run`
+            // characters, so `write` never catches up with `read` and unread
+            // input is never clobbered.
+            chars[write] = current;
+            write += 1;
+
+            if run > 1 {
+                let digits = write;
+                let mut remaining = run;
+                while remaining > 0 {
+                    chars[write] = char::from(b'0' + (remaining % 10) as u8);
+                    write += 1;
+                    remaining /= 10;
                 }
-            };
-        }
-
-        let len = chars.len();
-        if len == 0 {
-            return 0;
-        }
-        let mut current_char = chars[0];
-        let mut current_size: i32 = 0;
-        let mut number_of_same: i32 = 1;
-        let mut current_index: usize = 0;
-
-        for i in 1..len {
-            if chars[i] == current_char {
-                number_of_same += 1;
-                continue;
+                chars[digits..write].reverse();
             }
-            size_dispatch!(
-                number_of_same,
-                current_size,
-                current_index,
-                current_char,
-                chars
-            );
-            current_char = chars[i];
-            number_of_same = 1;
         }
 
-        size_dispatch!(
-            number_of_same,
-            current_size,
-            current_index,
-            current_char,
-            chars
-        );
-
-        current_size
+        write as i32
     }
 }
 
@@ -104,27 +50,23 @@ impl Solution {
 mod test {
     use super::*;
 
-    fn expect_prefix(expects: &[char], results: &[char]) -> bool {
-        let len = expects.len();
-        let prefix = &results[0..len];
-        assert_eq!(*expects, *prefix);
-        true
+    fn chars_of(text: &str) -> Vec<char> {
+        text.chars().collect()
+    }
+
+    fn expect_prefix(expected: &[char], compressed: &[char]) {
+        assert_eq!(expected, &compressed[..expected.len()]);
     }
 
     #[test]
     fn case1_test() {
-        let mut chars: Vec<_> = ["a", "a", "b", "b", "c", "c", "c"]
-            .into_iter()
-            .map(|s| s.as_bytes()[0] as char)
-            .collect();
+        let mut chars = chars_of("aabbccc");
         // Explanation: The groups are "aa", "bb", and "ccc". This compresses to
         // "a2b2c3".
         let output = 6; // and the first 6 characters of the input array should
-                        // be: ["a","2","b","2","c","3"]
-        let expected: Vec<_> = ["a", "2", "b", "2", "c", "3"]
-            .into_iter()
-            .map(|s| s.as_bytes()[0] as char)
-            .collect();
+        // be: ["a","2","b","2","c","3"]
+        let expected = chars_of("a2b2c3");
+
         let ret = Solution::compress(&mut chars);
         assert_eq!(ret, output);
         expect_prefix(&expected, &chars);
@@ -132,15 +74,13 @@ mod test {
 
     #[test]
     fn case2_test() {
-        let mut chars: Vec<_> =
-            ["a"].into_iter().map(|s| s.as_bytes()[0] as char).collect();
+        let mut chars = chars_of("a");
         // Explanation:
         // Return 1, and the first character of the input array should be: ["a"]
         // Explanation: The only group is "a", which remains uncompressed since
         // it's a single character.
         let output = 1;
-        let expected: Vec<_> =
-            ["a"].into_iter().map(|s| s.as_bytes()[0] as char).collect();
+        let expected = chars_of("a");
 
         let ret = Solution::compress(&mut chars);
         assert_eq!(ret, output);
@@ -149,21 +89,12 @@ mod test {
 
     #[test]
     fn case3_test() {
-        let mut chars: Vec<_> = [
-            "a", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b",
-        ]
-        .into_iter()
-        .map(|s| s.as_bytes()[0] as char)
-        .collect();
-
-        let expected: Vec<_> = ["a", "b", "1", "2"]
-            .into_iter()
-            .map(|s| s.as_bytes()[0] as char)
-            .collect();
-        // Explanation:
-        // and the first 4 characters of the input array should be:
-        // ["a","b","1","2"]. Explanation: The groups are "a" and
-        // "bbbbbbbbbbbb". This compresses to "ab12".
+        let mut chars = chars_of("a");
+        // Explanation: The groups are "a" and "bbbbbbbbbbbb". This compresses
+        // to "ab12", so the first 4 characters of the input array should be:
+        // ["a","b","1","2"].
+        chars.extend(chars_of("bbbbbbbbbbbb"));
+        let expected = chars_of("ab12");
         let output = 4;
 
         let ret = Solution::compress(&mut chars);
@@ -173,28 +104,11 @@ mod test {
 
     #[test]
     fn case4_test() {
-        let mut chars: Vec<_> = [
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a",
-        ]
-        .into_iter()
-        .map(|s| s.as_bytes()[0] as char)
-        .collect();
-
-        let expected: Vec<_> = ["a", "1", "0", "0"]
-            .into_iter()
-            .map(|s| s.as_bytes()[0] as char)
-            .collect();
+        let mut chars = vec!['a'; 100];
+        let expected = chars_of("a100");
         // Explanation:
-        // and the first 4 characters of the input array should be:
-        // ["a","b","1","2"]. Explanation: The groups are "a" and
-        // "bbbbbbbbbbbb". This compresses to "ab12".
+        // The only group is the 100 'a's, so the first 4 characters of the
+        // input array become ["a","1","0","0"].
         let output = 4;
 
         let ret = Solution::compress(&mut chars);
@@ -204,97 +118,11 @@ mod test {
 
     #[test]
     fn case5_test() {
-        let mut chars: Vec<_> = [
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-            "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a", "a",
-        ]
-        .into_iter()
-        .map(|s| s.as_bytes()[0] as char)
-        .collect();
-
-        let expected: Vec<_> = ["a", "1", "0", "0", "0"]
-            .into_iter()
-            .map(|s| s.as_bytes()[0] as char)
-            .collect();
+        let mut chars = vec!['a'; 1000];
+        let expected = chars_of("a1000");
         // Explanation:
-        // and the first 4 characters of the input array should be:
-        // ["a","b","1","2"]. Explanation: The groups are "a" and
-        // "bbbbbbbbbbbb". This compresses to "ab12".
+        // The only group is the 1000 'a's, so the first 5 characters of the
+        // input array become ["a","1","0","0","0"].
         let output = 5;
 
         let ret = Solution::compress(&mut chars);
