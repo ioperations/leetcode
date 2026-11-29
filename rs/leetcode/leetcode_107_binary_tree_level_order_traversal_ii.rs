@@ -1,7 +1,7 @@
-// Given the root of a binary tree, return the bottom-up level order traversal
-// of its nodes' values. (i.e., from left to right, level by level from leaf to
-// root).
-
+#[allow(clippy::new_instead_of_clear)]
+// Given the root of a binary tree, return the bottom-up level order
+// traversal of its nodes' values. (i.e., from left to right, level by
+// level from leaf to root).
 use super::leetcode_binary_tree::TreeNode;
 
 use std::cell::RefCell;
@@ -74,13 +74,8 @@ mod test {
     #[test]
     fn case1_test() {
         let null = -1;
-        let root = [3, 9, 20, null, null, 15, 7].map(|i| {
-            if i == null {
-                None
-            } else {
-                Some(i)
-            }
-        });
+        let root = [3, 9, 20, null, null, 15, 7]
+            .map(|i| if i == null { None } else { Some(i) });
         let output = [vec![15, 7], vec![9, 20], vec![3]];
         let root = build_binary_tree(&root);
         let ret = Solution::level_order_bottom(root);

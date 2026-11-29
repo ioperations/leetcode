@@ -307,7 +307,7 @@ impl<T: Ord> Ord for LinkedList<T> {
 impl<T: Hash> Hash for LinkedList<T> {
     fn hash<H: Hasher>(&self, state: &mut H) {
         self.len().hash(state);
-        for item in self.iter() {
+        for item in self {
             item.hash(state);
         }
     }
@@ -713,20 +713,18 @@ impl<T> CursorMut<'_, T> {
 
             if let Some(cur) = self.cur {
                 // Both lists non-empty: weave `input` in before `cur`.
-                match (*cur.as_ptr()).prev {
-                    Some(prev) => {
-                        (*prev.as_ptr()).next = Some(in_front);
-                        (*in_front.as_ptr()).prev = Some(prev);
-                        (*cur.as_ptr()).prev = Some(in_back);
-                        (*in_back.as_ptr()).next = Some(cur);
-                    }
-                    None => {
-                        // No predecessor: `input` becomes the new front.
-                        (*cur.as_ptr()).prev = Some(in_back);
-                        (*in_back.as_ptr()).next = Some(cur);
-                        self.list.front = Some(in_front);
-                    }
+                if let Some(prev) = (*cur.as_ptr()).prev {
+                    (*prev.as_ptr()).next = Some(in_front);
+                    (*in_front.as_ptr()).prev = Some(prev);
+                    (*cur.as_ptr()).prev = Some(in_back);
+                    (*in_back.as_ptr()).next = Some(cur);
+                } else {
+                    // No predecessor: `input` becomes the new front.
+                    (*cur.as_ptr()).prev = Some(in_back);
+                    (*in_back.as_ptr()).next = Some(cur);
+                    self.list.front = Some(in_front);
                 }
+
                 // The cursor shifted right by the spliced elements.
                 self.index = self.index.map(|index| index + in_len);
             } else if let Some(back) = self.list.back {
@@ -769,19 +767,16 @@ impl<T> CursorMut<'_, T> {
 
             if let Some(cur) = self.cur {
                 // Both lists non-empty: weave `input` in after `cur`.
-                match (*cur.as_ptr()).next {
-                    Some(next) => {
-                        (*cur.as_ptr()).next = Some(in_front);
-                        (*in_front.as_ptr()).prev = Some(cur);
-                        (*in_back.as_ptr()).next = Some(next);
-                        (*next.as_ptr()).prev = Some(in_back);
-                    }
-                    None => {
-                        // No successor: `input` becomes the new back.
-                        (*cur.as_ptr()).next = Some(in_front);
-                        (*in_front.as_ptr()).prev = Some(cur);
-                        self.list.back = Some(in_back);
-                    }
+                if let Some(next) = (*cur.as_ptr()).next {
+                    (*cur.as_ptr()).next = Some(in_front);
+                    (*in_front.as_ptr()).prev = Some(cur);
+                    (*in_back.as_ptr()).next = Some(next);
+                    (*next.as_ptr()).prev = Some(in_back);
+                } else {
+                    // No successor: `input` becomes the new back.
+                    (*cur.as_ptr()).next = Some(in_front);
+                    (*in_front.as_ptr()).prev = Some(cur);
+                    self.list.back = Some(in_back);
                 }
                 // The cursor's index doesn't change.
             } else if let Some(front) = self.list.front {

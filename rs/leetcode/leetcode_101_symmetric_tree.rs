@@ -60,7 +60,7 @@ impl Solution {
 
             // The trailing gaps are only the missing children of the last
             // level; both sides may have a different amount of them.
-            let last_value = ret.iter().rposition(|value| value.is_some());
+            let last_value = ret.iter().rposition(std::option::Option::is_some);
             ret.truncate(last_value.map_or(0, |last| last + 1));
 
             ret
