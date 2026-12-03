@@ -11,7 +11,7 @@ include(FetchContent)
 FetchContent_Declare(
   gtest 
   GIT_REPOSITORY https://github.com/google/googletest.git
-  GIT_TAG        v1.17.0 # or a later release
+  GIT_TAG        v1.18.0 # or a later release
   SYSTEM
 )
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
@@ -20,7 +20,7 @@ FetchContent_MakeAvailable(gtest)
 FetchContent_Declare(
     gbench
     GIT_REPOSITORY https://github.com/google/benchmark.git
-    GIT_TAG v1.9.5
+    GIT_TAG v1.10.0
     SYSTEM
 )
 set(BENCHMARK_ENABLE_TESTING OFF)

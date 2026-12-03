@@ -20,9 +20,10 @@
     "@types/react": "latest"
   },
   "peerDependencies": {
-    "typescript": "latest"
+    "typescript": "^5"
   },
   "dependencies": {
+    "@opentui/react": "^0.3.4",
     "opentui-spinner": "latest",
     "react": "latest",
     "vitest": "latest"
