@@ -50,36 +50,36 @@ class Solution {
 
         for (int i = 0; i < m; i++) {
             for (int j = 0; j < n; j++) {
-                z.at(i).at(j) = 0;
+                z[i][j] = 0;
             }
         }
 
         for (int i = 0; i < m; i++) {
             for (int j = 0; j < n; j++) {
                 if (i > 0 && j > 0) {  // 左上
-                    z.at(i - 1).at(j - 1) += board.at(i).at(j);
+                    z[i - 1][j - 1] += board[i][j];
                 }
                 if (i > 0) {  // 上
-                    z.at(i - 1).at(j) += board.at(i).at(j);
+                    z[i - 1][j] += board[i][j];
                 }
                 if (i > 0 && j < n - 1) {  // 右上
-                    z.at(i - 1).at(j + 1) += board.at(i).at(j);
+                    z[i - 1][j + 1] += board[i][j];
                 }
                 if (j > 0) {  // 左边
-                    z.at(i).at(j - 1) += board.at(i).at(j);
+                    z[i][j - 1] += board[i][j];
                 }
                 if (j < n - 1) {  // 右边
-                    z.at(i).at(j + 1) += board.at(i).at(j);
+                    z[i][j + 1] += board[i][j];
                 }
 
                 if (i < m - 1 && j > 0) {  // 左下
-                    z.at(i + 1).at(j - 1) += board.at(i).at(j);
+                    z[i + 1][j - 1] += board[i][j];
                 }
                 if (i < m - 1) {  // 下
-                    z.at(i + 1).at(j) += board.at(i).at(j);
+                    z[i + 1][j] += board[i][j];
                 }
                 if (i < m - 1 && j < n - 1) {  // 右下
-                    z.at(i + 1).at(j + 1) += board.at(i).at(j);
+                    z[i + 1][j + 1] += board[i][j];
                 }
             }
         }
@@ -88,9 +88,8 @@ class Solution {
 
         for (int i = 0; i < m; i++) {
             for (int j = 0; j < n; j++) {
-                board.at(i).at(j) = board.at(i).at(j)
-                                        ? (live_next.at(z.at(i).at(j)))
-                                        : (z.at(i).at(j) == 3 ? 1 : 0);
+                board[i][j] = board[i][j] ? (live_next.at(z[i][j]))
+                                          : (z[i][j] == 3 ? 1 : 0);
             }
         }
     }

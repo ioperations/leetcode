@@ -26,9 +26,9 @@ class Solution {
         }
         sort(tmp.begin(), tmp.end());
         for (int i = 0; i < static_cast<int>(start_time.size()); i++) {
-            start_time.at(i) = tmp.at(i).at(0);
-            end_time.at(i) = tmp.at(i).at(1);
-            profit.at(i) = tmp.at(i).at(2);
+            start_time.at(i) = tmp[i][0];
+            end_time.at(i) = tmp[i][1];
+            profit.at(i) = tmp[i][2];
         }
     }
 

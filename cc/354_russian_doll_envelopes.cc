@@ -34,7 +34,7 @@ class Solution {
         vector<pair<int, int>> vec;
         vec.reserve(n);
         for (int i = 0; i < n; i++) {
-            vec.emplace_back(env.at(i).at(0), env.at(i).at(1));
+            vec.emplace_back(env[i][0], env[i][1]);
         }
         sort(vec.begin(), vec.end(), Comp);
         vector<int> t;

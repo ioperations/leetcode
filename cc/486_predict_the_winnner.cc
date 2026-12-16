@@ -56,8 +56,8 @@ class Solution {
             return 0;
         }
 
-        if (m_dp.at(i).at(j).at(chance) != -1) {
-            return m_dp.at(i).at(j).at(chance);
+        if (m_dp[i][j][chance] != -1) {
+            return m_dp[i][j][chance];
         }
 
         int ans = 0;
@@ -71,7 +71,7 @@ class Solution {
                 Ok(nums, i, j - 1, static_cast<int>(1 - chance)) - nums.at(j));
         }
 
-        return m_dp.at(i).at(j).at(chance) = ans;
+        return m_dp[i][j][chance] = ans;
     }
 
     bool PredictTheWinnerV2(vector<int>& nums) {

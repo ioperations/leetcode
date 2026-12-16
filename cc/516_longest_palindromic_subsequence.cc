@@ -26,14 +26,13 @@ class Solution {
         for (int i = 0; i < n1; i++) {
             for (int j = 0; j < n2; j++) {
                 if (string1.at(i) == string2.at(j)) {
-                    dp.at(i + 1).at(j + 1) = dp.at(i).at(j) + 1;
+                    dp[i + 1][j + 1] = dp[i][j] + 1;
                 } else {
-                    dp.at(i + 1).at(j + 1) =
-                        max(dp.at(i).at(j + 1), dp.at(i + 1).at(j));
+                    dp[i + 1][j + 1] = max(dp[i][j + 1], dp[i + 1][j]);
                 }
             }
         }
-        return dp.at(n1).at(n2);
+        return dp[n1][n2];
     }
     int LongestPalindromeSubseq(string s) {
         string const k = s;

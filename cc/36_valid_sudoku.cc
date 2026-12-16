@@ -40,8 +40,8 @@ class Solution {
         array<int, 9> boxes = {};
         for (int r = 0; r < 9; ++r) {
             for (int c = 0; c < 9; ++c) {
-                if (board.at(r).at(c) == '.') continue;
-                int const mask = 1 << (board.at(r).at(c) & 0xf);
+                if (board[r][c] == '.') continue;
+                int const mask = 1 << (board[r][c] & 0xf);
                 if (rows.at(r) & mask) return false;
                 rows.at(r) |= mask;
                 if (cols.at(c) & mask) return false;

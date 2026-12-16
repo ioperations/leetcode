@@ -49,11 +49,11 @@ class Solution {
 
     int m_m{}, m_n{};
     void Dfs(int i, int j, vector<vector<int>>& grid, int& count) {
-        if (i < 0 || j < 0 || i >= m_m || j >= m_n || grid.at(i).at(j) == 0 ||
-            grid.at(i).at(j) == 2) {
+        if (i < 0 || j < 0 || i >= m_m || j >= m_n || grid[i][j] == 0 ||
+            grid[i][j] == 2) {
             return;
         }
-        grid.at(i).at(j) = 2;
+        grid[i][j] = 2;
         count++;  // sare direction me jao jiske just me 1 ho .. utna hi baar
                   // count bhi increase kro jeetne milenge aur 1 aaspass ke sare
                   // 1 ko 2 bna do jis se agli baar yeh nai mile
@@ -70,7 +70,7 @@ class Solution {
         int ans = 0;
         for (int i = 0; i < m_m; i++) {
             for (int j = 0; j < m_n; j++) {
-                if (grid.at(i).at(j) == 1) {
+                if (grid[i][j] == 1) {
                     Dfs(i, j, grid, count);
                     ans = max(ans, count);
                     count = 0;
@@ -80,10 +80,10 @@ class Solution {
         return ans;
     }
     int Mark(vector<vector<int>>& grid, int x, int y, int m, int n) {
-        if (x < 0 || x >= m || y < 0 || y >= n || grid.at(x).at(y) != 1) {
+        if (x < 0 || x >= m || y < 0 || y >= n || grid[x][y] != 1) {
             return 0;
         }
-        grid.at(x).at(y) = 2;
+        grid[x][y] = 2;
         int const a = Mark(grid, x + 1, y, m, n);
         int const b = Mark(grid, x, y + 1, m, n);
         int const c = Mark(grid, x - 1, y, m, n);
@@ -96,7 +96,7 @@ class Solution {
         int max_area = 0;
         for (int i = 0; i < m; i++) {
             for (int j = 0; j < n; j++) {
-                if (grid.at(i).at(j) == 1) {
+                if (grid[i][j] == 1) {
                     int const area = Mark(grid, i, j, m, n);
                     max_area = max(max_area, area);
                 }

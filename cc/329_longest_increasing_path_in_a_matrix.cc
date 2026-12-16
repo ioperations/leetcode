@@ -25,23 +25,23 @@ class Solution {
     std::array<std::array<int, 201>, 201> m_dp{};
     vector<vector<int>> m_a;
     int Recur(int i, int j) {
-        if (m_dp.at(i).at(j) != -1) {
-            return m_dp.at(i).at(j);
+        if (m_dp[i][j] != -1) {
+            return m_dp[i][j];
         }
         int val = 0;
-        if (i - 1 != -1 && m_a.at(i - 1).at(j) > m_a.at(i).at(j)) {
+        if (i - 1 != -1 && m_a[i - 1][j] > m_a[i][j]) {
             val = max(val, Recur(i - 1, j) + 1);
         }
-        if (j - 1 != -1 && m_a.at(i).at(j - 1) > m_a.at(i).at(j)) {
+        if (j - 1 != -1 && m_a[i][j - 1] > m_a[i][j]) {
             val = max(val, Recur(i, j - 1) + 1);
         }
-        if (i + 1 != m_n && m_a.at(i + 1).at(j) > m_a.at(i).at(j)) {
+        if (i + 1 != m_n && m_a[i + 1][j] > m_a[i][j]) {
             val = max(val, Recur(i + 1, j) + 1);
         }
-        if (j + 1 != m_m && m_a.at(i).at(j + 1) > m_a.at(i).at(j)) {
+        if (j + 1 != m_m && m_a[i][j + 1] > m_a[i][j]) {
             val = max(val, Recur(i, j + 1) + 1);
         }
-        return m_dp.at(i).at(j) = val;
+        return m_dp[i][j] = val;
     }
     int LongestIncreasingPath(vector<vector<int>>& matrix) {
         this->m_a = matrix;
@@ -50,7 +50,7 @@ class Solution {
         int ans = 0;
         for (int i = 0; i < m_n; i++) {
             for (int j = 0; j < m_m; j++) {
-                m_dp.at(i).at(j) = -1;
+                m_dp[i][j] = -1;
             }
         }
         for (int i = 0; i < m_n; i++) {

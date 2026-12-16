@@ -45,12 +45,12 @@ class Solution {
     int Dfs(int i, int j, vector<vector<int>>& dp, vector<int>& nums,
             vector<int>& mul, int m) {
         if (m >= static_cast<int>(mul.size())) return 0;
-        if (dp.at(i).at(j) != INT_MIN) return dp.at(i).at(j);
+        if (dp[i][j] != INT_MIN) return dp[i][j];
         int const idx = static_cast<int>(nums.size()) - j - 1;
         int l = 0, r = 0;
         l = nums.at(idx) * mul.at(m) + Dfs(i, j + 1, dp, nums, mul, m + 1);
         r = nums.at(i) * mul.at(m) + Dfs(i + 1, j, dp, nums, mul, m + 1);
-        return dp.at(i).at(j) = max(l, r);
+        return dp[i][j] = max(l, r);
     }
 
    public:

@@ -35,7 +35,7 @@ class Solution {
 
         q1.push_back(0);
         q2.push_back(0);
-        table.at(0).at(0) = true;
+        table[0][0] = true;
 
         while (q1.size()) {
             int const tmp1 = q1.at(0), tmp2 = q2.at(0);
@@ -55,20 +55,20 @@ class Solution {
 
             q1.erase(q1.begin());
             q2.erase(q2.begin());
-            table.at(tmp1).at(tmp2) = false;
+            table[tmp1][tmp2] = false;
 
             if (c1 == c3) {
-                if (table.at(tmp1 + 1).at(tmp2) == false) {
+                if (table[tmp1 + 1][tmp2] == false) {
                     q1.push_back(tmp1 + 1);
                     q2.push_back(tmp2);
-                    table.at(tmp1 + 1).at(tmp2) = true;
+                    table[tmp1 + 1][tmp2] = true;
                 }
             }
             if (c2 == c3) {
-                if (table.at(tmp1).at(tmp2 + 1) == false) {
+                if (table[tmp1][tmp2 + 1] == false) {
                     q1.push_back(tmp1);
                     q2.push_back(tmp2 + 1);
-                    table.at(tmp1).at(tmp2 + 1) = true;
+                    table[tmp1][tmp2 + 1] = true;
                 }
             }
         }
@@ -93,22 +93,19 @@ class Solution {
         for (int i = 0; i <= n1; i++) {
             for (int j = 0; j <= n2; j++) {
                 if (i == 0 && j == 0) {
-                    dp.at(i).at(j) = true;
+                    dp[i][j] = true;
                 } else if (i == 0) {
-                    dp.at(i).at(j) =
-                        dp.at(i).at(j - 1) && s2.at(j - 1) == s3.at(i + j - 1);
+                    dp[i][j] = dp[i][j - 1] && s2.at(j - 1) == s3.at(i + j - 1);
                 } else if (j == 0) {
-                    dp.at(i).at(j) =
-                        dp.at(i - 1).at(j) && s1.at(i - 1) == s3.at(i + j - 1);
+                    dp[i][j] = dp[i - 1][j] && s1.at(i - 1) == s3.at(i + j - 1);
                 } else {
-                    dp.at(i).at(j) = ((dp.at(i - 1).at(j) &&
-                                       s1.at(i - 1) == s3.at(i + j - 1)) ||
-                                      (dp.at(i).at(j - 1) &&
-                                       s2.at(j - 1) == s3.at(i + j - 1)));
+                    dp[i][j] =
+                        ((dp[i - 1][j] && s1.at(i - 1) == s3.at(i + j - 1)) ||
+                         (dp[i][j - 1] && s2.at(j - 1) == s3.at(i + j - 1)));
                 }
             }
         }
-        return dp.at(n1).at(n2);
+        return dp[n1][n2];
     }
 };
 

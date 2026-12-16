@@ -60,8 +60,8 @@ class Solution {
         for (int i = 0; i < static_cast<int>(values.size());
              i++)  // this loop is for creating graph
         {
-            m_unmp[eq.at(i).at(0)].insert({eq.at(i).at(1), values.at(i)});
-            m_unmp[eq.at(i).at(1)].insert({eq.at(i).at(0), 1 / values.at(i)});
+            m_unmp[eq[i][0]].insert({eq[i][1], values.at(i)});
+            m_unmp[eq[i][1]].insert({eq[i][0], 1 / values.at(i)});
         }
         vector<double> ans;
         for (const auto& it : queries) {

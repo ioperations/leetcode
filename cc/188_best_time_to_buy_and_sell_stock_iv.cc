@@ -27,16 +27,14 @@ class Solution {
         // dp[k][0] = min cost you need to spend at most k transactions
         // dp[k][1] = max profit you can achieve at most k transactions
         vector<vector<int>> dp(k + 1, vector<int>(2));
-        for (int i = 0; i <= k; i++) dp.at(i).at(0) = INT_MAX;
+        for (int i = 0; i <= k; i++) dp[i][0] = INT_MAX;
         for (auto const& price : prices) {
             for (int i = 1; i <= k; i++) {
-                dp.at(i).at(0) =
-                    std::min(dp.at(i).at(0), price - dp.at(i - 1).at(1));
-                dp.at(i).at(1) =
-                    std::max(dp.at(i).at(1), price - dp.at(i).at(0));
+                dp[i][0] = std::min(dp[i][0], price - dp[i - 1][1]);
+                dp[i][1] = std::max(dp[i][1], price - dp[i][0]);
             }
         }
-        return dp.at(k).at(1);
+        return dp[k][1];
     }
 
     int MaxProfitV1(int k, vector<int>& prices) {

@@ -65,11 +65,11 @@ class Solution {
             return 0;
         }
 
-        if (m_dp.at(i).at(j) != -1) {
-            return m_dp.at(i).at(j);
+        if (m_dp[i][j] != -1) {
+            return m_dp[i][j];
         }
 
-        return m_dp.at(i).at(j) = 1 + Func(j, m_mp.at(v.at(i) + v.at(j)), v);
+        return m_dp[i][j] = 1 + Func(j, m_mp.at(v.at(i) + v.at(j)), v);
     }
 
     int LenLongestFibSubseqV2(vector<int>& v) {

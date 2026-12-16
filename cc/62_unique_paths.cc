@@ -29,13 +29,13 @@ class Solution {
             if (i == m - 1) return 1;
             if (j == n - 1) return 1;
 
-            if (v.at(i).at(j) != 0) {
-                return v.at(i).at(j);
+            if (v[i][j] != 0) {
+                return v[i][j];
             }
 
-            v.at(i).at(j) = fun(i + 1, j) + fun(i, j + 1);
+            v[i][j] = fun(i + 1, j) + fun(i, j + 1);
 
-            return v.at(i).at(j);
+            return v[i][j];
         };
 
         return fun(0, 0);

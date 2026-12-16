@@ -37,7 +37,7 @@ class Solution {
         m_col = static_cast<int>(board.at(0).size());
         for (int i = 0; i < m_row; i++) {
             for (int j = 0; j < m_col; j++) {
-                if (board.at(i).at(j) == word.at(0)) {
+                if (board[i][j] == word.at(0)) {
                     Backtrack(i, j, board, word);
                 }
             }
@@ -67,12 +67,12 @@ class Solution {
         if (m_index >= static_cast<int>(word.size())) {
             return;  // Base case: the whole word has already been matched.
         }
-        if (word.at(m_index) != board.at(i).at(j)) {
+        if (word.at(m_index) != board[i][j]) {
             return;  // Search pruning: the cell does not continue the word.
         }
 
-        m_s.at(m_index) = board.at(i).at(j);  // Make move.
-        board.at(i).at(j) = k_visited_mark;
+        m_s.at(m_index) = board[i][j];  // Make move.
+        board[i][j] = k_visited_mark;
         m_index++;
 
         if (m_index == m_expect_size &&
@@ -88,7 +88,7 @@ class Solution {
             }
         }
 
-        board.at(i).at(j) = m_s.at(m_index - 1);  // Undo move.
+        board[i][j] = m_s.at(m_index - 1);  // Undo move.
         m_index--;
     }
 };
@@ -141,14 +141,14 @@ class SolutionV2 {
 
         while (!st.empty()) {
             const Frame top = st.top();
-            m_visited.at(top.row).at(top.col) = true;
+            m_visited[top.row][top.col] = true;
             st.pop();
             // Re-push this cell to resume with the next direction later.
             st.push({top.row, top.col, top.pos, top.dir + 1});
 
-            if (board.at(top.row).at(top.col) != word.at(top.pos)) {
+            if (board[top.row][top.col] != word.at(top.pos)) {
                 st.pop();
-                m_visited.at(top.row).at(top.col) = false;
+                m_visited[top.row][top.col] = false;
                 continue;
             }
             if (top.pos == last_pos) {
@@ -156,7 +156,7 @@ class SolutionV2 {
             }
             if (!TryAdvance(top, st, board)) {
                 st.pop();
-                m_visited.at(top.row).at(top.col) = false;
+                m_visited[top.row][top.col] = false;
             }
         }
 
@@ -175,7 +175,7 @@ class SolutionV2 {
         const int next_row = top.row + step.first;
         const int next_col = top.col + step.second;
         if (next_row < 0 || next_row >= m_num_rows || next_col < 0 ||
-            next_col >= m_num_cols || m_visited.at(next_row).at(next_col)) {
+            next_col >= m_num_cols || m_visited[next_row][next_col]) {
             return true;  // Direction not viable, but not exhausted yet.
         }
         st.push({next_row, next_col, top.pos + 1, 0});
@@ -201,7 +201,7 @@ class SolutionV3 {
 
         for (int i = 0; i < m_num_rows; i++) {
             for (int j = 0; j < m_num_cols; j++) {
-                if (board.at(i).at(j) == word.at(0)) {
+                if (board[i][j] == word.at(0)) {
                     m_visited.assign(m_num_rows,
                                      vector<bool>(m_num_cols, false));
                     if (Dfs(i, j, 0, board, word)) {
@@ -226,18 +226,18 @@ class SolutionV3 {
         if (i < 0 || j < 0 || i >= m_num_rows || j >= m_num_cols) {
             return false;
         }
-        if (m_visited.at(i).at(j) || board.at(i).at(j) != word.at(pos)) {
+        if (m_visited[i][j] || board[i][j] != word.at(pos)) {
             return false;
         }
 
-        m_visited.at(i).at(j) = true;
+        m_visited[i][j] = true;
         for (int k = 0; k < k_num_dirs; k++) {
             if (Dfs(i + k_dirs.at(k), j + k_dirs.at(k + 1), pos + 1, board,
                     word)) {
                 return true;
             }
         }
-        m_visited.at(i).at(j) = false;
+        m_visited[i][j] = false;
         return false;
     }
 

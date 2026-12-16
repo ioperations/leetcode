@@ -38,11 +38,11 @@ class Solution {
         for (int i = 0; i < rows; ++i) {
             for (int j = 0; j < cols; ++j) {
                 // cout << "checking: " << i << "," << j << "\n";
-                if (grid.at(i).at(j) == '1') {
+                if (grid[i][j] == '1') {
                     ++islands;
                     // cout << "visited top: " << i << "," << j << "\n";
                     //  mark loc as visited
-                    grid.at(i).at(j) = '0';
+                    grid[i][j] = '0';
                     // cout << "visited top: " << i << "," << j << "\n";
                     //  mark loc as visited
                     queue<pair<int, int>> neighbors;  // queue for neighbors
@@ -58,11 +58,11 @@ class Solution {
                             int const c =
                                 p.second + static_cast<int>(offsets.at(k + 1));
                             if (r >= 0 && r < rows && c >= 0 && c < cols &&
-                                grid.at(r).at(c) == '1') {
+                                grid[r][c] == '1') {
                                 // cout << "visited within: " << r << "," << c
                                 // << "\n";
                                 //  mark as visited
-                                grid.at(r).at(c) = '0';
+                                grid[r][c] = '0';
                                 neighbors.emplace(r, c);
                             }
                         }
@@ -82,7 +82,7 @@ class Solution {
 
         for (int r = 0; r < rows; ++r) {
             for (int c = 0; c < cols; ++c) {
-                if (grid.at(r).at(c) == '1') {
+                if (grid[r][c] == '1') {
                     ++islands;
                     Dfs(grid, r, c);
                 }
@@ -96,14 +96,14 @@ class Solution {
         vector<vector<int>> const offsets = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
 
         // mark 1st loc 0
-        grid.at(r).at(c) = '0';
+        grid[r][c] = '0';
         for (const auto& off : offsets) {
             int const r_x = r + off.at(0);
             int const c_x = c + off.at(1);
             // cout << "r_: " << r_ << "\n";
             // cout << "c_: " << c_ << "\n";
             if (r_x >= 0 && r_x < rows && c_x >= 0 && c_x < cols &&
-                grid.at(r_x).at(c_x) == '1') {
+                grid[r_x][c_x] == '1') {
                 Dfs(grid, r_x, c_x);
             }
         }
@@ -121,10 +121,10 @@ class Solution {
                 continue;
             }
 
-            if (visit.at(i).at(j) || grid.at(i).at(j) == '0') {
+            if (visit[i][j] || grid[i][j] == '0') {
                 continue;
             }
-            visit.at(i).at(j) = true;
+            visit[i][j] = true;
             st.emplace(i + 1, j);
             st.emplace(i - 1, j);
             st.emplace(i, j + 1);
@@ -144,10 +144,10 @@ class Solution {
                 continue;
             }
 
-            if (visit.at(i).at(j) || grid.at(i).at(j) == '0') {
+            if (visit[i][j] || grid[i][j] == '0') {
                 continue;
             }
-            visit.at(i).at(j) = true;
+            visit[i][j] = true;
             q.emplace(i + 1, j);
             q.emplace(i - 1, j);
             q.emplace(i, j + 1);

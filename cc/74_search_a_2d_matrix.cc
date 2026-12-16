@@ -30,11 +30,10 @@ class Solution {
             int const mid = low + (high - low) / 2;
 
             if (matrix.at(mid).size()) {
-                if (matrix.at(low).at(0) == target) {
+                if (matrix[low][0] == target) {
                     return true;
                 }
-                (matrix.at(mid).at(0) > target) ? (high = mid)
-                                                : (low = mid + 1);
+                (matrix[mid][0] > target) ? (high = mid) : (low = mid + 1);
             } else {
                 high--;
             }
@@ -50,10 +49,10 @@ class Solution {
 
         while (low < high_col) {
             int const mid = low + (high_col - low) / 2;
-            if (matrix.at(first_dimension).at(mid) == target) {
+            if (matrix[first_dimension][mid] == target) {
                 return true;
             }
-            if (matrix.at(first_dimension).at(mid) > target) {
+            if (matrix[first_dimension][mid] > target) {
                 high_col = mid;
             } else {
                 low = mid + 1;
@@ -71,7 +70,7 @@ class Solution {
         int row = 0, col = cols - 1;
 
         while (row < rows && col > -1) {
-            int const cur = matrix.at(row).at(col);
+            int const cur = matrix[row][col];
             if (cur == target) return true;
             if (target > cur) {
                 row++;

@@ -27,8 +27,8 @@ class Solution {
     vector<vector<int>> m_dp;
     bool Backtrack(int curr, int const max_int, int const desire, int mask,
                    int player) {
-        if (m_dp.at(player).at(mask) != -1) {
-            return m_dp.at(player).at(mask);
+        if (m_dp[player][mask] != -1) {
+            return m_dp[player][mask];
         }
         for (int i = 1; i <= max_int; i++) {
             int const nmask = (1 << (i - 1));
@@ -36,11 +36,11 @@ class Solution {
                 if (curr + i >= desire or
                     !Backtrack(curr + i, max_int, desire, mask + nmask,
                                (player + 1) % 2)) {
-                    return (m_dp.at(player).at(mask) = true);
+                    return (m_dp[player][mask] = true);
                 }
             }
         }
-        return (m_dp.at(player).at(mask) = false);
+        return (m_dp[player][mask] = false);
     }
 
    public:

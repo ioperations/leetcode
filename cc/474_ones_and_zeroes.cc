@@ -38,19 +38,18 @@ class Solution {
             for (int j = 0; j <= m; j++) {
                 for (int k = 0; k <= n; k++) {
                     if (i == 0 || (j == 0 && k == 0)) {
-                        arr.at(i).at(j).at(k) = 0;
+                        arr[i][j][k] = 0;
                     } else if (zeros <= j && ones <= k) {
-                        arr.at(i).at(j).at(k) =
-                            max(1 + arr.at(i - 1).at(j - zeros).at(k - ones),
-                                arr.at(i - 1).at(j).at(k));
+                        arr[i][j][k] = max(1 + arr[i - 1][j - zeros][k - ones],
+                                           arr[i - 1][j][k]);
                     } else {
-                        arr.at(i).at(j).at(k) = arr.at(i - 1).at(j).at(k);
+                        arr[i][j][k] = arr[i - 1][j][k];
                     }
                 }
             }
         }
 
-        return arr.at(strings.size() - 1).at(m).at(n);
+        return arr[strings.size() - 1][m][n];
     }
     int FindMaxFormV1(vector<std::string>& strs, int m, int n) {
         // pass

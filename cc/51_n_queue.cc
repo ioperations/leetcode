@@ -35,21 +35,18 @@ class Solution {
     bool IsSafe(vector<string>& board, int row, int col) {
         int const n = static_cast<int>(board.size());
         for (int i = 0; i < n; i++) {
-            if (board.at(i).at(col) == 'Q') return false;
+            if (board[i][col] == 'Q') return false;
             if (row - i >= 0 && col - i >= 0 &&
-                board.at(row - i).at(col - i) == 'Q') {
+                board[row - i][col - i] == 'Q') {
                 return false;
             }
-            if (row - i >= 0 && col + i < n &&
-                board.at(row - i).at(col + i) == 'Q') {
+            if (row - i >= 0 && col + i < n && board[row - i][col + i] == 'Q') {
                 return false;
             }
-            if (row + i < n && col - i >= 0 &&
-                board.at(row + i).at(col - i) == 'Q') {
+            if (row + i < n && col - i >= 0 && board[row + i][col - i] == 'Q') {
                 return false;
             }
-            if (row + i < n && col + i < n &&
-                board.at(row + i).at(col + i) == 'Q') {
+            if (row + i < n && col + i < n && board[row + i][col + i] == 'Q') {
                 return false;
             }
         }
@@ -70,9 +67,9 @@ class Solution {
         // row
         for (int col = 0; col < static_cast<int>(size(board)); col++) {
             if (IsSafe(board, row, col)) {
-                board.at(row).at(col) = 'Q';
+                board[row][col] = 'Q';
                 Solve(board, row + 1);
-                board.at(row).at(col) = '.';
+                board[row][col] = '.';
             }
         }
     }

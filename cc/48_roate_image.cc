@@ -44,13 +44,11 @@ class Solution {
         const int n = static_cast<int>(matrix.size());
         for (int i = 0; i < n; i++) {
             for (int j = i; j < n; j++) {
-                int const t = matrix.at(static_cast<size_t>(i))
-                                  .at(static_cast<size_t>(j));
-                matrix.at(static_cast<size_t>(i)).at(static_cast<size_t>(j)) =
-                    matrix.at(static_cast<size_t>(j))
-                        .at(static_cast<size_t>(i));
-                matrix.at(static_cast<size_t>(j)).at(static_cast<size_t>(i)) =
-                    t;
+                int const t =
+                    matrix[static_cast<size_t>(i)][static_cast<size_t>(j)];
+                matrix[static_cast<size_t>(i)][static_cast<size_t>(j)] =
+                    matrix[static_cast<size_t>(j)][static_cast<size_t>(i)];
+                matrix[static_cast<size_t>(j)][static_cast<size_t>(i)] = t;
             }
         }
         for (int i = 0; i < n; i++) {

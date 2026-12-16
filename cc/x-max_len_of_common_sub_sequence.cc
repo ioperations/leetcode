@@ -29,18 +29,18 @@ int MaxSubStringLengthOfTwoString(const char* s1, int s1_len, const char* s2,
             return 0;
         }
 
-        if (dp.at(static_cast<size_t>(i)).at(static_cast<size_t>(j)) != -1) {
-            return dp.at(static_cast<size_t>(i)).at(static_cast<size_t>(j));
+        if (dp[static_cast<size_t>(i)][static_cast<size_t>(j)] != -1) {
+            return dp[static_cast<size_t>(i)][static_cast<size_t>(j)];
         }
 
         if (*(s1 + i) == *(s2 + j)) {
-            dp.at(static_cast<size_t>(i)).at(static_cast<size_t>(j)) =
+            dp[static_cast<size_t>(i)][static_cast<size_t>(j)] =
                 dp_fun(i - 1, j - 1) + 1;
         } else {
-            dp.at(static_cast<size_t>(i)).at(static_cast<size_t>(j)) =
+            dp[static_cast<size_t>(i)][static_cast<size_t>(j)] =
                 std::max({dp_fun(i - 1, j), dp_fun(i, j - 1)});
         }
-        return dp.at(static_cast<size_t>(i)).at(static_cast<size_t>(j));
+        return dp[static_cast<size_t>(i)][static_cast<size_t>(j)];
     };
     return dp_fun(s1_len - 1, s2_len - 1);
 }

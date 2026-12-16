@@ -45,8 +45,7 @@ class Solution {
         };
         std::function<bool(pair<int, int>, pair<int, int>)> const mycompaire =
             [&matrix](pair<int, int> a, pair<int, int> b) -> bool {
-            return matrix.at(a.first).at(a.second) >
-                   matrix.at(b.first).at(b.second);
+            return matrix[a.first][a.second] > matrix[b.first][b.second];
         };
 
         std::priority_queue<pair<int, int>, std::vector<pair<int, int>>, Tt> q;
@@ -59,13 +58,13 @@ class Solution {
         }
 
         // std::function<int()> geMinAndAdvance = [&]() -> int { return 0; };
-        int ret = matrix.at(0).at(0);
+        int ret = matrix[0][0];
 
         for (int i = 1; i < k; i++) {
             // ret = getMinAndAdvance();
             auto [a, b] = q.top();
             q.pop();
-            ret = matrix.at(a).at(b);
+            ret = matrix[a][b];
             if (a < (n - 1)) {
                 if (!visited.count(make_pair(a + 1, b))) {
                     q.emplace(a + 1, b);
@@ -89,13 +88,13 @@ class Solution {
             pq;
         int const n = static_cast<int>(matrix.size());
         int cnt = 0;
-        for (int i = 0; i < n; i++) pq.push({matrix.at(i).at(0), {i, 0}});
+        for (int i = 0; i < n; i++) pq.push({matrix[i][0], {i, 0}});
         while (pq.size() != 0) {
             auto const t = pq.top();
             pq.pop();
             int val = t.first, i = t.second.first, j = t.second.second;
             if (++cnt == k) return val;
-            if (j + 1 < n) pq.push({matrix.at(i).at(j + 1), {i, j + 1}});
+            if (j + 1 < n) pq.push({matrix[i][j + 1], {i, j + 1}});
             (void)i;
         }
         return -1;
@@ -113,7 +112,7 @@ class Solution {
             0);
         for (int i = 0; i < static_cast<int>(matrix.size()); i++) {
             for (int j = 0; j < static_cast<int>(matrix.size()); j++) {
-                z.at(i + j) = matrix.at(i).at(j);
+                z.at(i + j) = matrix[i][j];
             }
         }
 

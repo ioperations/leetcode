@@ -34,7 +34,7 @@ class Solution {
                   vector<vector<int>>& dp) {
         if (start > end || power < tokens.at(start)) return 0;
         int take = 0, nottake = 0;
-        if (dp.at(start).at(end) != -1) return dp.at(start).at(end);
+        if (dp[start][end] != -1) return dp[start][end];
         if (power >= tokens.at(start)) {
             take = 1 + Recursion(tokens, power - tokens.at(start), start + 1,
                                  end, dp);
@@ -44,7 +44,7 @@ class Solution {
                 Recursion(tokens, power - tokens.at(start) + tokens.at(end),
                           start + 1, end - 1, dp);
         }
-        return dp.at(start).at(end) = max(take, nottake);
+        return dp[start][end] = max(take, nottake);
     }
 
     int BagOfTokensScore(vector<int>& tokens, int power) {

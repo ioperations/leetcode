@@ -97,25 +97,25 @@ class Solution {
         int const n = static_cast<int>(word2.length());
         std::vector<std::vector<int>> dp(m + 1, std::vector<int>(n + 1, 0));
         for (int i = 0; i <= m; i++) {
-            dp.at(i).at(0) = i;
+            dp[i][0] = i;
         }
         for (int i = 0; i <= n; i++) {
-            dp.at(0).at(i) = i;
+            dp[0][i] = i;
         }
         for (int i = 1; i <= m; i++) {
             for (int j = 1; j <= n; j++) {
                 if (word1.at(i - 1) == word2.at(j - 1)) {
-                    dp.at(i).at(j) = 0 + dp.at(i - 1).at(j - 1);
+                    dp[i][j] = 0 + dp[i - 1][j - 1];
                 } else {
-                    int mn = 1 + dp.at(i - 1).at(j);
-                    mn = std::min(mn, 1 + dp.at(i).at(j - 1));
-                    mn = std::min(mn, 1 + dp.at(i - 1).at(j - 1));
-                    dp.at(i).at(j) = mn;
+                    int mn = 1 + dp[i - 1][j];
+                    mn = std::min(mn, 1 + dp[i][j - 1]);
+                    mn = std::min(mn, 1 + dp[i - 1][j - 1]);
+                    dp[i][j] = mn;
                 }
             }
         }
 
-        return dp.at(m).at(n);
+        return dp[m][n];
     }
 };
 

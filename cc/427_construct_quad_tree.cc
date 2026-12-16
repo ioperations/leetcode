@@ -88,7 +88,7 @@ class Solution {
         std::function<Node*(int i, int j, int len)> fun =
             [&](int i, int j, int len) -> Node* {
             if (len == 1) {
-                return new Node(grid.at(i).at(j), true);
+                return new Node(grid[i][j], true);
             }
             int const size = len / 2;
             auto* top_left = fun(i, j, size);

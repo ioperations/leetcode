@@ -75,7 +75,7 @@ class Solution {
 
                 for (int tmp_i = max(i, 0), tmp_j = j;
                      tmp_i < row && tmp_j < column; tmp_i++, tmp_j++) {
-                    address.push_back(&mat.at(tmp_i).at(tmp_j));
+                    address.push_back(&mat[tmp_i][tmp_j]);
                 }
                 bubble_sort(address, static_cast<int>(address.size()));
 

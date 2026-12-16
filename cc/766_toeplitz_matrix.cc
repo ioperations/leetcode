@@ -22,7 +22,7 @@ class Solution {
         int const cols = static_cast<int>(matrix.at(0).size());
         for (int r = 1; r < rows; ++r) {
             for (int c = 1; c < cols; ++c) {
-                if (matrix.at(r).at(c) != matrix.at(r - 1).at(c - 1)) {
+                if (matrix[r][c] != matrix[r - 1][c - 1]) {
                     return false;
                 }
             }

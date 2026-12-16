@@ -32,7 +32,7 @@ class Solution {
         job_difficulty.insert(job_difficulty.begin(), 0);
         vector<vector<int>> dp(n + 1, vector<int>(d + 1, INT_MAX / 2));
 
-        dp.at(0).at(0) = 0;
+        dp[0][0] = 0;
 
         for (int i = 1; i <= n; i++) {
             for (int k = 1; k <= min(i, d); k++) {
@@ -40,14 +40,13 @@ class Solution {
 
                 for (int j = i; j >= k; j--) {
                     mx = max(mx, job_difficulty.at(j));
-                    dp.at(i).at(k) =
-                        min(dp.at(i).at(k), dp.at(j - 1).at(k - 1) + mx);
+                    dp[i][k] = min(dp[i][k], dp[j - 1][k - 1] + mx);
                 }
             }
         }
 
-        if (dp.at(n).at(d) >= INT_MAX / 2) return -1;
-        return dp.at(n).at(d);
+        if (dp[n][d] >= INT_MAX / 2) return -1;
+        return dp[n][d];
     }
 
     int Dfs(const vector<int>& jobs, int start_idx, int days_left,
@@ -60,8 +59,8 @@ class Solution {
             return *max_element(begin(jobs) + start_idx, end(jobs));
         }
 
-        if (memo.at(start_idx).at(days_left) != -1) {
-            return memo.at(start_idx).at(days_left);
+        if (memo[start_idx][days_left] != -1) {
+            return memo[start_idx][days_left];
         }
 
         int state_value = std::numeric_limits<int>::max();
@@ -76,7 +75,7 @@ class Solution {
             state_value = min(state_value, next_state_value + current_max);
         }
 
-        memo.at(start_idx).at(days_left) = state_value;
+        memo[start_idx][days_left] = state_value;
 
         return state_value;
     }

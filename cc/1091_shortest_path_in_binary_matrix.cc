@@ -26,12 +26,12 @@ class Solution {
    private:
     bool InBoundsAndClear(vector<vector<int>>& grid, int i, int j) const {
         return i >= 0 && i < static_cast<int>(grid.size()) && j >= 0 &&
-               j < static_cast<int>(grid.at(i).size()) && grid.at(i).at(j) == 0;
+               j < static_cast<int>(grid.at(i).size()) && grid[i][j] == 0;
     }
 
    public:
     int ShortestPathBinaryMatrix(vector<vector<int>>& grid) const {
-        if (grid.at(0).at(0) == 1) return -1;  // path is blocked from the start
+        if (grid[0][0] == 1) return -1;  // path is blocked from the start
 
         vector<vector<int>> const dirs = {{-1, 0},  {1, 0},  {0, -1}, {0, 1},
                                           {-1, -1}, {-1, 1}, {1, -1}, {1, 1}};
@@ -61,7 +61,7 @@ class Solution {
                     if (!InBoundsAndClear(grid, new_x, new_y)) continue;
 
                     // mark as visited
-                    grid.at(new_x).at(new_y) = -1;
+                    grid[new_x][new_y] = -1;
 
                     // push coordinates of clear cell to explore other paths
                     fill_values.emplace(new_x, new_y);

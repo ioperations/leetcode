@@ -33,7 +33,7 @@ class NumMatrix {
         int sum = 0;
         for (int i = row1; i <= row2; i++) {
             for (int j = col1; j <= col2; j++) {
-                sum += m_matrix.at(i).at(j);
+                sum += m_matrix[i][j];
             }
         }
 
@@ -55,15 +55,13 @@ class NumMatrixV1 {
                                          // inside the rectangle [0,0,i,j]
         for (int i = 1; i <= m; i++) {
             for (int j = 1; j <= n; j++) {
-                m_sum.at(static_cast<size_t>(i)).at(static_cast<size_t>(j)) =
-                    m_sum.at(static_cast<size_t>(i) - 1)
-                        .at(static_cast<size_t>(j)) +
-                    m_sum.at(static_cast<size_t>(i))
-                        .at(static_cast<size_t>(j) - 1) -
-                    m_sum.at(static_cast<size_t>(i) - 1)
-                        .at(static_cast<size_t>(j) - 1) +
-                    matrix.at(static_cast<size_t>(i) - 1)
-                        .at(static_cast<size_t>(j) - 1);
+                m_sum[static_cast<size_t>(i)][static_cast<size_t>(j)] =
+                    m_sum[static_cast<size_t>(i) - 1][static_cast<size_t>(j)] +
+                    m_sum[static_cast<size_t>(i)][static_cast<size_t>(j) - 1] -
+                    m_sum[static_cast<size_t>(i) - 1]
+                         [static_cast<size_t>(j) - 1] +
+                    matrix[static_cast<size_t>(i) - 1]
+                          [static_cast<size_t>(j) - 1];
             }
         }
     }
@@ -74,8 +72,8 @@ class NumMatrixV1 {
         c1++;
         r2++;
         c2++;
-        return m_sum.at(r2).at(c2) - m_sum.at(r2).at(c1 - 1) -
-               m_sum.at(r1 - 1).at(c2) + m_sum.at(r1 - 1).at(c1 - 1);
+        return m_sum[r2][c2] - m_sum[r2][c1 - 1] - m_sum[r1 - 1][c2] +
+               m_sum[r1 - 1][c1 - 1];
     }
 };
 

@@ -31,17 +31,17 @@ bool Solution::Valid(vector<vector<char>>& board) {
     for (int i = 0; i < 9; i++) {
         std::set<char> rows, cols, box;
         for (int j = 0; j < 9; j++) {
-            char c = board.at(i).at(j);
+            char c = board[i][j];
             if (c != '.') {
                 if (rows.count(c)) return false;
                 rows.insert(c);
             }
-            c = board.at(j).at(i);
+            c = board[j][i];
             if (c != '.') {
                 if (cols.count(c)) return false;
                 cols.insert(c);
             }
-            c = board.at(3 * (i / 3) + j / 3).at(3 * (i % 3) + j % 3);
+            c = board[3 * (i / 3) + j / 3][3 * (i % 3) + j % 3];
             if (c != '.') {
                 if (box.count(c)) return false;
                 box.insert(c);
@@ -57,16 +57,16 @@ vector<char> Solution::GetPositionCandidate(int i, int j) {
     vector<char> candidates;
     std::set<char> used;
     for (int col = 0; col < 9; col++) {
-        if (m_board.at(i).at(col) != '.') used.insert(m_board.at(i).at(col));
+        if (m_board[i][col] != '.') used.insert(m_board[i][col]);
     }
     for (int row = 0; row < 9; row++) {
-        if (m_board.at(row).at(j) != '.') used.insert(m_board.at(row).at(j));
+        if (m_board[row][j] != '.') used.insert(m_board[row][j]);
     }
     int const box_row = 3 * (i / 3);
     int const box_col = 3 * (j / 3);
     for (int r = box_row; r < box_row + 3; r++) {
         for (int c = box_col; c < box_col + 3; c++) {
-            if (m_board.at(r).at(c) != '.') used.insert(m_board.at(r).at(c));
+            if (m_board[r][c] != '.') used.insert(m_board[r][c]);
         }
     }
     for (char d = '1'; d <= '9'; d++) {
@@ -77,12 +77,12 @@ vector<char> Solution::GetPositionCandidate(int i, int j) {
 bool Solution::SolveSudokuHelper(vector<vector<char>>& board) {
     for (int i = 0; i < 9; i++) {
         for (int j = 0; j < 9; j++) {
-            if (board.at(i).at(j) == '.') {
+            if (board[i][j] == '.') {
                 auto const candidates = GetPositionCandidate(i, j);
                 for (char const c : candidates) {
-                    board.at(i).at(j) = c;
+                    board[i][j] = c;
                     if (SolveSudokuHelper(board)) return true;
-                    board.at(i).at(j) = '.';
+                    board[i][j] = '.';
                 }
                 return false;
             }

@@ -42,21 +42,21 @@ int FindMinPath(std::string_view s1, std::string_view s2) {
             return i + 1;
         }
 
-        if (hash.at(i).at(j) != -1) {
-            return hash.at(i).at(j);
+        if (hash[i][j] != -1) {
+            return hash[i][j];
         }
 
         if (s1.at(static_cast<std::size_t>(i)) ==
             s2.at(static_cast<std::size_t>(j))) {
-            hash.at(i).at(j) = dp_fun(i - 1, j - 1);
+            hash[i][j] = dp_fun(i - 1, j - 1);
         } else {
-            hash.at(i).at(j) = std::min({
+            hash[i][j] = std::min({
                 dp_fun(i - 1, j - 1) + 1,
                 dp_fun(i, j - 1) + 1,
                 dp_fun(i - 1, j) + 1,
             });
         }
-        return hash.at(i).at(j);
+        return hash[i][j];
     };
     /// transfer function
     return dp_fun(static_cast<int>(s1.size()) - 1,

@@ -34,8 +34,8 @@ class Solution {
         int maxdef{INT_MIN};
         int count = 0;
         for (int i = n - 1; i >= 0; i--) {
-            if (properties.at(i).at(1) < maxdef) count++;
-            maxdef = max(maxdef, properties.at(i).at(1));
+            if (properties[i][1] < maxdef) count++;
+            maxdef = max(maxdef, properties[i][1]);
         }
         return count;
     }

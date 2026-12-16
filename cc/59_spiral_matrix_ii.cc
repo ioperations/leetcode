@@ -50,14 +50,14 @@ class Solution {
                         i++;
                         break;
                     }
-                    if (ret.at(i).at(j)) {
+                    if (ret[i][j]) {
                         direction = down;
                         j--;
                         i++;
                         break;
                     }
 
-                    ret.at(i).at(j) = count;
+                    ret[i][j] = count;
                     count++;
                     j++;
                     break;
@@ -70,13 +70,13 @@ class Solution {
                         break;
                     }
 
-                    if (ret.at(i).at(j)) {
+                    if (ret[i][j]) {
                         direction = left;
                         i--;
                         j--;
                         break;
                     }
-                    ret.at(i).at(j) = count;
+                    ret[i][j] = count;
                     count++;
                     i++;
                     break;
@@ -89,13 +89,13 @@ class Solution {
                         break;
                     }
 
-                    if (ret.at(i).at(j)) {
+                    if (ret[i][j]) {
                         direction = up;
                         j++;
                         i--;
                         break;
                     }
-                    ret.at(i).at(j) = count;
+                    ret[i][j] = count;
                     j--;
                     count++;
                     break;
@@ -108,13 +108,13 @@ class Solution {
                         break;
                     }
 
-                    if (ret.at(i).at(j)) {
+                    if (ret[i][j]) {
                         direction = right;
                         i++;
                         j++;
                         break;
                     }
-                    ret.at(i).at(j) = count;
+                    ret[i][j] = count;
                     count++;
                     i--;
 

@@ -36,10 +36,10 @@ class Solution {
         vector<pair<int, int>> vec_b;
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < n; j++) {
-                if (img1.at(i).at(j) == 1) {
+                if (img1[i][j] == 1) {
                     vec_a.emplace_back(i, j);
                 }
-                if (img2.at(i).at(j) == 1) {
+                if (img2[i][j] == 1) {
                     vec_b.emplace_back(i, j);
                 }
             }

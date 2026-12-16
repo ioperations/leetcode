@@ -27,18 +27,17 @@ class Solution {
         for (int i = 0; i <= n; i++) {
             for (int j = 0; j <= m; j++) {
                 if (i == 0 || j == 0) {
-                    dp.at(i).at(j) = 0;
+                    dp[i][j] = 0;
                 } else {
                     if (s.at(i - 1) == t.at(j - 1)) {
-                        dp.at(i).at(j) = 1 + dp.at(i - 1).at(j - 1);
+                        dp[i][j] = 1 + dp[i - 1][j - 1];
                     } else {
-                        dp.at(i).at(j) =
-                            max(dp.at(i - 1).at(j), dp.at(i).at(j - 1));
+                        dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);
                     }
                 }
             }
         }
-        return dp.at(n).at(m);
+        return dp[n][m];
     }
 
     int MinDistance(const std::string& word1, const std::string& word2) {

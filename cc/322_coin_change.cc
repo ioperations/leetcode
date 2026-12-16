@@ -80,37 +80,37 @@ class Solution {
         std::vector<std::vector<int>> dp(n + 1, std::vector<int>(sum + 1));
 
         for (int i = 0; i <= n; i++) {
-            dp.at(i).at(0) = 0;
+            dp[i][0] = 0;
         }
 
         for (int i = 0; i < sum + 1; i++) {
-            dp.at(0).at(i) = INT_MAX - 1;
+            dp[0][i] = INT_MAX - 1;
         }
 
         for (int i = 1; i <= sum; i++) {
             if (i % arr.at(0) == 0) {
-                dp.at(1).at(i) = i / arr.at(0);
+                dp[1][i] = i / arr.at(0);
             } else {
-                dp.at(1).at(i) = INT_MAX - 1;
+                dp[1][i] = INT_MAX - 1;
             }
         }
 
         for (int i = 1; i <= n; i++) {
             for (int j = 1; j <= sum; j++) {
                 if (arr.at(i - 1) <= j) {
-                    dp.at(i).at(j) = std::min(
-                        dp.at(i - 1).at(j), dp.at(i).at(j - arr.at(i - 1)) + 1);
+                    dp[i][j] =
+                        std::min(dp[i - 1][j], dp[i][j - arr.at(i - 1)] + 1);
                 } else {
-                    dp.at(i).at(j) = dp.at(i - 1).at(j);
+                    dp[i][j] = dp[i - 1][j];
                 }
             }
         }
 
-        if (dp.at(n).at(sum) == INT_MAX or dp.at(n).at(sum) == INT_MAX - 1) {
+        if (dp[n][sum] == INT_MAX or dp[n][sum] == INT_MAX - 1) {
             return -1;
         }
 
-        return dp.at(n).at(sum);
+        return dp[n][sum];
     }
 };
 

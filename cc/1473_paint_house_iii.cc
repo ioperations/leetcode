@@ -42,8 +42,8 @@ class Solution {
         if (target < 0) {
             return INT_MAX;
         }
-        if (m_mem.at(index).at(prev_color).at(target) != -1) {
-            return m_mem.at(index).at(prev_color).at(target);
+        if (m_mem[index][prev_color][target] != -1) {
+            return m_mem[index][prev_color][target];
         }
         if (houses.at(index) == 0) {
             int min_cost = INT_MAX;
@@ -55,17 +55,17 @@ class Solution {
                     ans = Solve(houses, cost, target - 1, index + 1, color);
                 }
                 if (ans != INT_MAX) {
-                    ans += cost.at(index).at(color - 1);
+                    ans += cost[index][color - 1];
                 }
                 min_cost = min(min_cost, ans);
             }
-            return m_mem.at(index).at(prev_color).at(target) = min_cost;
+            return m_mem[index][prev_color][target] = min_cost;
         }
         if (houses.at(index) == prev_color) {
-            return m_mem.at(index).at(prev_color).at(target) =
+            return m_mem[index][prev_color][target] =
                        Solve(houses, cost, target, index + 1, prev_color);
         }
-        return m_mem.at(index).at(prev_color).at(target) =
+        return m_mem[index][prev_color][target] =
                    Solve(houses, cost, target - 1, index + 1, houses.at(index));
     }
 

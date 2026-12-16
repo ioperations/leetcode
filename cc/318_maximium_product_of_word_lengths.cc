@@ -57,8 +57,8 @@ class Solution {
         vector<vector<int>> dp(words.size(), vector<int>(26));
         for (int i = 0; i < static_cast<int>(words.size()); i++) {
             for (int j = 0; j < static_cast<int>(words.at(i).size()); j++) {
-                dp.at(static_cast<size_t>(i))
-                    .at(static_cast<size_t>(words.at(i).at(j) - 'a'))++;
+                dp[static_cast<size_t>(i)]
+                  [static_cast<size_t>(words[i][j] - 'a')]++;
             }
         }
 
@@ -66,7 +66,7 @@ class Solution {
             for (int j = i + 1; j < static_cast<int>(words.size()); j++) {
                 bool common = true;
                 for (int k = 0; k < 26; k++) {
-                    if (dp.at(i).at(k) > 0 && dp.at(j).at(k) > 0) {
+                    if (dp[i][k] > 0 && dp[j][k] > 0) {
                         common = false;
                     }
                 }

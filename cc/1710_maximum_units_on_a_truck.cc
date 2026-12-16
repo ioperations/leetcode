@@ -33,11 +33,11 @@ class Solution {
         int const n = static_cast<int>(b.size());
 
         while (t > 0 && i < n) {
-            if (t >= b.at(i).at(0)) {
-                ret += b.at(i).at(0) * b.at(i).at(1);
-                t -= b.at(i).at(0);
+            if (t >= b[i][0]) {
+                ret += b[i][0] * b[i][1];
+                t -= b[i][0];
             } else {
-                ret += b.at(i).at(1) * t;
+                ret += b[i][1] * t;
                 t = 0;
             }
             i++;

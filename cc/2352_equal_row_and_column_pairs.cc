@@ -44,9 +44,10 @@ class Solution {
 
             // Traversing the matrix column wise and generating new key
             for (int j = 0; j < n; j++) {
-                ans += to_string(grid.at(static_cast<size_t>(j))
-                                     .at(static_cast<size_t>(i))) +
-                       "#";
+                ans +=
+                    to_string(
+                        grid[static_cast<size_t>(j)][static_cast<size_t>(i)]) +
+                    "#";
             }
 
             // adding the number of occurences of the key generated

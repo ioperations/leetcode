@@ -41,7 +41,7 @@ class Solution {
     int Go(int x, int y) {
         if (x == m_n && y == m_m) return 1;
         if (x < 0 || x > m_n || y < 0 || y > m_m) return 0;
-        int& ans = m_dp.at(x).at(y);
+        int& ans = m_dp[x][y];
         if (ans != -1) return ans;
         ans = Go(x + 1, y) + Go(x, y + 1);
         return ans;

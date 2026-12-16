@@ -73,9 +73,8 @@ class Solution {
                 if (direction_t != 1) {
                     int const z = fun(i + 1, j, -1);
                     if (z != candidate1) {
-                        candidate1 = std::max(
-                            abs(heights.at(i + 1).at(j) - heights.at(i).at(j)),
-                            z);
+                        candidate1 =
+                            std::max(abs(heights[i + 1][j] - heights[i][j]), z);
                     }
                 }
             }
@@ -84,9 +83,8 @@ class Solution {
                 if (direction_t != -1) {
                     int const z = fun(i - 1, j, 1);
                     if (z != candidate2) {
-                        candidate2 = std::max(
-                            abs(heights.at(i - 1).at(j) - heights.at(i).at(j)),
-                            z);
+                        candidate2 =
+                            std::max(abs(heights[i - 1][j] - heights[i][j]), z);
                     }
                 }
             }
@@ -95,9 +93,9 @@ class Solution {
                 if (direction_t != -2) {
                     int const z = fun(i, j + 1, 2);
                     if (z != candidate3) {
-                        candidate3 = std::max(
-                            abs(heights.at(i).at(j + 1) - heights.at(i).at(j)),
-                            fun(i, j + 1, 2));
+                        candidate3 =
+                            std::max(abs(heights[i][j + 1] - heights[i][j]),
+                                     fun(i, j + 1, 2));
                     }
                 }
             }
@@ -106,9 +104,8 @@ class Solution {
                 if (direction_t != 2) {
                     int const z = fun(i, j - 1, -2);
                     if (z != candidate4) {
-                        candidate4 = std::max(
-                            abs(heights.at(i).at(j - 1) - heights.at(i).at(j)),
-                            z);
+                        candidate4 =
+                            std::max(abs(heights[i][j - 1] - heights[i][j]), z);
                     }
                 }
             }
@@ -137,10 +134,10 @@ class Solution {
 
         for (int i = 0; i < m; i++) {
             for (int j = 0; j < n; j++) {
-                dp.at(i).at(j) = std::numeric_limits<int>::max();
+                dp[i][j] = std::numeric_limits<int>::max();
             }
         }
-        dp.at(0).at(0) = 0;
+        dp[0][0] = 0;
 
         queue<pair<int, int>> q;
         q.emplace(0, 0);
@@ -159,20 +156,19 @@ class Solution {
                 if (OutBound(px, py, m, n)) {
                     continue;
                 }
-                if (dp.at(px).at(py) <= dp.at(temp.first).at(temp.second)) {
+                if (dp[px][py] <= dp[temp.first][temp.second]) {
                     continue;
                 }
 
-                dp.at(px).at(py) =
-                    min(dp.at(px).at(py),
-                        max(dp.at(temp.first).at(temp.second),
-                            abs(heights.at(temp.first).at(temp.second) -
-                                heights.at(px).at(py))));
+                dp[px][py] =
+                    min(dp[px][py], max(dp[temp.first][temp.second],
+                                        abs(heights[temp.first][temp.second] -
+                                            heights[px][py])));
                 q.emplace(px, py);
             }
         }
 
-        return dp.at(m - 1).at(n - 1);
+        return dp[m - 1][n - 1];
     }
 };
 

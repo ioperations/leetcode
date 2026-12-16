@@ -92,8 +92,8 @@ Node* ConstructNode(std::vector<std::vector<std::optional<int>>>& vec) {
     int const len = static_cast<int>(vec.size());
     int i = 0;
     while (ite->m_next != nullptr && i < len) {
-        if (vec.at(i).at(1).has_value()) {
-            ite->m_next->m_random = cache.at(vec.at(i).at(1).value());
+        if (vec[i][1].has_value()) {
+            ite->m_next->m_random = cache.at(vec[i][1].value());
         }
         i++;
         ite = ite->m_next;
@@ -120,7 +120,7 @@ std::vector<std::vector<std::optional<int>>> RestoreNode(Node* node) {
     i = 0;
     while (ite != nullptr) {
         if (ite->m_random != nullptr) {
-            ret.at(i).at(1) = map[ite->m_random];
+            ret[i][1] = map[ite->m_random];
         }
         i++;
         ite = ite->m_next;

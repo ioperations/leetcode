@@ -35,16 +35,16 @@ class Solution {
 
         // push element before overlap
         while (index < static_cast<int>(intervals.size()) &&
-               start > intervals.at(index).at(1)) {
+               start > intervals[index][1]) {
             ans.push_back(intervals.at(index));
             index++;
         }
 
         // merge overlap
         while (index < static_cast<int>(intervals.size()) &&
-               end >= intervals.at(index).at(0)) {
-            start = min(start, intervals.at(index).at(0));
-            end = max(end, intervals.at(index).at(1));
+               end >= intervals[index][0]) {
+            start = min(start, intervals[index][0]);
+            end = max(end, intervals[index][1]);
             index++;
         }
         ans.push_back({start, end});
