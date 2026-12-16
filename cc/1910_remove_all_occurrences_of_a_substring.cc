@@ -28,10 +28,10 @@ class Solution {
         for (int i = 0; i < size; i++) {
             int n = 0;
             for (int j = 0; j < len; j++) {
-                for (; (i + j + n) < size && !exists.at(i + j + n);) {
+                for (; (i + j + n) < size && !exists[i + j + n];) {
                     n++;
                 }
-                if ((i + j + n) >= size || s.at(i + j + n) != part.at(j)) {
+                if ((i + j + n) >= size || s[i + j + n] != part[j]) {
                     break;
                 }
 
@@ -45,8 +45,8 @@ class Solution {
 
         std::string ret;
         for (int i = 0; i < size; i++) {
-            if (exists.at(i)) {
-                ret += s.at(i);
+            if (exists[i]) {
+                ret += s[i];
             }
         }
 
@@ -57,10 +57,10 @@ class Solution {
         int const size = static_cast<int>(exists.size());
         int count = 0;
         for (int i = index; i < size; i++) {
-            if (!exists.at(i)) {
+            if (!exists[i]) {
                 continue;
             }
-            exists.at(i) = false;
+            exists[i] = false;
             count++;
             if (count == len) {
                 break;

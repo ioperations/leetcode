@@ -63,8 +63,8 @@ class Solution {
 
    public:
     string KthSmallestPath(vector<int>& destination, int k) {
-        m_n = destination.at(0);
-        m_m = destination.at(1);
+        m_n = destination[0];
+        m_m = destination[1];
         for (auto& row : m_dp) {
             row.fill(-1);
         }

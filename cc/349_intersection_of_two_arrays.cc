@@ -26,11 +26,11 @@ class Solution {
         int const size2 = static_cast<int>(nums2.size());
 
         for (int i = 0, j = 0; i < size1 && j < size2;) {
-            if (nums1.at(i) == nums2.at(j)) {
-                ret.emplace(nums1.at(i));
+            if (nums1[i] == nums2[j]) {
+                ret.emplace(nums1[i]);
                 i++;
                 j++;
-            } else if (nums1.at(i) > nums2.at(j)) {
+            } else if (nums1[i] > nums2[j]) {
                 j++;
             } else {
                 i++;

@@ -93,7 +93,7 @@ class NestedIterator {
         FlatternAdd(m_faltterned, nested_list);
     }
 
-    int next() { return m_faltterned.at(m_i++); }
+    int next() { return m_faltterned[m_i++]; }
 
     bool hasNext() { return m_i < static_cast<int>(m_faltterned.size()); }
 };

@@ -46,23 +46,23 @@ class Solution {
         int right = static_cast<int>(nums.size()) - 1;
         while (left <= right) {
             int const mid = (left + right) / 2;
-            if (nums.at(static_cast<size_t>(mid)) == target) return mid;
+            if (nums[static_cast<size_t>(mid)] == target) return mid;
 
             // instead of comparing target and nums[mid]
             // we need to compare nums[left] and nums[mid]
-            if (nums.at(static_cast<size_t>(left)) <=
-                nums.at(static_cast<size_t>(mid))) {
+            if (nums[static_cast<size_t>(left)] <=
+                nums[static_cast<size_t>(mid)]) {
                 // In addition to first condition, we also need to consider
                 // target < nums [left]
-                if (nums.at(static_cast<size_t>(mid)) < target ||
-                    target < nums.at(static_cast<size_t>(left))) {
+                if (nums[static_cast<size_t>(mid)] < target ||
+                    target < nums[static_cast<size_t>(left)]) {
                     left = mid + 1;
                 } else {
                     right = mid - 1;
                 }
             } else {
-                if (nums.at(static_cast<size_t>(mid)) > target ||
-                    target > nums.at(static_cast<size_t>(right))) {
+                if (nums[static_cast<size_t>(mid)] > target ||
+                    target > nums[static_cast<size_t>(right)]) {
                     right = mid - 1;
                 } else {
                     left = mid + 1;

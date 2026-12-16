@@ -69,10 +69,10 @@ class Solution {
         if (vec.size() == 0) {
             return true;
         }
-        const T& first = vec.at(0);
+        const T& first = vec[0];
 
         for (int i = 1; i < static_cast<int>(vec.size()); i++) {
-            if (vec.at(i) != first) {
+            if (vec[i] != first) {
                 return false;
             }
         }
@@ -91,12 +91,12 @@ class SolutionV2 {
         stack<Node> st;  // stack to save character and count
         for (int i = 0; i < static_cast<int>(s.length()); i++) {
             if (st.empty()) {
-                st.push({s.at(i), 1});
+                st.push({s[i], 1});
             } else {
-                if (st.top().m_c == s.at(i)) {
+                if (st.top().m_c == s[i]) {
                     st.top().m_cnt++;
                 } else {
-                    st.push({s.at(i), 1});
+                    st.push({s[i], 1});
                 }
             }
 
@@ -125,12 +125,12 @@ class SolutionV2 {
 
         stack<pair<char, int>> stk;
         for (int i = 0; i < n; ++i) {
-            if (stk.empty() || stk.top().first != s.at(i)) {
-                stk.emplace(s.at(i), 1);
+            if (stk.empty() || stk.top().first != s[i]) {
+                stk.emplace(s[i], 1);
             } else {
                 auto const prev = stk.top();
                 stk.pop();
-                stk.emplace(s.at(i), prev.second + 1);
+                stk.emplace(s[i], prev.second + 1);
             }
             if (stk.top().second == k) stk.pop();
         }

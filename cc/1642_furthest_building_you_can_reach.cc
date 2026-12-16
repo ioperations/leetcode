@@ -41,13 +41,13 @@ class Solution {
 
             int candidates = -1;
             int candidates2 = -1;
-            if (heights.at(i + 1) <= heights.at(i)) {
+            if (heights[i + 1] <= heights[i]) {
                 return 1 + fun(i + 1, bricks, ladders);
             }
             if (ladders > 0) {
                 candidates = 1 + fun(i + 1, bricks, ladders - 1);
             }
-            int const minus = heights.at(i + 1) - heights.at(i);
+            int const minus = heights[i + 1] - heights[i];
             if (minus <= bricks) {
                 candidates2 = 1 + fun(i + 1, bricks - minus, ladders);
             }
@@ -62,10 +62,10 @@ class Solution {
         std::priority_queue<int> max_heap;
         for (int i = 0; i < static_cast<int>(heights.size()) - 1; i++) {
             // If height of next building is smaller jump on it
-            if (heights.at(i) >= heights.at(i + 1)) {
+            if (heights[i] >= heights[i + 1]) {
                 continue;
             }  // Difference between both heights
-            int const diff = heights.at(i + 1) - heights.at(i);
+            int const diff = heights[i + 1] - heights[i];
 
             // Total count of bricks needed
             total_count += diff;

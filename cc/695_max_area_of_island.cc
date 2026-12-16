@@ -30,7 +30,7 @@ class Solution {
         const int column = static_cast<int>(grid.size());
         assert(column > 0 && "the pre condition");
         // 列
-        const int row = static_cast<int>(grid.at(0).size());
+        const int row = static_cast<int>(grid[0].size());
 
         const int ret = 0;
         const vector<vector<int>> dir = {{-1, 0}, {1, 0}, {0, 1}, {0, -1}};
@@ -64,7 +64,7 @@ class Solution {
     }
     int MaxAreaOfIslandV2(vector<vector<int>>& grid) {
         m_m = static_cast<int>(grid.size());
-        m_n = static_cast<int>(grid.at(0).size());
+        m_n = static_cast<int>(grid[0].size());
 
         int count = 0;
         int ans = 0;
@@ -92,7 +92,7 @@ class Solution {
     }
     int MaxAreaOfIsland(vector<vector<int>>& grid) {
         const int m = static_cast<int>(grid.size()),
-                  n = static_cast<int>(grid.at(0).size());
+                  n = static_cast<int>(grid[0].size());
         int max_area = 0;
         for (int i = 0; i < m; i++) {
             for (int j = 0; j < n; j++) {

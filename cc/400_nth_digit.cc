@@ -29,7 +29,7 @@ class Solution {
             n % d == 0 ? static_cast<int>(d) : static_cast<int>(n % d);
         long const num = static_cast<long>(pow(10, d - 1)) +
                          (index == d ? n / d - 1 : n / d);
-        return to_string(num).at(static_cast<size_t>(index) - 1) - '0';
+        return to_string(num)[static_cast<size_t>(index) - 1] - '0';
     }
 };
 

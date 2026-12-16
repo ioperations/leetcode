@@ -33,9 +33,9 @@ class Solution {
             if (start > end) return value;
 
             int const v1 = fun(start + 1, end, ith + 1,
-                               value + nums.at(start) * multipliers.at(ith));
+                               value + nums[start] * multipliers[ith]);
             int const v2 = fun(start, end - 1, ith + 1,
-                               value + nums.at(end) * multipliers.at(ith));
+                               value + nums[end] * multipliers[ith]);
 
             return std::max(v1, v2);
         };
@@ -48,8 +48,8 @@ class Solution {
         if (dp[i][j] != INT_MIN) return dp[i][j];
         int const idx = static_cast<int>(nums.size()) - j - 1;
         int l = 0, r = 0;
-        l = nums.at(idx) * mul.at(m) + Dfs(i, j + 1, dp, nums, mul, m + 1);
-        r = nums.at(i) * mul.at(m) + Dfs(i + 1, j, dp, nums, mul, m + 1);
+        l = nums[idx] * mul[m] + Dfs(i, j + 1, dp, nums, mul, m + 1);
+        r = nums[i] * mul[m] + Dfs(i + 1, j, dp, nums, mul, m + 1);
         return dp[i][j] = max(l, r);
     }
 

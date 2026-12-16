@@ -31,11 +31,11 @@ class Solution {
         if (last_position == start_position) {
             return true;
         }
-        if (nums.at(start_position) <= 0) {
+        if (nums[start_position] <= 0) {
             return false;
         }
 
-        for (int i = 0; i < nums.at(start_position); i++) {
+        for (int i = 0; i < nums[start_position]; i++) {
             if (CanJump(nums, start_position + i + 1, last_position)) {
                 return true;
             }
@@ -46,10 +46,10 @@ class Solution {
 
     bool CanJumpV2(vector<int>& nums) {
         vector<int> dp(nums.size(), 0);
-        dp.at(0) = 0;
+        dp[0] = 0;
         for (size_t i = 1; i < nums.size(); ++i) {
-            dp.at(i) = std::max(dp.at(i - 1), nums.at(i - 1)) - 1;
-            if (dp.at(i) < 0) {
+            dp[i] = std::max(dp[i - 1], nums[i - 1]) - 1;
+            if (dp[i] < 0) {
                 return false;
             }
         }

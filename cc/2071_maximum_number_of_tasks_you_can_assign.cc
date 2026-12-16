@@ -59,8 +59,7 @@ class Solution {
                                         // pill. Needs to be in descending order
 
         while (t < static_cast<int>(tasks.size())) {
-            while (w < static_cast<int>(workers.size()) &&
-                   workers.at(w) == -1) {
+            while (w < static_cast<int>(workers.size()) && workers[w] == -1) {
                 w++;
             }  // Find next worker that has not already been processed
 
@@ -70,15 +69,15 @@ class Solution {
                         .size()))  // If we've run out of workers, look to see
                                    // if any in the queue can solve the task.
             {
-                if (!workers_q.empty() && workers_q.top() > tasks.at(t)) {
+                if (!workers_q.empty() && workers_q.top() > tasks[t]) {
                     workers_q.pop();
                     completed_tasks++;
                 }
-            } else if (workers.at(w) >=
-                       tasks.at(t))  // If the current worker can solve the task
-                                     // without a pill, use her.
+            } else if (workers[w] >=
+                       tasks[t])  // If the current worker can solve the task
+                                  // without a pill, use her.
             {
-                workers.at(w) = -1;
+                workers[w] = -1;
                 w++;
                 completed_tasks++;
             } else {
@@ -87,8 +86,8 @@ class Solution {
                 {
                     // Find first worker that can't do task with pill
                     while (wp < static_cast<int>(workers.size()) &&
-                           (workers.at(wp) == -1 ||
-                            workers.at(wp) + strength >= tasks.at(t))) {
+                           (workers[wp] == -1 ||
+                            workers[wp] + strength >= tasks[t])) {
                         wp++;
                     }
 
@@ -102,27 +101,27 @@ class Solution {
                 // Iterate up till we find a worker that has not been processed
                 // and can complete the task. Should be the next valid worker.
                 while (wp >= static_cast<int>(workers.size()) ||
-                       (wp > w && (workers.at(wp) == -1 ||
-                                   workers.at(wp) + strength < tasks.at(t)))) {
+                       (wp > w && (workers[wp] == -1 ||
+                                   workers[wp] + strength < tasks[t]))) {
                     wp--;
                 }
 
                 // If we have equal or more workers assigned to the queue than
                 // pills, see if we can pull one out to finish this task
                 if (static_cast<int>(workers_q.size()) >= pills &&
-                    !workers_q.empty() && workers_q.top() >= tasks.at(t)) {
+                    !workers_q.empty() && workers_q.top() >= tasks[t]) {
                     completed_tasks++;
                     workers_q.pop();
                 }
                 // Can wp worker finish the task?
-                else if (workers.at(wp) + strength >= tasks.at(t)) {
-                    workers_q.push(workers.at(wp));
-                    workers.at(wp) = -1;
+                else if (workers[wp] + strength >= tasks[t]) {
+                    workers_q.push(workers[wp]);
+                    workers[wp] = -1;
                     wp += b_search_down ? -1 : 1;
                 }
                 // Even if we haven't filled queue, check to see if a worker can
                 // finish a task without a pill (task would be wasted otherwise)
-                else if (!workers_q.empty() && workers_q.top() >= tasks.at(t)) {
+                else if (!workers_q.empty() && workers_q.top() >= tasks[t]) {
                     completed_tasks++;
                     workers_q.pop();
                 }

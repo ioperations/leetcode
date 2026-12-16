@@ -32,7 +32,7 @@ class Solution {
         int left = 0;
 
         for (int right = 0; right < colors.size(); ++right) {
-            if (right > 0 && colors.at(right) == colors.at(right - 1)) {
+            if (right > 0 && colors[right] == colors[right - 1]) {
                 left = right;
             }
 

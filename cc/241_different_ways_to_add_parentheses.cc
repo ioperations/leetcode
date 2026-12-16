@@ -24,18 +24,18 @@ class Solution {
     vector<int> DiffWaysToCompute(const string& str) {
         vector<int> ans;
         for (int i = 0; i < static_cast<int>(str.size()); i++) {
-            if (str.at(i) == '+' || str.at(i) == '-' || str.at(i) == '*') {
+            if (str[i] == '+' || str[i] == '-' || str[i] == '*') {
                 vector<int> const left = DiffWaysToCompute(str.substr(0, i));
                 vector<int> const right = DiffWaysToCompute(str.substr(i + 1));
                 for (auto const x : left) {
                     for (auto const y : right) {
-                        if (str.at(i) == '+') {
+                        if (str[i] == '+') {
                             ans.push_back(x + y);
                         }
-                        if (str.at(i) == '-') {
+                        if (str[i] == '-') {
                             ans.push_back(x - y);
                         }
-                        if (str.at(i) == '*') {
+                        if (str[i] == '*') {
                             ans.push_back(x * y);
                         }
                     }
@@ -57,7 +57,7 @@ class SolutionV2 {
             return {stoi(expression)};
         }
         if (m_memo.count(expression)) {
-            return m_memo.at(expression);
+            return m_memo[expression];
         }
         vector<int> result;
         string const operators = "+-*";
@@ -65,7 +65,7 @@ class SolutionV2 {
         while (divider != string::npos) {
             string const sub1 = expression.substr(0, divider);
             string const sub2 = expression.substr(divider + 1, n - divider - 1);
-            char const op = expression.at(divider);
+            char const op = expression[divider];
             vector<int> const nums1 = DiffWaysToCompute(sub1);
             vector<int> const nums2 = DiffWaysToCompute(sub2);
             for (int const num1 : nums1) {

@@ -19,7 +19,7 @@ class Solution {
    public:
     bool IsToeplitzMatrix(vector<vector<int>>& matrix) {
         int const rows = static_cast<int>(matrix.size());
-        int const cols = static_cast<int>(matrix.at(0).size());
+        int const cols = static_cast<int>(matrix[0].size());
         for (int r = 1; r < rows; ++r) {
             for (int c = 1; c < cols; ++c) {
                 if (matrix[r][c] != matrix[r - 1][c - 1]) {

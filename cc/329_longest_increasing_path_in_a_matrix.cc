@@ -46,7 +46,7 @@ class Solution {
     int LongestIncreasingPath(vector<vector<int>>& matrix) {
         this->m_a = matrix;
         m_n = static_cast<int>(matrix.size());
-        m_m = static_cast<int>(matrix.at(0).size());
+        m_m = static_cast<int>(matrix[0].size());
         int ans = 0;
         for (int i = 0; i < m_n; i++) {
             for (int j = 0; j < m_m; j++) {

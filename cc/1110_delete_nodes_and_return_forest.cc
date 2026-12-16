@@ -93,7 +93,7 @@ TEST(T, t1) {
     int i = 0;
     for (auto& node : expected) {
         std::vector<int> ret_p;
-        InOrderTraverse(ret.at(i),
+        InOrderTraverse(ret[i],
                         [&](TreeNode* root) { ret_p.push_back(root->val); });
         std::vector<int> ptr_p;
         InOrderTraverse(&node,

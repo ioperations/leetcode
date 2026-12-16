@@ -46,7 +46,7 @@ class Solution {
     void GameOfLife(vector<vector<int>>& board) {
         auto z = board;
         int const m = static_cast<int>(board.size());
-        int const n = static_cast<int>(board.at(0).size());
+        int const n = static_cast<int>(board[0].size());
 
         for (int i = 0; i < m; i++) {
             for (int j = 0; j < n; j++) {
@@ -88,8 +88,8 @@ class Solution {
 
         for (int i = 0; i < m; i++) {
             for (int j = 0; j < n; j++) {
-                board[i][j] = board[i][j] ? (live_next.at(z[i][j]))
-                                          : (z[i][j] == 3 ? 1 : 0);
+                board[i][j] =
+                    board[i][j] ? (live_next[z[i][j]]) : (z[i][j] == 3 ? 1 : 0);
             }
         }
     }

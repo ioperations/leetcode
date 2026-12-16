@@ -53,7 +53,7 @@ class Solution {
 
         for (int i = 0; i < size; i++) {
             for (int j = i + 1; j < size; j++) {
-                map[nums.at(i) * nums.at(j)]++;
+                map[nums[i] * nums[j]]++;
             }
         }
 

@@ -38,7 +38,7 @@ class Solution {
         */
 
         const bool __attribute__((unused)) ok =
-            matrix.size() ? matrix.size() == matrix.at(0).size() : true;
+            matrix.size() ? matrix.size() == matrix[0].size() : true;
         assert(ok && "should be ok");
 
         const int n = static_cast<int>(matrix.size());
@@ -52,9 +52,9 @@ class Solution {
             }
         }
         for (int i = 0; i < n; i++) {
-            matrix.at(static_cast<size_t>(i)).shrink_to_fit();
-            reverse(matrix.at(static_cast<size_t>(i)).begin(),
-                    matrix.at(static_cast<size_t>(i)).end());
+            matrix[static_cast<size_t>(i)].shrink_to_fit();
+            reverse(matrix[static_cast<size_t>(i)].begin(),
+                    matrix[static_cast<size_t>(i)].end());
         }
     }
 };

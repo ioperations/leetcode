@@ -77,17 +77,17 @@ class Solution {
         int const len = static_cast<int>(word.length());
         bool flag = true;
         for (int i = len - 1; i >= 0; i--) {
-            int const ind = word.at(i) - 'a';
-            if (curr->m_child.at(ind) == nullptr) {
+            int const ind = word[i] - 'a';
+            if (curr->m_child[ind] == nullptr) {
                 flag = false;
-                curr->m_child.at(ind) = GetNode();
+                curr->m_child[ind] = GetNode();
             }
             if (curr->m_ends_here) {
                 curr->m_ends_here = 0;
                 count--;
                 res -= (len - i - 1);
             }
-            curr = curr->m_child.at(ind);
+            curr = curr->m_child[ind];
         }
         // flag will be true if some word previously has created all the
         // nodes ex- ["time","me"] for "me" the flag will be true so we dont

@@ -95,7 +95,7 @@ class Solution {
         }
 
         while (left >= 0) {
-            if (vec.at(left)->val == vec.at(right)->val) {
+            if (vec[left]->val == vec[right]->val) {
                 left--;
                 right++;
             } else {

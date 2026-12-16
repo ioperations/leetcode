@@ -33,7 +33,7 @@ class Solution {
 
     bool SearchMatrix(vector<vector<int>>& matrix, int target) {
         int i = 0;
-        int j = static_cast<int>(matrix.at(0).size()) - 1;
+        int j = static_cast<int>(matrix[0].size()) - 1;
 
         while (j >= 0 && i < static_cast<int>(matrix.size())) {
             if (matrix[i][j] == target) {

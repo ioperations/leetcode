@@ -34,14 +34,14 @@ class Solution {
             // pass
             if (index >= size) return static_cast<int>(mem.size());
             if (mem.size() <= 1) {
-                mem.push_back(arr.at(index));
+                mem.push_back(arr[index]);
             } else {
                 int const fib_1 = mem.back();
                 mem.pop_back();
                 int const fib_2 = mem.back();
                 mem.push_back(fib_1);
-                if (arr.at(index) == fib_1 + fib_2) {
-                    mem.push_back(arr.at(index));
+                if (arr[index] == fib_1 + fib_2) {
+                    mem.push_back(arr[index]);
                 }
             }
 
@@ -61,7 +61,7 @@ class Solution {
     std::array<std::array<int, 1005>, 1005> m_dp{};
 
     int Func(int i, int j, vector<int>& v) {
-        if (m_mp.find(v.at(i) + v.at(j)) == m_mp.end()) {
+        if (m_mp.find(v[i] + v[j]) == m_mp.end()) {
             return 0;
         }
 
@@ -69,7 +69,7 @@ class Solution {
             return m_dp[i][j];
         }
 
-        return m_dp[i][j] = 1 + Func(j, m_mp.at(v.at(i) + v.at(j)), v);
+        return m_dp[i][j] = 1 + Func(j, m_mp[v[i] + v[j]], v);
     }
 
     int LenLongestFibSubseqV2(vector<int>& v) {
@@ -80,12 +80,12 @@ class Solution {
         int const n = static_cast<int>(v.size());
 
         for (i = 0; i < n; i++) {
-            m_mp[v.at(i)] = i;
+            m_mp[v[i]] = i;
         }
 
         for (i = 0; i < n - 2; i++) {
             for (j = i + 1; j < n - 1; j++) {
-                if (m_mp.find(v.at(i) + v.at(j)) != m_mp.end()) {
+                if (m_mp.find(v[i] + v[j]) != m_mp.end()) {
                     m_ans = max(m_ans, Func(i, j, v));
                 }
             }

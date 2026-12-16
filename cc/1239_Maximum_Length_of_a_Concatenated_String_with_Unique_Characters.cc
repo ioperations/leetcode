@@ -29,7 +29,7 @@ class Solution {
         auto existed = [&](std::map<char, int>& map, std::string& str) -> bool {
             for (const auto& ptr : str) {
                 if (map.count(ptr)) {
-                    if (map.at(ptr) != 0) {
+                    if (map[ptr] != 0) {
                         return true;
                     }
                 }
@@ -44,22 +44,22 @@ class Solution {
             if (i >= size) {
                 return result;
             }
-            if (existed(visisted, arr.at(i))) {
+            if (existed(visisted, arr[i])) {
                 return std::max(fun(pre, i + 1, result), result);
             }
             int next = 0;
 
             {
-                pre += arr.at(i);
-                for (auto const& ptr : arr.at(i)) {
+                pre += arr[i];
+                for (auto const& ptr : arr[i]) {
                     visisted[ptr]++;
                 }
-                next = fun(pre, i + 1,
-                           result + static_cast<int>(arr.at(i).size()));
-                for (auto const& ptr : arr.at(i)) {
+                next =
+                    fun(pre, i + 1, result + static_cast<int>(arr[i].size()));
+                for (auto const& ptr : arr[i]) {
                     visisted[ptr]--;
                 }
-                for (int j = 0; j < static_cast<int>(arr.at(i).size()); j++) {
+                for (int j = 0; j < static_cast<int>(arr[i].size()); j++) {
                     pre.pop_back();
                 }
             }
@@ -91,10 +91,10 @@ class Solution {
         for (unsigned const i : a) {
             int const size = static_cast<int>(dp.size());
             for (int j = 0; j < size; ++j) {
-                if (dp.at(j) & i) {
+                if (dp[j] & i) {
                     continue;
                 }
-                unsigned const t = dp.at(j) | i;
+                unsigned const t = dp[j] | i;
                 dp.push_back(t);
                 ans = std::max(ans, __builtin_popcount(t));
             }

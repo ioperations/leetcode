@@ -46,8 +46,8 @@ int FindMinPath(std::string_view s1, std::string_view s2) {
             return hash[i][j];
         }
 
-        if (s1.at(static_cast<std::size_t>(i)) ==
-            s2.at(static_cast<std::size_t>(j))) {
+        if (s1[static_cast<std::size_t>(i)] ==
+            s2[static_cast<std::size_t>(j)]) {
             hash[i][j] = dp_fun(i - 1, j - 1);
         } else {
             hash[i][j] = std::min({

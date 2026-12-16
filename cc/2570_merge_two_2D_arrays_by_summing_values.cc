@@ -43,22 +43,22 @@ class Solution {
                     continue;
                 }
                 if (nums1[i][0] < nums2[j][0]) {
-                    ret.push_back(nums1.at(i));
+                    ret.push_back(nums1[i]);
                     i++;
                     continue;
                 }
-                ret.push_back(nums2.at(j));
+                ret.push_back(nums2[j]);
                 j++;
                 continue;
             }
 
             if (i < static_cast<int>(n1)) {
-                ret.push_back(nums1.at(i));
+                ret.push_back(nums1[i]);
                 i++;
             }
 
             if (j < static_cast<int>(n2)) {
-                ret.push_back(nums2.at(j));
+                ret.push_back(nums2[j]);
                 j++;
             }
         }

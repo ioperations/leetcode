@@ -50,12 +50,12 @@ class Solution {
             int i = 0, j = 0;
             for (i = 0; i < n - 1; i++) {
                 for (j = 0; j < n - i - 1; j++) {
-                    if (*static_cast<int*>(arr.at(j)) >
-                        *static_cast<int*>(arr.at(j + 1))) {
-                        int const tmp = *static_cast<int*>(arr.at(j));
-                        *static_cast<int*>(arr.at(j)) =
-                            *static_cast<int*>(arr.at(j + 1));
-                        *static_cast<int*>(arr.at(j + 1)) = tmp;
+                    if (*static_cast<int*>(arr[j]) >
+                        *static_cast<int*>(arr[j + 1])) {
+                        int const tmp = *static_cast<int*>(arr[j]);
+                        *static_cast<int*>(arr[j]) =
+                            *static_cast<int*>(arr[j + 1]);
+                        *static_cast<int*>(arr[j + 1]) = tmp;
                     }
                 }
             }
@@ -64,7 +64,7 @@ class Solution {
         // 行
         int const row = static_cast<int>(mat.size());
         // 列
-        int const column = static_cast<int>(mat.at(0).size());
+        int const column = static_cast<int>(mat[0].size());
 
         for (int i = row - 1, j = 0; i >= row || j < column;) {
             // pass

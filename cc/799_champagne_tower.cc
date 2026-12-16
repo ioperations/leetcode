@@ -36,15 +36,15 @@ class Solution {
         for (int i = 0; i < query_row; i++) {
             vector<double> next(i + 2, 0);
             for (int j = 0; j <= i; j++) {
-                if (row.at(j) <= 1) continue;
+                if (row[j] <= 1) continue;
                 double excess = 0.0;
-                excess = (row.at(j) - 1) / 2.0;
-                next.at(j) += excess;
-                next.at(j + 1) += excess;
+                excess = (row[j] - 1) / 2.0;
+                next[j] += excess;
+                next[j + 1] += excess;
             }
             row = next;
         }
-        return std::min(1.0, row.at(query_glass));
+        return std::min(1.0, row[query_glass]);
     }
 };
 

@@ -40,7 +40,7 @@ class Solution {
 
         // It will update the frequency of each charater of string t int map;
         for (int i = 0; i < static_cast<int>(t.length()); i++) {
-            map[t.at(i)]++;
+            map[t[i]]++;
         }
 
         // variable to store minimum length of result string
@@ -51,19 +51,19 @@ class Solution {
 
         for (int slow = 0, fast = 0; fast < static_cast<int>(s.length());
              fast++) {
-            char const c = s.at(fast);
+            char const c = s[fast];
 
             if (map.find(c) != map.end()) {
                 window[c]++;
-                if (window.at(c) <= map.at(c)) {
+                if (window[c] <= map[c]) {
                     letter_counter++;
                 }
             }
 
             if (letter_counter >= static_cast<int>(t.length())) {
-                while (map.find(s.at(slow)) == map.end() ||
-                       window.at(s.at(slow)) > map.at(s.at(slow))) {
-                    window[s.at(slow)]--;
+                while (map.find(s[slow]) == map.end() ||
+                       window[s[slow]] > map[s[slow]]) {
+                    window[s[slow]]--;
 
                     slow++;
                 }

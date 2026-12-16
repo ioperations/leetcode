@@ -34,7 +34,7 @@ class Solution {
         for (int i = 0;
              i < static_cast<int>(a.size()) && idx < static_cast<int>(b.size());
              i++, idx++) {
-            if (a.at(i) != b.at(idx)) {
+            if (a[i] != b[idx]) {
                 cnt++;
                 i--;
             }
@@ -52,16 +52,16 @@ class Solution {
              });
         for (int i = 0; i < static_cast<int>(words.size()); i++) {
             for (int j = i - 1;
-                 j >= 0 && words.at(static_cast<size_t>(j)).size() + 1 >=
-                               words.at(static_cast<size_t>(i)).size();
+                 j >= 0 && words[static_cast<size_t>(j)].size() + 1 >=
+                               words[static_cast<size_t>(i)].size();
                  j--) {
-                if (words.at(static_cast<size_t>(j)).size() ==
-                    words.at(static_cast<size_t>(i)).size() - 1) {
-                    if (Check(words.at(static_cast<size_t>(j)),
-                              words.at(static_cast<size_t>(i)))) {
-                        dp.at(static_cast<size_t>(i)) =
-                            max(dp.at(static_cast<size_t>(j)) + 1,
-                                dp.at(static_cast<size_t>(i)));
+                if (words[static_cast<size_t>(j)].size() ==
+                    words[static_cast<size_t>(i)].size() - 1) {
+                    if (Check(words[static_cast<size_t>(j)],
+                              words[static_cast<size_t>(i)])) {
+                        dp[static_cast<size_t>(i)] =
+                            max(dp[static_cast<size_t>(j)] + 1,
+                                dp[static_cast<size_t>(i)]);
                     }
                 }
             }

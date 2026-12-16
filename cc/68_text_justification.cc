@@ -88,7 +88,7 @@ class Solution {
             ret += str;
             q.pop();
             if (q.size()) {
-                for (int j = 0; j < z.at(i); j++) {
+                for (int j = 0; j < z[i]; j++) {
                     ret += ' ';
                 }
             }
@@ -119,7 +119,7 @@ class Solution {
 
         int count = 0;
         for (int i = 0; i < size; i++) {
-            ret.at(i)++;
+            ret[i]++;
             if (count + 1 == num) {
                 break;
             }

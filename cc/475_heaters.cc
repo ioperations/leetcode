@@ -27,8 +27,8 @@ class Solution {
         int i = 0, j = 0;
         while (i < static_cast<int>(houses.size()) &&
                j < static_cast<int>(heaters.size())) {
-            if (houses.at(i) >= (heaters.at(j) - radius) &&
-                houses.at(i) <= (heaters.at(j) + radius)) {
+            if (houses[i] >= (heaters[j] - radius) &&
+                houses[i] <= (heaters[j] + radius)) {
                 i++;
             }
 

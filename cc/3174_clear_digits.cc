@@ -24,11 +24,11 @@ class Solution {
         auto const size = s.size();
         vector<bool> exists(size, true);
         for (size_t i = 0; i < size; i++) {
-            if ('0' <= s.at(i) && s.at(i) <= '9') {
-                exists.at(i) = false;
+            if ('0' <= s[i] && s[i] <= '9') {
+                exists[i] = false;
                 for (int j = static_cast<int>(i) - 1; j >= 0; j--) {
-                    if (exists.at(j)) {
-                        exists.at(j) = false;
+                    if (exists[j]) {
+                        exists[j] = false;
                         break;
                     }
                 }
@@ -36,8 +36,8 @@ class Solution {
         }
         string ret;
         for (size_t i = 0; i < size; i++) {
-            if (exists.at(i)) {
-                ret += s.at(i);
+            if (exists[i]) {
+                ret += s[i];
             }
         }
         return ret;

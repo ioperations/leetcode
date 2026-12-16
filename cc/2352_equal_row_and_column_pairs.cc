@@ -36,7 +36,7 @@ class Solution {
 
         // mapping the rows with the help of mapping function to create keys
         for (int i = 0; i < n; i++) {
-            mp[Mapping(grid.at(static_cast<size_t>(i)))]++;
+            mp[Mapping(grid[static_cast<size_t>(i)])]++;
         }
 
         for (int i = 0; i < n; i++) {

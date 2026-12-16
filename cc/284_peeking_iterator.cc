@@ -43,7 +43,7 @@ class Iterator {
             return -1;
         }
         m_i++;
-        return m_nums.at(m_i);
+        return m_nums[m_i];
     };
 
     // Returns true if the iteration has more elements.

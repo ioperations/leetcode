@@ -38,7 +38,7 @@ class Solution {
     std::string Convert(std::string& s) {
         string ret;
         for (auto const chars : s) {
-            ret += table.at(static_cast<std::size_t>(chars - 'a'));
+            ret += table[static_cast<std::size_t>(chars - 'a')];
         }
 
         return ret;

@@ -21,9 +21,8 @@ using namespace std;
 namespace {
 class Solution {
     bool static Comp(vector<int>& course1, vector<int>& course2) {
-        return (course1.at(1) != course2.at(1))
-                   ? (course1.at(1) < course2.at(1))
-                   : (course1.at(0) < course2.at(0));
+        return (course1[1] != course2[1]) ? (course1[1] < course2[1])
+                                          : (course1[0] < course2[0]);
     }
 
    public:
@@ -36,16 +35,16 @@ class Solution {
         int total_time = 0;
 
         for (auto& course : courses) {
-            if (course.at(0) <= course.at(1)) {
-                if (total_time + course.at(0) <= course.at(1)) {
-                    pq.push(course.at(0));
-                    total_time += course.at(0);
+            if (course[0] <= course[1]) {
+                if (total_time + course[0] <= course[1]) {
+                    pq.push(course[0]);
+                    total_time += course[0];
                 } else {
-                    if (pq.top() > course.at(0)) {
+                    if (pq.top() > course[0]) {
                         total_time -= pq.top();
                         pq.pop();
-                        total_time += course.at(0);
-                        pq.push(course.at(0));
+                        total_time += course[0];
+                        pq.push(course[0]);
                     }
                 }
             }

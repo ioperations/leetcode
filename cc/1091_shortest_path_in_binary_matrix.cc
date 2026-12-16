@@ -26,7 +26,7 @@ class Solution {
    private:
     bool InBoundsAndClear(vector<vector<int>>& grid, int i, int j) const {
         return i >= 0 && i < static_cast<int>(grid.size()) && j >= 0 &&
-               j < static_cast<int>(grid.at(i).size()) && grid[i][j] == 0;
+               j < static_cast<int>(grid[i].size()) && grid[i][j] == 0;
     }
 
    public:
@@ -51,12 +51,12 @@ class Solution {
                 int const x = coord.first, y = coord.second;
 
                 if (x == static_cast<int>(grid.size()) - 1 &&
-                    y == static_cast<int>(grid.at(x).size()) - 1) {
+                    y == static_cast<int>(grid[x].size()) - 1) {
                     return steps;
                 }
 
                 for (vector<int> const& dir : dirs) {
-                    int const new_x = x + dir.at(0), new_y = y + dir.at(1);
+                    int const new_x = x + dir[0], new_y = y + dir[1];
 
                     if (!InBoundsAndClear(grid, new_x, new_y)) continue;
 

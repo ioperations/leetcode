@@ -21,12 +21,12 @@ int Result(const string& data) {
     stack<int> stk;
     int const len = static_cast<int>(data.length());
     while (pos < len) {
-        if (data.at(pos) == '(') {
+        if (data[pos] == '(') {
             ++pos;
             num = Result(data);
         }
-        while (pos < len && isdigit(static_cast<unsigned char>(data.at(pos)))) {
-            num = num * 10 + data.at(pos) - '0';
+        while (pos < len && isdigit(static_cast<unsigned char>(data[pos]))) {
+            num = num * 10 + data[pos] - '0';
             ++pos;
         }
         switch (flag) {
@@ -49,9 +49,9 @@ int Result(const string& data) {
         }
         num = 0;
         if (pos < len) {
-            flag = data.at(pos);
+            flag = data[pos];
         }
-        if (pos < len && data.at(pos) == ')') {
+        if (pos < len && data[pos] == ')') {
             ++pos;
             break;
         }

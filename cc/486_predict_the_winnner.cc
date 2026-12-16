@@ -33,12 +33,12 @@ class Solution {
         }
         bool ans = false;
         if (chance) {
-            ans |= Ok(nums, i + 1, j, score + nums.at(i), false);
-            ans |= Ok(nums, i, j - 1, score + nums.at(j), false);
+            ans |= Ok(nums, i + 1, j, score + nums[i], false);
+            ans |= Ok(nums, i, j - 1, score + nums[j], false);
         } else {
             ans = true;
-            ans &= Ok(nums, i + 1, j, score - nums.at(i), true);
-            ans &= Ok(nums, i, j - 1, score - nums.at(j), true);
+            ans &= Ok(nums, i + 1, j, score - nums[i], true);
+            ans &= Ok(nums, i, j - 1, score - nums[j], true);
         }
 
         return ans;
@@ -62,13 +62,13 @@ class Solution {
 
         int ans = 0;
         if (chance != 0) {
-            ans = max(
-                Ok(nums, i + 1, j, static_cast<int>(1 - chance)) + nums.at(i),
-                Ok(nums, i, j - 1, static_cast<int>(1 - chance)) + nums.at(j));
+            ans =
+                max(Ok(nums, i + 1, j, static_cast<int>(1 - chance)) + nums[i],
+                    Ok(nums, i, j - 1, static_cast<int>(1 - chance)) + nums[j]);
         } else {
-            ans = min(
-                Ok(nums, i + 1, j, static_cast<int>(1 - chance)) - nums.at(i),
-                Ok(nums, i, j - 1, static_cast<int>(1 - chance)) - nums.at(j));
+            ans =
+                min(Ok(nums, i + 1, j, static_cast<int>(1 - chance)) - nums[i],
+                    Ok(nums, i, j - 1, static_cast<int>(1 - chance)) - nums[j]);
         }
 
         return m_dp[i][j][chance] = ans;

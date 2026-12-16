@@ -30,19 +30,18 @@ class Solution {
         int right = static_cast<int>(nums.size()) - 1;
         while (left <= right) {
             int const mid = (left + right) / 2;
-            if (target == nums.at(mid)) return true;
-            if (nums.at(left) == nums.at(mid) &&
-                nums.at(mid) == nums.at(right)) {
+            if (target == nums[mid]) return true;
+            if (nums[left] == nums[mid] && nums[mid] == nums[right]) {
                 left++;
                 right--;
-            } else if (nums.at(left) <= nums.at(mid)) {
-                if (target >= nums.at(left) && target < nums.at(mid)) {
+            } else if (nums[left] <= nums[mid]) {
+                if (target >= nums[left] && target < nums[mid]) {
                     right = mid - 1;
                 } else {
                     left = mid + 1;
                 }
             } else {
-                if (target > nums.at(mid) && target <= nums.at(right)) {
+                if (target > nums[mid] && target <= nums[right]) {
                     left = mid + 1;
                 } else {
                     right = mid - 1;

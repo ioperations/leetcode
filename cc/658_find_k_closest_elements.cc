@@ -27,17 +27,17 @@ class Solution {
         int const n = static_cast<int>(arr.size());
 
         while (i >= 0 && j < n && static_cast<int>(ans.size()) < k) {
-            if (abs(x - arr.at(i)) <= abs(x - arr.at(j))) {
-                ans.push_back(arr.at(i));
+            if (abs(x - arr[i]) <= abs(x - arr[j])) {
+                ans.push_back(arr[i]);
                 i--;
             } else {
-                ans.push_back(arr.at(j));
+                ans.push_back(arr[j]);
                 j++;
             }
         }
 
         while (i >= 0 && ans.size() < k) {
-            ans.push_back(arr.at(i));
+            ans.push_back(arr[i]);
             i--;
         }
 

@@ -45,8 +45,8 @@ class Solution {
         (void)regex;
 
         while (l >= 0 && r < s.length() &&
-               s.at(static_cast<std::size_t>(l)) ==
-                   s.at(static_cast<std::size_t>(r))) {
+               s[static_cast<std::size_t>(l)] ==
+                   s[static_cast<std::size_t>(r)]) {
             l--;
             r++;
         }

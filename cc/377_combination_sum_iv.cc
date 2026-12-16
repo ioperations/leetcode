@@ -14,13 +14,13 @@ class Solution {
         if (target == 0) return 1;
         if (target < 0) return 0;
 
-        if (dp.at(target) != -1) return dp.at(target);
+        if (dp[target] != -1) return dp[target];
         int ans = 0;
         for (int i = 0; i < static_cast<int>(nums.size()); i++) {
-            ans += Combination(nums, target - nums.at(i), dp);
+            ans += Combination(nums, target - nums[i], dp);
         }
 
-        return dp.at(target) = ans;
+        return dp[target] = ans;
     }
 
    public:
@@ -34,14 +34,14 @@ class Solution {
         if (nums.empty()) return 0;
 
         vector<unsigned int> dp(tar + 1, 0);
-        dp.at(0) = 1;
+        dp[0] = 1;
 
         for (int i = 1; i < tar + 1; i++) {
             for (auto const num : nums) {
-                if (i - num >= 0) dp.at(i) = dp.at(i) + dp.at(i - num);
+                if (i - num >= 0) dp[i] = dp[i] + dp[i - num];
             }
         }
-        return static_cast<int>(dp.at(tar));
+        return static_cast<int>(dp[tar]);
     }
 
    public:
@@ -57,12 +57,12 @@ class Solution {
         int ans = 0;
 
         for (int i = 0; i < static_cast<int>(nums.size()); i++) {
-            if (tar - nums.at(i) >= 0) {
-                tar -= nums.at(i);
+            if (tar - nums[i] >= 0) {
+                tar -= nums[i];
 
                 ans += Backtrack(nums, tar, i);
 
-                tar += nums.at(i);
+                tar += nums[i];
             }
         }
 

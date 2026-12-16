@@ -26,12 +26,12 @@ class Solution {
 
    public:
     bool IsSubsequence(const string& s1, const string& s2) {
-        if (m_cache.count(s1)) return m_cache.at(s1);
+        if (m_cache.count(s1)) return m_cache[s1];
         int const n = static_cast<int>(s1.length()),
                   m = static_cast<int>(s2.length());
         int i = 0, j = 0;
         while (i < n && j < m) {
-            if (s1.at(i) == s2.at(j)) i++;
+            if (s1[i] == s2[j]) i++;
             j++;
         }
         return m_cache[s1] = i == n;

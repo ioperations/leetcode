@@ -105,22 +105,22 @@ class Solution {
         constexpr int k_base = 10;
         std::stack<NestedInteger> stk({NestedInteger()});
         for (size_t i = 0; i < s.size(); ++i) {
-            if (s.at(i) == '[') {
+            if (s[i] == '[') {
                 stk.emplace();
-            } else if (s.at(i) == ']') {
+            } else if (s[i] == ']') {
                 const NestedInteger ni = stk.top();
                 stk.pop();
                 stk.top().Add(ni);
-            } else if (s.at(i) == ',') {
+            } else if (s[i] == ',') {
             } else {
                 int v = 0;
                 bool negative = false;
-                if (s.at(i) == '-') {
+                if (s[i] == '-') {
                     negative = true;
                     ++i;
                 }
-                for (; i < s.size() && '0' <= s.at(i) && s.at(i) <= '9'; ++i) {
-                    v = v * k_base + s.at(i) - '0';
+                for (; i < s.size() && '0' <= s[i] && s[i] <= '9'; ++i) {
+                    v = v * k_base + s[i] - '0';
                 }
                 if (negative) {
                     v = -v;

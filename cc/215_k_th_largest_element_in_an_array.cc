@@ -38,14 +38,14 @@ class Solution {
         // pass
         priority_queue<int, vector<int>, greater<>> q;
         for (int i = 0; i < k; i++) {
-            q.push(nums.at(static_cast<size_t>(i)));
+            q.push(nums[static_cast<size_t>(i)]);
         }
 
         int const size = static_cast<int>(nums.size());
         for (int i = k; i < size; i++) {
-            if (q.top() < nums.at(static_cast<size_t>(i))) {
+            if (q.top() < nums[static_cast<size_t>(i)]) {
                 q.pop();
-                q.push(nums.at(static_cast<size_t>(i)));
+                q.push(nums[static_cast<size_t>(i)]);
             }
         }
 

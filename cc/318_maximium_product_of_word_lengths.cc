@@ -25,9 +25,9 @@ class Solution {
         int const size = static_cast<int>(words.size());
         for (int i = 0; i < size; i++) {
             for (int j = i + 1; j < size; j++) {
-                if (!ShareSameChar(words.at(i), words.at(j))) {
-                    ret = std::max(ret, static_cast<int>(words.at(i).size() *
-                                                         words.at(j).size()));
+                if (!ShareSameChar(words[i], words[j])) {
+                    ret = std::max(ret, static_cast<int>(words[i].size() *
+                                                         words[j].size()));
                 }
             }
         }
@@ -41,8 +41,8 @@ class Solution {
         int const c_b = static_cast<int>(b.size());
         int i = 0;
         for (auto const& ptr_a : a) {
-            while (i < c_b && b.at(i) <= ptr_a) {
-                if (b.at(i) == ptr_a) {
+            while (i < c_b && b[i] <= ptr_a) {
+                if (b[i] == ptr_a) {
                     return true;
                 }
                 i++;
@@ -56,7 +56,7 @@ class Solution {
         int ans = 0;
         vector<vector<int>> dp(words.size(), vector<int>(26));
         for (int i = 0; i < static_cast<int>(words.size()); i++) {
-            for (int j = 0; j < static_cast<int>(words.at(i).size()); j++) {
+            for (int j = 0; j < static_cast<int>(words[i].size()); j++) {
                 dp[static_cast<size_t>(i)]
                   [static_cast<size_t>(words[i][j] - 'a')]++;
             }
@@ -71,8 +71,8 @@ class Solution {
                     }
                 }
                 if (common) {
-                    int const cur = static_cast<int>(words.at(i).size() *
-                                                     words.at(j).size());
+                    int const cur =
+                        static_cast<int>(words[i].size() * words[j].size());
                     ans = max(ans, cur);
                 }
             }

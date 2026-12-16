@@ -25,9 +25,9 @@ class Solution {
         sort(nums.begin(), nums.end());
         int mid = 0;
         if (n % 2 != 0) {
-            mid = nums.at(static_cast<size_t>(n / 2));
+            mid = nums[static_cast<size_t>(n / 2)];
         } else {
-            mid = nums.at(static_cast<size_t>((n + 1) / 2));
+            mid = nums[static_cast<size_t>((n + 1) / 2)];
         }
 
         int move = 0;

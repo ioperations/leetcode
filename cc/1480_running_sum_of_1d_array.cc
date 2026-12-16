@@ -29,7 +29,7 @@ class Solution {
     }
     vector<int> RunningSumV1(vector<int>& nums) const {
         for (size_t i = 1; i < nums.size(); i++) {
-            nums.at(i) += nums.at(i - 1);
+            nums[i] += nums[i - 1];
         }
         return nums;
     }

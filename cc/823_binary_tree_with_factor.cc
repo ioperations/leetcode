@@ -34,12 +34,12 @@ class Solution {
         // 表示从index对应的arr的值作为顶开始，向左走，能有多少组合
         function<int(int)> fun = [&](int index) -> int {
             // pass
-            if (m_cache.count(index)) return m_cache.at(index);
+            if (m_cache.count(index)) return m_cache[index];
             int num = 1;
             for (int i = 0; i < index; i++) {
-                if ((arr.at(index) % arr.at(i)) == 0 &&
-                    set.count(arr.at(index) / arr.at(i))) {
-                    num += fun(i) * fun(arr.at(index) / arr.at(i));
+                if ((arr[index] % arr[i]) == 0 &&
+                    set.count(arr[index] / arr[i])) {
+                    num += fun(i) * fun(arr[index] / arr[i]);
                 }
             }
             return m_cache[index] = static_cast<int>(num);
@@ -61,18 +61,16 @@ class Solution {
         for (int i = 1; i < n; i++) {
             int l = 0, r = i - 1;
             while (l <= r) {
-                if (arr.at(l) * 1LL * arr.at(r) == arr.at(i) * 1LL) {
+                if (arr[l] * 1LL * arr[r] == arr[i] * 1LL) {
                     if (l != r) {
-                        dp.at(i) = (dp.at(i) + (dp.at(l) * 1LL * dp.at(r) %
-                                                m_mod * 2LL % m_mod)) %
-                                   m_mod;
+                        dp[i] = (dp[i] +
+                                 (dp[l] * 1LL * dp[r] % m_mod * 2LL % m_mod)) %
+                                m_mod;
                     } else {
-                        dp.at(i) =
-                            (dp.at(i) + (dp.at(l) * 1LL * dp.at(r) % m_mod)) %
-                            m_mod;
+                        dp[i] = (dp[i] + (dp[l] * 1LL * dp[r] % m_mod)) % m_mod;
                     }
                     l++, r--;
-                } else if (arr.at(l) * 1LL * arr.at(r) > arr.at(i) * 1LL) {
+                } else if (arr[l] * 1LL * arr[r] > arr[i] * 1LL) {
                     r--;
                 } else {
                     l++;

@@ -32,7 +32,7 @@ class Solution {
         int const size = static_cast<int>(words.size());
         for (int i = 0; i < size; i++) {
             for (int j = i + 1; j < size; j++) {
-                if (Greather(words.at(i), words.at(j))) {
+                if (Greather(words[i], words[j])) {
                     return false;
                 }
             }
@@ -45,10 +45,10 @@ class Solution {
         int const size_a = static_cast<int>(a.size());
         int const size_b = static_cast<int>(b.size());
         for (int i = 0; i < size_a && i < size_b; i++) {
-            if (m_map.at(a.at(i)) > m_map.at(b.at(i))) {
+            if (m_map[a[i]] > m_map[b[i]]) {
                 return true;
             }
-            if (m_map.at(a.at(i)) < m_map.at(b.at(i))) {
+            if (m_map[a[i]] < m_map[b[i]]) {
                 return false;
             }
         }

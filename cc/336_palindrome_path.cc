@@ -56,13 +56,13 @@ class Solution {
         // Create Trie with reversed words
         const int count = static_cast<int>(words.size());
         for (int i = 0; i < count; ++i) {
-            string reversed_word = words.at(i);
+            string reversed_word = words[i];
             reverse(reversed_word.begin(), reversed_word.end());
             Insert(root, reversed_word, i);
         }
 
         for (int i = 0; i < count; ++i) {
-            const string& word = words.at(i);
+            const string& word = words[i];
             // word is palindrome
             if (root->m_word_index != -1 && !word.empty() &&
                 IsPalindrome(word)) {
@@ -80,7 +80,7 @@ class Solution {
         unordered_map<string, int> rev;
         const int count = static_cast<int>(words.size());
         for (int i = 0; i < count; i++) {
-            string temp = words.at(i);
+            string temp = words[i];
             reverse(temp.begin(), temp.end());
             rev[std::move(temp)] = i;
         }
@@ -93,7 +93,7 @@ class Solution {
 
    private:
     bool IsPalindromeJoin(const vector<string>& words, int i, int j) const {
-        return IsPalindrome(words.at(i) + words.at(j));
+        return IsPalindrome(words[i] + words[j]);
     }
 
     bool IsPalindrome(const string& s) const {
@@ -101,7 +101,7 @@ class Solution {
         int j = static_cast<int>(s.size()) - 1;
 
         while (i < j) {
-            if (s.at(i) != s.at(j)) {
+            if (s[i] != s[j]) {
                 return false;
             }
             ++i;
@@ -125,7 +125,7 @@ class Solution {
     void Insert(TrieNode* root, const string& word, int word_index) {
         for (const char c : word) {
             const auto index = static_cast<size_t>(c - 'a');
-            TrieNode*& child = root->m_children.at(index);
+            TrieNode*& child = root->m_children[index];
             if (child == nullptr) {
                 child = new TrieNode();
             }
@@ -149,7 +149,7 @@ class Solution {
 
         for (int i = 0; i < kAlphabetSize; ++i) {
             str.push_back(static_cast<char>('a' + i));
-            Dfs(root->m_children.at(static_cast<size_t>(i)), long_word_indices,
+            Dfs(root->m_children[static_cast<size_t>(i)], long_word_indices,
                 str);
             str.pop_back();
         }
@@ -159,9 +159,9 @@ class Solution {
         // word is longer than its corresponding word.
         int index = 0;
         while (index < static_cast<int>(word.length()) && root != nullptr) {
-            const auto child_index = static_cast<size_t>(
-                word.at(static_cast<size_t>(index++)) - 'a');
-            root = root->m_children.at(child_index);
+            const auto child_index =
+                static_cast<size_t>(word[static_cast<size_t>(index++)] - 'a');
+            root = root->m_children[child_index];
             if (root != nullptr && root->m_word_index != -1 &&
                 root->m_word_index != word_index &&
                 IsPalindrome(word.substr(static_cast<size_t>(index)))) {
@@ -195,7 +195,7 @@ class Solution {
             if (empty_index == i) {
                 continue;
             }
-            if (IsPalindrome(words.at(i))) {
+            if (IsPalindrome(words[i])) {
                 ans.push_back({i, empty_index});
             }
         }
@@ -208,7 +208,7 @@ class Solution {
                                   vector<vector<int>>& ans) const {
         const int count = static_cast<int>(words.size());
         for (int i = 0; i < count; i++) {
-            const string& word = words.at(i);
+            const string& word = words[i];
 
             string left;
             string right = word;

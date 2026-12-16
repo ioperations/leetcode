@@ -29,12 +29,11 @@ class Solution {
         sort(nums.begin(), nums.end());
         int ret = 0;
         for (int i = 0; i < static_cast<int>(nums.size()); i++) {
-            if (binary_search(nums.begin() + i + 1, nums.end(),
-                              k + nums.at(i))) {
+            if (binary_search(nums.begin() + i + 1, nums.end(), k + nums[i])) {
                 ret++;
             }
             while (i + 1 < static_cast<int>(nums.size()) &&
-                   nums.at(i + 1) == nums.at(i)) {
+                   nums[i + 1] == nums[i]) {
                 i++;
             }
         }
@@ -45,7 +44,7 @@ class Solution {
         sort(nums.begin(), nums.end());
         int prev = INT_MIN, ret = 0, n = static_cast<int>(nums.size());
         for (int i = 0; i < n; ++i) {
-            auto const& v = nums.at(i);
+            auto const& v = nums[i];
             if (v != prev) {
                 if (binary_search(nums.begin() + i + 1, nums.end(), v + k)) {
                     ret++;

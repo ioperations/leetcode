@@ -34,7 +34,7 @@ class Solution {
         for (int i = 0; i < size; ++i) {
             for (int j = i + 1; j < size; ++j) {
                 for (int k = j + 1; k < size; ++k) {
-                    const int tmp = t.at(i) + t.at(j) + t.at(k);
+                    const int tmp = t[i] + t[j] + t[k];
                     const int distance = std::abs(tmp - target);
                     if (distance < ret) {
                         ret = distance;
@@ -57,13 +57,12 @@ class Solution {
             j = i + 1;
             k = n - 1;
             while (j < k) {
-                const int d =
-                    abs(target - (nums.at(i) + nums.at(j) + nums.at(k)));
+                const int d = abs(target - (nums[i] + nums[j] + nums[k]));
                 if (diff >= d) {
                     diff = d;
-                    sum = nums.at(i) + nums.at(j) + nums.at(k);
+                    sum = nums[i] + nums[j] + nums[k];
                 }
-                if ((nums.at(i) + nums.at(j) + nums.at(k)) <= target) {
+                if ((nums[i] + nums[j] + nums[k]) <= target) {
                     j = j + 1;
                 } else {
                     k = k - 1;

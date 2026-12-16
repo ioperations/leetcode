@@ -30,8 +30,7 @@ class Solution {
     bool CanReplace(const string& stamp, string& target, int pos) {
         int const m = static_cast<int>(stamp.size());
         for (int i = 0; i < m; i++) {
-            if (target.at(i + pos) != '?' and
-                target.at(i + pos) != stamp.at(i)) {
+            if (target[i + pos] != '?' and target[i + pos] != stamp[i]) {
                 return false;
             }
         }
@@ -42,9 +41,9 @@ class Solution {
         int cnt = 0;
         int const m = static_cast<int>(stamp.size());
         for (int i = 0; i < m; i++) {
-            if (target.at(i + pos) != '?') {
+            if (target[i + pos] != '?') {
                 cnt++;
-                target.at(i + pos) = '?';
+                target[i + pos] = '?';
             }
         }
         return cnt;
@@ -63,8 +62,8 @@ class Solution {
         while (count != n) {
             bool flag = false;
             for (int i = 0; i <= n - m; i++) {
-                if (!vis.at(i) and CanReplace(stamp, target, i)) {
-                    vis.at(i) = 1;
+                if (!vis[i] and CanReplace(stamp, target, i)) {
+                    vis[i] = 1;
                     count += Replace(stamp, target, i);
                     flag = true;
                     ans.push_back(i);

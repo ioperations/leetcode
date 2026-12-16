@@ -24,30 +24,30 @@ class QuickSort {
 
    private:
     int Partition(std::vector<int>& arr, const int start, const int end) {
-        const int pivot = arr.at(start);
+        const int pivot = arr[start];
 
         int count = 0;
         for (int i = start + 1; i <= end; i++) {
-            if (arr.at(i) <= pivot) count++;
+            if (arr[i] <= pivot) count++;
         }
 
         const int pivot_index = start + count;
-        std::swap(arr.at(pivot_index), arr.at(start));
+        std::swap(arr[pivot_index], arr[start]);
 
         int i = start;
         int j = end;
 
         while (i < pivot_index && j > pivot_index) {
-            while (arr.at(i) <= pivot) {
+            while (arr[i] <= pivot) {
                 i++;
             }
 
-            while (arr.at(j) > pivot) {
+            while (arr[j] > pivot) {
                 j--;
             }
 
             if (i < pivot_index && j > pivot_index) {
-                std::swap(arr.at(i++), arr.at(j--));
+                std::swap(arr[i++], arr[j--]);
             }
         }
 

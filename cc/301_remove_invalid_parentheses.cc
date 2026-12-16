@@ -41,11 +41,11 @@ class Solution {
     int Removals(string const& s) {
         stack<char> st;
         for (int i = 0; i < static_cast<int>(s.length()); i++) {
-            if (s.at(i) == '(') {
-                st.push(s.at(i));
-            } else if (s.at(i) == ')') {
+            if (s[i] == '(') {
+                st.push(s[i]);
+            } else if (s[i] == ')') {
                 if (st.size() == 0 || st.top() == ')') {
-                    st.push(s.at(i));
+                    st.push(s[i]);
                 } else {
                     st.pop();
                 }

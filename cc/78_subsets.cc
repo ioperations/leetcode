@@ -33,7 +33,7 @@ class Solution {
         // not pick
         Solve(ans, temp, ind + 1, nums);
         // pick
-        int const ele = nums.at(ind);
+        int const ele = nums[ind];
         temp.push_back(ele);
         Solve(ans, std::move(temp), ind + 1, nums);
     }
@@ -59,7 +59,7 @@ class SolutionV1 {
         // not pick
         Solve(ans, temp, ind + 1, nums);
         // pick
-        int const ele = nums.at(ind);
+        int const ele = nums[ind];
         temp.push_back(ele);
         Solve(ans, std::move(temp), ind + 1, nums);
     }

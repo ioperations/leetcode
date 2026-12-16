@@ -39,16 +39,16 @@ class Solution {
         return min;
     }
     int FindDuplicateV1(std::vector<int>& nums) {
-        int slow = nums.at(0);
-        int fast = nums.at(nums.at(0));
+        int slow = nums[0];
+        int fast = nums[nums[0]];
         while (slow != fast) {
-            slow = nums.at(slow);
-            fast = nums.at(nums.at(fast));
+            slow = nums[slow];
+            fast = nums[nums[fast]];
         }
         slow = 0;
         while (slow != fast) {
-            slow = nums.at(slow);
-            fast = nums.at(fast);
+            slow = nums[slow];
+            fast = nums[fast];
         }
         return slow;
     }

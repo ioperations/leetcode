@@ -29,8 +29,8 @@ class Solution {
     int RemoveDuplicates(vector<int>& nums) {
         int idx = 0, n = static_cast<int>(nums.size());
         for (int i = 0; i < n; i++) {
-            if (idx < 2 || nums.at(idx - 2) != nums.at(i)) {
-                nums.at(idx++) = nums.at(i);
+            if (idx < 2 || nums[idx - 2] != nums[i]) {
+                nums[idx++] = nums[i];
             }
         }
 
@@ -39,7 +39,7 @@ class Solution {
 
     void MakeVectorBack(vector<int>& nums, int from, int end) {
         for (int i = from; i < end - 1; i++) {
-            nums.at(i) = nums.at(i + 1);
+            nums[i] = nums[i + 1];
         }
     }
 };
@@ -61,7 +61,7 @@ TEST(RemoveDuplicatesFromSortedAraryIi, t1) {
     EXPECT_EQ(output, ret);
 
     for (int i = 0; i < ret; i++) {
-        EXPECT_EQ(nums.at(i), ret_expected.at(i));
+        EXPECT_EQ(nums[i], ret_expected[i]);
     }
 }
 
@@ -81,7 +81,7 @@ TEST(RemoveDuplicatesFromSortedAraryIi, t2) {
     EXPECT_EQ(output, ret);
 
     for (int i = 0; i < ret; i++) {
-        EXPECT_EQ(nums.at(i), ret_expected.at(i));
+        EXPECT_EQ(nums[i], ret_expected[i]);
     }
 }
 

@@ -26,10 +26,10 @@ class Solution {
         int count = 0;
         for (int i = 0; i < static_cast<int>(nums.size()); i++) {
             for (int j = i + 1; j < static_cast<int>(nums.size()); j++) {
-                if (nums.at(i) / 2 > nums.at(j)) {
+                if (nums[i] / 2 > nums[j]) {
                     count++;
                 }
-                if (nums.at(i) / 2 == nums.at(j) && nums.at(i) % 2 == 1) {
+                if (nums[i] / 2 == nums[j] && nums[i] % 2 == 1) {
                     count++;
                 }
             }
@@ -53,13 +53,13 @@ class SolutionV2 {
         while (left <= right) {
             mid = left + (right - left) / 2;
             if (direction) {
-                if (nums.at(mid) > n) {
+                if (nums[mid] > n) {
                     right = mid - 1;
                 } else {
                     left = mid + 1;
                 }
             } else {
-                if (nums.at(mid) >= n) {
+                if (nums[mid] >= n) {
                     right = mid - 1;
                 } else {
                     left = mid + 1;
@@ -81,26 +81,24 @@ class SolutionV2 {
         cnt += Merge(nums, mid, right, temp);
 
         for (int i = left; i < right; ++i) {
-            temp.at(i) = nums.at(i);
+            temp[i] = nums[i];
         }
         int left_p = left;
         int right_p = mid;
         int idx = left;
         while (left_p < mid && right_p < right) {
-            if (temp.at(left_p) < temp.at(right_p)) {
-                cnt +=
-                    BinaryCnt(temp, right_p, right,
-                              static_cast<double>(temp.at(left_p)) / 2, false);
-                nums.at(idx++) = temp.at(left_p++);
+            if (temp[left_p] < temp[right_p]) {
+                cnt += BinaryCnt(temp, right_p, right,
+                                 static_cast<double>(temp[left_p]) / 2, false);
+                nums[idx++] = temp[left_p++];
             } else {
-                cnt +=
-                    BinaryCnt(temp, left_p, mid,
-                              static_cast<double>(temp.at(right_p)) * 2, true);
-                nums.at(idx++) = temp.at(right_p++);
+                cnt += BinaryCnt(temp, left_p, mid,
+                                 static_cast<double>(temp[right_p]) * 2, true);
+                nums[idx++] = temp[right_p++];
             }
         }
         while (left_p < mid) {
-            nums.at(idx++) = temp.at(left_p++);
+            nums[idx++] = temp[left_p++];
         }
         return cnt;
     };

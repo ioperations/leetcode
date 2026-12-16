@@ -65,7 +65,7 @@ class Solution {
    private:
     template <typename T>
     void Dfs(TreeNode<T>* root, std::vector<int>& counts) {
-        counts.at(root->val)++;
+        counts[root->val]++;
 
         if (root->left == nullptr && root->right == nullptr) {
             int count_odd = 0;
@@ -87,7 +87,7 @@ class Solution {
         }
 
         // undo this node's contribution when backtracking
-        counts.at(root->val)--;
+        counts[root->val]--;
     }
 
     // NOTE: sorts its copy of the node list; called with a copy of `path` on
@@ -100,24 +100,24 @@ class Solution {
                       return lft->val > rht->val;
                   });
 
-        int last = nodes.at(0)->val;
+        int last = nodes[0]->val;
         int count = 1;
 
         const int size = static_cast<int>(nodes.size());
         bool allow = true;
 
         for (int j = 1; j < size; j++) {
-            if (nodes.at(j)->val == last) {
+            if (nodes[j]->val == last) {
                 count++;
                 continue;
             }
             if (count % 2 == 0) {
                 count = 0;
-                last = nodes.at(j)->val;
+                last = nodes[j]->val;
             } else if (allow) {
                 allow = false;
                 count = 1;
-                last = nodes.at(j)->val;
+                last = nodes[j]->val;
             } else {
                 return false;
             }

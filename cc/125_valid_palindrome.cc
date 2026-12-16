@@ -28,7 +28,7 @@ class Solution {
         std::string ret;
         ret.reserve(n);
         for (int i = 0; i < n; ++i) {
-            char const ch = ss.at(i);
+            char const ch = ss[i];
             if ('A' <= ch && ch <= 'Z') {
                 ret += static_cast<char>(ch - 'A' + 'a');
             } else if ('a' <= ch && ch <= 'z') {
@@ -42,7 +42,7 @@ class Solution {
 
     bool IsPalindrome(string& s, int i, int j) const {
         while (i < j) {
-            if (s.at(i) == s.at(j)) {
+            if (s[i] == s[j]) {
                 i++;
                 j--;
             } else {

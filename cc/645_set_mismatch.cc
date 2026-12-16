@@ -30,14 +30,14 @@ class Solution {
         vector<int> vec;
 
         for (auto const i : nums) {
-            arr.at(i)++;
+            arr[i]++;
         }
 
         for (std::size_t i = 1; i < n + 1; i++) {
-            if (arr.at(i) > 1) vec.push_back(static_cast<int>(i));
+            if (arr[i] > 1) vec.push_back(static_cast<int>(i));
         }
         for (std::size_t i = 1; i < n + 1; i++) {
-            if (arr.at(i) == 0) vec.push_back(static_cast<int>(i));
+            if (arr[i] == 0) vec.push_back(static_cast<int>(i));
         }
         return vec;
     }

@@ -77,7 +77,7 @@ class Solution {
         vector<pair<int, int>> pairs;
         pairs.reserve(plant_time.size());
         for (auto i = 0; i < static_cast<int>(plant_time.size()); ++i) {
-            pairs.emplace_back(grow_time.at(i), plant_time.at(i));
+            pairs.emplace_back(grow_time[i], plant_time[i]);
         }
 
         // nice trick with reverse iterators for reverse sorting

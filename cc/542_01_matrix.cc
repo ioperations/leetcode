@@ -31,7 +31,7 @@ class Solution {
 
     vector<vector<int>> UpdateMatrix(vector<vector<int>>& mat) {
         int const m = static_cast<int>(mat.size());
-        int const n = static_cast<int>(mat.at(0).size());
+        int const n = static_cast<int>(mat[0].size());
         vector<vector<int>> ans(m, vector<int>(n, 0));
         queue<Node> q;
         vector<vector<int>> vis(m, vector<int>(n, 0));
@@ -49,8 +49,8 @@ class Solution {
             ans[cur.m_x][cur.m_y] = cur.m_step;
 
             for (int i = 0; i < 4; i++) {
-                int const nx = cur.m_x + m_dx.at(i);
-                int const ny = cur.m_y + m_dy.at(i);
+                int const nx = cur.m_x + m_dx[i];
+                int const ny = cur.m_y + m_dy[i];
                 if (nx < 0 || nx >= m || ny < 0 || ny >= n || vis[nx][ny]) {
                     continue;
                 }

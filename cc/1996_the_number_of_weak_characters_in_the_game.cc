@@ -23,8 +23,8 @@ using namespace std;
 namespace {
 class Solution {
     static bool Comp(vector<int>& a, vector<int>& b) {
-        if (a.at(0) == b.at(0)) return a.at(1) > b.at(1);
-        return a.at(0) < b.at(0);
+        if (a[0] == b[0]) return a[1] > b[1];
+        return a[0] < b[0];
     }
 
    public:

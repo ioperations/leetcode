@@ -22,13 +22,13 @@ class Solution {
         vector<vector<int>> tmp;
         tmp.reserve(start_time.size());
         for (int i = 0; i < static_cast<int>(start_time.size()); i++) {
-            tmp.push_back({start_time.at(i), end_time.at(i), profit.at(i)});
+            tmp.push_back({start_time[i], end_time[i], profit[i]});
         }
         sort(tmp.begin(), tmp.end());
         for (int i = 0; i < static_cast<int>(start_time.size()); i++) {
-            start_time.at(i) = tmp[i][0];
-            end_time.at(i) = tmp[i][1];
-            profit.at(i) = tmp[i][2];
+            start_time[i] = tmp[i][0];
+            end_time[i] = tmp[i][1];
+            profit[i] = tmp[i][2];
         }
     }
 
@@ -40,14 +40,12 @@ class Solution {
                                     // schedule job from timepoint i
         int res = 0;
         for (int i = static_cast<int>(start_time.size()) - 1; i >= 0; i--) {
-            auto const iter = time_profit.lower_bound(end_time.at(i));
+            auto const iter = time_profit.lower_bound(end_time[i]);
             int const val =
-                (iter == time_profit.end() ? 0 : iter->second) + profit.at(i);
-            time_profit[start_time.at(i)] =
-                max(time_profit[start_time.at(i)], val);
-            time_profit[start_time.at(i)] =
-                max(time_profit[start_time.at(i)], res);
-            res = time_profit[start_time.at(i)];
+                (iter == time_profit.end() ? 0 : iter->second) + profit[i];
+            time_profit[start_time[i]] = max(time_profit[start_time[i]], val);
+            time_profit[start_time[i]] = max(time_profit[start_time[i]], res);
+            res = time_profit[start_time[i]];
         }
         return res;
     }

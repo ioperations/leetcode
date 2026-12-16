@@ -50,7 +50,7 @@ class MyCircularQueue {
     explicit MyCircularQueue(int k) : m_v(k) {}
     bool EnQueue(int value) {
         if (IsFull()) return false;
-        m_v.at((m_start + m_len++) % static_cast<int>(m_v.size())) = value;
+        m_v[(m_start + m_len++) % static_cast<int>(m_v.size())] = value;
         return true;
     }
     bool DeQueue() {
@@ -61,11 +61,11 @@ class MyCircularQueue {
     }
     int Front() {
         if (IsEmpty()) return -1;
-        return m_v.at(m_start);
+        return m_v[m_start];
     }
     int Rear() {
         if (IsEmpty()) return -1;
-        return m_v.at((m_start + m_len - 1) % static_cast<int>(m_v.size()));
+        return m_v[(m_start + m_len - 1) % static_cast<int>(m_v.size())];
     }
     bool IsEmpty() { return !m_len; }
     bool IsFull() { return m_len == static_cast<int>(m_v.size()); }

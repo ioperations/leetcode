@@ -27,8 +27,8 @@ namespace {
 uint32_t ConstructUint32T(const std::string& s) {
     uint32_t num = 0;
     for (int i = 0; i < static_cast<int>(s.size()); i++) {
-        num += (s.at(s.size() - i - 1) == '1') ? (i == 0 ? 1U : 2U << (i - 1))
-                                               : 0U;
+        num +=
+            (s[s.size() - i - 1] == '1') ? (i == 0 ? 1U : 2U << (i - 1)) : 0U;
     }
     return num;
 }
@@ -40,9 +40,9 @@ std::string ConstructString(uint32_t n) {
 
     while (n) {
         if (n & 1U) {
-            ret.at(i) = '1';
+            ret[i] = '1';
         } else {
-            ret.at(i) = '0';
+            ret[i] = '0';
         }
         n = n >> 1;
         i++;

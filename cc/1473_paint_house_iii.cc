@@ -32,7 +32,7 @@ class Solution {
     int Solve(vector<int>& houses, vector<vector<int>>& cost, int target,
               int index, int prev_color) {
         int const num_houses = static_cast<int>(houses.size());
-        int const num_colors = static_cast<int>(cost.at(0).size());
+        int const num_colors = static_cast<int>(cost[0].size());
         if (index == num_houses) {
             if (target == 0) {
                 return 0;
@@ -45,7 +45,7 @@ class Solution {
         if (m_mem[index][prev_color][target] != -1) {
             return m_mem[index][prev_color][target];
         }
-        if (houses.at(index) == 0) {
+        if (houses[index] == 0) {
             int min_cost = INT_MAX;
             for (int color = 1; color <= num_colors; color++) {
                 int ans = 0;
@@ -61,12 +61,12 @@ class Solution {
             }
             return m_mem[index][prev_color][target] = min_cost;
         }
-        if (houses.at(index) == prev_color) {
+        if (houses[index] == prev_color) {
             return m_mem[index][prev_color][target] =
                        Solve(houses, cost, target, index + 1, prev_color);
         }
         return m_mem[index][prev_color][target] =
-                   Solve(houses, cost, target - 1, index + 1, houses.at(index));
+                   Solve(houses, cost, target - 1, index + 1, houses[index]);
     }
 
    public:

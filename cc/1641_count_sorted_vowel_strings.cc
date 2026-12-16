@@ -73,10 +73,10 @@ class Solution {
         vector<int> dp(5, 1);
         for (int i = 0; i < n; i++) {
             for (int j = 1; j < 5; j++) {
-                dp.at(j) = dp.at(j - 1) + dp.at(j);
+                dp[j] = dp[j - 1] + dp[j];
             }
         }
-        return dp.at(4);
+        return dp[4];
     }
 };
 

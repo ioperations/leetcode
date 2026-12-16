@@ -38,20 +38,20 @@ class Solution {
         table[0][0] = true;
 
         while (q1.size()) {
-            int const tmp1 = q1.at(0), tmp2 = q2.at(0);
+            int const tmp1 = q1[0], tmp2 = q2[0];
             if (tmp1 == l1 && tmp2 == l2) return true;
 
             if (tmp1 == l1) {
                 c1 = '0';
             } else {
-                c1 = s1.at(tmp1);
+                c1 = s1[tmp1];
             }
             if (tmp2 == l2) {
                 c2 = '0';
             } else {
-                c2 = s2.at(tmp2);
+                c2 = s2[tmp2];
             }
-            c3 = s3.at(tmp1 + tmp2);
+            c3 = s3[tmp1 + tmp2];
 
             q1.erase(q1.begin());
             q2.erase(q2.begin());
@@ -95,13 +95,12 @@ class Solution {
                 if (i == 0 && j == 0) {
                     dp[i][j] = true;
                 } else if (i == 0) {
-                    dp[i][j] = dp[i][j - 1] && s2.at(j - 1) == s3.at(i + j - 1);
+                    dp[i][j] = dp[i][j - 1] && s2[j - 1] == s3[i + j - 1];
                 } else if (j == 0) {
-                    dp[i][j] = dp[i - 1][j] && s1.at(i - 1) == s3.at(i + j - 1);
+                    dp[i][j] = dp[i - 1][j] && s1[i - 1] == s3[i + j - 1];
                 } else {
-                    dp[i][j] =
-                        ((dp[i - 1][j] && s1.at(i - 1) == s3.at(i + j - 1)) ||
-                         (dp[i][j - 1] && s2.at(j - 1) == s3.at(i + j - 1)));
+                    dp[i][j] = ((dp[i - 1][j] && s1[i - 1] == s3[i + j - 1]) ||
+                                (dp[i][j - 1] && s2[j - 1] == s3[i + j - 1]));
                 }
             }
         }

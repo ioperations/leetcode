@@ -22,7 +22,7 @@ class Solution {
         std::vector<std::vector<int>>& ret = intervals;
         sort(ret.begin(), ret.end(),
              [](const std::vector<int>& a, const std::vector<int>& b) {
-                 return a.at(0) < b.at(0);
+                 return a[0] < b[0];
              });
         for (int i = 0; i < static_cast<int>(ret.size()) - 1; i++) {
             if (ret[i][1] >= ret[i + 1][0]) {
@@ -30,7 +30,7 @@ class Solution {
                     (ret[i + 1][0] > ret[i][0]) ? ret[i][0] : ret[i + 1][0];
                 ret[i + 1][1] =
                     (ret[i + 1][1] > ret[i][1]) ? ret[i + 1][1] : ret[i][1];
-                ret.at(i) = std::vector<int>{};
+                ret[i] = std::vector<int>{};
             }
         }
         ret.erase(

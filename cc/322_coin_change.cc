@@ -37,15 +37,15 @@ class Solution {
                 return 0;
             }
             if (cache.find(a) != cache.end()) {
-                return cache.at(a);
+                return cache[a];
             }
 
             int ret = -1;
 
             for (int i = static_cast<int>(coins.size()) - 1; i >= 0; i--) {
-                if (coins.at(i) <= a) {
-                    int const tmp = fun(a - coins.at(i));
-                    cache[a - coins.at(i)] = tmp;
+                if (coins[i] <= a) {
+                    int const tmp = fun(a - coins[i]);
+                    cache[a - coins[i]] = tmp;
 
                     if (tmp != -1) {
                         ret = 1 + (ret == -1 ? tmp : std::min(ret - 1, tmp));
@@ -63,15 +63,15 @@ class Solution {
 
     int CoinChangeV1(std::vector<int>& coins, int amount) {
         std::vector<int> h((amount + 1), INT_MAX - 1);
-        h.at(0) = 0;
+        h[0] = 0;
         for (int i = 0; i < static_cast<int>(h.size()); i++) {
             for (int const coin : coins) {
                 if (i >= coin) {
-                    h.at(i) = std::min(h.at(i), 1 + h.at(i - coin));
+                    h[i] = std::min(h[i], 1 + h[i - coin]);
                 }
             }
         }
-        return (h.at(h.size() - 1) < INT_MAX - 1) ? h.at(h.size() - 1) : -1;
+        return (h[h.size() - 1] < INT_MAX - 1) ? h[h.size() - 1] : -1;
     }
 
     int CoinChangeV2(std::vector<int>& arr, int sum) {
@@ -88,8 +88,8 @@ class Solution {
         }
 
         for (int i = 1; i <= sum; i++) {
-            if (i % arr.at(0) == 0) {
-                dp[1][i] = i / arr.at(0);
+            if (i % arr[0] == 0) {
+                dp[1][i] = i / arr[0];
             } else {
                 dp[1][i] = INT_MAX - 1;
             }
@@ -97,9 +97,9 @@ class Solution {
 
         for (int i = 1; i <= n; i++) {
             for (int j = 1; j <= sum; j++) {
-                if (arr.at(i - 1) <= j) {
+                if (arr[i - 1] <= j) {
                     dp[i][j] =
-                        std::min(dp[i - 1][j], dp[i][j - arr.at(i - 1)] + 1);
+                        std::min(dp[i - 1][j], dp[i][j - arr[i - 1]] + 1);
                 } else {
                     dp[i][j] = dp[i - 1][j];
                 }

@@ -49,13 +49,13 @@ class Solution {
         }
 
         for (int i = 1; i < 10; i++) {
-            if (visiable.at(i - 1)) {
-                ret.at(index) = static_cast<char>('0' + i);
-                visiable.at(i - 1) = false;
+            if (visiable[i - 1]) {
+                ret[index] = static_cast<char>('0' + i);
+                visiable[i - 1] = false;
                 if (Gen(ret, index + 1, size, visiable)) {
                     return true;
                 }
-                visiable.at(i - 1) = true;
+                visiable[i - 1] = true;
             }
         }
         return false;
@@ -63,12 +63,12 @@ class Solution {
 
     bool CheckFunc(const string& str) {
         for (int i = 0; i < static_cast<int>(m_pattern.size()); i++) {
-            if (m_pattern.at(i) == 'I') {
-                if (str.at(i) >= str.at(i + 1)) {
+            if (m_pattern[i] == 'I') {
+                if (str[i] >= str[i + 1]) {
                     return false;
                 }
             } else {
-                if (str.at(i) <= str.at(i + 1)) {
+                if (str[i] <= str[i + 1]) {
                     return false;
                 }
             }

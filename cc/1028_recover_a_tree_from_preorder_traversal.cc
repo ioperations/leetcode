@@ -40,7 +40,7 @@ class Solution {
             return nullptr;
         }
 
-        const auto& now = m_string_info.at(static_cast<size_t>(m_index));
+        const auto& now = m_string_info[static_cast<size_t>(m_index)];
         if (current_index != now.m_depth) {
             return nullptr;
         }
@@ -55,7 +55,7 @@ class Solution {
     void Tranverse(const std::string& value) {
         int dash = 0;
         for (int i = 0; i < static_cast<int>(value.size()); i++) {
-            if (value.at(static_cast<size_t>(i)) == '-') {
+            if (value[static_cast<size_t>(i)] == '-') {
                 dash++;
                 continue;
             }
@@ -63,9 +63,9 @@ class Solution {
             string v;
             int k = 0;
             for (int j = i; j < static_cast<int>(value.size()) &&
-                            value.at(static_cast<size_t>(j)) != '-';
+                            value[static_cast<size_t>(j)] != '-';
                  j++) {
-                v += value.at(static_cast<size_t>(j));
+                v += value[static_cast<size_t>(j)];
                 k++;
             }
             i = i + k - 1;

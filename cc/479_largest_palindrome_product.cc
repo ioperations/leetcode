@@ -22,7 +22,7 @@ class Solution {
         int left = 0;
         int right = static_cast<int>(s.length()) - 1;
         while (left < right) {
-            if (s.at(left++) != s.at(right--)) return false;
+            if (s[left++] != s[right--]) return false;
         }
         return true;
     }
@@ -98,7 +98,7 @@ class Solution {
         }
 
         while (left >= 0) {
-            if (s.at(left) == s.at(right)) {
+            if (s[left] == s[right]) {
                 left--;
                 right++;
 

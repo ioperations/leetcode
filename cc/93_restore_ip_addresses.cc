@@ -40,8 +40,8 @@ class Solution {
             return;
         }
 
-        if (index < size && s.at(index) == '0') {
-            Check(s, ans + s.at(index) + ".", len - 1, index + 1);
+        if (index < size && s[index] == '0') {
+            Check(s, ans + s[index] + ".", len - 1, index + 1);
             return;
         }
 
@@ -52,7 +52,7 @@ class Solution {
 
         std::string x;
         for (int i = index; i <= c; i++) {
-            x += s.at(i);
+            x += s[i];
             if (x.length() == 3 && x > "255") {
                 break;
             }

@@ -26,29 +26,29 @@ class Solution {
 
         for (; i < nums1.size() || j < nums2.size();) {
             if (i < nums1.size() && j < nums2.size()) {
-                if (nums1.at(i) < nums2.at(j)) {
-                    merged.push_back(nums1.at(i));
+                if (nums1[i] < nums2[j]) {
+                    merged.push_back(nums1[i]);
                     i++;
                 } else {
-                    merged.push_back(nums2.at(j));
+                    merged.push_back(nums2[j]);
                     j++;
                 }
             } else if (i == nums1.size()) {
-                merged.push_back(nums2.at(j));
+                merged.push_back(nums2[j]);
                 j++;
             } else if (j == nums2.size()) {
-                merged.push_back(nums1.at(i));
+                merged.push_back(nums1[i]);
                 i++;
             }
         }
 
         if (size % 2 == 1) {
-            return merged.at(static_cast<size_t>((size - 1) / 2));
+            return merged[static_cast<size_t>((size - 1) / 2)];
         }
 
         return (static_cast<double>(
-                   merged.at(static_cast<size_t>((size - 1) / 2)) +
-                   merged.at(static_cast<size_t>(size) / 2))) /
+                   merged[static_cast<size_t>((size - 1) / 2)] +
+                   merged[static_cast<size_t>(size) / 2])) /
                2;
     }
 };

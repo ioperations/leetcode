@@ -37,18 +37,18 @@ class Solution {
         auto const size = blocks.size();
         int white_size = 0;
         for (int i = 0; i < k; i++) {
-            if (blocks.at(static_cast<size_t>(i)) == 'W') {
+            if (blocks[static_cast<size_t>(i)] == 'W') {
                 white_size++;
             }
         }
 
         int ret = white_size;
         for (int i = k; i < size; i++) {
-            if (blocks.at(static_cast<size_t>(i)) == 'W') {
+            if (blocks[static_cast<size_t>(i)] == 'W') {
                 white_size++;
             }
 
-            if (blocks.at(static_cast<size_t>(i - k)) == 'W') {
+            if (blocks[static_cast<size_t>(i - k)] == 'W') {
                 white_size--;
             }
 

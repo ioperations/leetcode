@@ -28,7 +28,7 @@ class Solution {
     TreeNode* Helper(vector<int>& nums, int start, int end) const {
         if (start > end) return nullptr;
         int const mid = start + (end - start) / 2;
-        auto* bs_ttree = new TreeNode(nums.at(mid));
+        auto* bs_ttree = new TreeNode(nums[mid]);
         bs_ttree->left = Helper(nums, start, mid - 1);
         bs_ttree->right = Helper(nums, mid + 1, end);
         return bs_ttree;

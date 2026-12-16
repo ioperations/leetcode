@@ -28,12 +28,12 @@ void Processing(std::vector<int> const& nums) {
             return 1;
         }
 
-        if (dp.at(nums) != -1) {
-            return dp.at(nums);
+        if (dp[nums] != -1) {
+            return dp[nums];
         }
 
-        dp.at(nums) = nums / 3 + dp_fun(nums / 3 + nums % 3);
-        return dp.at(nums);
+        dp[nums] = nums / 3 + dp_fun(nums / 3 + nums % 3);
+        return dp[nums];
     };
 
     for (const auto& pingzi : nums) {

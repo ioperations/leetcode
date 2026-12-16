@@ -25,8 +25,8 @@ class Solution {
     std::array<char, 26> m_vow{};
     void SetType() {
         m_vow.fill(5);
-        m_vow.at(0) = 0, m_vow.at('e' - 'a') = 1, m_vow.at('i' - 'a') = 2,
-        m_vow.at('o' - 'a') = 3, m_vow.at('u' - 'a') = 4;
+        m_vow[0] = 0, m_vow['e' - 'a'] = 1, m_vow['i' - 'a'] = 2,
+        m_vow['o' - 'a'] = 3, m_vow['u' - 'a'] = 4;
     }
 
     inline long long LessEq(std::string& word, int k) {
@@ -37,19 +37,19 @@ class Solution {
 
         int cnt_vow = 0;
         for (int l = 0, r = 0; r < m_n; r++) {
-            int type = m_vow.at(word.at(r) - 'a');
+            int type = m_vow[word[r] - 'a'];
 
             if (type < 5) {
-                last_pos.at(type) = r;
-                if (freq.at(type) == 0) cnt_vow++;
+                last_pos[type] = r;
+                if (freq[type] == 0) cnt_vow++;
             }
 
-            freq.at(type)++;
+            freq[type]++;
 
-            while (freq.at(5) > k) {
-                type = m_vow.at(word.at(l) - 'a');
-                freq.at(type)--;
-                if (type < 5 && freq.at(type) == 0) cnt_vow--;
+            while (freq[5] > k) {
+                type = m_vow[word[l] - 'a'];
+                freq[type]--;
+                if (type < 5 && freq[type] == 0) cnt_vow--;
                 l++;
             }
             int const min_pos =

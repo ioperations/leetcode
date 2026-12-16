@@ -49,9 +49,9 @@ class Solution {
             "XL", "X",  "IX", "V",  "IV", "I"};
         string res;
         for (int i = 0; i < std::size(normal); i++) {
-            while (num >= normal.at(i)) {
-                res.append(roman.at(i));
-                num -= normal.at(i);
+            while (num >= normal[i]) {
+                res.append(roman[i]);
+                num -= normal[i];
             }
         }
         return res;

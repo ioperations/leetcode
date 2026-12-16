@@ -29,7 +29,7 @@ class Solution {
         while (low < high) {
             int const mid = low + (high - low) / 2;
 
-            if (matrix.at(mid).size()) {
+            if (matrix[mid].size()) {
                 if (matrix[low][0] == target) {
                     return true;
                 }
@@ -45,7 +45,7 @@ class Solution {
         }
 
         low = 0;
-        int high_col = static_cast<int>(matrix.at(first_dimension).size());
+        int high_col = static_cast<int>(matrix[first_dimension].size());
 
         while (low < high_col) {
             int const mid = low + (high_col - low) / 2;
@@ -66,7 +66,7 @@ class Solution {
     bool SearchMatrixV2(vector<vector<int>>& matrix, int target) {
         int const rows = static_cast<int>(matrix.size());
         if (rows == 0) return false;
-        int const cols = static_cast<int>(matrix.at(0).size());
+        int const cols = static_cast<int>(matrix[0].size());
         int row = 0, col = cols - 1;
 
         while (row < rows && col > -1) {

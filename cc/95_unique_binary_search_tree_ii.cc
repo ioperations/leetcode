@@ -59,17 +59,17 @@ class Solution {
                 return ret;
             }
             if (j == 1) {
-                ret.push_back(new TreeNode(ele.at(0)));
+                ret.push_back(new TreeNode(ele[0]));
                 return ret;
             }
             if (j == 2) {
-                auto* n1 = new TreeNode(ele.at(0));
-                n1->right = new TreeNode(ele.at(1));
+                auto* n1 = new TreeNode(ele[0]);
+                n1->right = new TreeNode(ele[1]);
 
                 ret.push_back(n1);
 
-                n1 = new TreeNode(ele.at(1));
-                n1->left = new TreeNode(ele.at(0));
+                n1 = new TreeNode(ele[1]);
+                n1->left = new TreeNode(ele[0]);
                 ret.push_back(n1);
 
                 return ret;

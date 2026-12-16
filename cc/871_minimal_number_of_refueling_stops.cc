@@ -53,14 +53,14 @@ class Solution {
 
         for (int i = 0; i < n; i++) {
             for (int j = i; j >= 0; j--) {
-                if (dp.at(j) >= stations[i][0]) {
-                    dp.at(j + 1) = max(dp.at(j + 1), dp.at(j) + stations[i][1]);
+                if (dp[j] >= stations[i][0]) {
+                    dp[j + 1] = max(dp[j + 1], dp[j] + stations[i][1]);
                 }
             }
         }
 
         for (int i = 0; i <= n; i++) {
-            if (dp.at(i) >= target) return i;
+            if (dp[i] >= target) return i;
         }
         return -1;
     }

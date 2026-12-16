@@ -28,15 +28,15 @@ class Solution {
                                     'A', 'E', 'I', 'O', 'U'};
 
         for (int i = 0; i < static_cast<int>(s.size()); i++) {
-            if (vowels.count(s.at(i))) {
+            if (vowels.count(s[i])) {
                 z.push(i);
-                num.push(s.at(i));
+                num.push(s[i]);
             }
         }
         while (z.size()) {
             int const d = z.top();
 
-            s.at(d) = num.front();
+            s[d] = num.front();
             num.pop();
             z.pop();
         }

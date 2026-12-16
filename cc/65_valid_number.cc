@@ -85,7 +85,7 @@ class Solution {
     // 0 to 9 sequences.
     static bool ParseDigits(const string& s, int& i) {
         int j = i;
-        while (j < static_cast<int>(s.size()) && IsDigit(s.at(j))) {
+        while (j < static_cast<int>(s.size()) && IsDigit(s[j])) {
             j++;
         }
         if (j == i) {  // Length of the consumed digit run.
@@ -97,7 +97,7 @@ class Solution {
 
     static void ParseSignedPrefix(const string& s, int& i) {
         if (i < static_cast<int>(s.size()) &&
-            (s.at(i) == k_plus || s.at(i) == k_minus)) {
+            (s[i] == k_plus || s[i] == k_minus)) {
             i++;
         }
     }
@@ -117,13 +117,13 @@ class Solution {
             if (i == static_cast<int>(s.size())) {
                 return false;
             }
-            if (s.at(i) == k_dot) {
+            if (s[i] == k_dot) {
                 i++;
                 // Fractional digits are optional, e.g. "4.".
                 ParseDigits(s, i);
                 return true;
             }
-        } else if (s.at(i) == k_dot) {
+        } else if (s[i] == k_dot) {
             i++;
             // A dot must be followed by digits, e.g. "-.9" but not ".".
             return ParseDigits(s, i);
@@ -146,7 +146,7 @@ class Solution {
         if (i == static_cast<int>(s.size())) {
             return false;
         }
-        if (s.at(i) != k_e && s.at(i) != k_E) {
+        if (s[i] != k_e && s[i] != k_E) {
             return false;
         }
         i++;

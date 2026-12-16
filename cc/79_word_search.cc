@@ -34,10 +34,10 @@ class Solution {
         m_expect_size = static_cast<int>(word.size());
         m_s.resize(m_expect_size);
         m_row = static_cast<int>(board.size());
-        m_col = static_cast<int>(board.at(0).size());
+        m_col = static_cast<int>(board[0].size());
         for (int i = 0; i < m_row; i++) {
             for (int j = 0; j < m_col; j++) {
-                if (board[i][j] == word.at(0)) {
+                if (board[i][j] == word[0]) {
                     Backtrack(i, j, board, word);
                 }
             }
@@ -67,11 +67,11 @@ class Solution {
         if (m_index >= static_cast<int>(word.size())) {
             return;  // Base case: the whole word has already been matched.
         }
-        if (word.at(m_index) != board[i][j]) {
+        if (word[m_index] != board[i][j]) {
             return;  // Search pruning: the cell does not continue the word.
         }
 
-        m_s.at(m_index) = board[i][j];  // Make move.
+        m_s[m_index] = board[i][j];  // Make move.
         board[i][j] = k_visited_mark;
         m_index++;
 
@@ -81,14 +81,14 @@ class Solution {
         }
 
         for (int k = 0; k < k_num_dirs; k++) {
-            const int next_row = i + k_dirs.at(k);
-            const int next_col = j + k_dirs.at(k + 1);
+            const int next_row = i + k_dirs[k];
+            const int next_col = j + k_dirs[k + 1];
             if (IsSafe(next_row, next_col)) {
                 Backtrack(next_row, next_col, board, word);
             }
         }
 
-        board[i][j] = m_s.at(m_index - 1);  // Undo move.
+        board[i][j] = m_s[m_index - 1];  // Undo move.
         m_index--;
     }
 };
@@ -100,7 +100,7 @@ class SolutionV2 {
         if (m == 0) {
             return false;
         }
-        const int n = static_cast<int>(board.at(0).size());
+        const int n = static_cast<int>(board[0].size());
         m_num_rows = m;
         m_num_cols = n;
 
@@ -146,7 +146,7 @@ class SolutionV2 {
             // Re-push this cell to resume with the next direction later.
             st.push({top.row, top.col, top.pos, top.dir + 1});
 
-            if (board[top.row][top.col] != word.at(top.pos)) {
+            if (board[top.row][top.col] != word[top.pos]) {
                 st.pop();
                 m_visited[top.row][top.col] = false;
                 continue;
@@ -171,7 +171,7 @@ class SolutionV2 {
         if (top.dir >= k_num_dirs) {
             return false;
         }
-        const auto step = k_dirs.at(top.dir);
+        const auto step = k_dirs[top.dir];
         const int next_row = top.row + step.first;
         const int next_col = top.col + step.second;
         if (next_row < 0 || next_row >= m_num_rows || next_col < 0 ||
@@ -194,14 +194,14 @@ class SolutionV3 {
             return false;
         }
         m_num_rows = static_cast<int>(board.size());
-        m_num_cols = static_cast<int>(board.at(0).size());
+        m_num_cols = static_cast<int>(board[0].size());
         if (static_cast<int>(word.size()) > m_num_rows * m_num_cols) {
             return false;
         }
 
         for (int i = 0; i < m_num_rows; i++) {
             for (int j = 0; j < m_num_cols; j++) {
-                if (board[i][j] == word.at(0)) {
+                if (board[i][j] == word[0]) {
                     m_visited.assign(m_num_rows,
                                      vector<bool>(m_num_cols, false));
                     if (Dfs(i, j, 0, board, word)) {
@@ -226,14 +226,13 @@ class SolutionV3 {
         if (i < 0 || j < 0 || i >= m_num_rows || j >= m_num_cols) {
             return false;
         }
-        if (m_visited[i][j] || board[i][j] != word.at(pos)) {
+        if (m_visited[i][j] || board[i][j] != word[pos]) {
             return false;
         }
 
         m_visited[i][j] = true;
         for (int k = 0; k < k_num_dirs; k++) {
-            if (Dfs(i + k_dirs.at(k), j + k_dirs.at(k + 1), pos + 1, board,
-                    word)) {
+            if (Dfs(i + k_dirs[k], j + k_dirs[k + 1], pos + 1, board, word)) {
                 return true;
             }
         }

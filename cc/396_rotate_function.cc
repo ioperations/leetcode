@@ -33,7 +33,7 @@ class Solution {
         for (int i = 0; i < size; i++) {
             int tmp_sum = 0;
             for (int j = 0; j < size; j++) {
-                tmp_sum += j * nums.at(j);
+                tmp_sum += j * nums[j];
             }
             tmp = std::max(tmp_sum, tmp);
             int const z = nums.back();
@@ -50,15 +50,15 @@ class Solution {
         int rolling{0};
         int ans{INT_MIN};
 
-        for (int i = 0; i < n; i++) rolling += (i * nums.at(i));
+        for (int i = 0; i < n; i++) rolling += (i * nums[i]);
 
         ans = std::max(ans, rolling);
 
         for (int j = 1, i = n; i < (n * 2) - 1; i++, j++) {
             rolling -= sum;
-            sum -= nums.at(j);
-            sum += nums.at(i);
-            rolling += ((n - 1) * nums.at(i));
+            sum -= nums[j];
+            sum += nums[i];
+            rolling += ((n - 1) * nums[i]);
             ans = std::max(ans, rolling);
         }
 

@@ -83,10 +83,10 @@ ListNode* CreateList(const std::vector<int>& vals) {
     if (vals.empty()) {
         return nullptr;
     }
-    auto* head = new ListNode(vals.at(0));
+    auto* head = new ListNode(vals[0]);
     ListNode* curr = head;
     for (size_t i = 1; i < vals.size(); i++) {
-        curr->next = new ListNode(vals.at(i));
+        curr->next = new ListNode(vals[i]);
         curr = curr->next;
     }
     return head;

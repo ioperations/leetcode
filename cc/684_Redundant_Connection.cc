@@ -99,7 +99,7 @@ class Solution {
         };
 
         for (const auto& edge : edges) {
-            int const u = edge.at(0), v = edge.at(1);
+            int const u = edge[0], v = edge[1];
 
             if (graph.count(u) && graph.count(v) && is_connected(u, v)) {
                 return edge;

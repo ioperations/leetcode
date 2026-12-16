@@ -111,10 +111,10 @@ TreeNode* ConstructTree(const std::vector<int>& elements) {
         return nullptr;
     }
 
-    auto* root = new TreeNode(elements.at(0));
+    auto* root = new TreeNode(elements[0]);
 
     for (size_t i = 1; i < elements.size(); i++) {
-        root = AddToRoot(root, elements.at(i));
+        root = AddToRoot(root, elements[i]);
     }
 
     return root;
@@ -135,7 +135,7 @@ void ExpectEqRight(TreeNode const* const root,
     TreeNode const* n = root;
     int i = 0;
     while (n != nullptr) {
-        EXPECT_EQ(elements.at(i), n->val);
+        EXPECT_EQ(elements[i], n->val);
         i++;
         n = n->right;
     }

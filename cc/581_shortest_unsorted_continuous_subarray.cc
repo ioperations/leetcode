@@ -26,16 +26,16 @@ class Solution {
         priority_queue<int, vector<int>, std::greater<>> q2;
         int i = 0, n = static_cast<int>(nums.size()), j = 0;
         for (i = 0; i < n; i++) {
-            q1.push(nums.at(static_cast<std::size_t>(i)));
-            q2.push(nums.at(static_cast<std::size_t>(i)));
+            q1.push(nums[static_cast<std::size_t>(i)]);
+            q2.push(nums[static_cast<std::size_t>(i)]);
         }
         for (i = 0; i < n; i++) {
-            if (nums.at(static_cast<std::size_t>(i)) != q2.top()) break;
+            if (nums[static_cast<std::size_t>(i)] != q2.top()) break;
             q2.pop();
         }
         if (i == n) return 0;
         for (j = n - 1; j >= 0; j--) {
-            if (nums.at(static_cast<std::size_t>(j)) != q1.top()) break;
+            if (nums[static_cast<std::size_t>(j)] != q1.top()) break;
             q1.pop();
         }
         return j - i + 1;

@@ -27,7 +27,7 @@ class Solution {
     int LenLongestFibSubseq(vector<int>& arr) {
         m_size = static_cast<int>(arr.size());
         for (int i = 0; i < m_size; ++i) {
-            m_value_to_index[arr.at(i)] = i;
+            m_value_to_index[arr[i]] = i;
         }
         this->m_arr = arr;
         auto const v = Next(0, 0, 0, 0);
@@ -43,12 +43,12 @@ class Solution {
         }
         if (curr_len == 0) {
             return std::max(Next(index + 1, now, next, curr_len),
-                            Next(index + 1, m_arr.at(index), next, 1));
+                            Next(index + 1, m_arr[index], next, 1));
         }
 
         if (curr_len == 1) {
             return std::max(
-                Next(index + 1, m_arr.at(index), now + m_arr.at(index), 2),
+                Next(index + 1, m_arr[index], now + m_arr[index], 2),
                 Next(index + 1, now, next, 1));
         }
 

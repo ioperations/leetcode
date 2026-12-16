@@ -23,7 +23,7 @@ namespace {
 class Solution {
    public:
     static bool Comp(vector<int> const& p1, vector<int> const& p2) {
-        return (p1.at(1) > p2.at(1));
+        return (p1[1] > p2[1]);
     }
 
     int MaximumUnits(vector<vector<int>>& b, int t) {

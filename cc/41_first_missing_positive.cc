@@ -36,25 +36,25 @@ class Solution {
         int const n = static_cast<int>(nums.size());
         // making all negative to zero as they are useless
         for (int i = 0; i < n; i++) {
-            if (nums.at(i) < 0) nums.at(i) = 0;
+            if (nums[i] < 0) nums[i] = 0;
         }
 
         // marking -ve for present
         for (int i = 0; i < n; i++) {
-            int const val = abs(nums.at(i));
+            int const val = abs(nums[i]);
             if (val >= 1 && val <= n) {
                 int const idx = val - 1;
-                if (nums.at(static_cast<size_t>(idx)) == 0) {
-                    nums.at(static_cast<size_t>(idx)) = -(n + 1);
-                } else if (nums.at(static_cast<size_t>(idx)) > 0) {
-                    nums.at(static_cast<size_t>(idx)) *= -1;
+                if (nums[static_cast<size_t>(idx)] == 0) {
+                    nums[static_cast<size_t>(idx)] = -(n + 1);
+                } else if (nums[static_cast<size_t>(idx)] > 0) {
+                    nums[static_cast<size_t>(idx)] *= -1;
                 }
             }
         }
 
         // check first missing positive number
         for (int i = 0; i < n; i++) {
-            if (nums.at(static_cast<size_t>(i)) >= 0) return (i + 1);
+            if (nums[static_cast<size_t>(i)] >= 0) return (i + 1);
         }
 
         return (n + 1);

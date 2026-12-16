@@ -19,8 +19,8 @@ class Solution {
         unordered_map<char, pair<int, int>> m;
         int idx = static_cast<int>(s.size());
         for (int i = 0; i < static_cast<int>(s.size()); i++) {
-            m[s.at(i)].first++;
-            m[s.at(i)].second = i;
+            m[s[i]].first++;
+            m[s[i]].second = i;
         }
         for (const auto& [c, p] : m) {
             if (p.first == 1) {

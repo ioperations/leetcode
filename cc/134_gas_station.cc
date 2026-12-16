@@ -32,13 +32,13 @@ class Solution {
         */
         int const n = static_cast<int>(gas.size());
         for (int i = 0; i < n; ++i) {
-            int cur_gas = gas.at(i);
+            int cur_gas = gas[i];
             for (int j = 0; j < n; ++j) {
-                cur_gas -= cost.at((i + j) % n);
+                cur_gas -= cost[(i + j) % n];
                 if (cur_gas < 0) {
                     continue;
                 }
-                cur_gas += gas.at((i + j + 1) % n);
+                cur_gas += gas[(i + j + 1) % n];
             }
             if (cur_gas > 0) {
                 return i;
@@ -56,8 +56,8 @@ class SolutionV {
         size_t start = 0;
 
         for (size_t i = 0; i < static_cast<size_t>(gas.size()); i++) {
-            curr_gas += (gas.at(i) - cost.at(i));
-            total_gas += (gas.at(i) - cost.at(i));
+            curr_gas += (gas[i] - cost[i]);
+            total_gas += (gas[i] - cost[i]);
 
             if (curr_gas < 0) {
                 start = i + 1;

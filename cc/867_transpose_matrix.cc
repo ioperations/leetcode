@@ -17,7 +17,7 @@ class Solution {
    public:
     vector<vector<int>> Transpose(vector<vector<int>>& matrix) const {
         int const n = static_cast<int>(matrix.size());
-        int const m = static_cast<int>(matrix.at(0).size());
+        int const m = static_cast<int>(matrix[0].size());
         vector<vector<int>> res(m, vector<int>(n, 0));
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < m; j++) {

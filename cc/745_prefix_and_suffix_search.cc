@@ -32,13 +32,11 @@ class Trie {
         int m_end_idx;
 
        public:
-        bool Contains(char ch) { return (m_child.at(ch - 'a') != nullptr); }
+        bool Contains(char ch) { return (m_child[ch - 'a'] != nullptr); }
 
-        void PutNode(char ch, Node* new_node) {
-            m_child.at(ch - 'a') = new_node;
-        }
+        void PutNode(char ch, Node* new_node) { m_child[ch - 'a'] = new_node; }
 
-        Node* GetNext(char ch) { return m_child.at(ch - 'a'); }
+        Node* GetNext(char ch) { return m_child[ch - 'a']; }
 
         void SetIdx(int i) { m_end_idx = i; }
 
@@ -114,7 +112,7 @@ class WordFilter {
         */
         int const len = static_cast<int>(words.size());
         for (int i = 0; i < len; i++) {
-            string const& str = words.at(i);
+            string const& str = words[i];
             int const n = static_cast<int>(str.size());
 
             for (int j = 0; j <= n; j++) {
@@ -167,12 +165,12 @@ class WordFilterMy {
         int const size = static_cast<int>(words.size());
         for (int i = 0; i < size; i++) {
             PrefixTree* z = &m_root;
-            string const tmp = words.at(i);
-            reverse(words.at(i).begin(), words.at(i).end());
+            string const tmp = words[i];
+            reverse(words[i].begin(), words[i].end());
 
             for (auto& ptr : tmp) {
                 z = &z->m_node[ptr];
-                z->m_n.push_back(Pp{words.at(i), i});
+                z->m_n.push_back(Pp{words[i], i});
             }
         }
     }

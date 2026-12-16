@@ -61,7 +61,7 @@ class Solution {
         while (ite_new->m_next != nullptr) {
             if (ite_old_dup->m_random != nullptr) {
                 ite_new->m_next->m_random =
-                    new_nodes.at(map.at(ite_old_dup->m_random));
+                    new_nodes[map[ite_old_dup->m_random]];
             }
             ite_new = ite_new->m_next;
             ite_old_dup = ite_old_dup->m_next;
@@ -83,7 +83,7 @@ Node* ConstructNode(std::vector<std::vector<std::optional<int>>>& vec) {
     std::vector<Node*> cache;
     cache.reserve(vec.size());
     for (auto& ptr : vec) {
-        ite->m_next = new Node(ptr.at(0).value());
+        ite->m_next = new Node(ptr[0].value());
         ite = ite->m_next;
         cache.push_back(ite);
     }
@@ -93,7 +93,7 @@ Node* ConstructNode(std::vector<std::vector<std::optional<int>>>& vec) {
     int i = 0;
     while (ite->m_next != nullptr && i < len) {
         if (vec[i][1].has_value()) {
-            ite->m_next->m_random = cache.at(vec[i][1].value());
+            ite->m_next->m_random = cache[vec[i][1].value()];
         }
         i++;
         ite = ite->m_next;
@@ -111,7 +111,7 @@ std::vector<std::vector<std::optional<int>>> RestoreNode(Node* node) {
     while (ite != nullptr) {
         map[ite] = i;
         std::vector<std::optional<int>> myret(2, std::optional<int>());
-        myret.at(0) = ite->m_val;
+        myret[0] = ite->m_val;
         ite = ite->m_next;
         ret.push_back(myret);
         i++;

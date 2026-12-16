@@ -43,7 +43,7 @@ class NumArray {
 
     void Build(ll v, ll tl, ll tr) {
         if (tl == tr) {
-            m_segarr.at(v) = m_vp.at(tl);
+            m_segarr[v] = m_vp[tl];
             return;
         }
 
@@ -51,12 +51,12 @@ class NumArray {
         Build(2 * v, tl, tm);
         Build(2 * v + 1, tm + 1, tr);
 
-        m_segarr.at(v) = Combine(m_segarr.at(2 * v), m_segarr.at(2 * v + 1));
+        m_segarr[v] = Combine(m_segarr[2 * v], m_segarr[2 * v + 1]);
     }
 
     void Upd(ll v, ll tl, ll tr, ll ind, ll val) {
         if (tl == ind && tr == ind) {
-            m_segarr.at(v) = val;
+            m_segarr[v] = val;
             return;
         }
 
@@ -69,7 +69,7 @@ class NumArray {
         Upd(2 * v, tl, tm, ind, val);
         Upd(2 * v + 1, tm + 1, tr, ind, val);
 
-        m_segarr.at(v) = Combine(m_segarr.at(2 * v), m_segarr.at(2 * v + 1));
+        m_segarr[v] = Combine(m_segarr[2 * v], m_segarr[2 * v + 1]);
     }
 
     void Update(int index, int val) { Upd(1, 0, m_n - 1, index, val); }
@@ -84,7 +84,7 @@ class NumArray {
 
         // fully within
         if (l <= tl && r >= tr) {
-            return m_segarr.at(v);
+            return m_segarr[v];
         }
 
         // partial overlap

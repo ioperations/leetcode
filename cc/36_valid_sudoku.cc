@@ -42,13 +42,13 @@ class Solution {
             for (int c = 0; c < 9; ++c) {
                 if (board[r][c] == '.') continue;
                 int const mask = 1 << (board[r][c] & 0xf);
-                if (rows.at(r) & mask) return false;
-                rows.at(r) |= mask;
-                if (cols.at(c) & mask) return false;
-                cols.at(c) |= mask;
+                if (rows[r] & mask) return false;
+                rows[r] |= mask;
+                if (cols[c] & mask) return false;
+                cols[c] |= mask;
                 int const box = (r / 3) * 3 + (c / 3);
-                if (boxes.at(box) & mask) return false;
-                boxes.at(box) |= mask;
+                if (boxes[box] & mask) return false;
+                boxes[box] |= mask;
             }
         }
         return true;

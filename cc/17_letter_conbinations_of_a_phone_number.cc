@@ -29,8 +29,8 @@ class Solution {
             }
             return;
         }
-        const int temp = digits.at(pos) - '0';
-        for (int i = 0; i < static_cast<int>(v.at(temp).size()); i++) {
+        const int temp = digits[pos] - '0';
+        for (int i = 0; i < static_cast<int>(v[temp].size()); i++) {
             s.push_back(v[temp][i]);
             Solve(v, ans, digits, pos + 1, s);
             s.pop_back();

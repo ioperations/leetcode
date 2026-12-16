@@ -53,7 +53,7 @@ class Solution {
                     string tmp = curr;
                     // changing char at i, check all posibilities
                     for (char ch = 'a'; ch <= 'z'; ch++) {
-                        tmp.at(i) = ch;
+                        tmp[i] = ch;
                         if (tmp == curr) continue;
                         if (tmp == end_word) return depth + 1;
                         if (words.count(tmp)) {

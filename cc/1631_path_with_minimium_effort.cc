@@ -44,7 +44,7 @@ class Solution {
             1 <= heights[i][j] <= 106
         */
         int const m = static_cast<int>(heights.size());
-        int const n = static_cast<int>(heights.at(0).size());
+        int const n = static_cast<int>(heights[0].size());
 
         // int direction[]{-2, -1, 0, 1, 2};  // 左　下　初始化　上　右
 
@@ -55,7 +55,7 @@ class Solution {
         std::function<int(int, int, int)> fun = [&](int i, int j,
                                                     int direction_t) -> int {
             if (cache.count(make_pair(i, j))) {
-                return cache.at(make_pair(i, j));
+                return cache[make_pair(i, j)];
             }
             if (visiting.count(make_pair(i, j))) {
                 return std::numeric_limits<int>::max();
@@ -127,7 +127,7 @@ class Solution {
 
     int MinimumEffortPathV2(vector<vector<int>>& heights) {
         int const m = static_cast<int>(heights.size());
-        int const n = static_cast<int>(heights.at(0).size());
+        int const n = static_cast<int>(heights[0].size());
 
         vector<vector<int>> dp(m + 1, vector<int>(n + 1, 0));
         // int dp[m + 1][n + 1];
@@ -151,8 +151,8 @@ class Solution {
             q.pop();
 
             for (int k = 0; k < 4; k++) {
-                px = temp.first + x.at(k);
-                py = temp.second + y.at(k);
+                px = temp.first + x[k];
+                py = temp.second + y[k];
                 if (OutBound(px, py, m, n)) {
                     continue;
                 }

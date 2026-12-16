@@ -27,7 +27,7 @@ Space Complexity: O(1), constant space.
 
     int KthSmallest(vector<vector<int>>& matrix, int k) {
         int const m = static_cast<int>(matrix.size());
-        int const n = static_cast<int>(matrix.at(0).size());
+        int const n = static_cast<int>(matrix[0].size());
         int low = matrix[0][0], high = matrix[m - 1][n - 1];
         int ans = -1;
 
@@ -47,7 +47,7 @@ Space Complexity: O(1), constant space.
 
     int CountLessOrEqual(vector<vector<int>>& mat, int x) {
         int const m = static_cast<int>(mat.size());
-        int const n = static_cast<int>(mat.at(0).size());
+        int const n = static_cast<int>(mat[0].size());
         int cnt = 0;
         int c = n - 1;
 

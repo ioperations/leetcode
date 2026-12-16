@@ -23,7 +23,7 @@ class Solution {
 
         int count = 0;
         for (int i = 0; i < 32; i++) {
-            if (x_str.at(i) != y_str.at(i)) {
+            if (x_str[i] != y_str[i]) {
                 count++;
             }
         }
@@ -36,7 +36,7 @@ class Solution {
         int i = 0;
         while (x) {
             int const cur = x % 2;
-            ret.at(31 - i) = static_cast<char>('0' + cur);
+            ret[31 - i] = static_cast<char>('0' + cur);
             x /= 2;
             i++;
         }

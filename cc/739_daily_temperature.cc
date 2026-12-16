@@ -25,8 +25,8 @@ class Solution {
 
         for (int i = 0; i < size; i++) {
             while (stack.size() &&
-                   temperatures.at(stack.top()) < temperatures.at(i)) {
-                ret.at(stack.top()) = i - stack.top();
+                   temperatures[stack.top()] < temperatures[i]) {
+                ret[stack.top()] = i - stack.top();
                 stack.pop();
             }
             stack.push(i);

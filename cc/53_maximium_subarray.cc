@@ -28,13 +28,13 @@ class Solution {
         if (size == 0) {
             return 0;
         }
-        int max_sum = nums.at(0);
+        int max_sum = nums[0];
         int cur = max_sum;
         for (std::size_t i = 1; i < size; i++) {
-            if (cur + nums.at(i) > nums.at(i)) {
-                cur += nums.at(i);
+            if (cur + nums[i] > nums[i]) {
+                cur += nums[i];
             } else {
-                cur = nums.at(i);
+                cur = nums[i];
             }
             max_sum = max(max_sum, cur);
         }

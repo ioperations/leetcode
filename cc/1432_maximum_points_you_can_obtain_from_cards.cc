@@ -40,8 +40,8 @@ class Solution {
             int left_res = 0;
             int right_res = 0;
 
-            left_res = card_points.at(left) + fun(left + 1, right, k - 1);
-            right_res = card_points.at(right) + fun(left, right - 1, k - 1);
+            left_res = card_points[left] + fun(left + 1, right, k - 1);
+            right_res = card_points[right] + fun(left, right - 1, k - 1);
 
             map[tuple] = max(left_res, right_res);
             return map[tuple];
@@ -61,10 +61,10 @@ class Solution {
         long long window_sum = 0;
 
         while (r < n) {
-            int const right = card_points.at(r++);
+            int const right = card_points[r++];
             window_sum += right;
             while (r - l > window_size) {
-                int const left = card_points.at(l++);
+                int const left = card_points[l++];
                 window_sum -= left;
             }
             if (r - l == window_size) {

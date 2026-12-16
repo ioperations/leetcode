@@ -38,19 +38,19 @@ class Solution {
         unordered_map<int, int> table;
 
         for (size_t i = 0; i < size; i++) {
-            auto& curr = queries.at(i);
-            int const index = curr.at(0);
-            if (!(table.count(index) == 0 or table.at(index) == 0)) {
-                int const c = table.at(index);
+            auto& curr = queries[i];
+            int const index = curr[0];
+            if (!(table.count(index) == 0 or table[index] == 0)) {
+                int const c = table[index];
                 hm[c]--;
                 if (hm[c] == 0) {
                     hm.erase(c);
                 }
             }
-            int const color = curr.at(1);
+            int const color = curr[1];
             hm[color]++;
             table[index] = color;
-            ret.at(i) = static_cast<int>(hm.size());
+            ret[i] = static_cast<int>(hm.size());
         }
         return ret;
     }
@@ -62,20 +62,20 @@ class Solution {
         vector<int> table(limit + 1, 0);
 
         for (size_t i = 0; i < size; i++) {
-            auto& curr = queries.at(i);
-            int const index = curr.at(0);
-            if (!(table.at(index) == 0)) {
+            auto& curr = queries[i];
+            int const index = curr[0];
+            if (!(table[index] == 0)) {
                 int c = 0;
-                c = table.at(index);
+                c = table[index];
                 hm[c]--;
                 if (hm[c] == 0) {
                     hm.erase(c);
                 }
             }
-            int const color = curr.at(1);
+            int const color = curr[1];
             hm[color]++;
             table[index] = color;
-            ret.at(i) = static_cast<int>(hm.size());
+            ret[i] = static_cast<int>(hm.size());
         }
         return ret;
     }

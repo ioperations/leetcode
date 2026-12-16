@@ -40,7 +40,7 @@ class Solution {
         int i = 0, j = 0;
         int pre_sum = 0;
         while (j < n) {
-            pre_sum += nums.at(static_cast<size_t>(j));
+            pre_sum += nums[static_cast<size_t>(j)];
             //             here (sum-preSum) represent sum of end points
             // if (sum-preSum) i.e. the sum of end points is greater than x we
             // have to increase the size of window
@@ -58,7 +58,7 @@ class Solution {
             //             the window
             else {
                 while (i < j && (sum - pre_sum) < x) {
-                    pre_sum -= nums.at(static_cast<size_t>(i));
+                    pre_sum -= nums[static_cast<size_t>(i)];
                     i++;
                 }
                 if ((sum - pre_sum) == x) len = max((j - i + 1), len);

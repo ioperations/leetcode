@@ -77,15 +77,15 @@ class Solution {
             ++m_index;
             m_val = 0;
             while (m_index < m_s.size()) {
-                const char c = m_s.at(m_index);
+                const char c = m_s[m_index];
                 if (c == ' ') {
                     ++m_index;
                     continue;
                 }
                 if (IsDigit(c)) {
                     m_cur_token = token_type::NUMBER;
-                    while (m_index < m_s.size() && IsDigit(m_s.at(m_index))) {
-                        m_val = m_val * k_base + (m_s.at(m_index) - '0');
+                    while (m_index < m_s.size() && IsDigit(m_s[m_index])) {
+                        m_val = m_val * k_base + (m_s[m_index] - '0');
                         ++m_index;
                     }
                     --m_index;  // stop on the last digit
@@ -148,11 +148,11 @@ class SolutionV2 {
         std::stack<int> stk;
         const std::size_t n = s.size();
         for (std::size_t i = 0; i < n; ++i) {
-            const char c = s.at(i);
+            const char c = s[i];
             if (IsDigit(c)) {
                 int num = 0;
-                while (i < n && IsDigit(s.at(i))) {
-                    num = num * k_base + (s.at(i) - '0');
+                while (i < n && IsDigit(s[i])) {
+                    num = num * k_base + (s[i] - '0');
                     ++i;
                 }
                 res += sign * num;
@@ -185,7 +185,7 @@ class SolutionV3 {
         std::stack<char> ops;  // operators
         const std::size_t n = s.size();
         for (std::size_t i = 0; i < n; ++i) {
-            const char ch = s.at(i);
+            const char ch = s[i];
             if (ch == ' ') {
                 continue;
             }
@@ -229,8 +229,8 @@ class SolutionV3 {
     static std::size_t ReadNumber(const std::string& s, std::size_t pos,
                                   std::stack<int>& nums) {
         long num = 0;  // Long type to prevent integer overflow.
-        while (pos < s.size() && IsDigit(s.at(pos))) {
-            num = num * k_base + (s.at(pos) - '0');
+        while (pos < s.size() && IsDigit(s[pos])) {
+            num = num * k_base + (s[pos] - '0');
             ++pos;
         }
         nums.push(static_cast<int>(num));

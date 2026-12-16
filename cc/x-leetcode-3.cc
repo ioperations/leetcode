@@ -18,15 +18,15 @@ class Solution {
         int j = 0;
         for (int i = 0; i < static_cast<int>(s.size()); ++i) {
             j = i;
-            auto z = visited.find(s.at(j));
+            auto z = visited.find(s[j]);
             for (; z == std::end(visited) && j < static_cast<int>(s.size());) {
                 // 没有找到
-                visited.emplace(s.at(j));
+                visited.emplace(s[j]);
                 continued++;
                 max = std::max(max, continued);
                 j++;
                 if (j < static_cast<int>(s.size())) {
-                    z = visited.find(s.at(j));
+                    z = visited.find(s[j]);
                 }
             }
             continued = 0;

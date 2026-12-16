@@ -36,10 +36,10 @@ class Solution {
 
         for (int i = 1; i <= n; i++) {
             for (int k = 1; k <= min(i, d); k++) {
-                int mx = job_difficulty.at(i);
+                int mx = job_difficulty[i];
 
                 for (int j = i; j >= k; j--) {
-                    mx = max(mx, job_difficulty.at(j));
+                    mx = max(mx, job_difficulty[j]);
                     dp[i][k] = min(dp[i][k], dp[j - 1][k - 1] + mx);
                 }
             }
@@ -64,9 +64,9 @@ class Solution {
         }
 
         int state_value = std::numeric_limits<int>::max();
-        int current_max = jobs.at(start_idx);
+        int current_max = jobs[start_idx];
         for (int i = start_idx; i < static_cast<int>(jobs.size()); ++i) {
-            current_max = max(current_max, jobs.at(i));
+            current_max = max(current_max, jobs[i]);
             int const next_state_value = Dfs(jobs, i + 1, days_left - 1, memo);
             if (next_state_value == std::numeric_limits<int>::max()) {
                 continue;

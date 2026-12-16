@@ -50,10 +50,10 @@ class Solution {
             // 选择不采取这个动作 买/卖, 在下一天决定
             int const v1 = fun(day + 1, next_action, value, k_times);
             // 选择采取这个动作 买/卖 今天就买/卖
-            int const v2 = fun(day + 1, !next_action,
-                               next_action ? (value - (prices.at(day)))
-                                           : (value + (prices.at(day))),
-                               next_action ? (k_times) : --k_times);
+            int const v2 = fun(
+                day + 1, !next_action,
+                next_action ? (value - (prices[day])) : (value + (prices[day])),
+                next_action ? (k_times) : --k_times);
 
             return max(v1, v2);
         };

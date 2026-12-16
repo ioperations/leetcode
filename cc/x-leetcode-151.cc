@@ -22,7 +22,7 @@ class Solution {
                 size_t i = 0;
                 bool novalue = true;
                 for (; i < s.size(); ++i) {
-                    if (s.at(i) == ' ') {
+                    if (s[i] == ' ') {
                         if (!novalue) {
                             break;
                         }
@@ -38,7 +38,7 @@ class Solution {
                 size_t j = 0;
                 // jump the very first space
                 for (; j != i; j++) {
-                    if (s.at(j) != ' ') {
+                    if (s[j] != ' ') {
                         break;
                     }
                 }

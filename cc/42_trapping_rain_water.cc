@@ -42,20 +42,20 @@ class Solution {
 
         while (left <= right) {
             // handling left ptr
-            if (height.at(static_cast<size_t>(left)) <=
-                height.at(static_cast<size_t>(right))) {
-                if (height.at(static_cast<size_t>(left)) >= leftmax) {
-                    leftmax = height.at(static_cast<size_t>(left));
+            if (height[static_cast<size_t>(left)] <=
+                height[static_cast<size_t>(right)]) {
+                if (height[static_cast<size_t>(left)] >= leftmax) {
+                    leftmax = height[static_cast<size_t>(left)];
                 } else {
-                    res += leftmax - height.at(static_cast<size_t>(left));
+                    res += leftmax - height[static_cast<size_t>(left)];
                 }
                 left++;
             } else {
                 // handling right ptr
-                if (height.at(static_cast<size_t>(right)) >= rightmax) {
-                    rightmax = height.at(static_cast<size_t>(right));
+                if (height[static_cast<size_t>(right)] >= rightmax) {
+                    rightmax = height[static_cast<size_t>(right)];
                 } else {
-                    res += rightmax - height.at(static_cast<size_t>(right));
+                    res += rightmax - height[static_cast<size_t>(right)];
                 }
                 right--;
             }

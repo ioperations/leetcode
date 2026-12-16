@@ -49,7 +49,7 @@ class NumMatrixV1 {
    public:
     explicit NumMatrixV1(vector<vector<int>>& matrix) {
         int const m = static_cast<int>(matrix.size()),
-                  n = static_cast<int>(matrix.at(0).size());
+                  n = static_cast<int>(matrix[0].size());
         m_sum = vector<vector<int>>(
             m + 1, vector<int>(n + 1));  // sum[i][j] is sum of all elements
                                          // inside the rectangle [0,0,i,j]

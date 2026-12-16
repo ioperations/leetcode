@@ -37,7 +37,7 @@ class Solution {
         }
 
         for (size_t i = 0; i < p.size(); i++) {
-            if (p.at(i) != q.at(i)) {
+            if (p[i] != q[i]) {
                 return false;
             }
         }

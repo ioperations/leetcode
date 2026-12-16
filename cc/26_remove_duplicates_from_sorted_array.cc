@@ -67,7 +67,7 @@ class Solution {
 
         int i = 0;
         while (q.size()) {
-            nums.at(i) = q.top();
+            nums[i] = q.top();
             q.pop();
             i++;
         }
@@ -83,7 +83,7 @@ TEST(RemoveDuplicatesFromSortedArray, t1) {
     int const k = sl.RemoveDuplicates(nums);
     EXPECT_EQ(output, k);
     for (int i = 0; i < output; i++) {
-        EXPECT_EQ(nums_expected.at(i), nums.at(i));
+        EXPECT_EQ(nums_expected[i], nums[i]);
     }
 }
 TEST(RemoveDuplicatesFromSortedArray, t2) {
@@ -94,7 +94,7 @@ TEST(RemoveDuplicatesFromSortedArray, t2) {
     int const k = sl.RemoveDuplicates(nums);
     EXPECT_EQ(output, k);
     for (int i = 0; i < output; i++) {
-        EXPECT_EQ(nums_expected.at(i), nums.at(i));
+        EXPECT_EQ(nums_expected[i], nums[i]);
     }
 }
 

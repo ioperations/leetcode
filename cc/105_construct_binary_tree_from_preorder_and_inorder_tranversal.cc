@@ -24,7 +24,7 @@ class Solution {
                        int i_end) {
         if (p_start > p_end || i_start > i_end) return nullptr;
 
-        auto* root = new TreeNode(preorder.at(static_cast<size_t>(p_start)));
+        auto* root = new TreeNode(preorder[static_cast<size_t>(p_start)]);
         int const i_root = inorder_map[root->val];
         int const nums_left = i_root - i_start;
 
@@ -39,7 +39,7 @@ class Solution {
     TreeNode<T>* BuildTree(vector<T>& preorder, vector<T>& inorder) {
         unordered_map<int, int> inorder_map;
         for (int i = 0; i < static_cast<int>(inorder.size()); i++) {
-            inorder_map[inorder.at(static_cast<size_t>(i))] = i;
+            inorder_map[inorder[static_cast<size_t>(i)]] = i;
         }
 
         return Build(preorder, 0, static_cast<int>(preorder.size()) - 1,

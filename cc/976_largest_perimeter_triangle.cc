@@ -21,8 +21,8 @@ class Solution {
         sort(a.begin(), a.end());
         int const size = static_cast<int>(a.size());
         for (int i = size - 1; i > 1; --i) {
-            if (a.at(i) < a.at(i - 1) + a.at(i - 2)) {
-                return a.at(i) + a.at(i - 1) + a.at(i - 2);
+            if (a[i] < a[i - 1] + a[i - 2]) {
+                return a[i] + a[i - 1] + a[i - 2];
             }
         }
         return 0;

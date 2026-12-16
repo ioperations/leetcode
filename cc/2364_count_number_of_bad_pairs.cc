@@ -21,7 +21,7 @@ class Solution {
         int const size = static_cast<int>(nums.size());
         for (int i = 0; i < size; i++) {
             for (int j = i + 1; j < size; j++) {
-                if (nums.at(j) - nums.at(i) != (j - i)) {
+                if (nums[j] - nums[i] != (j - i)) {
                     ret++;
                 }
             }

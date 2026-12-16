@@ -41,9 +41,9 @@ class Solution {
     }
 
     void Change(std::string& s, size_t i, size_t j) {
-        char const tmp = s.at(i);
-        s.at(i) = s.at(j);
-        s.at(j) = tmp;
+        char const tmp = s[i];
+        s[i] = s[j];
+        s[j] = tmp;
     }
 };
 
@@ -74,7 +74,7 @@ class SolutionV2 {
         int cnt = 0;
 
         for (int k = 0; k < static_cast<int>(s1.length()); k++) {
-            if (s1.at(k) != s2.at(k)) {
+            if (s1[k] != s2[k]) {
                 cnt++;
                 if (i == -1) {
                     i = k;
@@ -87,7 +87,7 @@ class SolutionV2 {
         if (cnt == 0) {
             return true;
         }
-        if (cnt == 2 && s1.at(i) == s2.at(j) && s1.at(j) == s2.at(i)) {
+        if (cnt == 2 && s1[i] == s2[j] && s1[j] == s2[i]) {
             return true;
         }
 

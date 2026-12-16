@@ -47,7 +47,7 @@ class Solution {
         auto const parsedigit = [](const std::string& str) -> int {
             int sum = 0;
             for (int i = 0; i < static_cast<int>(str.size()); i++) {
-                if (i == 0 && str.at(i) == '0') {
+                if (i == 0 && str[i] == '0') {
                     if (str.size() == 1) {
                         return 0;
                     }
@@ -57,8 +57,8 @@ class Solution {
                     return -1;
                 }
 
-                if ('0' <= str.at(i) && str.at(i) <= '9') {
-                    sum = sum * k_base + str.at(i) - '0';
+                if ('0' <= str[i] && str[i] <= '9') {
+                    sum = sum * k_base + str[i] - '0';
                 } else {
                     return -1;
                 }

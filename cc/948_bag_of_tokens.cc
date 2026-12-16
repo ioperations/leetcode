@@ -32,17 +32,16 @@ class Solution {
    public:
     int Recursion(vector<int>& tokens, int power, int start, int end,
                   vector<vector<int>>& dp) {
-        if (start > end || power < tokens.at(start)) return 0;
+        if (start > end || power < tokens[start]) return 0;
         int take = 0, nottake = 0;
         if (dp[start][end] != -1) return dp[start][end];
-        if (power >= tokens.at(start)) {
-            take = 1 + Recursion(tokens, power - tokens.at(start), start + 1,
-                                 end, dp);
+        if (power >= tokens[start]) {
+            take = 1 +
+                   Recursion(tokens, power - tokens[start], start + 1, end, dp);
         }
-        if (power >= tokens.at(start)) {
-            nottake =
-                Recursion(tokens, power - tokens.at(start) + tokens.at(end),
-                          start + 1, end - 1, dp);
+        if (power >= tokens[start]) {
+            nottake = Recursion(tokens, power - tokens[start] + tokens[end],
+                                start + 1, end - 1, dp);
         }
         return dp[start][end] = max(take, nottake);
     }
@@ -72,15 +71,15 @@ class Solution {
                 if (current_score >= 1) {
                     /// 可以对i节点采用token face down 的操作
                     visited.emplace(i);
-                    int const v1 = fun(visited, current_power + tokens.at(i),
+                    int const v1 = fun(visited, current_power + tokens[i],
                                        current_score - 1);
                     max = std::max(max, v1);
                     visited.erase(i);
                 }
-                if (current_power >= tokens.at(i)) {
+                if (current_power >= tokens[i]) {
                     /// 可以对i节点采用token face up的操作
                     visited.emplace(i);
-                    int const v2 = fun(visited, current_power - tokens.at(i),
+                    int const v2 = fun(visited, current_power - tokens[i],
                                        current_score + 1);
                     max = std::max(max, v2);
                     visited.erase(i);

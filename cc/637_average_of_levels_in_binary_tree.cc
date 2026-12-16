@@ -73,7 +73,7 @@ TEST(AverageOfLevelsInBinaryTree, t1) {
     auto const ret = sl.AverageOfLevels(rootnode);
     int i = 0;
     for (auto const ptr1 : ret) {
-        EXPECT_DOUBLE_EQ(ptr1, output.at(i));
+        EXPECT_DOUBLE_EQ(ptr1, output[i]);
         i++;
     }
     FreeTreeNode(rootnode);
@@ -89,7 +89,7 @@ TEST(AverageOfLevelsInBinaryTree, t2) {
     auto const ret = sl.AverageOfLevels(rootnode);
     int i = 0;
     for (auto const ptr1 : ret) {
-        EXPECT_DOUBLE_EQ(ptr1, output.at(i));
+        EXPECT_DOUBLE_EQ(ptr1, output[i]);
         i++;
     }
     FreeTreeNode(rootnode);
@@ -105,7 +105,7 @@ TEST(AverageOfLevelsInBinaryTree, t3) {
     auto const ret = sl.AverageOfLevels(rootnode);
     int i = 0;
     for (auto const ptr1 : ret) {
-        EXPECT_DOUBLE_EQ(ptr1, output.at(i));
+        EXPECT_DOUBLE_EQ(ptr1, output[i]);
         i++;
     }
     FreeTreeNode(rootnode);

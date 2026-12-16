@@ -43,10 +43,10 @@ class Solution {
         }
 
         if (cache.find(std::make_pair(word1, word2)) != cache.end()) {
-            return cache.at(std::make_pair(word1, word2));
+            return cache[std::make_pair(word1, word2)];
         }
 
-        if (word1.at(0) == word2.at(0)) {
+        if (word1[0] == word2[0]) {
             return EditDistance(word1.substr(1, word1.size()),
                                 word2.substr(1, word2.size()), cache);
         }
@@ -70,7 +70,7 @@ class Solution {
         std::map<std::pair<int, int>, int> cache;
         std::function<int(int, int)> fun = [&](int i, int j) -> int {
             if (cache.find(std::make_pair(i, j)) != cache.end()) {
-                return cache.at(std::make_pair(i, j));
+                return cache[std::make_pair(i, j)];
             }
             if (i >= m && j >= n) {
                 return 0;
@@ -81,14 +81,14 @@ class Solution {
             if (j >= n) {
                 return m - i;
             }
-            if (word1.at(i) == word2.at(j)) {
+            if (word1[i] == word2[j]) {
                 cache[std::make_pair(i, j)] = fun(i + 1, j + 1);
             } else {
                 cache[std::make_pair(i, j)] =
                     1 +
                     std::min({fun(i + 1, j + 1), fun(i + 1, j), fun(i, j + 1)});
             }
-            return cache.at(std::make_pair(i, j));
+            return cache[std::make_pair(i, j)];
         };
         return fun(0, 0);
     }
@@ -104,7 +104,7 @@ class Solution {
         }
         for (int i = 1; i <= m; i++) {
             for (int j = 1; j <= n; j++) {
-                if (word1.at(i - 1) == word2.at(j - 1)) {
+                if (word1[i - 1] == word2[j - 1]) {
                     dp[i][j] = 0 + dp[i - 1][j - 1];
                 } else {
                     int mn = 1 + dp[i - 1][j];

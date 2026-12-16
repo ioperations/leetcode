@@ -26,21 +26,21 @@ class Solution {
         int const n = static_cast<int>(nums.size());
         std::vector<int> mem(n, INT_MIN);
         std::priority_queue<std::pair<int, int>> pq;
-        mem.at(n - 1) = nums.at(n - 1);
-        pq.emplace(mem.at(n - 1), n - 1);
+        mem[n - 1] = nums[n - 1];
+        pq.emplace(mem[n - 1], n - 1);
         for (int i = n - 2; i >= 0; i--) {
             while (!pq.empty()) {
                 const auto [prev_max_score, index] = pq.top();
 
                 if (index - i <= k) {
-                    mem.at(i) = nums.at(i) + prev_max_score;
-                    pq.emplace(mem.at(i), i);
+                    mem[i] = nums[i] + prev_max_score;
+                    pq.emplace(mem[i], i);
                     break;
                 }
                 pq.pop();
             }
         }
-        return mem.at(0);
+        return mem[0];
     }
 };
 

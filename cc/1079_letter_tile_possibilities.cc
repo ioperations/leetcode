@@ -43,17 +43,17 @@ class Solution {
         }
 
         for (int i = 0; i < m_size; i++) {
-            if (!m_visiable.at(static_cast<size_t>(i))) {
+            if (!m_visiable[static_cast<size_t>(i)]) {
                 continue;
             }
 
-            m_visiable.at(static_cast<size_t>(i)) = false;
-            str += m_s.at(static_cast<size_t>(i));
+            m_visiable[static_cast<size_t>(i)] = false;
+            str += m_s[static_cast<size_t>(i)];
 
             Gen(str, num, true);
 
             str.erase(str.end() - 1);
-            m_visiable.at(static_cast<size_t>(i)) = true;
+            m_visiable[static_cast<size_t>(i)] = true;
         }
     }
 

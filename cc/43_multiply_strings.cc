@@ -40,17 +40,17 @@ class Solution {
         vector<int> num(num1.size() + num2.size(), 0);
         for (int i = static_cast<int>(num1.size()) - 1; i >= 0; i--) {
             for (int j = static_cast<int>(num2.size()) - 1; j >= 0; j--) {
-                num.at(i + j + 1) += (num1.at(i) - '0') * (num2.at(j) - '0');
-                num.at(i + j) += num.at(i + j + 1) / 10;
-                num.at(i + j + 1) %= 10;
+                num[i + j + 1] += (num1[i] - '0') * (num2[j] - '0');
+                num[i + j] += num[i + j + 1] / 10;
+                num[i + j + 1] %= 10;
             }
         }
 
         size_t i = 0;
-        while (i < static_cast<int>(num.size()) && num.at(i) == 0) ++i;
+        while (i < static_cast<int>(num.size()) && num[i] == 0) ++i;
         string res = "";
         while (i < static_cast<int>(num.size())) {
-            res.push_back(static_cast<char>(num.at(i) + '0'));
+            res.push_back(static_cast<char>(num[i] + '0'));
             i++;
         }
         return res;

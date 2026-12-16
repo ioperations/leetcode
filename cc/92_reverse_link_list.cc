@@ -112,7 +112,7 @@ void ExpectEqList(ListNode* const head, const std::vector<int>& elements) {
     ListNode const* m_head = head;
 
     while (m_head != nullptr) {
-        EXPECT_EQ(elements.at(i), m_head->val);
+        EXPECT_EQ(elements[i], m_head->val);
         m_head = m_head->next;
         i++;
     }

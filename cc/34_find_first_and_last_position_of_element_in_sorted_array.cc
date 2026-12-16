@@ -32,8 +32,8 @@ class Solution {
         auto i = std::upper_bound(nums.begin(), nums.end(), target);
         --i;
         if (*it == *i) {
-            ans.at(0) = static_cast<int>(it - nums.begin());
-            ans.at(1) = static_cast<int>(i - nums.begin());
+            ans[0] = static_cast<int>(it - nums.begin());
+            ans[1] = static_cast<int>(i - nums.begin());
             return ans;
         }
         return ans;

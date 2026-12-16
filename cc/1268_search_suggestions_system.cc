@@ -64,15 +64,15 @@ class Solution {
         }
 #define b z->index_array
         if (z->index_array.size() >= 3) {
-            return vector<string>{m_product.at(b.at(0)), m_product.at(b.at(1)),
-                                  m_product.at(b.at(2))};
+            return vector<string>{m_product[b[0]], m_product[b[1]],
+                                  m_product[b[2]]};
         }
         if (z->index_array.size() == 2) {
-            return vector<string>{m_product.at(b.at(0)), m_product.at(b.at(1))};
+            return vector<string>{m_product[b[0]], m_product[b[1]]};
         }
 
         if (z->index_array.size() == 1) {
-            return vector<string>{m_product.at(b.at(0))};
+            return vector<string>{m_product[b[0]]};
         }
 #undef b
         return vector<string>{};
@@ -81,7 +81,7 @@ class Solution {
     void Build() {
         for (int i = 0; i < static_cast<int>(m_product.size()); i++) {
             Trie* t = &m_root;
-            for (auto const& ptr : m_product.at(i)) {
+            for (auto const& ptr : m_product[i]) {
                 t = &t->m_ndoe[ptr];
                 t->index_array.push_back(i);
             }
@@ -115,12 +115,12 @@ class SolutionV2 {
         void Insert(const string& s, int id) {
             TrieNode* node = m_root;
             for (auto& ch : s) {
-                if (!node->m_links.at(static_cast<size_t>(ch - 'a'))) {
-                    node->m_links.at(static_cast<size_t>(ch - 'a')) =
+                if (!node->m_links[static_cast<size_t>(ch - 'a')]) {
+                    node->m_links[static_cast<size_t>(ch - 'a')] =
                         new TrieNode();
                 }
 
-                node = node->m_links.at(static_cast<size_t>(ch - 'a'));
+                node = node->m_links[static_cast<size_t>(ch - 'a')];
                 node->m_idx.push_back(id);
             }
         }
@@ -128,10 +128,10 @@ class SolutionV2 {
         vector<int> Search(const string& s) {
             TrieNode const* node = m_root;
             for (int i = 0; i < static_cast<int>(s.length()); i++) {
-                if (!node->m_links.at(static_cast<size_t>(s.at(i) - 'a'))) {
+                if (!node->m_links[static_cast<size_t>(s[i] - 'a')]) {
                     return {};
                 }
-                node = node->m_links.at(static_cast<size_t>(s.at(i) - 'a'));
+                node = node->m_links[static_cast<size_t>(s[i] - 'a')];
             }
             return node->m_idx;
         }
@@ -143,7 +143,7 @@ class SolutionV2 {
         Trie trie;
         sort(products.begin(), products.end());
         for (int i = 0; i < static_cast<int>(products.size()); i++) {
-            trie.Insert(products.at(i), i);
+            trie.Insert(products[i], i);
         }
 
         string s;
@@ -151,10 +151,10 @@ class SolutionV2 {
         vector<vector<string>> res(static_cast<size_t>(len));
 
         for (int i = 0; i < static_cast<int>(search_word.length()); i++) {
-            s += search_word.at(i);
+            s += search_word[i];
             vector<int> t = trie.Search(s);
             for (int j = 0; j < min(3, static_cast<int>(t.size())); j++) {
-                res.at(i).push_back(products.at(t.at(j)));
+                res[i].push_back(products[t[j]]);
             }
         }
 

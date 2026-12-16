@@ -30,7 +30,7 @@ class Solution {
    public:
     int UniquePathsWithObstacles(vector<vector<int>>& obstacle_grid) {
         int const m = static_cast<int>(obstacle_grid.size()),
-                  n = static_cast<int>(obstacle_grid.at(0).size());
+                  n = static_cast<int>(obstacle_grid[0].size());
         if (obstacle_grid[0][0] == 1) return 0;
         vector<vector<int>> dp(m, vector<int>(n, 0));
         dp[0][0] = 1;
@@ -57,7 +57,7 @@ class Solution {
 
     int UniquePathsWithObstaclesV1(vector<vector<int>>& obstacle_grid) {
         int const m = static_cast<int>(obstacle_grid.size()),
-                  n = static_cast<int>(obstacle_grid.at(0).size());
+                  n = static_cast<int>(obstacle_grid[0].size());
         vector<vector<int>> grid(m, vector<int>(n, 0));
         queue<pair<int, int>> q;
         vector<pair<int, int>> const dirs = {make_pair(0, 1), make_pair(1, 0)};

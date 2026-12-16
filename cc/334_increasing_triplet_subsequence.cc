@@ -26,28 +26,28 @@ class Solution {
             return false;
         }
         stack<int> st;
-        st.push(nums.at(static_cast<size_t>(n) - 1));
+        st.push(nums[static_cast<size_t>(n) - 1]);
         //  st.push(nums[n-2]);
         int second{INT_MIN};
         int third{INT_MIN};
         for (int i = n - 2; i >= 0; i--) {
-            if (nums.at(static_cast<size_t>(i)) < second) {
+            if (nums[static_cast<size_t>(i)] < second) {
                 return true;
             }
 
-            while (!st.empty() && st.top() > nums.at(static_cast<size_t>(i))) {
-                second = max(second, nums.at(static_cast<size_t>(i)));
+            while (!st.empty() && st.top() > nums[static_cast<size_t>(i)]) {
+                second = max(second, nums[static_cast<size_t>(i)]);
                 int const k = st.top();
                 st.pop();
                 third = max(third, k);
             }
 
-            if ((nums.at(static_cast<size_t>(i)) > second) &&
-                (nums.at(static_cast<size_t>(i)) < third)) {
-                second = nums.at(static_cast<size_t>(i));
+            if ((nums[static_cast<size_t>(i)] > second) &&
+                (nums[static_cast<size_t>(i)] < third)) {
+                second = nums[static_cast<size_t>(i)];
             }
 
-            st.push(nums.at(static_cast<size_t>(i)));
+            st.push(nums[static_cast<size_t>(i)]);
         }
 
         return false;

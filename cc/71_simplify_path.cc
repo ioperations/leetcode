@@ -40,10 +40,10 @@ class Solution {
         std::string res;
 
         for (size_t i = 0; i < path.size(); ++i) {
-            if (path.at(i) == '/') continue;
+            if (path[i] == '/') continue;
             std::string temp;
-            while (i < path.size() && path.at(i) != '/') {
-                temp += path.at(i);
+            while (i < path.size() && path[i] != '/') {
+                temp += path[i];
                 ++i;
             }
             if (temp == ".") continue;

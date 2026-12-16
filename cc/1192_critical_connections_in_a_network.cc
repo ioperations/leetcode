@@ -31,18 +31,18 @@ class Solution {
                                             vector<vector<int>>& connections) {
         vector<vector<int>> adj(n);
         for (const auto& c : connections) {
-            adj.at(c.at(0)).push_back(c.at(1));
-            adj.at(c.at(1)).push_back(c.at(0));
+            adj[c[0]].push_back(c[1]);
+            adj[c[1]].push_back(c[0]);
         }
 
         vector<vector<int>> result;
         vector<int> vis(n, -1);
         function<int(int, int, int)> dfs = [&](int u, int p, int rank) -> int {
-            if (vis.at(u) != -1) return vis.at(u);
-            vis.at(u) = rank;
+            if (vis[u] != -1) return vis[u];
+            vis[u] = rank;
 
             int min_rank = rank;
-            for (int const v : adj.at(u)) {
+            for (int const v : adj[u]) {
                 if (v == p) continue;
                 int const returned_rank = dfs(v, u, rank + 1);
                 if (returned_rank == rank + 1) result.push_back({u, v});

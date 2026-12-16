@@ -60,15 +60,15 @@ class Solution {
         for (int i = 0; i < static_cast<int>(values.size());
              i++)  // this loop is for creating graph
         {
-            m_unmp[eq[i][0]].insert({eq[i][1], values.at(i)});
-            m_unmp[eq[i][1]].insert({eq[i][0], 1 / values.at(i)});
+            m_unmp[eq[i][0]].insert({eq[i][1], values[i]});
+            m_unmp[eq[i][1]].insert({eq[i][0], 1 / values[i]});
         }
         vector<double> ans;
         for (const auto& it : queries) {
             m_visited.clear();  // we clear visited array for each dfs
             ans.push_back(
-                Dfs(it.at(0),
-                    it.at(1)));  // pushing answer of each query returned by dfs
+                Dfs(it[0],
+                    it[1]));  // pushing answer of each query returned by dfs
         }
         return ans;
     }

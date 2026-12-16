@@ -16,9 +16,9 @@ class Solution {
         size_t i = 0;
         size_t j = height.size() - 1;
         for (; j > i;) {
-            int const het = std::min(height.at(i), height.at(j));
+            int const het = std::min(height[i], height[j]);
             ret = std::max(ret, het * (j - i));
-            if (height.at(i) < height.at(j)) {
+            if (height[i] < height[j]) {
                 i++;
             } else {
                 j--;
@@ -33,8 +33,8 @@ class Solution {
         size_t h = height.size() - 1;
         size_t max_area = 0;
         while (l < h) {
-            int const lh = height.at(l);
-            int const hh = height.at(h);
+            int const lh = height[l];
+            int const hh = height[h];
             max_area = std::max(max_area, (h - l) * std::min(lh, hh));
             if (lh < hh) {
                 l++;

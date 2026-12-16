@@ -40,11 +40,11 @@ class Solution {
         vector<int> t;
 
         for (int i = 0; i < n; i++) {
-            auto const it = lower_bound(t.begin(), t.end(), vec.at(i).second);
+            auto const it = lower_bound(t.begin(), t.end(), vec[i].second);
             if (it == t.end()) {
-                t.push_back(vec.at(i).second);
+                t.push_back(vec[i].second);
             } else {
-                *it = vec.at(i).second;
+                *it = vec[i].second;
             }
         }
 

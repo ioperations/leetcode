@@ -29,7 +29,7 @@ class Solution {
                 if (i == 0 || j == 0) {
                     dp[i][j] = 0;
                 } else {
-                    if (s.at(i - 1) == t.at(j - 1)) {
+                    if (s[i - 1] == t[j - 1]) {
                         dp[i][j] = 1 + dp[i - 1][j - 1];
                     } else {
                         dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);

@@ -200,7 +200,7 @@ void CheckEqual(const Node* node, const vector<vector<int>>& adj_list) {
             ADD_FAILURE() << "missing node " << i + 1 << " in cloned graph";
             continue;
         }
-        std::vector<int> expected = adj_list.at(i);
+        std::vector<int> expected = adj_list[i];
         std::sort(it->second.begin(), it->second.end());
         std::sort(expected.begin(), expected.end());
         EXPECT_EQ(expected, it->second);

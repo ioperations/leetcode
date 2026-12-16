@@ -23,8 +23,8 @@ class Solution {
         vector<int> ret(size, 0);
         for (int i = 0; i < size; i++) {
             for (int j = i + 1; j < size; j++) {
-                if (nums.at(j) < nums.at(i)) {
-                    ret.at(i)++;
+                if (nums[j] < nums[i]) {
+                    ret[i]++;
                 }
             }
         }
@@ -44,12 +44,12 @@ class Solution {
         // to 2. now arr[i]=5 is checked with arr[j]=3, cnt is incremented to 3.
         // we come out of the while loop as j=end+1
         while (i <= mid && j <= end) {
-            if (arr.at(i).first <= arr.at(j).first) {
-                count.at(arr.at(i).second) += cnt;
-                tmp.at(k++) = arr.at(i++);
+            if (arr[i].first <= arr[j].first) {
+                count[arr[i].second] += cnt;
+                tmp[k++] = arr[i++];
             } else {
                 cnt++;
-                tmp.at(k++) = arr.at(j++);
+                tmp[k++] = arr[j++];
             }
         }
 
@@ -59,12 +59,12 @@ class Solution {
             // if arr[i]=5 is bigger than 3 elements from the right, arr[i]=6
             // and if there were even more elements present, they all would have
             // been greater than 3(no of elements on the right!)
-            count.at(arr.at(i).second) += cnt;
-            tmp.at(k++) = arr.at(i++);
+            count[arr[i].second] += cnt;
+            tmp[k++] = arr[i++];
         }
-        while (j <= end) tmp.at(k++) = arr.at(j++);
+        while (j <= end) tmp[k++] = arr[j++];
 
-        for (int i = start; i <= end; i++) arr.at(i) = tmp.at(i - start);
+        for (int i = start; i <= end; i++) arr[i] = tmp[i - start];
     }
 
     void MergeSort(vector<int>& count, vector<pair<int, int>>& arr, int start,
@@ -81,7 +81,7 @@ class Solution {
         int const n = static_cast<int>(nums.size());
 
         vector<pair<int, int>> arr(n);
-        for (int i = 0; i < n; i++) arr.at(i) = make_pair(nums.at(i), i);
+        for (int i = 0; i < n; i++) arr[i] = make_pair(nums[i], i);
 
         vector<int> count(n, 0);
         MergeSort(count, arr, 0, n - 1);

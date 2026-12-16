@@ -29,7 +29,7 @@ class Solution {
             strings.size(), vector<vector<int>>(m + 1, vector<int>(n + 1)));
 
         for (int i = 0; i < static_cast<int>(strings.size()); i++) {
-            string now = strings.at(i);
+            string now = strings[i];
             int const zeros =
                 static_cast<int>(count(now.begin(), now.end(), '0'));
             int const ones =

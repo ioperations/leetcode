@@ -45,8 +45,8 @@ class Solution {
         int i = 0, j = 0;
 
         while (j < n) {
-            if (nums.at(j) != val) {
-                nums.at(i++) = nums.at(j);
+            if (nums[j] != val) {
+                nums[i++] = nums[j];
             }
             j++;
         }
@@ -67,7 +67,7 @@ TEST(removeV, t1) {
     int const ret = sl.RemoveElement(v, val);
     EXPECT_EQ(output, ret);
     for (int i = 0; i < output; i++) {
-        EXPECT_EQ(nums_expected.at(i), v.at(i));
+        EXPECT_EQ(nums_expected[i], v[i]);
     }
 }
 
@@ -84,7 +84,7 @@ TEST(removeV, t2) {
     int const ret = sl.RemoveElement(v, val);
     EXPECT_EQ(output, ret);
     for (int i = 0; i < output; i++) {
-        EXPECT_EQ(nums_expected.at(i), v.at(i));
+        EXPECT_EQ(nums_expected[i], v[i]);
     }
 }
 

@@ -48,7 +48,7 @@ class Trie {
     TrieNode* FindNode(const std::string& word) {
         TrieNode* node = m_root;
         for (char const c : word) {
-            node = node->m_child.at(static_cast<std::size_t>(c - 'a'));
+            node = node->m_child[static_cast<std::size_t>(c - 'a')];
             if (node == nullptr) {
                 return nullptr;
             }
@@ -67,8 +67,7 @@ class Trie {
     void Insert(const std::string& word) {
         TrieNode* node = m_root;
         for (char const c : word) {
-            TrieNode*& child =
-                node->m_child.at(static_cast<std::size_t>(c - 'a'));
+            TrieNode*& child = node->m_child[static_cast<std::size_t>(c - 'a')];
             if (child == nullptr) {
                 child = new TrieNode();
             }

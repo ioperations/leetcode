@@ -27,17 +27,17 @@ class Solution {
         vector<int> candies(n, 1);
 
         for (int i = 1; i < n; i++) {
-            if (ratings.at(i) > ratings.at(i - 1)) {
-                candies.at(i) += candies.at(i - 1);
+            if (ratings[i] > ratings[i - 1]) {
+                candies[i] += candies[i - 1];
             }
         }
 
         for (int i = n - 2; i > -1; i--) {
-            if (ratings.at(i) > ratings.at(i + 1)) {
-                if (candies.at(i) > candies.at(i + 1)) {
+            if (ratings[i] > ratings[i + 1]) {
+                if (candies[i] > candies[i + 1]) {
                     continue;
                 }
-                candies.at(i) = max(candies.at(i), candies.at(i + 1)) + 1;
+                candies[i] = max(candies[i], candies[i + 1]) + 1;
             }
         }
 

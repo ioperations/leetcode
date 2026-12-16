@@ -25,8 +25,8 @@ class Solution {
     void SortColors(std::vector<int>& nums) {
         for (std::size_t i = 0; i < nums.size(); i++) {
             for (std::size_t j = i + 1; j < nums.size(); j++) {
-                if (nums.at(i) > nums.at(j)) {
-                    std::swap(nums.at(i), nums.at(j));
+                if (nums[i] > nums[j]) {
+                    std::swap(nums[i], nums[j]);
                 }
             }
         }
@@ -37,21 +37,21 @@ class Solution {
 
         int i = low, j = mid + 1, k = 0;
         while (i <= mid && j <= high) {
-            if (nums.at(i) <= nums.at(j)) {
-                temp.at(k++) = nums.at(i++);
+            if (nums[i] <= nums[j]) {
+                temp[k++] = nums[i++];
             } else {
-                temp.at(k++) = nums.at(j++);
+                temp[k++] = nums[j++];
             }
         }
         while (i <= mid) {
-            temp.at(k++) = nums.at(i++);
+            temp[k++] = nums[i++];
         }
         while (j <= high) {
-            temp.at(k++) = nums.at(j++);
+            temp[k++] = nums[j++];
         }
 
         for (int i = low, k = 0; i <= high; i++, k++) {
-            nums.at(i) = temp.at(k);
+            nums[i] = temp[k];
         }
     }
     void SortColorsV2(std::vector<int>& nums) {

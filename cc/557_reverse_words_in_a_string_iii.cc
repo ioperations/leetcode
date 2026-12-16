@@ -29,11 +29,11 @@ class Solution {
         int right = 0;
         int const n = static_cast<int>(s.size());
         while (current < n) {
-            while (right < n && s.at(right) != ' ') right++;
+            while (right < n && s[right] != ' ') right++;
             current = right + 1;
             right--;
             while (left < right) {
-                swap(s.at(left), s.at(right));
+                swap(s[left], s[right]);
                 left++;
                 right--;
             }
@@ -50,7 +50,7 @@ class Solution {
         int const size = static_cast<int>(s.size());
 
         for (int i = 0; i < size; i++) {
-            if (s.at(i) == ' ') {
+            if (s[i] == ' ') {
                 while (stack.size()) {
                     ret += stack.top();
                     stack.pop();
@@ -58,7 +58,7 @@ class Solution {
                 ret += ' ';
                 continue;
             }
-            stack.push(s.at(i));
+            stack.push(s[i]);
         }
         while (stack.size()) {
             ret += stack.top();

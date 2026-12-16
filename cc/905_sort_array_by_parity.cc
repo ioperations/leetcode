@@ -49,7 +49,7 @@ class Solution {
 
         int i = 0;
         while (q.size()) {
-            nums.at(i) = q.top();
+            nums[i] = q.top();
             i++;
             q.pop();
         }
@@ -66,12 +66,12 @@ class SolutionV2 {
         int last_odd_index = -1;
 
         for (int i = 0; i < n; i++) {
-            if (nums.at(i) % 2 == 0 and last_odd_index != -1) {
-                swap(nums.at(last_odd_index), nums.at(i));
+            if (nums[i] % 2 == 0 and last_odd_index != -1) {
+                swap(nums[last_odd_index], nums[i]);
                 last_odd_index++;
             }
 
-            if (nums.at(i) % 2 != 0 and last_odd_index == -1) {
+            if (nums[i] % 2 != 0 and last_odd_index == -1) {
                 last_odd_index = i;
             }
         }

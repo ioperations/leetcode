@@ -29,13 +29,13 @@ class Solution {
    public:
     vector<int> m_vis, m_col;
     bool Dfs(int v, int c, vector<vector<int>>& graph) {
-        m_vis.at(v) = 1;
-        m_col.at(v) = c;
-        for (int const child : graph.at(v)) {
-            if (m_vis.at(child) == 0) {
+        m_vis[v] = 1;
+        m_col[v] = c;
+        for (int const child : graph[v]) {
+            if (m_vis[child] == 0) {
                 if (Dfs(child, c ^ 1, graph) == false) return false;
             } else {
-                if (m_col.at(v) == m_col.at(child)) return false;
+                if (m_col[v] == m_col[child]) return false;
             }
         }
         return true;
@@ -60,7 +60,7 @@ class Solution {
         m_col.resize(n);
 
         for (int i = 0; i < n; ++i) {
-            if (m_vis.at(i) == 0 && Dfs(i, 0, graph) == false) {
+            if (m_vis[i] == 0 && Dfs(i, 0, graph) == false) {
                 return false;
             }
         }

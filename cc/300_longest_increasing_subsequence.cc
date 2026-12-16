@@ -29,12 +29,11 @@ class Solution {
 
             if (start_with >= size) return 0;
 
-            if (nums.at(static_cast<size_t>(start_with)) > min_required) {
-                return max(
-                    1 + fun(start_with + 1,
-                            max(min_required,
-                                nums.at(static_cast<size_t>(start_with)))),
-                    fun(start_with + 1, min_required));
+            if (nums[static_cast<size_t>(start_with)] > min_required) {
+                return max(1 + fun(start_with + 1,
+                                   max(min_required,
+                                       nums[static_cast<size_t>(start_with)])),
+                           fun(start_with + 1, min_required));
             }
 
             return fun(start_with + 1, min_required);
@@ -43,9 +42,9 @@ class Solution {
     }
     int LengthOfLis(vector<int>& nums) {
         vector<int> ans;
-        ans.push_back(nums.at(0));
+        ans.push_back(nums[0]);
         for (int i = 1; i < static_cast<int>(nums.size()); i++) {
-            int const ele = nums.at(static_cast<size_t>(i));
+            int const ele = nums[static_cast<size_t>(i)];
             if (ele > ans.back()) {
                 ans.push_back(ele);
                 continue;
@@ -53,7 +52,7 @@ class Solution {
             int const idx = static_cast<int>(
                 lower_bound(ans.begin(), ans.end(), ele) - ans.begin());
             if (idx == static_cast<int>(ans.size())) continue;
-            ans.at(static_cast<size_t>(idx)) = ele;
+            ans[static_cast<size_t>(idx)] = ele;
         }
         return static_cast<int>(ans.size());
     }

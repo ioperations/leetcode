@@ -30,9 +30,8 @@ namespace {
 class Solution {
    public:
     int NumIslands(vector<vector<char>>& grid) {
-        int const rows = static_cast<int>(grid.size());  // rows
-        int const cols =
-            rows ? static_cast<int>(grid.at(0).size()) : 0;  // cols
+        int const rows = static_cast<int>(grid.size());                // rows
+        int const cols = rows ? static_cast<int>(grid[0].size()) : 0;  // cols
         int islands = 0;
         vector<int> offsets{0, 1, 0, -1, 0};
         for (int i = 0; i < rows; ++i) {
@@ -54,9 +53,9 @@ class Solution {
                         // iterate thru offsets
                         for (size_t k = 0; k < offsets.size() - 1; k++) {
                             int const r =
-                                p.first + static_cast<int>(offsets.at(k));
+                                p.first + static_cast<int>(offsets[k]);
                             int const c =
-                                p.second + static_cast<int>(offsets.at(k + 1));
+                                p.second + static_cast<int>(offsets[k + 1]);
                             if (r >= 0 && r < rows && c >= 0 && c < cols &&
                                 grid[r][c] == '1') {
                                 // cout << "visited within: " << r << "," << c
@@ -76,7 +75,7 @@ class Solution {
     // DFS
     int NumIslandsDFS(vector<vector<char>>& grid) {
         auto const rows = static_cast<int>(grid.size());
-        auto const cols = static_cast<int>(grid.at(0).size());
+        auto const cols = static_cast<int>(grid[0].size());
 
         int islands = 0;
 
@@ -92,14 +91,14 @@ class Solution {
     }
     void Dfs(vector<vector<char>>& grid, int r, int c) {
         int const rows = static_cast<int>(grid.size());
-        int const cols = static_cast<int>(grid.at(0).size());
+        int const cols = static_cast<int>(grid[0].size());
         vector<vector<int>> const offsets = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
 
         // mark 1st loc 0
         grid[r][c] = '0';
         for (const auto& off : offsets) {
-            int const r_x = r + off.at(0);
-            int const c_x = c + off.at(1);
+            int const r_x = r + off[0];
+            int const c_x = c + off[1];
             // cout << "r_: " << r_ << "\n";
             // cout << "c_: " << c_ << "\n";
             if (r_x >= 0 && r_x < rows && c_x >= 0 && c_x < cols &&
@@ -117,7 +116,7 @@ class Solution {
             auto [i, j] = st.top();
             st.pop();
             if (i < 0 || j < 0 || i >= static_cast<int>(grid.size()) ||
-                j >= static_cast<int>(grid.at(0).size())) {
+                j >= static_cast<int>(grid[0].size())) {
                 continue;
             }
 
@@ -140,7 +139,7 @@ class Solution {
             auto [i, j] = q.front();
             q.pop();
             if (i < 0 || j < 0 || i >= static_cast<int>(grid.size()) ||
-                j >= static_cast<int>(grid.at(0).size())) {
+                j >= static_cast<int>(grid[0].size())) {
                 continue;
             }
 

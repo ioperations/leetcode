@@ -42,7 +42,7 @@ class ProductOfNumbers {
 
     int GetProduct(int k) {
         auto const size = m_d.size();
-        return m_d.at(size - k);
+        return m_d[size - k];
     }
 
    private:

@@ -112,12 +112,12 @@ class Solution {
             0);
         for (int i = 0; i < static_cast<int>(matrix.size()); i++) {
             for (int j = 0; j < static_cast<int>(matrix.size()); j++) {
-                z.at(i + j) = matrix[i][j];
+                z[i + j] = matrix[i][j];
             }
         }
 
         sort(z.begin(), z.end());
-        return z.at(k - 1);
+        return z[k - 1];
         return 0;
     }
 };

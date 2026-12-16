@@ -26,9 +26,8 @@ class Solution {
         int max = 0;
         for (size_t i = 1; i < prices.size(); i++) {
             for (size_t j = 0; j < i; j++) {
-                max = (prices.at(i) - prices.at(j)) > max
-                          ? (prices.at(i) - prices.at(j))
-                          : max;
+                max = (prices[i] - prices[j]) > max ? (prices[i] - prices[j])
+                                                    : max;
             }
         }
         return max;
@@ -38,10 +37,10 @@ class Solution {
         int max_price = -1;
         int max_profit = 0;
         for (int i = static_cast<int>(prices.size()) - 1; i >= 0; i--) {
-            if (prices.at(i) > max_price) {
-                max_price = prices.at(i);
+            if (prices[i] > max_price) {
+                max_price = prices[i];
             }
-            int const profit = max_price - prices.at(i);
+            int const profit = max_price - prices[i];
             if (profit > max_profit) {
                 max_profit = profit;
             }

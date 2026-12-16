@@ -61,12 +61,12 @@ class Solution {
         std::stack<char> stack;
         for (int i = start; i < (end + 1) && i < static_cast<int>(s.size());
              i++) {
-            stack.push(s.at(static_cast<size_t>(i)));
+            stack.push(s[static_cast<size_t>(i)]);
         }
 
         for (int i = start; i < end + 1 && i < static_cast<int>(s.size());
              i++) {
-            s.at(static_cast<size_t>(i)) = stack.top();
+            s[static_cast<size_t>(i)] = stack.top();
             stack.pop();
         }
     }

@@ -33,7 +33,7 @@ class Solution {
     }
     bool IsParlindromic(const std::string& s, int i, int j) {
         while (i < j) {
-            if (s.at(i) == s.at(j)) {
+            if (s[i] == s[j]) {
                 i++;
                 j--;
             } else {
@@ -54,7 +54,7 @@ class Solution {
         }
         for (int i = static_cast<int>(n - 1); i >= 0; --i) {
             for (size_t j = i + 1; j < n; ++j) {
-                if (s.at(i) == s.at(j)) {
+                if (s[i] == s[j]) {
                     if (j - i == 1 || dp[i + 1][j - 1] == true) {
                         dp[i][j] = true;
                         count++;

@@ -52,21 +52,21 @@ class Solution {
 
         for (int i = 0, j = static_cast<int>(nums.size()) - 1;
              i < static_cast<int>(nums.size()); ++i, --j) {
-            if (nums.at(static_cast<size_t>(i)) < pivot) {
-                result.at(static_cast<size_t>(left)) =
-                    nums.at(static_cast<size_t>(i));
+            if (nums[static_cast<size_t>(i)] < pivot) {
+                result[static_cast<size_t>(left)] =
+                    nums[static_cast<size_t>(i)];
                 left++;
             }
 
-            if (nums.at(static_cast<size_t>(j)) > pivot) {
-                result.at(static_cast<size_t>(right)) =
-                    nums.at(static_cast<size_t>(j));
+            if (nums[static_cast<size_t>(j)] > pivot) {
+                result[static_cast<size_t>(right)] =
+                    nums[static_cast<size_t>(j)];
                 right--;
             }
         }
 
         while (left <= right) {
-            result.at(static_cast<size_t>(left)) = pivot;
+            result[static_cast<size_t>(left)] = pivot;
             left++;
         }
 

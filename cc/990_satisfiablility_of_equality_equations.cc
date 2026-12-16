@@ -29,16 +29,16 @@ class DSU {
 
     void MakeSet() {
         for (int i = 0; i < 26; i++) {
-            m_parent.at(i) = i;
-            m_rank.at(i) = 0;
+            m_parent[i] = i;
+            m_rank[i] = 0;
         }
     }
 
     int FindParent(int x) {
-        if (m_parent.at(x) != x) {
-            m_parent.at(x) = FindParent(m_parent.at(x));
+        if (m_parent[x] != x) {
+            m_parent[x] = FindParent(m_parent[x]);
         }
-        return m_parent.at(x);
+        return m_parent[x];
     }
 
     void Unionn(int x, int y) {
@@ -47,13 +47,13 @@ class DSU {
         if (u == v) {
             return;
         }
-        if (m_rank.at(u) < m_rank.at(v)) {
-            m_parent.at(u) = v;
-        } else if (m_rank.at(u) > m_rank.at(v)) {
-            m_parent.at(v) = u;
+        if (m_rank[u] < m_rank[v]) {
+            m_parent[u] = v;
+        } else if (m_rank[u] > m_rank[v]) {
+            m_parent[v] = u;
         } else {
-            m_parent.at(u) = v;
-            m_rank.at(u) = m_rank.at(v) + 1;
+            m_parent[u] = v;
+            m_rank[u] = m_rank[v] + 1;
         }
     }
 
@@ -68,18 +68,18 @@ class Solution {
         DSU obj;
         for (const auto& it : equations) {
             // first unify all the elements which are equal
-            if (it.at(1) == '=') {
-                int const x = it.at(0) - 'a';
-                int const y = it.at(3) - 'a';
+            if (it[1] == '=') {
+                int const x = it[0] - 'a';
+                int const y = it[3] - 'a';
                 obj.Unionn(x, y);
             }
         }
         for (const auto& it : equations) {
             // Find parents, if they are equal means we can't give them
             // different numbers, so return false.
-            if (it.at(1) == '!') {
-                int const x = obj.FindParent(it.at(0) - 'a');
-                int const y = obj.FindParent(it.at(3) - 'a');
+            if (it[1] == '!') {
+                int const x = obj.FindParent(it[0] - 'a');
+                int const y = obj.FindParent(it[3] - 'a');
                 if (x == y) {
                     return false;
                 }

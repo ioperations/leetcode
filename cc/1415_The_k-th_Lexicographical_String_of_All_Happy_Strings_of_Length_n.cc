@@ -35,7 +35,7 @@ class Solution {
         if (k > static_cast<int>(all.size())) {
             return "";
         }
-        return all.at(k - 1);
+        return all[k - 1];
     }
 
     void Gen(vector<string>& list, string& cur, char last, int index, int n) {
@@ -48,7 +48,7 @@ class Solution {
             if (now == last) {
                 continue;
             }
-            cur.at(index) = now;
+            cur[index] = now;
             Gen(list, cur, now, index + 1, n);
         }
     }

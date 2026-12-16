@@ -40,14 +40,14 @@ class Solution {
         if (pos == 0) return true;
 
         for (int i = 0; i < 4; i++) {
-            if (sums.at(static_cast<size_t>(i)) +
-                    matchsticks.at(static_cast<size_t>(pos) - 1) <=
+            if (sums[static_cast<size_t>(i)] +
+                    matchsticks[static_cast<size_t>(pos) - 1] <=
                 side) {
-                sums.at(static_cast<size_t>(i)) +=
-                    matchsticks.at(static_cast<size_t>(pos) - 1);
+                sums[static_cast<size_t>(i)] +=
+                    matchsticks[static_cast<size_t>(pos) - 1];
                 if (Check(matchsticks, pos - 1, sums, side)) return true;
-                sums.at(static_cast<size_t>(i)) -=
-                    matchsticks.at(static_cast<size_t>(pos) - 1);
+                sums[static_cast<size_t>(i)] -=
+                    matchsticks[static_cast<size_t>(pos) - 1];
             }
         }
 
