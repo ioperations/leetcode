@@ -5,10 +5,10 @@
  * Definition for singly-linked list.
  */
 
-#include <benchmark/benchmark.h>
+#include <benchmark/registration.h>
+#include <benchmark/state.h>
 
 #include <algorithm>
-#include <cassert>
 #include <vector>
 
 #include "datastruct_base.hh"
@@ -134,9 +134,7 @@ TEST(MergeTwoSortedList, t2) {
     Solution sl;
     auto const* it = sl.MergeTwoLists(nullptr, nullptr);
 
-    if (it != nullptr) {
-        assert(false);
-    }
+    EXPECT_EQ(nullptr, it);
 }
 
 void Benchmakrv1(benchmark::State& state) {

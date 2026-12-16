@@ -22,6 +22,7 @@
 #include <vector>
 
 using namespace std;
+namespace {
 class Solution {
    public:
     vector<int> QueryResults(int limit, vector<vector<int>>& queries) {
@@ -80,6 +81,7 @@ class Solution {
         return ret;
     }
 };
+}  // namespace
 
 #include <gtest/gtest.h>
 

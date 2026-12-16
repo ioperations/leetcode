@@ -10,7 +10,11 @@
  * 3x.
  */
 
-constexpr static int GenThree(int n) {
+#include <array>
+
+namespace {
+
+constexpr int GenThree(int n) {
     int v = 1;
     for (int i = 0; i < n; i++) {
         v = 3 * v;
@@ -42,13 +46,15 @@ class Solution {
         return true;
     }
 
-    static constexpr int arr[17] = {
+    static constexpr std::array<int, 17> arr{
         GenThree(16), GenThree(15), GenThree(14), GenThree(13), GenThree(12),
         GenThree(11), GenThree(10), GenThree(9),  GenThree(8),  GenThree(7),
         GenThree(6),  GenThree(5),  GenThree(4),  GenThree(3),  GenThree(2),
         GenThree(1),  GenThree(0),
     };
 };
+
+}  // namespace
 
 #include <gtest/gtest.h>
 

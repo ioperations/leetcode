@@ -10,8 +10,10 @@ adjacent cells are horizontally or vertically neighboring. The same letter cell
 may not be used more than once.
 */
 
+#include <benchmark/registration.h>
+#include <benchmark/state.h>
+
 #include <array>
-#include <cstddef>
 #include <stack>
 #include <string>
 #include <string_view>
@@ -58,7 +60,7 @@ class Solution {
     int m_index = 0;
     bool m_decision = false;
 
-    bool IsSafe(int i, int j) const {
+    [[nodiscard]] bool IsSafe(int i, int j) const {
         return i >= 0 && j >= 0 && i < m_row && j < m_col;
     }
 
@@ -390,8 +392,6 @@ int main(int argc, char* argv[]) {
 }
 #endif
 
-#include <benchmark/benchmark.h>
-
 namespace {
 // 6x6 board and a word one character longer than any path can spell.
 std::vector<std::vector<char>> MakeBenchmarkBoard() {
@@ -403,7 +403,9 @@ std::vector<std::vector<char>> MakeBenchmarkBoard() {
 static void BenchMarkSolution(benchmark::State& state) {
     std::vector<std::vector<char>> board = MakeBenchmarkBoard();
     const std::string word = "AAAAAAAAAAAAAAB";
-    for (auto _ : state) {
+    // the binding is required by the google-benchmark iteration protocol,
+    // but the value is intentionally never read
+    for (auto const _ : state) {  // NOLINT(clang-analyzer-deadcode.DeadStores)
         Solution s;
         s.Exist(board, word);
     }
@@ -413,7 +415,9 @@ BENCHMARK(BenchMarkSolution);
 static void BenchMarkSolutionV2(benchmark::State& state) {
     std::vector<std::vector<char>> board = MakeBenchmarkBoard();
     const std::string word = "AAAAAAAAAAAAAAB";
-    for (auto _ : state) {
+    // the binding is required by the google-benchmark iteration protocol,
+    // but the value is intentionally never read
+    for (auto const _ : state) {  // NOLINT(clang-analyzer-deadcode.DeadStores)
         SolutionV2 s;
         s.Exist(board, word);
     }
@@ -423,7 +427,9 @@ BENCHMARK(BenchMarkSolutionV2);
 static void BenchMarkSolutionV3(benchmark::State& state) {
     std::vector<std::vector<char>> board = MakeBenchmarkBoard();
     const std::string word = "AAAAAAAAAAAAAAB";
-    for (auto _ : state) {
+    // the binding is required by the google-benchmark iteration protocol,
+    // but the value is intentionally never read
+    for (auto const _ : state) {  // NOLINT(clang-analyzer-deadcode.DeadStores)
         SolutionV3 s;
         s.Exist(board, word);
     }

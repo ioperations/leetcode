@@ -27,10 +27,10 @@
 
 using namespace std;
 
+namespace {
 class Solution {
    public:
     Solution() = default;
-    ~Solution() = default;
 
    public:
     int MinCapability(vector<int>& nums, int k) {
@@ -86,6 +86,7 @@ class Solution {
     vector<int> m_nums;
     size_t m_size = 0;
 };
+}  // namespace
 
 #include <gtest/gtest.h>
 

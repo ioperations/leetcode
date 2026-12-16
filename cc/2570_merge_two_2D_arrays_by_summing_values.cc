@@ -22,6 +22,7 @@
 #include <vector>
 using namespace std;
 
+namespace {
 class Solution {
    public:
     vector<vector<int>> MergeArrays(vector<vector<int>>& nums1,
@@ -66,6 +67,7 @@ class Solution {
         return ret;
     }
 };
+}  // namespace
 
 #include <gtest/gtest.h>
 

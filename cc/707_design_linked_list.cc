@@ -42,6 +42,11 @@ class MyLinkedList {
     int m_size = 0;
     Node* m_head = new Node(0);
     MyLinkedList() = default;
+    MyLinkedList(const MyLinkedList&) = delete;
+    MyLinkedList& operator=(const MyLinkedList&) = delete;
+    MyLinkedList(MyLinkedList&&) = delete;
+    MyLinkedList& operator=(MyLinkedList&&) = delete;
+
 
     ~MyLinkedList() { FreeNode(m_head); }
     int Get(int index) {

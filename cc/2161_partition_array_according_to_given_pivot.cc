@@ -20,6 +20,7 @@ then pi < pj. Return nums after the rearrangement.
 #include <vector>
 using namespace std;
 
+namespace {
 class Solution {
    public:
     vector<int> PivotArray(vector<int>& nums, int pivot) {
@@ -73,6 +74,7 @@ class Solution {
         return result;
     }
 };
+}  // namespace
 
 #include <gtest/gtest.h>
 

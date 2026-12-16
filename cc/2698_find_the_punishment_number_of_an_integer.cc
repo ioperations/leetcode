@@ -17,6 +17,7 @@
 #include <set>
 #include <unordered_map>
 
+namespace {
 class Solution {
    public:
     int PunishmentNumber(int n) {
@@ -85,6 +86,7 @@ class Solution {
     }
     std::unordered_map<int, std::set<int>> m_cache;
 };
+}  // namespace
 
 #include <gtest/gtest.h>
 TEST(T0, t0) {

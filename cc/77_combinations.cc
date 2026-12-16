@@ -17,30 +17,37 @@ using namespace std;
 namespace {
 class Solution {
    public:
-    void Fn(int i, int k, int n, vector<int>& nums, vector<int>& v,
-            vector<vector<int>>& ans) {
+    struct Ctx {
+        int m_n = 0;
+        vector<int> m_nums;
+        vector<int> m_v;
+        vector<vector<int>> m_ans;
+    };
+
+    void Fn(int i, int k, Ctx& ctx) {
         // base case
-        if (i > n || k == 0) {
-            if (k == 0) ans.push_back(v);
+        if (i > ctx.m_n || k == 0) {
+            if (k == 0) ctx.m_ans.push_back(ctx.m_v);
             return;
         }
 
         // pick up the element
-        v.push_back(nums[static_cast<size_t>(i)]);
-        Fn(i + 1, k - 1, n, nums, v, ans);
-        v.pop_back();
+        ctx.m_v.push_back(ctx.m_nums[static_cast<size_t>(i)]);
+        Fn(i + 1, k - 1, ctx);
+        ctx.m_v.pop_back();
 
         // dont pick up the element
-        Fn(i + 1, k, n, nums, v, ans);
+        Fn(i + 1, k, ctx);
     }
     vector<vector<int>> Combine(int n, int k) {
-        vector<int> v, nums(n + 1, 0);
-        vector<vector<int>> ans;
+        Ctx ctx;
+        ctx.m_n = n;
+        ctx.m_nums.resize(static_cast<size_t>(n) + 1, 0);
         for (int i = 1; i <= n; i++) {
-            nums[static_cast<size_t>(i)] = i;
+            ctx.m_nums[static_cast<size_t>(i)] = i;
         }
-        Fn(1, k, n, nums, v, ans);
-        return ans;
+        Fn(1, k, ctx);
+        return ctx.m_ans;
     }
 };
 

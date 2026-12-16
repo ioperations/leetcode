@@ -75,24 +75,30 @@ class Solution {
 
             // Currently at building start/end x, height is the largest
             // available height.
-            int const x = cur.first, y = heights.rbegin()->first;
-            if (xs.size()) {
-                int const prev_x = xs.back()[0], prev_y = xs.back()[1];
-
-                // If the previous recorded height is the same as the current
-                // height, skip inserting duplicate points.
-                if (prev_y == y) continue;
-
-                // If the previous point is the same one, disregard the previous
-                // and replace it with the latest max height for this x
-                // coordinate.
-                if (prev_x == x) xs.pop_back();
-            }
-
-            xs.push_back({x, y});
+            AppendPoint(xs, cur.first, heights.rbegin()->first);
         }
 
         return xs;
+    }
+
+   private:
+    // Records the key point (x, y), merging it into the previous point when the
+    // skyline height does not change there.
+    static void AppendPoint(vector<vector<int>>& xs, int x, int y) {
+        if (xs.size()) {
+            int const prev_x = xs.back()[0], prev_y = xs.back()[1];
+
+            // If the previous recorded height is the same as the current
+            // height, skip inserting duplicate points.
+            if (prev_y == y) return;
+
+            // If the previous point is the same one, disregard the previous
+            // and replace it with the latest max height for this x
+            // coordinate.
+            if (prev_x == x) xs.pop_back();
+        }
+
+        xs.push_back({x, y});
     }
 };
 

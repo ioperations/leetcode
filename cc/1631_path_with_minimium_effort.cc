@@ -20,7 +20,6 @@ bottom-right cell.
 #include <algorithm>
 #include <array>
 #include <cstdlib>
-#include <functional>
 #include <limits>
 #include <map>
 #include <queue>
@@ -35,6 +34,14 @@ using namespace std;
 namespace {
 class Solution {
    public:
+    struct PathCtx {
+        vector<vector<int>>* m_heights = nullptr;
+        std::map<std::pair<int, int>, int> m_cache;
+        std::set<std::pair<int, int>> m_visiting;
+        int m_m = 0;
+        int m_n = 0;
+    };
+
     int MinimumEffortPath(vector<vector<int>>& heights) {
         // pass
         /*
@@ -48,76 +55,63 @@ class Solution {
 
         // int direction[]{-2, -1, 0, 1, 2};  // 左　下　初始化　上　右
 
-        std::map<std::pair<int, int>, int> cache;
+        PathCtx ctx{&heights, {}, {}, m, n};
+        ctx.m_cache[make_pair(m - 1, n - 1)] = 0;
+        return Search(0, 0, 0, ctx);
+    }
 
-        std::set<std::pair<int, int>> visiting;
-        cache[make_pair(m - 1, n - 1)] = 0;
-        std::function<int(int, int, int)> fun = [&](int i, int j,
-                                                    int direction_t) -> int {
-            if (cache.count(make_pair(i, j))) {
-                return cache[make_pair(i, j)];
-            }
-            if (visiting.count(make_pair(i, j))) {
-                return std::numeric_limits<int>::max();
-            }
+   private:
+    int Search(int i, int j, int direction_t, PathCtx& ctx) {
+        if (ctx.m_cache.count(make_pair(i, j))) {
+            return ctx.m_cache[make_pair(i, j)];
+        }
+        if (ctx.m_visiting.count(make_pair(i, j))) {
+            return std::numeric_limits<int>::max();
+        }
 
-            visiting.emplace(i, j);
+        ctx.m_visiting.emplace(i, j);
 
-            int candidate1 = std::numeric_limits<int>::max();
-            int candidate2 = std::numeric_limits<int>::max();
-            int candidate3 = std::numeric_limits<int>::max();
-            int candidate4 = std::numeric_limits<int>::max();
+        int const inf = std::numeric_limits<int>::max();
+        int candidate1 = inf;
+        int candidate2 = inf;
+        int candidate3 = inf;
+        int candidate4 = inf;
+        auto const here = make_pair(i, j);
 
-            if (i < (m - 1)) {
-                // 向下走
-                if (direction_t != 1) {
-                    int const z = fun(i + 1, j, -1);
-                    if (z != candidate1) {
-                        candidate1 =
-                            std::max(abs(heights[i + 1][j] - heights[i][j]), z);
-                    }
-                }
-            }
-            if (i > 1) {
-                // 向上走
-                if (direction_t != -1) {
-                    int const z = fun(i - 1, j, 1);
-                    if (z != candidate2) {
-                        candidate2 =
-                            std::max(abs(heights[i - 1][j] - heights[i][j]), z);
-                    }
-                }
-            }
-            if (j < (n - 1)) {
-                // 向右走
-                if (direction_t != -2) {
-                    int const z = fun(i, j + 1, 2);
-                    if (z != candidate3) {
-                        candidate3 =
-                            std::max(abs(heights[i][j + 1] - heights[i][j]),
-                                     fun(i, j + 1, 2));
-                    }
-                }
-            }
-            if (j > 1) {
-                // 向左走
-                if (direction_t != 2) {
-                    int const z = fun(i, j - 1, -2);
-                    if (z != candidate4) {
-                        candidate4 =
-                            std::max(abs(heights[i][j - 1] - heights[i][j]), z);
-                    }
-                }
-            }
+        if (i < (ctx.m_m - 1) && direction_t != 1) {
+            // 向下走
+            candidate1 = Relax(here, i + 1, j, -1, ctx);
+        }
+        if (i > 1 && direction_t != -1) {
+            // 向上走
+            candidate2 = Relax(here, i - 1, j, 1, ctx);
+        }
+        if (j < (ctx.m_n - 1) && direction_t != -2) {
+            // 向右走
+            candidate3 = Relax(here, i, j + 1, 2, ctx);
+        }
+        if (j > 1 && direction_t != 2) {
+            // 向左走
+            candidate4 = Relax(here, i, j - 1, -2, ctx);
+        }
 
-            int const ret =
-                std::min({candidate1, candidate2, candidate3, candidate4});
+        int const ret =
+            std::min({candidate1, candidate2, candidate3, candidate4});
 
-            cache[make_pair(i, j)] = ret;
-            return ret;
-        };
-        int const ret = fun(0, 0, 0);
+        ctx.m_cache[here] = ret;
         return ret;
+    }
+
+    int Relax(const std::pair<int, int>& from, int ni, int nj, int next_dir,
+              PathCtx& ctx) {
+        int const z = Search(ni, nj, next_dir, ctx);
+        if (z == std::numeric_limits<int>::max()) {
+            return z;
+        }
+        auto const& heights = *ctx.m_heights;
+        int const diff =
+            abs(heights[ni][nj] - heights[from.first][from.second]);
+        return std::max(diff, z);
     }
 
    public:

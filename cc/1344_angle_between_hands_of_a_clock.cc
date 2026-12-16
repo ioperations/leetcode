@@ -32,7 +32,7 @@ class Solution {
 #include <gtest/gtest.h>
 
 TEST(angleClock, t1) {
-    int hour = 12, minutes = 30;
+    int const hour = 12, minutes = 30;
     double const output = 165;
     Solution sl;
     double const ret = sl.AngleClock(hour, minutes);
@@ -40,7 +40,7 @@ TEST(angleClock, t1) {
 }
 
 TEST(angleClock, t2) {
-    int hour = 3, minutes = 30;
+    int const hour = 3, minutes = 30;
     double const output = 75;
     Solution sl;
     double const ret = sl.AngleClock(hour, minutes);
@@ -48,7 +48,7 @@ TEST(angleClock, t2) {
 }
 
 TEST(angleClock, t3) {
-    int hour = 3, minutes = 15;
+    int const hour = 3, minutes = 15;
     double const output = 7.5;
     Solution sl;
     double const ret = sl.AngleClock(hour, minutes);

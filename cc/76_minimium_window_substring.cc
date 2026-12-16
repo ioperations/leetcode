@@ -35,13 +35,8 @@ class Solution {
 
         // These 2 unorders maps will store frequency of characters in t string
         // and windows
-        unordered_map<char, int> map;
+        unordered_map<char, int> map = CharFrequency(t);
         unordered_map<char, int> window;
-
-        // It will update the frequency of each charater of string t int map;
-        for (int i = 0; i < static_cast<int>(t.length()); i++) {
-            map[t[i]]++;
-        }
 
         // variable to store minimum length of result string
         int min_length = INT_MAX;
@@ -75,6 +70,16 @@ class Solution {
             }
         }
         return result;
+    }
+
+   private:
+    // It will update the frequency of each charater of string t into a map.
+    static unordered_map<char, int> CharFrequency(const string& t) {
+        unordered_map<char, int> freq;
+        for (int i = 0; i < static_cast<int>(t.length()); i++) {
+            freq[t[i]]++;
+        }
+        return freq;
     }
 };
 

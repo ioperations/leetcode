@@ -13,6 +13,9 @@
 namespace {
 enum class e_type : std::uint8_t { INT, STRING, NULL_ };
 
+// StackGrowth intentionally demonstrates a tagged union with padding;
+// per-access union/pointer warnings are expected here.
+// NOLINTBEGIN(cppcoreguidelines-pro-type-union-access,cppcoreguidelines-pro-bounds-pointer-arithmetic)
 struct StackGrowth {
     int m_a{};
     std::array<char, 4096> m_padding{};
@@ -24,26 +27,21 @@ struct StackGrowth {
     int m_size = 0;
 
     StackGrowth() {
-        m_p =
-            m_padding.data();  // NOLINT cppcoreguidelines-pro-type-union-access
+        m_p = m_padding.data();
     }
 
    public:
     void append(const char* q) {
         const auto len = strlen(q);
-        memcpy(m_p + m_size, q,
-               len);  // NOLINT cppcoreguidelines-pro-bounds-pointer-arithmetic
-                      // cppcoreguidelines-pro-type-union-access
+        memcpy(m_p + m_size, q, len);
         m_size = m_size + static_cast<int>(len);
 
-        m_p[static_cast<size_t>(m_size)] =
-            '\0';  // NOLINT cppcoreguidelines-pro-bounds-pointer-arithmetic
-                   // cppcoreguidelines-pro-type-union-access
+        m_p[static_cast<size_t>(m_size)] = '\0';
         m_type = e_type::STRING;
     }
 
     void SetInt(int q) {
-        m_i = q;  // NOLINT cppcoreguidelines-pro-type-union-access
+        m_i = q;
         m_type = e_type::INT;
     }
 
@@ -51,17 +49,17 @@ struct StackGrowth {
         if (m_type != e_type::STRING) {
             return {};
         }
-        return std::string(
-            m_p);  // NOLINT cppcoreguidelines-pro-type-union-access
+        return std::string(m_p);
     }
 
     [[nodiscard]] std::optional<int> GetInt() const {
         if (m_type != e_type::INT) {
             return {};
         }
-        return m_i;  // NOLINT cppcoreguidelines-pro-type-union-access
+        return m_i;
     }
 };
+// NOLINTEND(cppcoreguidelines-pro-type-union-access,cppcoreguidelines-pro-bounds-pointer-arithmetic)
 }  // namespace
 
 TEST(T0, t1) {

@@ -47,7 +47,7 @@ class Solution {
 };
 
 TEST(MaximumAreaOfAPieceOfCakeAfterHorizontalAndVerticalCuts, t1) {
-    int h = 5, w = 4;
+    int const h = 5, w = 4;
     vector<int> horizontal_cuts = {1, 2, 4};
     vector<int> vertical_cuts = {1, 3};
     int const output = 4;
@@ -60,7 +60,7 @@ TEST(MaximumAreaOfAPieceOfCakeAfterHorizontalAndVerticalCuts, t1) {
 }
 
 TEST(MaximumAreaOfAPieceOfCakeAfterHorizontalAndVerticalCuts, t2) {
-    int h = 5, w = 4;
+    int const h = 5, w = 4;
     vector<int> horizontal_cuts = {3, 1};
     vector<int> vertical_cuts = {1};
     int const output = 6;
@@ -73,7 +73,7 @@ TEST(MaximumAreaOfAPieceOfCakeAfterHorizontalAndVerticalCuts, t2) {
 }
 
 TEST(MaximumAreaOfAPieceOfCakeAfterHorizontalAndVerticalCuts, t3) {
-    int h = 5, w = 4;
+    int const h = 5, w = 4;
     vector<int> horizontal_cuts = {3};
     vector<int> vertical_cuts = {3};
     int const output = 9;

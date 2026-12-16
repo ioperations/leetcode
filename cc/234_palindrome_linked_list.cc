@@ -6,7 +6,8 @@
 Given the head of a singly linked list, return true if it is a palindrome.
 */
 
-#include <benchmark/benchmark.h>
+#include <benchmark/registration.h>
+#include <benchmark/state.h>
 
 #include <cstddef>
 #include <vector>

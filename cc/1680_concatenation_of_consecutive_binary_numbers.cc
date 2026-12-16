@@ -5,7 +5,6 @@
  * concatenating the binary representations of 1 to n in order, modulo 109
  * + 7.*/
 
-#include <cmath>
 #include <string>
 
 #include "gtest/gtest.h"
@@ -18,7 +17,7 @@ class Solution {
     inline std::string DemicalToBinary(int i) {
         std::string ret;
         while (i) {
-            ret = std::to_string(i % 2) + ret;
+            ret.insert(0, std::to_string(i % 2));
             i /= 2;
         }
         return ret;
@@ -37,7 +36,8 @@ class Solution {
    public:
     int ConcatenatedBinary(int n) {
         int next = 1;  //  length = 1;
-        long max_n = pow(10, 9) + 7, result = 0;
+        long const max_n = 1000000007L;
+        long result = 0;
         for (int i = 0; i <= n; i++) {
             if (i == next) {
                 next *= 2;
@@ -46,7 +46,7 @@ class Solution {
 
             result = (result * next + i) % max_n;
         }
-        return result;
+        return static_cast<int>(result);
     }
 };
 

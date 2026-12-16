@@ -14,7 +14,8 @@ boolean search(String word) Returns true if the string word is in the trie
 prefix) Returns true if there is a previously inserted string word that has the
 prefix prefix, and false otherwise.*/
 
-#include <benchmark/benchmark.h>
+#include <benchmark/registration.h>
+#include <benchmark/state.h>
 
 #include <array>
 #include <cstddef>
@@ -77,7 +78,7 @@ class Trie {
     }
 
     bool Search(const std::string& word) {
-        TrieNode* const node = FindNode(word);
+        TrieNode const* const node = FindNode(word);
         return node != nullptr && node->m_is_end;
     }
 

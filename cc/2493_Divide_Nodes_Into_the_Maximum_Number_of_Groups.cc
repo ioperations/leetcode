@@ -25,6 +25,7 @@
 #include <vector>
 using namespace std;
 
+namespace {
 class Solution {
    public:
     int MagnificentSets(int n, vector<vector<int>>& edges) {
@@ -83,6 +84,7 @@ class Solution {
         return max_depth + 1;
     }
 };
+}  // namespace
 
 #include "gtest/gtest.h"
 

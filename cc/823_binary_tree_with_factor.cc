@@ -51,7 +51,7 @@ class Solution {
         }
         return ret;
     }
-    const int m_mod = 1e9 + 7;
+    static constexpr int m_mod = 1000000007;
     int V2(vector<int>& arr) {
         sort(arr.begin(), arr.end());
         int const n = static_cast<int>(arr.size());
@@ -63,11 +63,13 @@ class Solution {
             while (l <= r) {
                 if (arr[l] * 1LL * arr[r] == arr[i] * 1LL) {
                     if (l != r) {
-                        dp[i] = (dp[i] +
-                                 (dp[l] * 1LL * dp[r] % m_mod * 2LL % m_mod)) %
-                                m_mod;
+                        dp[i] = static_cast<int>(
+                            (dp[i] +
+                             (dp[l] * 1LL * dp[r] % m_mod * 2LL % m_mod)) %
+                            m_mod);
                     } else {
-                        dp[i] = (dp[i] + (dp[l] * 1LL * dp[r] % m_mod)) % m_mod;
+                        dp[i] = static_cast<int>(
+                            (dp[i] + (dp[l] * 1LL * dp[r] % m_mod)) % m_mod);
                     }
                     l++, r--;
                 } else if (arr[l] * 1LL * arr[r] > arr[i] * 1LL) {

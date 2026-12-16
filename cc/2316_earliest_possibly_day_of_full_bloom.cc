@@ -28,52 +28,60 @@ using namespace std;
 namespace {
 class Solution {
    public:
+    /*
+    This solution employs plot-based (visual) calculation of total time.
+    Time complexity is logarithmic: O(N*logN). Space complexity is linear:
+    O(N).
+
+    Comments. The approach relies on the following strategy.
+
+    It is straightforward that the answer can not be less than T0 =
+    sum(plantTime) + min(growTime). Thus, for optimal strategy, the plant
+    with minimal growth time should be planted last. Now, we're left with
+    n-1 plants where the same logic applies. Thus, we come to a conclusion
+    that plants should be planted according to the reverse-sorted list of
+    growth time. Now let's count time. Is T0 the final answer? No, it might
+    so happen, that on each iteration the time accumulated on previous steps
+    surpasses the contribution from the current step. Thus, we need to
+    account for this by taking appropriate max-values. To VISUALLY calculate
+    the minimal time according the strategy above, just run this code that
+    will basically plot the timeline. The length of the longest string is
+    the answer.
+    */
+    /*
+        def earliestFullBloom(self, plantTime: List[int], growTime:
+    List[int]) -> int:
+
+            acc_plant = 0   # accumulated plant time on each step
+            min_time = 0
+            for grow, cur_plant in reversed(sorted(zip(growTime,
+    plantTime))): log_str = " " * acc_plant + "." * cur_plant + "^" * grow
+                            print(log_str)
+                acc_plant += cur_plant
+                min_time = max(min_time, len(log_str))
+
+                return min_time
+    For example, for plantTime = [1,4,3,2] and growTime = [2,6,1,8], it
+    produces the following output:
+
+    ..^^^^^^^^
+      ....^^^^^^
+          .^^
+           ...^
+    From the plot, it's clear what the answer is.
+
+    ✅ NICE, HUH? UPVOTING WILL HELP PROMOTING THIS SOLUTION TO OTHERS.    }
+
+    */
     int EarliestFullBloom(vector<int>& plant_time, vector<int>& grow_time) {
-        /*
-        This solution employs plot-based (visual) calculation of total time.
-        Time complexity is logarithmic: O(N*logN). Space complexity is linear:
-        O(N).
+        vector<pair<int, int>> const pairs =
+            BuildSortedPairs(plant_time, grow_time);
+        return AccumulateBloomTime(pairs);
+    }
 
-        Comments. The approach relies on the following strategy.
-
-        It is straightforward that the answer can not be less than T0 =
-        sum(plantTime) + min(growTime). Thus, for optimal strategy, the plant
-        with minimal growth time should be planted last. Now, we're left with
-        n-1 plants where the same logic applies. Thus, we come to a conclusion
-        that plants should be planted according to the reverse-sorted list of
-        growth time. Now let's count time. Is T0 the final answer? No, it might
-        so happen, that on each iteration the time accumulated on previous steps
-        surpasses the contribution from the current step. Thus, we need to
-        account for this by taking appropriate max-values. To VISUALLY calculate
-        the minimal time according the strategy above, just run this code that
-        will basically plot the timeline. The length of the longest string is
-        the answer.
-        */
-        /*
-            def earliestFullBloom(self, plantTime: List[int], growTime:
-        List[int]) -> int:
-
-                acc_plant = 0   # accumulated plant time on each step
-                min_time = 0
-                for grow, cur_plant in reversed(sorted(zip(growTime,
-        plantTime))): log_str = " " * acc_plant + "." * cur_plant + "^" * grow
-                                print(log_str)
-                    acc_plant += cur_plant
-                    min_time = max(min_time, len(log_str))
-
-                    return min_time
-        For example, for plantTime = [1,4,3,2] and growTime = [2,6,1,8], it
-        produces the following output:
-
-        ..^^^^^^^^
-          ....^^^^^^
-              .^^
-               ...^
-        From the plot, it's clear what the answer is.
-
-        ✅ NICE, HUH? UPVOTING WILL HELP PROMOTING THIS SOLUTION TO OTHERS.    }
-
-        */
+   private:
+    static vector<pair<int, int>> BuildSortedPairs(
+        const vector<int>& plant_time, const vector<int>& grow_time) {
         vector<pair<int, int>> pairs;
         pairs.reserve(plant_time.size());
         for (auto i = 0; i < static_cast<int>(plant_time.size()); ++i) {
@@ -82,13 +90,15 @@ class Solution {
 
         // nice trick with reverse iterators for reverse sorting
         sort(pairs.rbegin(), pairs.rend());
+        return pairs;
+    }
 
+    static int AccumulateBloomTime(const vector<pair<int, int>>& pairs) {
         int c = 0, t = 0;
         for (auto [g, p] : pairs) {
             c += p;
             t = max(t, c + g);
         }
-
         return t;
     }
 };

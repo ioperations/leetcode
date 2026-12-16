@@ -29,6 +29,7 @@ is a string that has the following format:
 #include <set>
 #include <sstream>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "gtest/gtest.h"
@@ -70,7 +71,9 @@ class Solution {
                 zz >> last_path;
                 zz >> content;
 
-                content_to_path_list[content].push_back(path + '/' + last_path);
+                string file_path = path + '/';
+                file_path += last_path;
+                content_to_path_list[content].push_back(std::move(file_path));
             }
         }
 

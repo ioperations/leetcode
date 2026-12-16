@@ -22,7 +22,7 @@ class Solution {
         string str = "";
 
         while (column_number--) {
-            str += 'A' + (column_number % 26);
+            str += static_cast<char>('A' + (column_number % 26));
             column_number /= 26;
         }
 

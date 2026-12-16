@@ -27,15 +27,13 @@
 
 namespace {
 class Iterator {
-    const std::vector<int>& m_nums;
+    const std::vector<int>* m_nums;
     int m_size;
     int m_i{-1};
 
    public:
     explicit Iterator(const std::vector<int>& nums)
-        : m_nums(nums), m_size(static_cast<int>(nums.size())) {}
-
-    Iterator(const Iterator& iter) = default;
+        : m_nums(&nums), m_size(static_cast<int>(nums.size())) {}
 
     // Returns the next element in the iteration.
     int next() {
@@ -43,7 +41,7 @@ class Iterator {
             return -1;
         }
         m_i++;
-        return m_nums[m_i];
+        return (*m_nums)[m_i];
     };
 
     // Returns true if the iteration has more elements.

@@ -22,6 +22,7 @@ elements. For example, [3, 5, 8] is a subsequence of [3, 4, 5, 6, 7, 8].
 #include <vector>
 using namespace std;
 
+namespace {
 class Solution {
    public:
     int LenLongestFibSubseq(vector<int>& arr) {
@@ -64,6 +65,7 @@ class Solution {
     vector<int> m_arr;
     int m_size = 0;
 };
+}  // namespace
 
 #include <gtest/gtest.h>
 

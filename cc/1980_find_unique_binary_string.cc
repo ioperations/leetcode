@@ -15,6 +15,7 @@
 #include <vector>
 using namespace std;
 
+namespace {
 class Solution {
    public:
     string FindDifferentBinaryString(vector<string>& nums) {
@@ -33,7 +34,7 @@ class Solution {
         long long v = 0;
 
         string str(n, '0');
-        Gen(str, v, 0, n, s);
+        Gen(str, v, 0, static_cast<int>(n), s);
         return str;
     }
 
@@ -48,7 +49,7 @@ class Solution {
 
         for (int i = 0; i < 2; i++) {
             v = v * 10 + i;
-            str[index] = '0' + i;
+            str[index] = static_cast<char>('0' + i);
 
             if (Gen(str, v, index + 1, n, s)) {
                 return true;
@@ -72,6 +73,7 @@ class Solution {
         return ret;
     }
 };
+}  // namespace
 
 #include <gtest/gtest.h>
 

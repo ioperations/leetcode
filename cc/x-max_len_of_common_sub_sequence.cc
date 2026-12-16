@@ -9,13 +9,14 @@
 #include <cstring>
 #include <functional>
 #include <string>
+#include <string_view>
 
 #include "gtest/gtest.h"
 
 namespace {
 
-int MaxSubStringLengthOfTwoString(const char* s1, int s1_len, const char* s2,
-                                  int s2_len) {
+int MaxSubStringLengthOfTwoString(std::string_view s1, int s1_len,
+                                  std::string_view s2, int s2_len) {
     std::array<std::array<int, 100>, 100> dp{};
     for (auto& row : dp) {
         row.fill(-1);
@@ -33,7 +34,7 @@ int MaxSubStringLengthOfTwoString(const char* s1, int s1_len, const char* s2,
             return dp[static_cast<size_t>(i)][static_cast<size_t>(j)];
         }
 
-        if (*(s1 + i) == *(s2 + j)) {
+        if (s1[static_cast<size_t>(i)] == s2[static_cast<size_t>(j)]) {
             dp[static_cast<size_t>(i)][static_cast<size_t>(j)] =
                 dp_fun(i - 1, j - 1) + 1;
         } else {

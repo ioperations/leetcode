@@ -30,6 +30,12 @@ using namespace std;
 namespace {
 class Solution {
    public:
+    struct FillState {
+        vector<int>* m_results = nullptr;
+        const vector<int>* m_value_set = nullptr;
+        vector<bool>* m_exists = nullptr;
+    };
+
     vector<int> ConstructDistancedSequence(int n) {
         const int num = 2 * n - 1;
         vector<int> results(num, 0);
@@ -39,7 +45,8 @@ class Solution {
             value_set.push_back(i);
         }
 
-        Gen(results, value_set, exists, false);
+        FillState const st{&results, &value_set, &exists};
+        Gen(st, false);
         return results;
     }
 
@@ -47,52 +54,61 @@ class Solution {
     // 从最大的数开始填充，如果填充不了，就回溯到上一个数，尝试填充下一个数
     // 递归的方式，填充到最后一个数，如果填充成功，就返回true，否则返回false
     // 如果前面的填充不了，就填充1，就标记numberOneUsed为true，表示1已经被使用过了
-    bool Gen(vector<int>& results, const vector<int>& value_set,
-             vector<bool>& exists, bool number_one_used, int index = 0,
+    bool Gen(const FillState& st, bool number_one_used, int index = 0,
              int fillsize = 0) {
         // 复杂度为O(n!)
-        auto const result_size = results.size();
+        auto const result_size = st.m_results->size();
         if (fillsize == result_size) {
             return true;
         }
 
-        if (results[index] != 0) {
-            return Gen(results, value_set, exists, number_one_used, index + 1,
-                       fillsize);
+        if ((*st.m_results)[index] != 0) {
+            return Gen(st, number_one_used, index + 1, fillsize);
         }
 
-        for (size_t i = 0; i < value_set.size(); i++) {
-            if (!exists[i]) {
-                continue;
-            }
-
-            const auto value = value_set[i];
-            if (index + value >= result_size || results[index + value] != 0) {
-                continue;
-            }
-
-            results[index] = value;
-            results[index + value] = value;
-            exists[i] = false;
-
-            if (Gen(results, value_set, exists, number_one_used, index + 1,
-                    fillsize + 2)) {
-                return true;
-            }
-
-            results[index] = 0;
-            results[index + value] = 0;
-            exists[i] = true;
+        if (FillPairs(st, number_one_used, index, fillsize)) {
+            return true;
         }
         if (number_one_used) {
             return false;
         }
 
-        results[index] = 1;
-        if (Gen(results, value_set, exists, true, index + 1, fillsize + 1)) {
+        (*st.m_results)[index] = 1;
+        if (Gen(st, true, index + 1, fillsize + 1)) {
             return true;
         }
-        results[index] = 0;
+        (*st.m_results)[index] = 0;
+        return false;
+    }
+
+   private:
+    // 尝试在 index 处放置一对 (value, index + value)，失败则回溯
+    bool FillPairs(const FillState& st, bool number_one_used, int index,
+                   int fillsize) {
+        auto const result_size = st.m_results->size();
+        for (size_t i = 0; i < st.m_value_set->size(); i++) {
+            if (!(*st.m_exists)[i]) {
+                continue;
+            }
+
+            const auto value = (*st.m_value_set)[i];
+            if (index + value >= result_size ||
+                (*st.m_results)[index + value] != 0) {
+                continue;
+            }
+
+            (*st.m_results)[index] = value;
+            (*st.m_results)[index + value] = value;
+            (*st.m_exists)[i] = false;
+
+            if (Gen(st, number_one_used, index + 1, fillsize + 2)) {
+                return true;
+            }
+
+            (*st.m_results)[index] = 0;
+            (*st.m_results)[index + value] = 0;
+            (*st.m_exists)[i] = true;
+        }
         return false;
     }
 };

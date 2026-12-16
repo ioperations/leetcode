@@ -37,9 +37,9 @@ class Solution {
             |___|___|___|    |___|___|___|
         */
 
-        const bool __attribute__((unused)) ok =
-            matrix.size() ? matrix.size() == matrix[0].size() : true;
-        assert(ok && "should be ok");
+        // NOLINTNEXTLINE(misc-static-assert): runtime precondition
+        assert((matrix.empty() || matrix.size() == matrix[0].size()) &&
+               "matrix should be square");
 
         const int n = static_cast<int>(matrix.size());
         for (int i = 0; i < n; i++) {

@@ -208,7 +208,7 @@ void CheckEqual(const Node* node, const vector<vector<int>>& adj_list) {
 }
 
 TEST(CloneGraph, t1) {
-    vector<vector<int>> adj_list = {{2, 4}, {1, 3}, {2, 4}, {1, 3}};
+    vector<vector<int>> const adj_list = {{2, 4}, {1, 3}, {2, 4}, {1, 3}};
     Node* node = BuildNode(adj_list);
     Solution sl;
     auto* ret = sl.CloneGraph(node);
@@ -224,7 +224,7 @@ TEST(CloneGraph, t1) {
 }
 
 TEST(CloneGraph, t2) {
-    vector<vector<int>> adj_list = {{}};
+    vector<vector<int>> const adj_list = {{}};
     Node* node = BuildNode(adj_list);
     Solution sl;
     auto* ret = sl.CloneGraph(node);
@@ -236,7 +236,7 @@ TEST(CloneGraph, t2) {
 }
 
 TEST(CloneGraph, t3) {
-    vector<vector<int>> adj_list = {};
+    vector<vector<int>> const adj_list = {};
     Node* node = BuildNode(adj_list);
     Solution sl;
     auto* ret = sl.CloneGraph(node);
@@ -247,10 +247,10 @@ TEST(CloneGraph, t3) {
 }
 
 TEST(CloneGraphV2, t1) {
-    vector<vector<int>> adj_list = {{2, 4}, {1, 3}, {2, 4}, {1, 3}};
+    vector<vector<int>> const adj_list = {{2, 4}, {1, 3}, {2, 4}, {1, 3}};
     Node* node = BuildNode(adj_list);
     Solution sl;
-    auto* ret = sl.CloneGraphV2(node);
+    auto const* ret = sl.CloneGraphV2(node);
     CheckEqual(ret, adj_list);
     FreeGraph(node);
     // Note: CloneGraphV2 uses shared_ptr, so ret is auto-managed, don't
@@ -258,19 +258,19 @@ TEST(CloneGraphV2, t1) {
 }
 
 TEST(CloneGraphV2, t2) {
-    vector<vector<int>> adj_list = {{}};
+    vector<vector<int>> const adj_list = {{}};
     Node* node = BuildNode(adj_list);
     Solution sl;
-    auto* ret = sl.CloneGraphV2(node);
+    auto const* ret = sl.CloneGraphV2(node);
     CheckEqual(ret, adj_list);
     FreeGraph(node);
 }
 
 TEST(CloneGraphV2, t3) {
-    vector<vector<int>> adj_list = {};
+    vector<vector<int>> const adj_list = {};
     Node* node = BuildNode(adj_list);
     Solution sl;
-    auto* ret = sl.CloneGraphV2(node);
+    auto const* ret = sl.CloneGraphV2(node);
     CheckEqual(ret, adj_list);
     FreeGraph(node);
 }

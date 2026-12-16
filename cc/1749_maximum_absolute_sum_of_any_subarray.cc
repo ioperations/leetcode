@@ -22,8 +22,7 @@ namespace {
 class Solution {
    public:
     template <typename M>
-    int Calculate(vector<int>& nums, M&& m) {
-        (void)m;
+    int Calculate(vector<int>& nums, M m) {
         /*
          * Kadane’s algorithm is to traverse over the array from left to right
          * and for each element, find the maximum sum among all subarrays ending

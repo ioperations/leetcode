@@ -6,9 +6,11 @@ Given the head of a linked list, return the list after sorting it in ascending
 order.
 */
 
+#include <benchmark/registration.h>
+#include <benchmark/state.h>
+
 #include <vector>
 
-#include "benchmark/benchmark.h"
 #include "datastruct_base.hh"
 #include "gtest/gtest.h"
 

@@ -53,7 +53,7 @@ class Solution {
         return s.empty() ? 0 : NumDecodings(0, s);
     }
     int NumDecodings(int p, const string& s) {
-        int const n = s.size();
+        int const n = static_cast<int>(s.size());
         if (p == n) return 1;
         if (s[p] == '0') {
             return 0;  // sub string starting with 0 is not a valid encoding

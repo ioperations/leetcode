@@ -6,7 +6,8 @@
 // range [left, right], return the bitwise AND of all numbers in this range,
 // inclusive.
 
-#include <benchmark/benchmark.h>
+#include <benchmark/registration.h>
+#include <benchmark/state.h>
 
 #include <cmath>
 

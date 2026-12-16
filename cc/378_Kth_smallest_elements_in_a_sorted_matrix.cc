@@ -25,6 +25,18 @@ You must find a solution with a memory complexity better than O(n2).
 using namespace std;
 
 namespace {
+
+// Orders cells by the sum of their coordinates.
+struct Tt {
+    bool operator()(pair<int, int> a, pair<int, int> b) {
+        return a.first + a.second > b.first + b.second;
+    }
+};
+
+using CellQueue =
+    std::priority_queue<pair<int, int>, std::vector<pair<int, int>>, Tt>;
+using Visited = std::set<std::pair<int, int>>;
+
 class Solution {
    public:
     int KthSmallest(const vector<vector<int>>& matrix, int k) {
@@ -35,26 +47,19 @@ class Solution {
         // int i = 0, j = 0;
         int const n = static_cast<int>(matrix.size());
 
-        std::set<std::pair<int, int>> visited;
+        Visited visited;
         visited.emplace(0, 0);
 
-        struct Tt {
-            bool operator()(pair<int, int> a, pair<int, int> b) {
-                return a.first + a.second > b.first + b.second;
-            }
-        };
         std::function<bool(pair<int, int>, pair<int, int>)> const mycompaire =
             [&matrix](pair<int, int> a, pair<int, int> b) -> bool {
             return matrix[a.first][a.second] > matrix[b.first][b.second];
         };
 
-        std::priority_queue<pair<int, int>, std::vector<pair<int, int>>, Tt> q;
+        CellQueue q;
 
         if (n > 1) {
-            q.emplace(0, 1);
-            q.emplace(1, 0);
-            visited.emplace(0, 1);
-            visited.emplace(1, 0);
+            Push(q, visited, n, 0, 1);
+            Push(q, visited, n, 1, 0);
         }
 
         // std::function<int()> geMinAndAdvance = [&]() -> int { return 0; };
@@ -65,18 +70,8 @@ class Solution {
             auto [a, b] = q.top();
             q.pop();
             ret = matrix[a][b];
-            if (a < (n - 1)) {
-                if (!visited.count(make_pair(a + 1, b))) {
-                    q.emplace(a + 1, b);
-                    visited.emplace(a + 1, b);
-                }
-            }
-            if (b < (n - 1)) {
-                if (!visited.count(make_pair(a, b + 1))) {
-                    q.emplace(a, b + 1);
-                    visited.emplace(a, b + 1);
-                }
-            }
+            Push(q, visited, n, a + 1, b);
+            Push(q, visited, n, a, b + 1);
         }
 
         return ret;
@@ -92,7 +87,7 @@ class Solution {
         while (pq.size() != 0) {
             auto const t = pq.top();
             pq.pop();
-            int val = t.first, i = t.second.first, j = t.second.second;
+            int const val = t.first, i = t.second.first, j = t.second.second;
             if (++cnt == k) return val;
             if (j + 1 < n) pq.push({matrix[i][j + 1], {i, j + 1}});
             (void)i;
@@ -119,6 +114,16 @@ class Solution {
         sort(z.begin(), z.end());
         return z[k - 1];
         return 0;
+    }
+
+   private:
+    // Pushes the cell (a, b) when it lies inside the matrix and was not visited
+    // yet.
+    static void Push(CellQueue& q, Visited& visited, int n, int a, int b) {
+        if (a >= n || b >= n) return;
+        if (visited.count(make_pair(a, b))) return;
+        q.emplace(a, b);
+        visited.emplace(a, b);
     }
 };
 

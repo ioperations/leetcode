@@ -16,7 +16,8 @@ to play all the tokens.
 Return the largest possible score you can achieve after playing any number of
 tokens.*/
 
-#include <benchmark/benchmark.h>
+#include <benchmark/registration.h>
+#include <benchmark/state.h>
 
 #include <algorithm>
 #include <functional>

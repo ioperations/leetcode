@@ -24,6 +24,7 @@
 
 using namespace std;
 
+namespace {
 class Solution {
    public:
     int MinOperations(vector<int>& nums, int k) {
@@ -45,6 +46,7 @@ class Solution {
         return i;
     }
 };
+}  // namespace
 #include <gtest/gtest.h>
 
 TEST(T0, t1) {

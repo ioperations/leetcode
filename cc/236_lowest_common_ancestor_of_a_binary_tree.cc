@@ -44,7 +44,7 @@ using namespace std;
 
 TEST(LowestCommonAncestorOfABinaryTree, t1) {
     vector<optional<int>> const root = {3, 5, 1, 6, 2, 0, 8, null, null, 7, 4};
-    int p = 5, q = 1;
+    int const p = 5, q = 1;
     int const output = 3;
     auto* node = ConstructBinaryTree(root);
     ASSERT_NE(nullptr, node);
@@ -64,7 +64,7 @@ TEST(LowestCommonAncestorOfABinaryTree, t1) {
 
 TEST(LowestCommonAncestorOfABinaryTree, t2) {
     vector<optional<int>> const root = {3, 5, 1, 6, 2, 0, 8, null, null, 7, 4};
-    int p = 5, q = 4;
+    int const p = 5, q = 4;
     int const output = 5;
     auto* node = ConstructBinaryTree(root);
     ASSERT_NE(nullptr, node);
@@ -84,7 +84,7 @@ TEST(LowestCommonAncestorOfABinaryTree, t2) {
 
 TEST(LowestCommonAncestorOfABinaryTree, t3) {
     vector<optional<int>> const root = {1, 2};
-    int p = 1, q = 2;
+    int const p = 1, q = 2;
     int const output = 1;
     auto* node = ConstructBinaryTree(root);
     ASSERT_NE(nullptr, node);

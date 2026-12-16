@@ -46,9 +46,11 @@ class Solution {
         long long const mod = 1e9 + 7;
 
         for (int i = 0; i < size; i++) {
-            ret += static_cast<int>(arr[i] * (i - prevsmaller[i]) % mod) *
-                   (nextsmaller[i] - i) % mod;
-            ret %= mod;
+            ret += static_cast<int>(
+                static_cast<int>(arr[i] * (i - prevsmaller[i]) % mod) *
+                    (nextsmaller[i] - i) %
+                mod);
+            ret = static_cast<int>(ret % mod);
         }
         return ret;
     }

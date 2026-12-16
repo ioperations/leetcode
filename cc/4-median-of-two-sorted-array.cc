@@ -13,6 +13,16 @@ using namespace std;
 /// 寻找两个已经排好序的数组的中位数
 /// 要求算法时间复杂度是O(log(m+n))
 namespace {
+
+/// Median() 在两个数组上的搜索窗口 [s1, e1]、[s2, e2] 与目标下标 tar
+struct MedianWindow {
+    int s1 = 0;
+    int e1 = 0;
+    int s2 = 0;
+    int e2 = 0;
+    int tar = 0;
+};
+
 class Solution {
    public:
     double FindMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {
@@ -123,16 +133,16 @@ class Solution {
         }
 
         if ((m + n) & 1) {
-            return Median(nums1, nums2, 0, m - 1, 0, n - 1, (m + n) / 2);
+            return Median(nums1, nums2, {0, m - 1, 0, n - 1, (m + n) / 2});
         }
 
-        return (Median(nums1, nums2, 0, m - 1, 0, n - 1, (m + n) / 2 - 1) +
-                Median(nums1, nums2, 0, m - 1, 0, n - 1, (m + n) / 2)) /
+        return (Median(nums1, nums2, {0, m - 1, 0, n - 1, (m + n) / 2 - 1}) +
+                Median(nums1, nums2, {0, m - 1, 0, n - 1, (m + n) / 2})) /
                2.0;
     }
 
-    double Median(vector<int>& a, vector<int>& b, int s1, int e1, int s2,
-                  int e2, int tar) {
+    double Median(vector<int>& a, vector<int>& b, MedianWindow w) {
+        int const s1 = w.s1, e1 = w.e1, s2 = w.s2, e2 = w.e2, tar = w.tar;
         int const m = max(e1 - s1 + 1, 0);
         int const n = max(e2 - s2 + 1, 0);
         int la = 0, lb = 0;
@@ -147,15 +157,15 @@ class Solution {
 
         if (la + lb >= tar) {
             if (ma > mb) {
-                ans = Median(a, b, s1, s1 + la - 1, s2, e2, tar);
+                ans = Median(a, b, {s1, s1 + la - 1, s2, e2, tar});
             } else {
-                ans = Median(a, b, s1, e1, s2, s2 + lb - 1, tar);
+                ans = Median(a, b, {s1, e1, s2, s2 + lb - 1, tar});
             }
         } else {
             if (ma > mb) {
-                ans = Median(a, b, s1, e1, s2 + lb + 1, e2, tar - lb - 1);
+                ans = Median(a, b, {s1, e1, s2 + lb + 1, e2, tar - lb - 1});
             } else {
-                ans = Median(a, b, s1 + la + 1, e1, s2, e2, tar - la - 1);
+                ans = Median(a, b, {s1 + la + 1, e1, s2, e2, tar - la - 1});
             }
         }
         return ans;

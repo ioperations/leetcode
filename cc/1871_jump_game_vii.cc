@@ -51,7 +51,7 @@ class Solution {
 
 TEST(JumpGameVii, t1) {
     string const s = "011010";
-    int min_jump = 2, max_jump = 3;
+    int const min_jump = 2, max_jump = 3;
     bool const output = true;
     // In the first step, move from index 0 to index 3. In the second step, move
     // from index 3 to index 5.
@@ -62,7 +62,7 @@ TEST(JumpGameVii, t1) {
 
 TEST(JumpGameVii, t2) {
     string const s = "01101110";
-    int min_jump = 2, max_jump = 3;
+    int const min_jump = 2, max_jump = 3;
     bool const output = false;
     // In the first step, move from index 0 to index 3. In the second step, move
     // from index 3 to index 5.

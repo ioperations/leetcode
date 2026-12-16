@@ -1,6 +1,8 @@
 // This is a personal academic project. Dear PVS-Studio, please check it.
 // PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
 // https://pvs-studio.com
+#include <vector>
+
 #include "datastruct_base.hh"
 #include "gtest/gtest.h"
 
@@ -25,89 +27,51 @@ class Solution {
    public:
     /// 从 @left 到 @right反转链表
     ListNode* ReverseBetween(ListNode* head, int left, int right) {
-        ListNode* this_head = head;
-        ListNode *this_tail = nullptr, *this_list = nullptr, *it = head;
-
-        int i = 1;
-        bool add = true;
-        ListNode* this_head_pre = nullptr;
-        while (it != nullptr) {
-            if (i == left) {
-                this_list = it;
-                if (this_head_pre) {
-                    this_head_pre->next = nullptr;
-                }
-                if (i == 1) {
-                    add = false;
-                }
-                break;
-            }
-            this_head_pre = it;
-            it = it->next;
-            i++;
-        }
-
-        while (it != nullptr) {
-            if (i == right) {
-                this_tail = it->next;
-                it->next = nullptr;
-                break;
-            }
-            it = it->next;
-            i++;
-        }
-
-        this_list = ReverseList(this_list);
-
-        if (add) {
-            // this_head->next = this_list;
-            ListNode* this_head_it = this_head;
-            while (this_head_it->next != nullptr) {
-                this_head_it = this_head_it->next;
-            }
-            this_head_it->next = this_list;
-        } else {
-            this_head = this_list;
-        }
-
-        it = this_list;
-        if (it != nullptr) {
-            while (it->next != nullptr) {
-                it = it->next;
-            }
-            it->next = this_tail;
-        }
-
-        return this_head;
-    }
-
-    /// 反转整个链表
-    ListNode* ReverseList(ListNode* head) {
         if (head == nullptr) {
             return nullptr;
         }
-        ListNode* this_head = head;
-        ListNode* this_follow = head->next;
-        this_head->next = nullptr;
-
-        this_follow = ReverseList(this_follow);
-        if (this_follow == nullptr) {
-            return this_head;
+        // sentinel node keeps left == 1 (and the general reconnect) uniform
+        ListNode dummy;
+        dummy.next = head;
+        ListNode* pre = &dummy;
+        for (int i = 1; i < left && pre != nullptr; i++) {
+            pre = pre->next;
+        }
+        if (pre == nullptr) {
+            // window start beyond the list end: input guarantees this
+            // never happens, bail out without touching any links
+            return dummy.next;
         }
 
-        ListNode* this_follow_it = this_follow;
-
-        while (this_follow_it->next != nullptr) {
-            this_follow_it = this_follow_it->next;
+        // `tail` is the first node of the window; after the head-insertion
+        // loop below it ends up last inside the window
+        ListNode* const tail = pre->next;
+        for (int k = 0; k < right - left && tail != nullptr &&
+                                tail->next != nullptr;
+             k++) {
+            ListNode* const mv = tail->next;
+            tail->next = mv->next;
+            mv->next = pre->next;
+            pre->next = mv;
         }
-        this_follow_it->next = this_head;
-        return this_follow;
+        return dummy.next;
+    }
+
+    /// 反转整个链表
+    static ListNode* ReverseList(ListNode* head) {
+        ListNode* prev = nullptr;
+        while (head != nullptr) {
+            ListNode* const next = head->next;
+            head->next = prev;
+            prev = head;
+            head = next;
+        }
+        return prev;
     }
 };
 
-#include <vector>
-
-void ExpectEqList(ListNode* const head, const std::vector<int>& elements) {
+void ExpectEqList(ListNode const* const head,
+                  const std::vector<int>& elements) {
     int i = 0;
     ListNode const* m_head = head;
 
@@ -123,8 +87,7 @@ TEST(ReverseLinkListV2, t0) {
     // head = [1,2,3,4,5], left = 2, right = 4 Output: [1,4,3,2,5]
 
     ListNode* head = List::ConstructList(std::vector<int>{1, 2, 3, 4, 5});
-    Solution s;
-    head = s.ReverseList(head);
+    head = Solution::ReverseList(head);
     ExpectEqList(head, {5, 4, 3, 2, 1});
 
     List::FreeList(head);

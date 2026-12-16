@@ -15,6 +15,32 @@ namespace {
 
 int pos = 0;  // NOLINT cppcoreguidelines-avoid-non-const-global-variables
 
+// Combines num with the top of the value stack using the pending operator flag.
+void ApplyFlag(stack<int>& stk, char flag, int num) {
+    switch (flag) {
+        case '+': {
+            stk.push(num);
+            break;
+        }
+        case '-': {
+            stk.push(-num);
+            break;
+        }
+        case '*': {
+            stk.top() *= num;
+            break;
+        }
+        case '/': {
+            // the problem guarantees valid expressions; the guard just
+            // keeps the division total for malformed input
+            if (num != 0) {
+                stk.top() /= num;
+            }
+            break;
+        }
+    }
+}
+
 int Result(const string& data) {
     int num = 0;
     char flag = '+';
@@ -29,24 +55,7 @@ int Result(const string& data) {
             num = num * 10 + data[pos] - '0';
             ++pos;
         }
-        switch (flag) {
-            case '+': {
-                stk.push(num);
-                break;
-            }
-            case '-': {
-                stk.push(-num);
-                break;
-            }
-            case '*': {
-                stk.top() *= num;
-                break;
-            }
-            case '/': {
-                stk.top() /= num;
-                break;
-            }
-        }
+        ApplyFlag(stk, flag, num);
         num = 0;
         if (pos < len) {
             flag = data[pos];

@@ -28,7 +28,7 @@ class Solution {
    public:
     int RemovePalindromeSub(const string& s) {
         // pass
-        int const end = s.length() - 1;
+        int const end = static_cast<int>(s.length()) - 1;
         for (int i = 0; end > i && i < static_cast<int>(s.length()); i++) {
             if (s[i] != s[end - i]) return 2;
         }

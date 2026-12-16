@@ -14,9 +14,7 @@ namespace {
 class MinStack {
    public:
     vector<pair<int, int>> m_v;
-    MinStack() {
-        // do nothing
-    }
+    MinStack() = default;
 
     void Push(int val) {
         // 1st element

@@ -57,21 +57,21 @@ class Solution {
 };
 
 TEST(wildcardV, t1) {
-    std::string s = "aa", p = "a";
+    std::string const s = "aa", p = "a";
     Solution sl;
     bool const ret = sl.IsMatch(s, p);
     EXPECT_EQ(false, ret);
 }
 
 TEST(wildcardV, t2) {
-    std::string s = "aa", p = "*";
+    std::string const s = "aa", p = "*";
     Solution sl;
     bool const ret = sl.IsMatch(s, p);
     EXPECT_EQ(true, ret);
 }
 
 TEST(wildcardV, t3) {
-    std::string s = "cb", p = "?a";
+    std::string const s = "cb", p = "?a";
     Solution sl;
     bool const ret = sl.IsMatch(s, p);
     EXPECT_EQ(false, ret);

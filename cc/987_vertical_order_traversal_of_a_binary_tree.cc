@@ -28,6 +28,9 @@ Return the vertical order traversal of the binary tree.*/
 using namespace std;
 using namespace Tree;
 
+#include <map>
+
+namespace {
 struct Mystruct {
     int m_val;
     int m_column;
@@ -44,9 +47,6 @@ struct Mystruct {
     }
 };
 
-#include <map>
-
-namespace {
 class Solution {
    public:
     template <typename T>

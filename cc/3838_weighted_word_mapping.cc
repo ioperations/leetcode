@@ -55,7 +55,7 @@ class Solution {
    private:
     void BuildMap() {
         for (int i = 0; i < 26; i++) {
-            m_array[i] = 'z' - i;
+            m_array[i] = static_cast<char>('z' - i);
         }
     }
     std::array<char, 26> m_array{};

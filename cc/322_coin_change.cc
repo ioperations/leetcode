@@ -13,7 +13,8 @@ You may assume that you have an infinite number of each kind of coin.
 
 */
 
-#include <benchmark/benchmark.h>
+#include <benchmark/registration.h>
+#include <benchmark/state.h>
 
 #include <algorithm>
 #include <climits>

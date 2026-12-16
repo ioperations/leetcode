@@ -3,14 +3,16 @@
 // https://pvs-studio.com
 #include <array>
 #include <cstddef>
+#include <cstdint>
 #include <iostream>
 #include <string>
+#include <string_view>
 
 #include "gtest/gtest.h"
 
 namespace {
 
-enum class type {
+enum class type : std::uint8_t {
     english_char = 0,
     space,
     number,
@@ -18,7 +20,7 @@ enum class type {
     length,
 };
 
-void Func(const char* s, int len) {
+void Func(std::string_view s, int len) {
     std::array<int, static_cast<size_t>(type::length)> classfy{};
     classfy.fill(0);
 

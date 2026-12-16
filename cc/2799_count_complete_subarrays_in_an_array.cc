@@ -14,6 +14,7 @@
 
 using namespace std;
 
+namespace {
 class Solution {
    public:
     int CountCompleteSubarrays(vector<int>& nums) {
@@ -21,7 +22,9 @@ class Solution {
          * 1 <= nums.length <= 1000
          * 1 <= nums[i] <= 2000
          */
-        int k = unordered_set<int>(nums.begin(), nums.end()).size(), res = 0;
+        int const k = static_cast<int>(
+            unordered_set<int>(nums.begin(), nums.end()).size());
+        int res = 0;
         for (int i = 0; i < nums.size(); i++) {
             unordered_set<int> st;
             for (int j = i; j < nums.size(); j++) {
@@ -32,6 +35,7 @@ class Solution {
         return res;
     }
 };
+}  // namespace
 
 #include <gtest/gtest.h>
 

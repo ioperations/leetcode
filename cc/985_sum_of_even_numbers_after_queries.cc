@@ -53,7 +53,7 @@ TEST(SumOfEvenNumbersAfterQueries, t1) {
     vector<vector<int>> queries = {{1, 0}, {-3, 1}, {-4, 0}, {2, 3}};
     vector<int> const output = {8, 6, 2, 4};
     Solution sl;
-    auto ret = sl.SumEvenAfterQueries(nums, queries);
+    auto const ret = sl.SumEvenAfterQueries(nums, queries);
     EXPECT_EQ(output, ret);
 }
 
@@ -62,7 +62,7 @@ TEST(SumOfEvenNumbersAfterQueries, t2) {
     vector<vector<int>> queries = {{4, 0}};
     vector<int> const output = {0};
     Solution sl;
-    auto ret = sl.SumEvenAfterQueries(nums, queries);
+    auto const ret = sl.SumEvenAfterQueries(nums, queries);
     EXPECT_EQ(output, ret);
 }
 

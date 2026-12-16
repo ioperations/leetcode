@@ -68,12 +68,13 @@ TEST(SwappingNodesInALinkedList, t1) {
     int const k = 2;
 
     ListNode* head = List::ConstructList(v);
+    // release the list on every exit path, including failed assertions
+    const ScopeGuard free_head{[&head] { List::FreeList(head); }};
     ASSERT_NE(nullptr, head);
     Solution sl;
-    head = sl.SwapNodes(head, k);
+    sl.SwapNodes(head, k);
 
     ExpectEqList(head, std::vector<int>{1, 4, 3, 2, 5});
-    List::FreeList(head);
 }
 
 TEST(SwappingNodesInALinkedList, t2) {
@@ -81,12 +82,13 @@ TEST(SwappingNodesInALinkedList, t2) {
     int const k = 5;
 
     ListNode* head = List::ConstructList(v);
+    // release the list on every exit path, including failed assertions
+    const ScopeGuard free_head{[&head] { List::FreeList(head); }};
     ASSERT_NE(nullptr, head);
     Solution sl;
-    head = sl.SwapNodes(head, k);
+    sl.SwapNodes(head, k);
 
     ExpectEqList(head, std::vector<int>{7, 9, 6, 6, 8, 7, 3, 0, 9, 5});
-    List::FreeList(head);
 }
 
 TEST(SwappingNodesInALinkedList, t3) {
@@ -94,12 +96,13 @@ TEST(SwappingNodesInALinkedList, t3) {
     int const k = 1;
 
     ListNode* head = List::ConstructList(v);
+    // release the list on every exit path, including failed assertions
+    const ScopeGuard free_head{[&head] { List::FreeList(head); }};
     ASSERT_NE(nullptr, head);
     Solution sl;
-    head = sl.SwapNodes(head, k);
+    sl.SwapNodes(head, k);
 
     ExpectEqList(head, std::vector<int>{2, 1});
-    List::FreeList(head);
 }
 
 TEST(SwappingNodesInALinkedList, t4) {
@@ -107,12 +110,13 @@ TEST(SwappingNodesInALinkedList, t4) {
     int const k = 2;
 
     ListNode* head = List::ConstructList(v);
+    // release the list on every exit path, including failed assertions
+    const ScopeGuard free_head{[&head] { List::FreeList(head); }};
     ASSERT_NE(nullptr, head);
     Solution sl;
-    head = sl.SwapNodes(head, k);
+    sl.SwapNodes(head, k);
 
     ExpectEqList(head, std::vector<int>{2, 1});
-    List::FreeList(head);
 }
 
 }  // namespace

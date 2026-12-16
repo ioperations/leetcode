@@ -17,8 +17,15 @@ and the answer must be a reference to a node in the cloned tree.*/
 
 using namespace Tree;
 
+#include <deque>
+#include <optional>
+#include <vector>
+
+using namespace std;
+
+namespace {
 template <typename T>
-static TreeNode<T>* FindNodeInBinaryTree(TreeNode<T>* head, int target) {
+TreeNode<T>* FindNodeInBinaryTree(TreeNode<T>* head, int target) {
     if (head == nullptr) {
         return nullptr;
     }
@@ -32,13 +39,7 @@ static TreeNode<T>* FindNodeInBinaryTree(TreeNode<T>* head, int target) {
     }
     return tmp;
 }
-#include <deque>
-#include <optional>
-#include <vector>
 
-using namespace std;
-
-namespace {
 class Solution {
    public:
     template <typename T>

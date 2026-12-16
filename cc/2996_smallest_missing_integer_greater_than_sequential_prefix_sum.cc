@@ -23,7 +23,7 @@ class Solution {
     int MissingInteger(vector<int>& nums) {
         int const start = nums[0];
         int i = 1;
-        int const size = nums.size();
+        int const size = static_cast<int>(nums.size());
         int expect = start + 1;
         while (i < size) {
             if (nums[i] != expect) {

@@ -45,32 +45,7 @@ class Solution {
             b = abs(b);
         }
 
-        if (d > 1000) {
-            int c = 0;
-            long long b2 = 0;
-            while (b2 < 1000) {
-                b2 += b;
-                c++;
-            }
-            while (d >= b2) {
-                d -= b2;
-                ans++;
-            }
-            h = ans;
-            c--;
-            while (c--) ans += h;
-
-            while (d >= b) {
-                d -= b;
-                ans++;
-            }
-
-        } else {
-            while (d >= b) {
-                d -= b;
-                ans++;
-            }
-        }
+        DivideOut(d, b, ans);
 
         if (f == 1) {
             h = ans;
@@ -82,10 +57,37 @@ class Solution {
         if (ans < INT_MIN) return INT_MIN;
         return static_cast<int>(ans);
     }
+
+   private:
+    // Subtracts b from d as often as possible, counting the quotients into ans.
+    // For large d a chunk of b (at least 1000 wide) is subtracted first, and
+    // the chunk count is folded into ans afterwards.
+    static void DivideOut(long long& d, long long b, long long& ans) {
+        if (d > 1000) {
+            int c = 0;
+            long long b2 = 0;
+            while (b2 < 1000) {
+                b2 += b;
+                c++;
+            }
+            while (d >= b2) {
+                d -= b2;
+                ans++;
+            }
+            long long const h = ans;
+            c--;
+            while (c--) ans += h;
+        }
+
+        while (d >= b) {
+            d -= b;
+            ans++;
+        }
+    }
 };
 
 TEST(DivideTwoIntegers, t1) {
-    int dividend = 10, divisor = 3;
+    int const dividend = 10, divisor = 3;
     int const output = 3;
     // Explanation: 10/3 = 3.33333.. which is truncated to 3.
     Solution sls;
@@ -94,7 +96,7 @@ TEST(DivideTwoIntegers, t1) {
 }
 
 TEST(DivideTwoIntegers, t2) {
-    int dividend = 7, divisor = -3;
+    int const dividend = 7, divisor = -3;
     int const output = -2;
     // Explanation: 7/-3 = -2.33333.. which is truncated to -2.
     Solution sls;

@@ -26,62 +26,78 @@ class Solution {
         }
         return true;
     }
+    struct SearchState {
+        unsigned long m_candidate = 0;
+        unsigned long m_max_offset = 0;
+    };
+
     [[nodiscard]]
     int LargestPalindrome(int n) const {
         if (n == 1) return 9;
         unsigned long n_digits = 1;
         while (n--) n_digits *= 10;
-        unsigned long candidate = 0, max_offset = 0;
-        long i = 0, j = 0;
+        SearchState st;
+        long i = 0;
         for (i = 1; i < static_cast<int>(n_digits); i += 2) {
             // int cnt = 0;
-            if (!((n_digits - i) % 11)) {
-                unsigned long start = 0;
-                for (j = 1, start = (n_digits - i) * (n_digits - j); j <= i;
-                     j += 2) {
-                    // cnt++;
-                    const unsigned long val =
-                        start;  //(n_digits-i)*(n_digits-j);
-                    if (IsPalindrome(val)) {
-                        candidate = val;
-                        max_offset = n_digits - val / (n_digits - 1);
-                        break;
-                    }
-                    start -= ((n_digits - i) << 1);
-                }
-            } else {
-                unsigned long start = 0;
-                j = static_cast<long>(n_digits - n_digits / 11 * 11);
-                if (!(j & 1)) j += 11;
-                start = (n_digits - i) * (n_digits - j);
-                const int step = static_cast<int>((n_digits - i) * 22);
-                for (; j <= i + 11; j += 22) {
-                    // cnt++;
-                    const unsigned long val =
-                        start;  //(n_digits-i)*(n_digits-j);
-                    start -= step;
-                    if (IsPalindrome(val)) {
-                        candidate = val;
-                        max_offset = n_digits - val / (n_digits - 1);
-                        break;
-                    }
-                }
-            }
+            FindFirstPalindrome(i, n_digits, st);
 
-            if (candidate) break;
+            if (st.m_candidate) break;
         }
-        for (; i <= static_cast<int>(max_offset); i += 2) {
-            for (j = 1; j <= i; j += 2) {
-                const unsigned long val = (n_digits - i) * (n_digits - j);
-                if (val <= candidate) break;
+        RefinePalindrome(i, n_digits, st);
+        return static_cast<int>(st.m_candidate % 1337);
+    }
+
+    // 在第一个因子 (n_digits - i) 固定的情况下寻找首个回文乘积
+    void FindFirstPalindrome(long i, unsigned long n_digits,
+                             SearchState& st) const {
+        long j = 0;
+        if (!((n_digits - i) % 11)) {
+            unsigned long start = 0;
+            for (j = 1, start = (n_digits - i) * (n_digits - j); j <= i;
+                 j += 2) {
+                // cnt++;
+                const unsigned long val = start;  //(n_digits-i)*(n_digits-j);
                 if (IsPalindrome(val)) {
-                    candidate = val;
-                    max_offset = n_digits - val / (n_digits - 1);
+                    st.m_candidate = val;
+                    st.m_max_offset = n_digits - val / (n_digits - 1);
+                    break;
+                }
+                start -= ((n_digits - i) << 1);
+            }
+        } else {
+            unsigned long start = 0;
+            j = static_cast<long>(n_digits - n_digits / 11 * 11);
+            if (!(j & 1)) j += 11;
+            start = (n_digits - i) * (n_digits - j);
+            const int step = static_cast<int>((n_digits - i) * 22);
+            for (; j <= i + 11; j += 22) {
+                // cnt++;
+                const unsigned long val = start;  //(n_digits-i)*(n_digits-j);
+                start -= step;
+                if (IsPalindrome(val)) {
+                    st.m_candidate = val;
+                    st.m_max_offset = n_digits - val / (n_digits - 1);
                     break;
                 }
             }
         }
-        return static_cast<int>(candidate % 1337);
+    }
+
+    // 用已知的 max_offset 继续收紧搜索范围，直到 i 超过 max_offset
+    void RefinePalindrome(long i, unsigned long n_digits,
+                          SearchState& st) const {
+        for (; i <= static_cast<int>(st.m_max_offset); i += 2) {
+            for (long j = 1; j <= i; j += 2) {
+                const unsigned long val = (n_digits - i) * (n_digits - j);
+                if (val <= st.m_candidate) break;
+                if (IsPalindrome(val)) {
+                    st.m_candidate = val;
+                    st.m_max_offset = n_digits - val / (n_digits - 1);
+                    break;
+                }
+            }
+        }
     }
     [[nodiscard]]
     bool IsPalindrome(const std::string& s) const {

@@ -15,6 +15,7 @@
 #include <vector>
 using namespace std;
 
+namespace {
 class Solution {
    public:
     bool DivideArray(vector<int>& nums) {
@@ -31,6 +32,7 @@ class Solution {
                        [](auto& v) { return v.second % 2 == 1; });
     }
 };
+}  // namespace
 
 #include <gtest/gtest.h>
 

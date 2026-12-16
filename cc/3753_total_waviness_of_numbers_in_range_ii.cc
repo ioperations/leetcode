@@ -17,6 +17,7 @@
  *
  * 1 <= num1 <= num2 <= 10**15
  */
+#include <array>
 #include <cstring>
 #include <string>
 #include <utility>
@@ -26,8 +27,8 @@ namespace {
 class Solution {
    public:
     Solution() {
-        memset(m_memo_cnt, -1, sizeof(m_memo_cnt));
-        memset(m_memo_sum, -1, sizeof(m_memo_sum));
+        memset(m_memo_cnt.data(), -1, sizeof(m_memo_cnt));
+        memset(m_memo_sum.data(), -1, sizeof(m_memo_sum));
     }
     long long TotalWaviness(long long num1, long long num2) {
         // calculate the sum of the volatility values of all numbers in [0, num]
@@ -54,10 +55,10 @@ class Solution {
         return total_sum;
     };
     string m_s;
-    ll m_memo_cnt[16][10][10]{};
+    std::array<std::array<std::array<ll, 10>, 10>, 16> m_memo_cnt{};
     // memo_sum[pos][x][y]: the fluctuation value when the current
     // position is pos, and the two left digits are x and y
-    ll m_memo_sum[16][10][10]{};
+    std::array<std::array<std::array<ll, 10>, 10>, 16> m_memo_sum{};
 
     std::size_t m_n{0};
 
@@ -118,7 +119,7 @@ class Solution {
 #include <gtest/gtest.h>
 
 TEST(t0, t1) {
-    long long num1 = 120, num2 = 130;
+    long long const num1 = 120, num2 = 130;
 
     long long const output = 3;
     /*
@@ -136,7 +137,7 @@ TEST(t0, t1) {
 }
 
 TEST(t0, t2) {
-    long long num1 = 198, num2 = 202;
+    long long const num1 = 198, num2 = 202;
     long long const output = 3;
     /*
      * Explanation:
@@ -154,7 +155,7 @@ TEST(t0, t2) {
 }
 
 TEST(t0, t3) {
-    long long num1 = 4848, num2 = 4848;
+    long long const num1 = 4848, num2 = 4848;
 
     long long const output = 2;
     /*

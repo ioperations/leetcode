@@ -2,17 +2,18 @@
 // PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
 // https://pvs-studio.com
 #include <string>
+#include <string_view>
 
 #include "gtest/gtest.h"
 
 namespace {
 
-std::string ReturnS(const char* s, int len) {
+std::string ReturnS(std::string_view s, int len) {
     if (len == 0) {
         return "";
     }
 
-    return ReturnS(s + 1, len - 1) + s[0];
+    return ReturnS(s.substr(1), len - 1) + s[0];
 }
 
 TEST(XNiukeHjv2, t2) {

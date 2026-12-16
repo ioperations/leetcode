@@ -27,7 +27,7 @@ namespace {
 class Solution {
    public:
     int RemoveCoveredIntervals(vector<vector<int>>& intervals) {
-        int const size = intervals.size();
+        int const size = static_cast<int>(intervals.size());
         int remain = size;
 
         sort(intervals.begin(), intervals.end(),

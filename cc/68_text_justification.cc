@@ -24,6 +24,7 @@ only. Each word's length is guaranteed to be greater than 0 and not exceed
 maxWidth. The input array words contains at least one word.
 */
 
+#include <cstddef>
 #include <queue>
 #include <string>
 #include <vector>
@@ -41,26 +42,30 @@ class Solution {
 
         int size = 0;
         for (const auto& ptr : words) {
-        retry:
-            int const remain_size = max_width - size -
-                                    (q.size() ? (q.size() - 1) : 0) -
-                                    ((size) ? 1 : 0);
+            // flush full lines until the current word fits (was a goto
+            // retry loop)
+            for (bool fits = false; !fits;) {
+                int const remain_size =
+                    max_width - size -
+                    (q.empty() ? 0 : static_cast<int>(q.size()) - 1) -
+                    ((size) ? 1 : 0);
 
-            if (remain_size >= static_cast<int>(ptr.size())) {
-                q.push(ptr);
-                size += static_cast<int>(ptr.size());
-            } else {
-                std::string str = BuildMaxLeft(q, max_width - size);
-                if (static_cast<int>(str.size()) < max_width) {
-                    for (int i = static_cast<int>(str.size()); i < max_width;
-                         i++) {
-                        str += ' ';
+                if (remain_size >= static_cast<int>(ptr.size())) {
+                    q.push(ptr);
+                    size += static_cast<int>(ptr.size());
+                    fits = true;
+                } else {
+                    std::string str = BuildMaxLeft(q, max_width - size);
+                    if (static_cast<int>(str.size()) < max_width) {
+                        str.append(
+                            static_cast<size_t>(max_width -
+                                                static_cast<int>(str.size())),
+                            ' ');
                     }
-                }
 
-                ret.push_back(str);
-                size = 0;
-                goto retry;
+                    ret.push_back(str);
+                    size = 0;
+                }
             }
         }
 

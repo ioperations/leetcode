@@ -42,8 +42,10 @@ class Solution {
                         break;
                     }
                 }
-                ret = recursive_fun(std::string(s.begin() + i, s.end())) + " " +
-                      std::string(s.c_str() + j, s.c_str() + i);
+                auto const di = static_cast<std::ptrdiff_t>(i);
+                auto const dj = static_cast<std::ptrdiff_t>(j);
+                ret = recursive_fun(std::string(s.begin() + di, s.end())) +
+                      " " + std::string(s.begin() + dj, s.begin() + di);
             }
             return ret;
         };

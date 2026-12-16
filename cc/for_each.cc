@@ -27,8 +27,8 @@ inline Statistic& GetStatistic() {
 struct DummyClass {
     int m_v{0};
 
-    // NOLINTNEXTLINE(cppcoreguidelines-explicit-constructor): implicit int
-    // conversion is intentional for brace-init in tests
+    // implicit int conversion is intentional for brace-init in tests
+    // NOLINTNEXTLINE(cppcoreguidelines-explicit-constructor,misc-explicit-constructor)
     DummyClass(int val) : m_v(val) { GetStatistic().m_construct++; }
     DummyClass(const DummyClass& other) : m_v(other.m_v) {
         GetStatistic().m_copy_construct++;

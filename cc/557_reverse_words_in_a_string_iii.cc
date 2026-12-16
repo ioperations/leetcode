@@ -6,7 +6,8 @@
 
 */
 
-#include <benchmark/benchmark.h>
+#include <benchmark/registration.h>
+#include <benchmark/state.h>
 
 #include <stack>
 #include <string>

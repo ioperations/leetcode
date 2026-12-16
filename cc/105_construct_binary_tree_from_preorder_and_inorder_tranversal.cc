@@ -16,22 +16,31 @@
 using namespace Tree;
 using namespace std;
 namespace {
+
+// Inclusive index range [lo, hi] of a traversal sub-array.
+struct IndexRange {
+    int lo = 0;
+    int hi = 0;
+};
+
 class Solution {
    public:
     template <typename T>
-    TreeNode<T>* Build(vector<T>& preorder, int p_start, int p_end,
-                       unordered_map<int, int>& inorder_map, int i_start,
-                       int i_end) {
-        if (p_start > p_end || i_start > i_end) return nullptr;
+    TreeNode<T>* Build(vector<T>& preorder, IndexRange p_range,
+                       unordered_map<int, int>& inorder_map,
+                       IndexRange i_range) {
+        if (p_range.lo > p_range.hi || i_range.lo > i_range.hi) return nullptr;
 
-        auto* root = new TreeNode(preorder[static_cast<size_t>(p_start)]);
+        auto* root = new TreeNode(preorder[static_cast<size_t>(p_range.lo)]);
         int const i_root = inorder_map[root->val];
-        int const nums_left = i_root - i_start;
+        int const nums_left = i_root - i_range.lo;
 
-        root->left = Build(preorder, p_start + 1, p_start + nums_left,
-                           inorder_map, i_start, i_root - 1);
-        root->right = Build(preorder, p_start + 1 + nums_left, p_end,
-                            inorder_map, i_root + 1, i_end);
+        root->left =
+            Build(preorder, {p_range.lo + 1, p_range.lo + nums_left},
+                  inorder_map, {i_range.lo, i_root - 1});
+        root->right =
+            Build(preorder, {p_range.lo + 1 + nums_left, p_range.hi},
+                  inorder_map, {i_root + 1, i_range.hi});
 
         return root;
     }
@@ -42,8 +51,8 @@ class Solution {
             inorder_map[inorder[static_cast<size_t>(i)]] = i;
         }
 
-        return Build(preorder, 0, static_cast<int>(preorder.size()) - 1,
-                     inorder_map, 0, static_cast<int>(inorder.size()) - 1);
+        return Build(preorder, {0, static_cast<int>(preorder.size()) - 1},
+                     inorder_map, {0, static_cast<int>(inorder.size()) - 1});
     }
 };
 

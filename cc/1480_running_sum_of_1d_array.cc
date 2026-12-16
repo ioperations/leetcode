@@ -6,7 +6,8 @@ sum(nums[0]…nums[i]).
 
 Return the running sum of nums.*/
 
-#include <benchmark/benchmark.h>
+#include <benchmark/registration.h>
+#include <benchmark/state.h>
 
 #include <cstddef>
 #include <vector>

@@ -11,7 +11,8 @@ Note: You are not allowed to use any built-in function which evaluates strings
 as mathematical expressions, such as eval().
 */
 
-#include <benchmark/benchmark.h>
+#include <benchmark/registration.h>
+#include <benchmark/state.h>
 
 #include <cstddef>
 #include <cstdint>

@@ -4,7 +4,8 @@
 /*Given an integer array nums and an integer k, return the k most frequent
  * elements. You may return the answer in any order.*/
 
-#include <benchmark/benchmark.h>
+#include <benchmark/registration.h>
+#include <benchmark/state.h>
 
 #include <algorithm>
 #include <map>

@@ -22,7 +22,7 @@ class Solution {
         }
         while (num != 0) {
             int const left = num % 7;
-            ret = std::to_string(left) + ret;
+            ret.insert(0, std::to_string(left));
             num = num / 7;
         }
         return ret;

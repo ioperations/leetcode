@@ -18,11 +18,13 @@ ans[1] equals to b.
 
 using namespace std;
 
+namespace {
 class Solution {
    public:
     vector<int> FindMissingAndRepeatedValues(vector<vector<int>>& grid) {
         auto const size = grid.size();
-        int const all = (size * size) * (size * size + 1) / 2;
+        int const all =
+            static_cast<int>((size * size) * (size * size + 1) / 2);
         int sum = 0;
 
         unordered_set<int> set;
@@ -47,6 +49,7 @@ class Solution {
         return {v, all - (sum - v)};
     }
 };
+}  // namespace
 
 #include <gtest/gtest.h>
 

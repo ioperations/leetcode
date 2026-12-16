@@ -71,9 +71,10 @@ class Solution {
         calculation and store it in dp[n][goal] for future use.
         */
         vector<vector<int>> dp(n + 1, vector<int>(goal + 1, -1));
-        return Solve(n, goal, k, dp);
+        return static_cast<int>(Solve(n, goal, k, dp));
     }
-    const int m_mod = 1000000007;
+   private:
+    static constexpr int m_mod = 1000000007;
 };
 
 TEST(NumberOfMusicPlaylists, t1) {

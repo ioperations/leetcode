@@ -32,6 +32,11 @@ class LRUCache {
         m_p_cache_list_near->m_next = nullptr;
     }
 
+    LRUCache(const LRUCache&) = delete;
+    LRUCache& operator=(const LRUCache&) = delete;
+    LRUCache(LRUCache&&) = delete;
+    LRUCache& operator=(LRUCache&&) = delete;
+
     ~LRUCache() {
         CacheNode const* p = nullptr;
         p = m_p_cache_list_head->m_next;

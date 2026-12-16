@@ -1,12 +1,33 @@
 // This is a personal academic project. Dear PVS-Studio, please check it.
 // PVS-Studio Static Code Analyzer for C, C++, C#, and Java:
 // https://pvs-studio.com
+#include <cstdint>
 #include <vector>
 
 #include "gtest/gtest.h"
 
 using namespace std;
 namespace {
+
+// Walking direction while filling the spiral.
+enum class direction : std::uint8_t {
+    right,
+    down,
+    left,
+    up,
+};
+
+// Spiral fill state: the grid being written, its side length, the cell (i, j)
+// under inspection, the next value to store and the walking direction.
+struct SpiralState {
+    vector<vector<int>> ret;
+    int n = 0;
+    int i = 0;
+    int j = 0;
+    int count = 1;
+    direction dir = direction::right;
+};
+
 class Solution {
    public:
     vector<vector<int>> GenerateMatrix(int n) {
@@ -26,104 +47,110 @@ class Solution {
         |_______|_______|_______|
         */
 
-        vector<vector<int>> ret;
-        ret.resize(n);
-        for (auto& ptr : ret) {
+        SpiralState st;
+        st.n = n;
+        st.ret.resize(n);
+        for (auto& ptr : st.ret) {
             ptr.resize(n);
         }
-        enum direction {
-            right,
-            down,
-            left,
-            up,
-        };
 
-        direction direction = right;
-
-        int i = 0, j = 0;
-        for (int count = 1; count <= n * n;) {
-            switch (direction) {
-                case right: {
-                    if (j >= n) {
-                        direction = down;
-                        j = n - 1;
-                        i++;
-                        break;
-                    }
-                    if (ret[i][j]) {
-                        direction = down;
-                        j--;
-                        i++;
-                        break;
-                    }
-
-                    ret[i][j] = count;
-                    count++;
-                    j++;
+        while (st.count <= n * n) {
+            switch (st.dir) {
+                case direction::right:
+                    StepRight(st);
                     break;
-                }
-                case down: {
-                    if (i >= n) {
-                        direction = left;
-                        i = n - 1;
-                        j--;
-                        break;
-                    }
-
-                    if (ret[i][j]) {
-                        direction = left;
-                        i--;
-                        j--;
-                        break;
-                    }
-                    ret[i][j] = count;
-                    count++;
-                    i++;
+                case direction::down:
+                    StepDown(st);
                     break;
-                }
-                case left: {
-                    if (j < 0) {
-                        direction = up;
-                        j = 0;
-                        i--;
-                        break;
-                    }
-
-                    if (ret[i][j]) {
-                        direction = up;
-                        j++;
-                        i--;
-                        break;
-                    }
-                    ret[i][j] = count;
-                    j--;
-                    count++;
+                case direction::left:
+                    StepLeft(st);
                     break;
-                }
-                case up: {
-                    if (i < 0) {
-                        direction = right;
-                        i = 0;
-                        j++;
-                        break;
-                    }
-
-                    if (ret[i][j]) {
-                        direction = right;
-                        i++;
-                        j++;
-                        break;
-                    }
-                    ret[i][j] = count;
-                    count++;
-                    i--;
-
+                case direction::up:
+                    StepUp(st);
                     break;
-                }
             }
         }
 
-        return ret;
+        return st.ret;
+    }
+
+   private:
+    // Stores the next value in the cell under inspection.
+    static void Place(SpiralState& st) {
+        st.ret[st.i][st.j] = st.count;
+        st.count++;
+    }
+
+    static void StepRight(SpiralState& st) {
+        if (st.j >= st.n) {
+            st.dir = direction::down;
+            st.j = st.n - 1;
+            st.i++;
+            return;
+        }
+        if (st.ret[st.i][st.j]) {
+            st.dir = direction::down;
+            st.j--;
+            st.i++;
+            return;
+        }
+
+        Place(st);
+        st.j++;
+    }
+
+    static void StepDown(SpiralState& st) {
+        if (st.i >= st.n) {
+            st.dir = direction::left;
+            st.i = st.n - 1;
+            st.j--;
+            return;
+        }
+
+        if (st.ret[st.i][st.j]) {
+            st.dir = direction::left;
+            st.i--;
+            st.j--;
+            return;
+        }
+        Place(st);
+        st.i++;
+    }
+
+    static void StepLeft(SpiralState& st) {
+        if (st.j < 0) {
+            st.dir = direction::up;
+            st.j = 0;
+            st.i--;
+            return;
+        }
+
+        if (st.ret[st.i][st.j]) {
+            st.dir = direction::up;
+            st.j++;
+            st.i--;
+            return;
+        }
+        Place(st);
+        st.j--;
+    }
+
+    static void StepUp(SpiralState& st) {
+        if (st.i < 0) {
+            st.dir = direction::right;
+            st.i = 0;
+            st.j++;
+            return;
+        }
+
+        if (st.ret[st.i][st.j]) {
+            st.dir = direction::right;
+            st.i++;
+            st.j++;
+            return;
+        }
+        Place(st);
+        st.i--;
     }
 };
 

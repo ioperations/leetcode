@@ -21,7 +21,7 @@ namespace {
 class Solution {
    public:
     bool IsPossible(vector<int>& targets) {
-        int const n = targets.size();
+        int const n = static_cast<int>(targets.size());
         long s = 0;
         priority_queue<int, vector<int>> q;
         for (int i = 0; i < n; i++) s += targets[i], q.push(targets[i]);
@@ -32,7 +32,7 @@ class Solution {
 
             if (s == now || now <= s - now) return false;
             s -= now;
-            now %= s;
+            now = static_cast<int>(now % s);
             if (s == 1) now = 1;
             q.push(now);
             s += now;

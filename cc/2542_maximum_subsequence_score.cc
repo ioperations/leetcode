@@ -71,7 +71,7 @@ TEST(MaximumSubsequenceScore, t1) {
     int const k = 3;
     int const output = 12;
     Solution sl;
-    int const ret = sl.MaxScore(nums1, nums2, k);
+    int const ret = static_cast<int>(sl.MaxScore(nums1, nums2, k));
     EXPECT_EQ(output, ret);
     // Explanation:
     // The four possible subsequence scores are:
@@ -91,7 +91,7 @@ TEST(MaximumSubsequenceScore, t2) {
     int const k = 1;
     int const output = 30;
     Solution sl;
-    int const ret = sl.MaxScore(nums1, nums2, k);
+    int const ret = static_cast<int>(sl.MaxScore(nums1, nums2, k));
     EXPECT_EQ(output, ret);
     // Explanation:
     // Choosing index 2 is optimal: nums1[2] * nums2[2] = 3 * 10 = 30 is the

@@ -33,7 +33,6 @@ class FrontMiddleBackQueue {
 
    public:
     FrontMiddleBackQueue() = default;
-    ~FrontMiddleBackQueue() { m_q.clear(); }
 
     void PushFront(int val) { m_q.push_front(val); }
 

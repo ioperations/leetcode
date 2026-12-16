@@ -4,7 +4,8 @@
 /*Given a collection of numbers, nums, that might contain duplicates, return all
  * possible unique permutations in any order.*/
 
-#include <benchmark/benchmark.h>
+#include <benchmark/registration.h>
+#include <benchmark/state.h>
 
 #include <algorithm>
 #include <climits>

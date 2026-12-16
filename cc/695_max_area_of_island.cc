@@ -22,13 +22,15 @@ using namespace std;
 namespace {
 class Solution {
     set<pair<int, int>> m_visited;
+    int m_m{}, m_n{};
 
    public:
     Solution() = default;
     int MaxAreaOfIslandV1(vector<vector<int>>& grid) {
         // 行
         const int column = static_cast<int>(grid.size());
-        assert(column > 0 && "the pre condition");
+        // NOLINTNEXTLINE(misc-static-assert): runtime precondition
+        assert(!grid.empty() && "the pre condition");
         // 列
         const int row = static_cast<int>(grid[0].size());
 
@@ -47,7 +49,6 @@ class Solution {
         return ret;
     }
 
-    int m_m{}, m_n{};
     void Dfs(int i, int j, vector<vector<int>>& grid, int& count) {
         if (i < 0 || j < 0 || i >= m_m || j >= m_n || grid[i][j] == 0 ||
             grid[i][j] == 2) {

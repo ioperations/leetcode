@@ -42,7 +42,7 @@ TEST(sumAndMultiply, t0) {
     int const n = 10203004;
     int const output = 12340;
     Solution sl;
-    int const ret = sl.SumAndMultiply(n);
+    int const ret = static_cast<int>(sl.SumAndMultiply(n));
     EXPECT_EQ(output, ret);
     /*
      * The non-zero digits are 1, 2, 3, and 4. Thus, x = 1234.
@@ -55,7 +55,7 @@ TEST(sumAndMultiply, t1) {
     int const n = 10203004;
     int const output = 12340;
     Solution sl;
-    int const ret = sl.SumAndMultiply(n);
+    int const ret = static_cast<int>(sl.SumAndMultiply(n));
     EXPECT_EQ(output, ret);
     /*
      * The non-zero digit is 1, so x = 1 and sum = 1.

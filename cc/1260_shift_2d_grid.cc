@@ -29,8 +29,8 @@ class Solution {
    public:
     vector<vector<int>> ShiftGrid(vector<vector<int>>& grid, int k) {
         vector<int> ret;
-        int const m = grid.size();
-        int const n = grid[0].size();
+        int const m = static_cast<int>(grid.size());
+        int const n = static_cast<int>(grid[0].size());
         ret.resize(m * n + k, 0);
         int i = 0;
         for (auto const& vec : grid) {

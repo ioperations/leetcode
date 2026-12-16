@@ -50,7 +50,13 @@ class Solution {
 
    public:
     ListNode* DeleteMiddle(ListNode* head) {
-        if (head == nullptr || head->next == nullptr) {
+        if (head == nullptr) {
+            return nullptr;
+        }
+        if (head->next == nullptr) {
+            // single node is the middle: free it, the caller can only
+            // release the returned pointer
+            delete head;
             return nullptr;
         }
         ListNode* curr = MiddlePrev(head);
@@ -122,6 +128,18 @@ TEST(DeleteTheMiddleNodeOfALinkedList, t3) {
      * red. Node 0 with value 2 is the only node remaining after removing
      * node 1.
      */
+    auto* list = List::ConstructList(head);
+
+    Solution sl;
+    list = sl.DeleteMiddle(list);
+    ExpectEqList(list, output);
+    List::FreeList(list);
+}
+
+TEST(DeleteTheMiddleNodeOfALinkedList, t4) {
+    vector<int> const head = {1};
+    vector<int> const output{};
+    // n = 1: the only node is the middle one and must be released
     auto* list = List::ConstructList(head);
 
     Solution sl;

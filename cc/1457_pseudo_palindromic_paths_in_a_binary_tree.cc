@@ -22,17 +22,17 @@ using namespace Tree;
 namespace {
 
 // Node values are digits 1..9; index 0 of the counter vector stays unused.
-constexpr int kValueCount = 10;
+constexpr int k_value_count = 10;
 // A path can be rearranged into a palindrome iff at most one value occurs an
 // odd number of times.
-constexpr int kMaxOddCounts = 1;
+constexpr int k_max_odd_counts = 1;
 
 class Solution {
    public:
     template <typename T>
     int PseudoPalindromicPaths(TreeNode<T>* root) {
         if (root == nullptr) return 0;
-        std::vector<int> counts(kValueCount, 0);
+        std::vector<int> counts(k_value_count, 0);
         Dfs(root, counts);
         return m_count;
     }
@@ -74,7 +74,7 @@ class Solution {
                     count_odd++;
                 }
             }
-            if (count_odd <= kMaxOddCounts) {
+            if (count_odd <= k_max_odd_counts) {
                 m_count++;
             }
         } else {

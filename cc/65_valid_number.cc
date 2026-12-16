@@ -27,7 +27,6 @@ Given a string s, return true if s is a valid number.
 */
 
 #include <cctype>
-#include <cstddef>
 #include <string>
 #include <vector>
 
@@ -76,7 +75,7 @@ class Solution {
     static constexpr char k_minus = '-';
     static constexpr char k_dot = '.';
     static constexpr char k_e = 'e';
-    static constexpr char k_E = 'E';
+    static constexpr char k_big_e = 'E';
 
     static bool IsDigit(char c) {
         return std::isdigit(static_cast<unsigned char>(c)) != 0;
@@ -146,7 +145,7 @@ class Solution {
         if (i == static_cast<int>(s.size())) {
             return false;
         }
-        if (s[i] != k_e && s[i] != k_E) {
+        if (s[i] != k_e && s[i] != k_big_e) {
             return false;
         }
         i++;
@@ -267,9 +266,9 @@ class Solution2 {
         return false;
     }
 
-    bool Match(char c) const { return !IsEnd() && *m_it == c; }
+    [[nodiscard]] bool Match(char c) const { return !IsEnd() && *m_it == c; }
 
-    bool Match(char c, char d) const {
+    [[nodiscard]] bool Match(char c, char d) const {
         return !IsEnd() && *m_it >= c && *m_it <= d;
     }
 
@@ -280,7 +279,7 @@ class Solution2 {
         return *m_it++;
     }
 
-    bool IsEnd() const { return m_it == m_s.end(); }
+    [[nodiscard]] bool IsEnd() const { return m_it == m_s.end(); }
 
     std::string m_s;
     std::string::iterator m_it;

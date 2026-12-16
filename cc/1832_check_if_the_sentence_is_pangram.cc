@@ -9,7 +9,8 @@ if sentence is a pangram, or false otherwise.
 
 */
 
-#include <benchmark/benchmark.h>
+#include <benchmark/registration.h>
+#include <benchmark/state.h>
 
 #include <set>
 #include <string>

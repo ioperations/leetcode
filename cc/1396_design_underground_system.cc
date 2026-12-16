@@ -64,7 +64,7 @@ class UndergroundSystem {
             start_station >= end_station ? start_station : end_station;
         const std::string& d =
             start_station < end_station ? start_station : end_station;
-        std::vector<int>& durations = m_already[std::make_pair(s, d)];
+        std::vector<int> const& durations = m_already[std::make_pair(s, d)];
 
         double sum = 0.0;
         for (int const duration : durations) {

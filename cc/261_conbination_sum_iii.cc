@@ -20,22 +20,31 @@ using namespace std;
 namespace {
 class Solution {
    public:
+    struct Limits {
+        int m_k = 0;
+        int m_n = 0;
+    };
+
     vector<vector<int>> CombinationSum3(int k, int n) {
         std::vector<std::vector<int>> ans;
-        Process(ans, {}, 0, 1, k, n);
+        Limits const limits{k, n};
+        Process(ans, {}, 0, 1, limits);
         return ans;
     }
 
     void Process(std::vector<std::vector<int>>& ans, std::vector<int> temp,
-                 int sum, int index, int const k, int n) {
-        if (sum == n && static_cast<int>(temp.size()) == k) {
+                 int sum, int index, const Limits& limits) {
+        if (sum == limits.m_n &&
+            static_cast<int>(temp.size()) == limits.m_k) {
             ans.push_back(temp);
             return;
         }
-        if (sum > n || static_cast<int>(temp.size()) > k) return;
+        if (sum > limits.m_n || static_cast<int>(temp.size()) > limits.m_k) {
+            return;
+        }
         for (int i = index; i <= 9; ++i) {
             temp.push_back(i);
-            Process(ans, temp, sum + i, i + 1, k, n);
+            Process(ans, temp, sum + i, i + 1, limits);
             temp.pop_back();
         }
     }

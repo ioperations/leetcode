@@ -26,16 +26,18 @@ class Solution {
             [](std::string& left, std::string& right) { return left > right; });
 
         std::set<int> ret;
-        do {
+        // every permutation must be visited, including the initial one
+        for (bool first = true;
+             first || std::prev_permutation(words.begin(), words.end());
+             first = false) {
             std::string tmp = "";
             for (const auto& ptr : words) {
                 tmp += ptr;
             }
-            auto ret1 = AllSubString(s, tmp);
+            auto const ret1 = AllSubString(s, tmp);
 
             ret.insert(ret1.begin(), ret1.end());
-            // ret1 != -1 ? (void)(ret.emplace(ret1)) : (void)0;
-        } while (std::prev_permutation(words.begin(), words.end()));
+        }
         std::vector<int> retvec(ret.begin(), ret.end());
         return retvec;
     }

@@ -43,7 +43,7 @@ class Solution {
 };
 
 TEST(uniqueV, t1) {
-    int m = 3, n = 7;
+    int const m = 3, n = 7;
     int const output = 28;
     Solution sl;
     int const ret = sl.UniquePaths(m, n);
@@ -51,7 +51,7 @@ TEST(uniqueV, t1) {
 }
 
 TEST(uniqueV, t2) {
-    int m = 3, n = 2;
+    int const m = 3, n = 2;
     int const output = 3;
     Solution sl;
     /*

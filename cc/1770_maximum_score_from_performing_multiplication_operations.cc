@@ -42,14 +42,19 @@ class Solution {
         return fun(0, n - 1, 0, 0);
     }
 
-    int Dfs(int i, int j, vector<vector<int>>& dp, vector<int>& nums,
-            vector<int>& mul, int m) {
-        if (m >= static_cast<int>(mul.size())) return 0;
+    struct DfsCtx {
+        vector<int>* m_nums = nullptr;
+        vector<int>* m_mul = nullptr;
+    };
+
+    int Dfs(int i, int j, int m, vector<vector<int>>& dp, const DfsCtx& ctx) {
+        if (m >= static_cast<int>(ctx.m_mul->size())) return 0;
         if (dp[i][j] != INT_MIN) return dp[i][j];
-        int const idx = static_cast<int>(nums.size()) - j - 1;
+        int const idx = static_cast<int>(ctx.m_nums->size()) - j - 1;
         int l = 0, r = 0;
-        l = nums[idx] * mul[m] + Dfs(i, j + 1, dp, nums, mul, m + 1);
-        r = nums[i] * mul[m] + Dfs(i + 1, j, dp, nums, mul, m + 1);
+        l = (*ctx.m_nums)[idx] * (*ctx.m_mul)[m] +
+            Dfs(i, j + 1, m + 1, dp, ctx);
+        r = (*ctx.m_nums)[i] * (*ctx.m_mul)[m] + Dfs(i + 1, j, m + 1, dp, ctx);
         return dp[i][j] = max(l, r);
     }
 
@@ -58,7 +63,8 @@ class Solution {
         // int n = nums.size();
         int const m = static_cast<int>(mul.size());
         vector<vector<int>> dp(m + 1, vector<int>(m + 1, INT_MIN));
-        return Dfs(0, 0, dp, nums, mul, 0);
+        DfsCtx const ctx{&nums, &mul};
+        return Dfs(0, 0, 0, dp, ctx);
     }
 };
 

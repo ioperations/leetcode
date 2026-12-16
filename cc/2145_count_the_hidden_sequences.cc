@@ -25,6 +25,7 @@
 #include <vector>
 using namespace std;
 
+namespace {
 class Solution {
    public:
     int NumberOfArrays(vector<int>& differences, int lower, int upper) {
@@ -49,6 +50,7 @@ class Solution {
         return std::max(0, upper - (upperlst + (lower - lowerlst)) + 1);
     }
 };
+}  // namespace
 
 #include <gtest/gtest.h>
 

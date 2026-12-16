@@ -25,6 +25,7 @@
 #include <unordered_map>
 #include <vector>
 
+namespace {
 class NumberContainers {
     /*
      * 1 <= index, number <= 109
@@ -93,6 +94,7 @@ class NumberContainersV2 {
         return m_res[number].empty() ? -1 : m_res[number].top();
     }
 };
+}  // namespace
 
 /**
  * Your NumberContainers object will be instantiated and called as such:

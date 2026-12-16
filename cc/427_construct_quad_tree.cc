@@ -44,6 +44,17 @@ val] and if the value of isLeaf or val is False we represent it as 0.
 #include "gtest/gtest.h"
 
 namespace {
+class Node;
+
+// The four quadrants of a non-leaf node, bundled so that constructing an
+// internal node needs a single argument instead of four pointers.
+struct QuadChildren {
+    Node* top_left = nullptr;
+    Node* top_right = nullptr;
+    Node* bottom_left = nullptr;
+    Node* bottom_right = nullptr;
+};
+
 class Node {
    public:
     bool m_val;
@@ -69,14 +80,13 @@ class Node {
           m_bottom_left(nullptr),
           m_bottom_right(nullptr) {}
 
-    Node(bool n_val, bool n_is_leaf, Node* n_top_left, Node* n_top_rightt,
-         Node* n_bottom_left, Node* n_bottom_rightt)
+    Node(bool n_val, bool n_is_leaf, const QuadChildren& children)
         : m_val(n_val),
           m_is_leaf(n_is_leaf),
-          m_top_left(n_top_left),
-          m_top_right(n_top_rightt),
-          m_bottom_left(n_bottom_left),
-          m_bottom_right(n_bottom_rightt) {}
+          m_top_left(children.top_left),
+          m_top_right(children.top_right),
+          m_bottom_left(children.bottom_left),
+          m_bottom_right(children.bottom_right) {}
 };
 #include <vector>
 
@@ -108,8 +118,9 @@ class Solution {
                     return new Node(val, true);
                 }
             }
-            return new Node(true, false, top_left, top_right, bottom_left,
-                            bottom_right);
+            return new Node(true, false,
+                            QuadChildren{top_left, top_right, bottom_left,
+                                         bottom_right});
         };
 
         return fun(0, 0, static_cast<int>(grid.size()));

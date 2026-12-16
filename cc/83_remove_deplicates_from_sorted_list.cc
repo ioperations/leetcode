@@ -62,7 +62,7 @@ TEST(RemoveDeplicatesFromSortedList, t1) {
     ListNode* root = List::ConstructList(head);
 
     Solution sl;
-    auto* ret = sl.DeleteDuplicates(root);
+    auto const* ret = sl.DeleteDuplicates(root);
     ExpectEqList(ret, output);
     List::FreeList(root);
 }
@@ -73,7 +73,7 @@ TEST(RemoveDeplicatesFromSortedList, t2) {
     ListNode* root = List::ConstructList(head);
 
     Solution sl;
-    auto* ret = sl.DeleteDuplicates(root);
+    auto const* ret = sl.DeleteDuplicates(root);
     ExpectEqList(ret, output);
     List::FreeList(root);
 }

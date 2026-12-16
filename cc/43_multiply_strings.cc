@@ -27,7 +27,7 @@ class Solution {
         while (num) {
             int const last_bit = num % 10;
             num = num / 10;
-            ret = std::to_string('0' + last_bit) + ret;
+            ret.insert(0, std::to_string('0' + last_bit));
         }
         return ret;
     }

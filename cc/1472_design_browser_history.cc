@@ -32,6 +32,10 @@ class BrowserHistory {
         At most 5000 calls will be made to visit, back, and forward.
     */
    public:
+    BrowserHistory(const BrowserHistory&) = delete;
+    BrowserHistory& operator=(const BrowserHistory&) = delete;
+    BrowserHistory(BrowserHistory&&) = delete;
+    BrowserHistory& operator=(BrowserHistory&&) = delete;
     explicit BrowserHistory(const std::string& homepage)
         : m_home_page(new Node(homepage)), m_curr_page(m_home_page) {}
 
@@ -84,6 +88,10 @@ class BrowserHistory {
 
 class BrowserHistorySysV2 {
    public:
+    BrowserHistorySysV2(const BrowserHistorySysV2&) = delete;
+    BrowserHistorySysV2& operator=(const BrowserHistorySysV2&) = delete;
+    BrowserHistorySysV2(BrowserHistorySysV2&&) = delete;
+    BrowserHistorySysV2& operator=(BrowserHistorySysV2&&) = delete;
     BrowserHistorySysV2(const std::string& homepage, int max_count)
         : m_head(new Node("head")),
           m_tail(new Node("end")),
@@ -98,9 +106,9 @@ class BrowserHistorySysV2 {
     }
 
     ~BrowserHistorySysV2() {
-        Node* node = m_head;
+        Node const* node = m_head;
         while (node != nullptr) {
-            Node* const next = node->m_next;
+            Node const* const next = node->m_next;
             delete node;
             node = next;
         }
@@ -148,9 +156,9 @@ class BrowserHistorySysV2 {
     };
 
     void CleanNodeToHead() {
-        Node* node = m_current->m_prev;
+        Node const* node = m_current->m_prev;
         while (node != m_head) {
-            Node* const prev = node->m_prev;
+            Node const* const prev = node->m_prev;
             delete node;
             node = prev;
             --m_current_size;
@@ -168,7 +176,7 @@ class BrowserHistorySysV2 {
     }
 
     void DeleteLastNode() {
-        Node* const target = m_tail->m_prev;
+        Node const* const target = m_tail->m_prev;
         target->m_prev->m_next = target->m_next;
         target->m_next->m_prev = target->m_prev;
         delete target;

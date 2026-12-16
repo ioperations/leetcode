@@ -124,18 +124,18 @@ TEST(LowestCommomAncestorOfABinaryTree, t1) {
     int const expeced = 3;
 
     TreeNode* root = ConstructTree(list);
+    // release the tree on every exit path, including failed assertions
+    const ScopeGuard free_root{[&root] { FreeRoot(root); }};
     ASSERT_NE(nullptr, root);
     Solution s;
 
     TreeNode *p_node = FindTreeNode(root, p), *q_node = FindTreeNode(root, q);
     ASSERT_NE(nullptr, p_node);
     ASSERT_NE(nullptr, q_node);
-    if (p_node == nullptr || q_node == nullptr) return;
 
     auto* ret = s.LowestCommonAncestor(root, p_node, q_node);
     ASSERT_NE(nullptr, ret);
     EXPECT_EQ(expeced, ret->val);
-    FreeRoot(root);
 }
 
 TEST(LowestCommomAncestorOfABinaryTree, t2) {
@@ -160,22 +160,22 @@ TEST(LowestCommomAncestorOfABinaryTree, t2) {
     */
 
     std::vector<int> const list = {3, 5, 1, 6, 2, 0, 8, 7, 4};
-    int p = 5, q = 4;
+    int const p = 5, q = 4;
     int const expeced = 5;
 
     TreeNode* root = ConstructTree(list);
+    // release the tree on every exit path, including failed assertions
+    const ScopeGuard free_root{[&root] { FreeRoot(root); }};
     ASSERT_NE(nullptr, root);
     Solution s;
 
     TreeNode *p_node = FindTreeNode(root, p), *q_node = FindTreeNode(root, q);
     ASSERT_NE(nullptr, p_node);
     ASSERT_NE(nullptr, q_node);
-    if (p_node == nullptr || q_node == nullptr) return;
 
     auto* ret = s.LowestCommonAncestor(root, p_node, q_node);
     ASSERT_NE(nullptr, ret);
     EXPECT_EQ(expeced, ret->val);
-    FreeRoot(root);
 }
 
 TEST(LowestCommomAncestorOfABinaryTree, t3) {
@@ -193,21 +193,21 @@ TEST(LowestCommomAncestorOfABinaryTree, t3) {
 
     std::vector<int> const list = {1, 2};
 
-    int p = 1, q = 2;
+    int const p = 1, q = 2;
     int const expeced = 1;
 
     TreeNode* root = ConstructTree(list);
+    // release the tree on every exit path, including failed assertions
+    const ScopeGuard free_root{[&root] { FreeRoot(root); }};
     ASSERT_NE(nullptr, root);
     Solution s;
 
     TreeNode *p_node = FindTreeNode(root, p), *q_node = FindTreeNode(root, q);
     ASSERT_NE(nullptr, p_node);
     ASSERT_NE(nullptr, q_node);
-    if (p_node == nullptr || q_node == nullptr) return;
 
     auto* ret = s.LowestCommonAncestor(root, p_node, q_node);
     ASSERT_NE(nullptr, ret);
     EXPECT_EQ(expeced, ret->val);
-    FreeRoot(root);
 }
 }  // namespace

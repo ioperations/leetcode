@@ -11,7 +11,8 @@
 
     You must solve this problem without using the library's sort function.
 */
-#include <benchmark/benchmark.h>
+#include <benchmark/registration.h>
+#include <benchmark/state.h>
 
 #include <cstddef>
 #include <utility>

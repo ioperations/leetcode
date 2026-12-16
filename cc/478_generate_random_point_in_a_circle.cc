@@ -15,7 +15,7 @@ returned as an array [x, y].
 */
 
 #include <cmath>
-#include <cstdlib>
+#include <random>
 #include <vector>
 
 #include "gtest/gtest.h"
@@ -23,6 +23,9 @@ returned as an array [x, y].
 using namespace std;
 
 namespace {
+// M_PI is a non-standard extension; <cmath> does not guarantee it (C++17)
+constexpr double k_pi = 3.14159265358979323846;
+
 class Solution {
     double m_x_center;
     double m_y_center;
@@ -32,16 +35,19 @@ class Solution {
     Solution(double rad, double cx_center, double cy_center)
         : m_x_center(cx_center), m_y_center(cy_center), m_radius(rad) {}
 
-    double Random() { return 1.0 * rand() / RAND_MAX; }
+    double Random() { return m_dist(m_rng); }
 
     vector<double> RandPoint() {
-        double const length = sqrt(Random()) * m_radius;
-        double angle = 0.0;
-        angle = Random() * 2 * M_PI;
-        double x_rand = m_x_center + length * cos(angle),
-               y_rand = m_y_center + length * sin(angle);
+        double const length = std::sqrt(Random()) * m_radius;
+        double const angle = Random() * 2 * k_pi;
+        double const x_rand = m_x_center + length * std::cos(angle),
+                     y_rand = m_y_center + length * std::sin(angle);
         return {x_rand, y_rand};
     }
+
+   private:
+    std::mt19937 m_rng{std::random_device{}()};
+    std::uniform_real_distribution<double> m_dist{0.0, 1.0};
 };
 
 /**

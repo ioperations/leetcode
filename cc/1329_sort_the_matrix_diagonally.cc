@@ -22,45 +22,30 @@ using namespace std;
 namespace {
 class Solution {
    public:
+    /*
+        m == mat.length
+        n == mat[i].length
+        1 <= m, n <= 100
+        1 <= mat[i][j] <= 100
+    */
+
+    /*
+         ______   ______   ______   ______
+        |      | |      | |      | |      |
+        |      | |      | |      | |      |
+        |______| |______| |______| |______|
+         ______   ______   ______   ______
+        |      | |      | |      | |      |
+        |      | |      | |      | |      |
+        |______| |______| |______| |______|
+         ______   ______   ______   ______
+        |      | |      | |      | |      |
+        |      | |      | |      | |      |
+        |______| |______| |______| |______|
+
+
+    */
     vector<vector<int>> DiagonalSort(vector<vector<int>>& mat) {
-        /*
-            m == mat.length
-            n == mat[i].length
-            1 <= m, n <= 100
-            1 <= mat[i][j] <= 100
-        */
-
-        /*
-             ______   ______   ______   ______
-            |      | |      | |      | |      |
-            |      | |      | |      | |      |
-            |______| |______| |______| |______|
-             ______   ______   ______   ______
-            |      | |      | |      | |      |
-            |      | |      | |      | |      |
-            |______| |______| |______| |______|
-             ______   ______   ______   ______
-            |      | |      | |      | |      |
-            |      | |      | |      | |      |
-            |______| |______| |______| |______|
-
-
-        */
-        auto const bubble_sort = [&](vector<void*>& arr, int n) {
-            int i = 0, j = 0;
-            for (i = 0; i < n - 1; i++) {
-                for (j = 0; j < n - i - 1; j++) {
-                    if (*static_cast<int*>(arr[j]) >
-                        *static_cast<int*>(arr[j + 1])) {
-                        int const tmp = *static_cast<int*>(arr[j]);
-                        *static_cast<int*>(arr[j]) =
-                            *static_cast<int*>(arr[j + 1]);
-                        *static_cast<int*>(arr[j + 1]) = tmp;
-                    }
-                }
-            }
-        };
-
         // 行
         int const row = static_cast<int>(mat.size());
         // 列
@@ -68,28 +53,46 @@ class Solution {
 
         for (int i = row - 1, j = 0; i >= row || j < column;) {
             // pass
-            {
-                // 在这里对这一条斜线上的数字做排序
-                vector<void*> address;
-                address.reserve(min(row, column));
-
-                for (int tmp_i = max(i, 0), tmp_j = j;
-                     tmp_i < row && tmp_j < column; tmp_i++, tmp_j++) {
-                    address.push_back(&mat[tmp_i][tmp_j]);
-                }
-                bubble_sort(address, static_cast<int>(address.size()));
-
-            }  //
-            {
-                // loop next
-                if (i >= 0) {
-                    i--;
-                } else {
-                    j++;
-                }
+            // 在这里对这一条斜线上的数字做排序
+            SortDiagonal(mat, i, j);
+            // loop next
+            if (i >= 0) {
+                i--;
+            } else {
+                j++;
             }
         }
         return mat;
+    }
+
+   private:
+    static void SortDiagonal(vector<vector<int>>& mat, int i, int j) {
+        int const row = static_cast<int>(mat.size());
+        int const column = static_cast<int>(mat[0].size());
+
+        vector<void*> address;
+        address.reserve(min(row, column));
+
+        for (int tmp_i = max(i, 0), tmp_j = j; tmp_i < row && tmp_j < column;
+             tmp_i++, tmp_j++) {
+            address.push_back(&mat[tmp_i][tmp_j]);
+        }
+        BubbleSort(address, static_cast<int>(address.size()));
+    }
+
+    static void BubbleSort(vector<void*>& arr, int n) {
+        int i = 0, j = 0;
+        for (i = 0; i < n - 1; i++) {
+            for (j = 0; j < n - i - 1; j++) {
+                if (*static_cast<int*>(arr[j]) >
+                    *static_cast<int*>(arr[j + 1])) {
+                    int const tmp = *static_cast<int*>(arr[j]);
+                    *static_cast<int*>(arr[j]) =
+                        *static_cast<int*>(arr[j + 1]);
+                    *static_cast<int*>(arr[j + 1]) = tmp;
+                }
+            }
+        }
     }
 };
 

@@ -11,17 +11,28 @@ results will be in the range of [-231, 231 - 1].
 
 Note: You are not allowed to use any built-in function which evaluates strings
 as mathematical expressions, such as eval().*/
+#include <stack>
 #include <string>
 
-using namespace std;
-#include <stack>
-
 #include "gtest/gtest.h"
+
+using namespace std;
 
 namespace {
 class Solution {
    public:
     int Calculate(string s) {
+        int const len = RemoveSpaces(s);
+        // the multiplicative pass leaves only +/- operands in `values`
+        std::stack<int> values;
+        std::stack<char> op;
+        EvaluateTermPass(values, op, s, len);
+        return FoldAdditive(values, op);
+    }
+
+   private:
+    // compacts s in place, removing all spaces; returns the new length
+    static int RemoveSpaces(string& s) {
         int i = 0;
         for (int j = 0; j < static_cast<int>(s.size()); j++) {
             if (s[j] != ' ') {
@@ -29,48 +40,55 @@ class Solution {
             }
         }
         s = s.substr(0, i);
-        // I have removed all spaces
-        stack<int> values;
-        stack<char> op;
-        for (int j = 0; j < i; j++) {
+        return i;
+    }
+
+    // reads the non-negative number starting at s[j] and leaves j on its
+    // last digit so the caller's loop advances past it
+    static int ParseNumber(const string& s, int& j, int len) {
+        int val = 0;
+        while (j < len && s[j] <= '9' and s[j] >= '0') {
+            val *= 10;
+            val += static_cast<int>(s[j] - '0');
+            j++;
+        }
+        j--;
+        return val;
+    }
+
+    // one pass: '*' and '/' are folded against the previous value
+    // immediately, '+'/'-' operators are deferred to FoldAdditive()
+    static void EvaluateTermPass(std::stack<int>& values, std::stack<char>& op,
+                                 const string& s, int len) {
+        for (int j = 0; j < len; j++) {
             int const ch = s[j];
             if (ch == '+' or ch == '-') {
                 op.push(static_cast<char>(ch));
             } else if (ch == '/' or ch == '*') {
                 int const lastval = values.top();
                 values.pop();
-                int nextval = 0;
                 j++;
-                while (j < i && s[j] <= '9' and s[j] >= '0') {
-                    nextval *= 10;
-                    nextval += static_cast<int>(s[j] - '0');
-                    j++;
-                }
-                j--;
+                int const nextval = ParseNumber(s, j, len);
                 if (ch == '/') {
-                    values.push(lastval / nextval);
+                    // the problem guarantees valid expressions; the guard
+                    // just keeps the division total for malformed input
+                    values.push(nextval != 0 ? lastval / nextval : 0);
                 } else {
                     values.push(lastval * nextval);
                 }
-
             } else {
-                int val = 0;
-                while (j < i && s[j] <= '9' and s[j] >= '0') {
-                    val *= 10;
-                    val += static_cast<int>(s[j] - '0');
-                    j++;
-                }
-                j--;
-                values.push(val);
+                values.push(ParseNumber(s, j, len));
             }
         }
+    }
+
+    static int FoldAdditive(std::stack<int>& values, std::stack<char>& op) {
         int ans = 0;
         while (!op.empty()) {
             int const b = values.top();
             values.pop();
             char const ch = op.top();
             op.pop();
-            // cout<<a<<" "<<ch<<" "<<b<<endl;
             if (ch == '+') {
                 ans += b;
             } else {

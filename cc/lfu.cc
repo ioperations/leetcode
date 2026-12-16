@@ -14,8 +14,10 @@ template <typename K, typename V>
 class LfuCache {
    public:
     explicit LfuCache(int capablity);
-    LfuCache(LfuCache&&) = default;
-    LfuCache(const LfuCache&) = default;
+    LfuCache(const LfuCache&) = delete;
+    LfuCache& operator=(const LfuCache&) = delete;
+    LfuCache(LfuCache&&) = delete;
+    LfuCache& operator=(LfuCache&&) = delete;
     ~LfuCache();
     void Set(const K& key, const V& value);
     std::optional<V> Get(const K& key);

@@ -29,56 +29,75 @@ namespace {
 class Solution {
    public:
     bool IsPossible(vector<int>& nums) {
-        priority_queue<int, vector<int>, greater<>> pq;
-        unordered_map<int, int> um;
+        SplitState st;
         for (int const& num : nums) {
-            pq.push(num);
-            um[num]++;
+            st.m_pq.push(num);
+            st.m_um[num]++;
         }
-        queue<int> q;
-        int count = 0, prev = 0;
-        while (!pq.empty()) {
-            if (count == 0) {
-                prev = pq.top();
-                pq.pop();
-                count++;
-            } else if (pq.top() == prev + 1) {
-                if (um[pq.top()] >= um[prev]) {
-                    um[prev]--;
-                    pq.pop();
-                    prev += 1;
-                    count++;
-                } else if (um[pq.top()] < um[prev]) {
-                    um[prev]--;
-                    if (count <= 2) return false;
-                    while (!q.empty()) {
-                        pq.push(q.front());
-                        q.pop();
-                    }
-                    count = 0;
-                }
-            } else if (pq.top() == prev) {
-                q.push(pq.top());
-                pq.pop();
-                if (pq.empty()) {
-                    if (count <= 2) return false;
-                    while (!q.empty()) {
-                        pq.push(q.front());
-                        q.pop();
-                    }
-                    count = 0;
-                }
-            } else if (pq.top() > prev + 1) {
-                if (count <= 2) return false;
-
-                while (!q.empty()) {
-                    pq.push(q.front());
-                    q.pop();
-                }
-                count = 0;
+        while (!st.m_pq.empty()) {
+            if (st.m_count == 0) {
+                st.m_prev = st.m_pq.top();
+                st.m_pq.pop();
+                st.m_count++;
+            } else if (st.m_pq.top() == st.m_prev + 1) {
+                if (!ExtendSequence(st)) return false;
+            } else if (st.m_pq.top() == st.m_prev) {
+                if (!MoveDuplicate(st)) return false;
+            } else if (st.m_pq.top() > st.m_prev + 1) {
+                if (!SealSequence(st)) return false;
             }
         }
-        if (count > 0 && count <= 2) return false;
+        if (st.m_count > 0 && st.m_count <= 2) return false;
+        return true;
+    }
+
+   private:
+    struct SplitState {
+        priority_queue<int, vector<int>, greater<>> m_pq;
+        unordered_map<int, int> m_um;
+        queue<int> m_q;
+        int m_count = 0;
+        int m_prev = 0;
+    };
+
+    static void DrainBack(SplitState& st) {
+        while (!st.m_q.empty()) {
+            st.m_pq.push(st.m_q.front());
+            st.m_q.pop();
+        }
+    }
+
+    static bool ExtendSequence(SplitState& st) {
+        if (st.m_um[st.m_pq.top()] >= st.m_um[st.m_prev]) {
+            st.m_um[st.m_prev]--;
+            st.m_pq.pop();
+            st.m_prev += 1;
+            st.m_count++;
+        } else {
+            st.m_um[st.m_prev]--;
+            if (st.m_count <= 2) return false;
+            DrainBack(st);
+            st.m_count = 0;
+        }
+        return true;
+    }
+
+    static bool MoveDuplicate(SplitState& st) {
+        st.m_q.push(st.m_pq.top());
+        st.m_pq.pop();
+        if (st.m_pq.empty()) {
+            if (st.m_count <= 2) return false;
+            DrainBack(st);
+            st.m_count = 0;
+        }
+        return true;
+    }
+
+    static bool SealSequence(SplitState& st) {
+        if (st.m_count <= 2) return false;
+
+        DrainBack(st);
+        st.m_count = 0;
         return true;
     }
 };

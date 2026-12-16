@@ -35,8 +35,11 @@ namespace {
 class Solution {
    public:
     TreeNode* CreateBinaryTree(vector<vector<int>>& descriptions) {
-        assert(descriptions.size() > 0);
+        // runtime preconditions; not constant expressions (LLVM 23
+        // misc-static-assert false positive)
+        assert(!descriptions.empty());  // NOLINT(misc-static-assert)
         for (auto& desc : descriptions) {
+            // NOLINTNEXTLINE(misc-static-assert): runtime check
             assert(desc.size() == 3);
             auto const parent = desc[0];
             auto const child = desc[1];

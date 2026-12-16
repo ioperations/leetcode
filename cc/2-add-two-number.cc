@@ -101,14 +101,6 @@ std::vector<int> ListToVector(ListNode const* head) {
     return result;
 }
 
-void FreeList(ListNode const* head) {
-    while (head) {
-        ListNode const* const tmp = head;
-        head = head->next;
-        delete tmp;
-    }
-}
-
 }  // namespace
 
 #include "gtest/gtest.h"

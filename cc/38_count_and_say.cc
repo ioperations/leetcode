@@ -33,7 +33,7 @@ class Solution {
                 if (last == ptr) {
                     count++;
                 } else {
-                    tmp += '0' + count;
+                    tmp += static_cast<char>('0' + count);
                     tmp += last;
 
                     last = ptr;
@@ -43,7 +43,7 @@ class Solution {
         }
 
         if (count) {
-            tmp += '0' + count;
+            tmp += static_cast<char>('0' + count);
             tmp += last;
         }
 

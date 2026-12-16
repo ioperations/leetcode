@@ -26,7 +26,6 @@ class Solution {
    public:
     vector<vector<string>>
         m_sols;  // 2D vector of strings to store the solutions
-    ~Solution() { m_sols.clear(); }
     vector<vector<string>> SolveNQueens(int n) {
         vector<string> board(n, string(n, '.'));  // creating an empty board
         Solve(board, 0);  // calling the recursive function

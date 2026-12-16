@@ -13,7 +13,6 @@ is neither positive nor negative.
 */
 
 #include <algorithm>
-#include <cstddef>
 #include <vector>
 using namespace std;
 

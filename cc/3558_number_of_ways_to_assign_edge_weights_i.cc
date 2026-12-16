@@ -55,7 +55,7 @@ class Solution {
         int res = 1;
         for (; y; y >>= 1) {
             if (y & 1) {
-                res = res * x % mod;
+                res = static_cast<int>(res * x % mod);
             }
             x = x * x % mod;
         }

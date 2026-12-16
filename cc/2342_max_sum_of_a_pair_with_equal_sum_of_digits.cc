@@ -18,6 +18,7 @@
 
 using namespace std;
 
+namespace {
 class Solution {
    public:
     int MaximumSum(vector<int>& nums) {
@@ -51,6 +52,7 @@ class Solution {
         return ret;
     }
 };
+}  // namespace
 
 #include <gtest/gtest.h>
 

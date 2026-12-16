@@ -24,7 +24,7 @@ using namespace std;
 namespace {
 
 // Lowercase English alphabet size; also the branching factor of the trie.
-constexpr int kAlphabetSize = 26;
+constexpr int k_alphabet_size = 26;
 
 class Solution {
    public:
@@ -92,11 +92,12 @@ class Solution {
     }
 
    private:
-    bool IsPalindromeJoin(const vector<string>& words, int i, int j) const {
+    [[nodiscard]] bool IsPalindromeJoin(const vector<string>& words, int i,
+                                        int j) const {
         return IsPalindrome(words[i] + words[j]);
     }
 
-    bool IsPalindrome(const string& s) const {
+    [[nodiscard]] bool IsPalindrome(const string& s) const {
         int i = 0;
         int j = static_cast<int>(s.size()) - 1;
 
@@ -112,11 +113,15 @@ class Solution {
     }
 
     struct TrieNode {
-        TrieNode() : m_children(kAlphabetSize, nullptr) {}
+        TrieNode() : m_children(k_alphabet_size, nullptr) {}
+        TrieNode(const TrieNode&) = delete;
+        TrieNode& operator=(const TrieNode&) = delete;
+        TrieNode(TrieNode&&) = delete;
+        TrieNode& operator=(TrieNode&&) = delete;
         int m_word_index{-1};
         vector<TrieNode*> m_children;
         ~TrieNode() {
-            for (auto* ptr : m_children) {
+            for (auto const* ptr : m_children) {
                 delete ptr;
             }
         }
@@ -147,7 +152,7 @@ class Solution {
             long_word_indices.push_back(root->m_word_index);
         }
 
-        for (int i = 0; i < kAlphabetSize; ++i) {
+        for (int i = 0; i < k_alphabet_size; ++i) {
             str.push_back(static_cast<char>('a' + i));
             Dfs(root->m_children[static_cast<size_t>(i)], long_word_indices,
                 str);
@@ -236,7 +241,7 @@ class Solution {
 };
 
 TEST(palindromeV, t1) {
-    vector<string> words = {"abcd", "dcba", "lls", "s", "sssll"};
+    vector<string> const words = {"abcd", "dcba", "lls", "s", "sssll"};
     vector<vector<int>> output = {{0, 1}, {1, 0}, {3, 2}, {2, 4}};
     // Explanation: The palindromes are
     // ["dcbaabcd","abcddcba","slls","llssssll"]
@@ -258,7 +263,7 @@ TEST(palindromeV, t1) {
 }
 
 TEST(palindromeV, t2) {
-    vector<string> words = {"bat", "tab", "cat"};
+    vector<string> const words = {"bat", "tab", "cat"};
     vector<vector<int>> output = {{0, 1}, {1, 0}};
     // Explanation: The palindromes are
     // The palindromes are ["battab","tabbat"]

@@ -13,7 +13,8 @@ Replace a character
 */
 // #pragma GCC optimize("O2")
 
-#include <benchmark/benchmark.h>
+#include <benchmark/registration.h>
+#include <benchmark/state.h>
 
 #include <algorithm>
 #include <functional>

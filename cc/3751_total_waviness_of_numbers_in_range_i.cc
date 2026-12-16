@@ -57,7 +57,7 @@ class Solution {
 #include <gtest/gtest.h>
 
 TEST(totalWaviness, t1) {
-    int num1 = 120, num2 = 130;
+    int const num1 = 120, num2 = 130;
     int const output = 3;
     /*Input:
      * Explanation:
@@ -76,7 +76,7 @@ TEST(totalWaviness, t1) {
 }
 
 TEST(totalWaviness, t2) {
-    int num1 = 198, num2 = 202;
+    int const num1 = 198, num2 = 202;
     int const output = 3;
     /*
      * Explanation:
@@ -96,7 +96,7 @@ TEST(totalWaviness, t2) {
 }
 
 TEST(totalWaviness, t3) {
-    int num1 = 4848, num2 = 4848;
+    int const num1 = 4848, num2 = 4848;
     int const output = 2;
     /*
      * Explanation:
@@ -110,7 +110,7 @@ TEST(totalWaviness, t3) {
 }
 
 TEST(totalWaviness, t4) {
-    int num1 = 449, num2 = 451;
+    int const num1 = 449, num2 = 451;
     int const output = 2;
 
     Solution sl;

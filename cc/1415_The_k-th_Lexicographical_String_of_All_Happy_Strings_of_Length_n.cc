@@ -58,7 +58,7 @@ class Solution {
 #include <gtest/gtest.h>
 
 TEST(T0, t1) {
-    int n = 1, k = 3;
+    int const n = 1, k = 3;
     string const output = "c";
     Solution sl;
     auto const ret = sl.GetHappyString(n, k);
@@ -68,7 +68,7 @@ TEST(T0, t1) {
 }
 
 TEST(T0, t2) {
-    int n = 1, k = 4;
+    int const n = 1, k = 4;
     string const output = "";
     Solution sl;
     auto const ret = sl.GetHappyString(n, k);
@@ -76,7 +76,7 @@ TEST(T0, t2) {
     //  There are only 3 happy strings of length 1.
 }
 TEST(T0, t3) {
-    int n = 3, k = 9;
+    int const n = 3, k = 9;
     string const output = "cab";
     Solution sl;
     auto const ret = sl.GetHappyString(n, k);

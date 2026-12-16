@@ -9,12 +9,13 @@
 #include <algorithm>
 #include <cstring>
 #include <limits>
+#include <string_view>
 
 #include "gtest/gtest.h"
 
 namespace {
 
-int MaxRet(const char* str, int str_len) {
+int MaxRet(std::string_view str, int str_len) {
     auto const maxbetween = [&str, str_len](int i, int j) -> int {
         if (j >= str_len) {
             return 0;

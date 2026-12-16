@@ -111,6 +111,11 @@ class SolutionV2 {
        public:
         Trie() : m_root(new TrieNode()) {}
         ~Trie() { DeleteNode(m_root); }
+        // owns a raw trie; copying or moving would need deep handling
+        Trie(const Trie&) = delete;
+        Trie& operator=(const Trie&) = delete;
+        Trie(Trie&&) = delete;
+        Trie& operator=(Trie&&) = delete;
 
         void Insert(const string& s, int id) {
             TrieNode* node = m_root;

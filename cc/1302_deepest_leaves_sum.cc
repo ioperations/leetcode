@@ -13,6 +13,7 @@
 
 using namespace std;
 
+namespace {
 //* Definition for a binary tree node.
 struct TreeNode : public Tree::TreeNode<int> {
     bool m_deleted = false;
@@ -22,7 +23,6 @@ struct TreeNode : public Tree::TreeNode<int> {
         : Tree::TreeNode<int>(x, left, right) {}
 };
 
-namespace {
 class Solution {
    public:
     int Height(Tree::TreeNode<int>* root) {
@@ -81,7 +81,7 @@ TreeNode* NewNode(int data) {
 // Function to insert nodes in level order
 TreeNode* InsertLevelOrder(vector<int>& arr, int i) {
     // Base case for recursion
-    const int n = arr.size();
+    const int n = static_cast<int>(arr.size());
     if (i < n) {
         TreeNode* temp = NewNode(arr[i]);
         TreeNode* root = temp;
