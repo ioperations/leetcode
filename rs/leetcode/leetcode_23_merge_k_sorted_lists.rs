@@ -63,14 +63,8 @@ impl Solution {
             T: PartialEq + PartialOrd,
         {
             fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-                match std::cmp::Reverse(&self.val)
+                std::cmp::Reverse(&self.val)
                     .partial_cmp(&std::cmp::Reverse(&other.val))
-                {
-                    Some(core::cmp::Ordering::Equal) => {
-                        Some(core::cmp::Ordering::Equal)
-                    }
-                    ord => ord,
-                }
             }
         }
 
@@ -87,19 +81,15 @@ impl Solution {
         }
 
         let mut binary_heap = BinaryHeap::new();
-        #[allow(clippy::manual_flatten)]
-        for mut i in lists {
-            if let Some(mut v) = i {
-                binary_heap.push(Node {
-                    val: v.val,
-                    next: v,
-                });
-            }
+        for mut v in lists.into_iter().flatten() {
+            binary_heap.push(Node {
+                val: v.val,
+                next: v,
+            });
         }
         let mut dummy = Box::new(ListNode::new(Default::default()));
         let mut pointer = &mut dummy;
-        while !binary_heap.is_empty() {
-            let mut v = binary_heap.pop().unwrap();
+        while let Some(mut v) = binary_heap.pop() {
             if let Some(val) = v.next.next.take() {
                 binary_heap.push(Node {
                     val: val.val,
@@ -127,7 +117,7 @@ impl Solution {
             Box::new(ListNode::new(Default::default()));
         let mut pointer = &mut dummy;
 
-        for _ in (0..) {
+        loop {
             match (list1.take(), list2.take()) {
                 (Some(mut v1), Some(mut v2)) => {
                     if v1.val < v2.val {

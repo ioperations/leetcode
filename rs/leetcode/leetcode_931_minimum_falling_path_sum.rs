@@ -15,19 +15,17 @@ impl Solution {
         // -100 <= matrix[i][j] <= -100
         let len = matrix.len();
         let mut dp = matrix;
-        let v = len - 1;
+        let last = len - 1;
 
-        for i in (0..(len - 1)).rev() {
-            for j in (0..len) {
-                if j == 0 {
-                    dp[i][j] += dp[i + 1][j].min(dp[i + 1][j + 1]);
-                } else if j == v {
-                    dp[i][j] += dp[i + 1][j].min(dp[i + 1][j - 1]);
-                } else {
-                    dp[i][j] += dp[i + 1][j]
-                        .min(dp[i + 1][j - 1])
-                        .min(dp[i + 1][j + 1]);
-                }
+        for i in (0..len - 1).rev() {
+            for j in 0..len {
+                let below = dp[i + 1][j];
+                let best = match j {
+                    0 => below.min(dp[i + 1][j + 1]),
+                    j if j == last => below.min(dp[i + 1][j - 1]),
+                    _ => below.min(dp[i + 1][j - 1]).min(dp[i + 1][j + 1]),
+                };
+                dp[i][j] += best;
             }
         }
         *dp[0].iter().min().unwrap()

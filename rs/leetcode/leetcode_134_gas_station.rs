@@ -21,9 +21,10 @@ impl Solution {
 
         let (mut total, mut tank) = (0, 0);
         let mut res = 0;
-        for i in 0..gas.len() {
-            total += gas[i] - cost[i];
-            tank += gas[i] - cost[i];
+        for (i, (&gas, &cost)) in gas.iter().zip(cost).enumerate() {
+            let diff = gas - cost;
+            total += diff;
+            tank += diff;
             if tank < 0 {
                 tank = 0;
                 res = i as i32 + 1;

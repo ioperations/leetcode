@@ -4,8 +4,6 @@
 // 'o', 'u', 'A', 'E', 'I', 'O', 'U'). Notice that s contains uppercase and
 // lowercase letters. Return true if a and b are alike. Otherwise, return false.
 
-use std::collections::HashSet;
-
 #[allow(unused)]
 struct Solution;
 
@@ -13,51 +11,29 @@ impl Solution {
     #[allow(unused)]
     pub fn halves_are_alike(s: &str) -> bool {
         fn same(first: &[u8], second: &[u8]) -> bool {
-            let vowels = ['a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U'];
-
-            let set = vowels.iter().copied().collect::<HashSet<char>>();
-            let mut count = 0;
-
-            for i in first {
-                let z = *i as char;
-                if set.contains(&z) {
-                    count += 1;
-                }
+            fn count_vowels(s: &[u8]) -> usize {
+                s.iter().filter(|b| b"AEIOUaeiou".contains(*b)).count()
             }
 
-            let mut count1 = 0;
-
-            for i in second {
-                let z = *i as char;
-                if set.contains(&z) {
-                    count1 += 1;
-                }
-            }
-
-            count == count1
+            count_vowels(first) == count_vowels(second)
         }
 
-        let len = s.len();
-        if len % 2 == 1 {
+        if !s.len().is_multiple_of(2) {
             return false;
         }
-
-        let s = s.as_bytes();
-        same(&s[0..(len / 2)], &s[(len / 2)..])
+        let (first, second) = s.as_bytes().split_at(s.len() / 2);
+        same(first, second)
     }
 
     #[allow(unused)]
     pub fn halves_are_alike_v2(s: &str) -> bool {
-        let s: Vec<_> = s.chars().collect();
+        let chars: Vec<char> = s.chars().collect();
         let vowels = "AEIOUaeiou";
-        s[..s.len() / 2]
-            .iter()
-            .filter(|&x| vowels.contains(*x))
-            .count()
-            == s[s.len() / 2..]
-                .iter()
-                .filter(|&x| vowels.contains(*x))
-                .count()
+        let (first, second) = chars.split_at(chars.len() / 2);
+        let count = |part: &[char]| {
+            part.iter().filter(|&&c| vowels.contains(c)).count()
+        };
+        count(first) == count(second)
     }
 }
 

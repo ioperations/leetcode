@@ -4,17 +4,16 @@ use std::collections::{HashMap, HashSet};
 fn str_to_hashmap(message: &str) -> HashMap<char, usize> {
     let unique: HashSet<char> = message.chars().collect();
     unique
-        .iter()
-        .map(|&c| (c, message.matches(c).count()))
+        .into_iter()
+        .map(|c| (c, message.matches(c).count()))
         .collect()
 }
 
 #[allow(unused)]
 fn str_to_hashmap_v2(message: &str) -> HashMap<char, usize> {
-    let unique: Vec<char> = message.chars().collect();
     let mut hashmap = HashMap::new();
-    for &ele in &unique {
-        hashmap.entry(ele).and_modify(|s| *s += 1).or_insert(1);
+    for ele in message.chars() {
+        *hashmap.entry(ele).or_insert(0) += 1;
     }
     hashmap
 }

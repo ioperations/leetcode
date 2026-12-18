@@ -26,12 +26,14 @@ impl Solution {
         s: &[char],
     ) {
         if i == s.len() {
-            let mut tt = Vec::with_capacity(t.len());
-            for i in 1..t.len() {
-                tt.push(s[t[i - 1]..t[i]].iter().collect());
+            let mut partition = Vec::with_capacity(t.len());
+            let mut start = 0;
+            for &end in t.iter().skip(1) {
+                partition.push(s[start..end].iter().collect());
+                start = end;
             }
-            tt.push(s[t[t.len() - 1]..].iter().collect());
-            ret.push(tt);
+            partition.push(s[start..].iter().collect());
+            ret.push(partition);
             return;
         }
 
@@ -46,8 +48,7 @@ impl Solution {
 
     #[allow(unused)]
     fn is_palindrome(s: &[char]) -> bool {
-        let len = s.len();
-        !s.iter().zip(s.iter().rev()).take(len).any(|(i, j)| i != j)
+        s.iter().eq(s.iter().rev())
     }
 }
 
@@ -59,8 +60,7 @@ mod tests {
     fn case1_test() {
         let s = "aab";
 
-        let output: Vec<Vec<&str>> =
-            [vec!["a", "a", "b"], vec!["aa", "b"]].to_vec();
+        let output = vec![vec!["a", "a", "b"], vec!["aa", "b"]];
         let ret = Solution::partition(s);
         assert_eq!(ret, output);
     }
@@ -69,7 +69,7 @@ mod tests {
     fn case2_test() {
         let s = "a";
 
-        let output: Vec<Vec<&str>> = [vec!["a"]].to_vec();
+        let output = vec![vec!["a"]];
         let ret = Solution::partition(s);
         assert_eq!(ret, output);
     }

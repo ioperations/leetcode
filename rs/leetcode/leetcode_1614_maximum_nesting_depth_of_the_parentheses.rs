@@ -10,18 +10,19 @@ struct Solution;
 impl Solution {
     #[allow(unused)]
     pub fn max_depth(s: &str) -> i32 {
-        let mut max = 0;
-        let mut par = 0;
-        let vec = s.chars().collect::<Vec<_>>();
-        for &i in &vec {
-            if i == '(' {
-                par += 1;
-                max = par.max(max);
-            } else if i == ')' {
-                par -= 1;
+        let mut max_depth = 0;
+        let mut depth = 0;
+        for c in s.chars() {
+            match c {
+                '(' => {
+                    depth += 1;
+                    max_depth = max_depth.max(depth);
+                }
+                ')' => depth -= 1,
+                _ => {}
             }
         }
-        max
+        max_depth
     }
 }
 
@@ -31,10 +32,10 @@ mod test {
 
     #[test]
     fn case1_test() {
-        let s = "(1+(2*3)+((8)/4))+1".to_string();
+        let s = "(1+(2*3)+((8)/4))+1";
         let output = 3;
 
-        let ret = Solution::max_depth(&s);
+        let ret = Solution::max_depth(s);
         assert_eq!(output, ret);
         // Explanation:
         // Digit 8 is inside of 3 nested parentheses in the string.
@@ -42,10 +43,10 @@ mod test {
 
     #[test]
     fn case2_test() {
-        let s = "(1)+((2))+(((3)))".to_string();
+        let s = "(1)+((2))+(((3)))";
         let output = 3;
 
-        let ret = Solution::max_depth(&s);
+        let ret = Solution::max_depth(s);
         assert_eq!(output, ret);
         // Explanation:
         // Digit 8 is inside of 3 nested parentheses in the string.
@@ -53,10 +54,10 @@ mod test {
 
     #[test]
     fn case3_test() {
-        let s = "()(())((()()))".to_string();
+        let s = "()(())((()()))";
         let output = 3;
 
-        let ret = Solution::max_depth(&s);
+        let ret = Solution::max_depth(s);
         assert_eq!(output, ret);
         // Explanation:
         // Digit 8 is inside of 3 nested parentheses in the string.

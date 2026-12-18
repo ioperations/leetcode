@@ -9,15 +9,11 @@ impl Solution {
     #[allow(unused)]
     pub fn can_jump(nums: &[i32]) -> bool {
         fn can_jump_impl(nums: &[i32], start: usize, end: usize) -> bool {
-            if start >= end || (start + nums[start] as usize >= end) {
+            if start >= end || start + nums[start] as usize >= end {
                 return true;
             }
-            for i in ((start + 1)..=(start + nums[start] as usize)) {
-                if can_jump_impl(nums, i, end) {
-                    return true;
-                }
-            }
-            false
+            ((start + 1)..=(start + nums[start] as usize))
+                .any(|i| can_jump_impl(nums, i, end))
         }
         let len = nums.len() - 1;
         can_jump_impl(nums, 0, len)
@@ -25,11 +21,11 @@ impl Solution {
 
     #[allow(unused)]
     pub fn can_jump_v2(nums: &[i32]) -> bool {
-        nums.iter().enumerate().fold(0, |acc, (i, v)| {
+        nums.iter().enumerate().fold(0, |acc, (i, &v)| {
             if acc < i as i32 {
                 return -1;
             }
-            acc.max(i as i32 + *v)
+            acc.max(i as i32 + v)
         }) >= (nums.len() - 1) as i32
     }
 }

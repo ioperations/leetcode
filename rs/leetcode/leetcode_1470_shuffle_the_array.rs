@@ -9,17 +9,13 @@ struct Solution;
 impl Solution {
     #[allow(unused)]
     pub fn shuffle(nums: &[i32], n: i32) -> Vec<i32> {
-        let n: usize = n as usize;
-        let first = &nums[0..n];
-        let second = &nums[n..];
-
-        let mut ret = Vec::with_capacity(nums.len());
-        for (&i, &j) in first.iter().zip(second.iter()) {
-            ret.push(i);
-            ret.push(j);
-        }
-
-        ret
+        let n = n as usize;
+        let (first, second) = nums.split_at(n);
+        first
+            .iter()
+            .zip(second)
+            .flat_map(|(&x, &y)| [x, y])
+            .collect()
     }
 }
 

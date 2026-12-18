@@ -17,7 +17,7 @@ impl Solution {
     #[allow(unused)]
     pub fn impls(n: i32, cache: &mut HashMap<i32, i32>) -> i32 {
         // 2 <= n <= 58
-        if (n == 1) {
+        if n == 1 {
             return 1;
         }
 
@@ -26,11 +26,14 @@ impl Solution {
         }
 
         let mut ret = 1;
-        for i in (1..=(n / 2)) {
-            ret = (Self::impls(i, cache) * (n - i)).max(ret);
-            ret = (Self::impls(n - i, cache) * i).max(ret);
-            ret = ((n - i) * i).max(ret);
-            ret = (Self::impls(i, cache) * Self::impls(n - i, cache)).max(ret);
+        for i in 1..=n / 2 {
+            let left = Self::impls(i, cache);
+            let right = Self::impls(n - i, cache);
+            ret = ret
+                .max(left * (n - i))
+                .max(right * i)
+                .max(i * (n - i))
+                .max(left * right);
         }
         cache.entry(n).or_insert(ret);
         ret

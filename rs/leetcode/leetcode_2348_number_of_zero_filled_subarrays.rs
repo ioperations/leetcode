@@ -26,20 +26,15 @@ impl Solution {
         }
         fn my_impl(nums: &[i32]) -> i64 {
             let mut hash = HashMap::new();
-            let (x, val) = nums
-                .iter()
-                .scan((0, 0), |(x, ret), &val| {
+            let (run, total) =
+                nums.iter().fold((0, 0), |(run, total), &val| {
                     if val == 0 {
-                        *x += 1;
+                        (run + 1, total)
                     } else {
-                        *ret += cal(*x, &mut hash);
-                        *x = 0;
+                        (0, total + cal(run, &mut hash))
                     }
-                    Some((*x, *ret))
-                })
-                .last()
-                .unwrap();
-            val + cal(x, &mut hash)
+                });
+            total + cal(run, &mut hash)
         }
         my_impl(nums)
     }

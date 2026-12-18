@@ -11,12 +11,11 @@ impl Solution {
         head: Option<Box<ListNode<T>>>,
         reversed: Option<Box<ListNode<T>>>,
     ) -> Option<Box<ListNode<T>>> {
-        if let Some(mut node) = head {
-            let new_head = mem::replace(&mut node.next, reversed);
-            Self::helper(new_head, Some(node))
-        } else {
-            reversed
-        }
+        let Some(mut node) = head else {
+            return reversed;
+        };
+        let new_head = mem::replace(&mut node.next, reversed);
+        Self::helper(new_head, Some(node))
     }
 
     #[allow(unused)]
@@ -33,11 +32,10 @@ impl Solution {
         let mut prev: Option<Box<ListNode<T>>> = None;
         let mut curr = head;
 
-        while let Some(mut boxed_node) = curr {
-            let mut next = boxed_node.next.take();
-            boxed_node.next = prev.take();
-            prev = Some(boxed_node);
-            curr = next.take();
+        while let Some(mut node) = curr {
+            curr = node.next.take();
+            node.next = prev;
+            prev = Some(node);
         }
 
         prev
@@ -46,8 +44,6 @@ impl Solution {
 
 #[cfg(test)]
 mod tests {
-    use core::panic;
-
     use super::*;
 
     #[test]
@@ -55,9 +51,7 @@ mod tests {
         let list = Box::new(ListNode::new(100));
         let ret = Solution::reverse_list(Some(list));
         match ret {
-            Some(v) => {
-                assert_eq!(v.val, 100);
-            }
+            Some(v) => assert_eq!(v.val, 100),
             None => panic!("not ok"),
         }
     }
@@ -67,9 +61,7 @@ mod tests {
         let list = Box::new(ListNode::new(100));
         let ret = Solution::reverse_list_v2(Some(list));
         match ret {
-            Some(v) => {
-                assert!(v.val == 100);
-            }
+            Some(v) => assert!(v.val == 100),
             None => panic!("not ok"),
         }
     }

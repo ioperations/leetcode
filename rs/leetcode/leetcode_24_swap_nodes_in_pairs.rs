@@ -15,28 +15,19 @@ impl Solution {
         let mut list = ListNode::new(Default::default());
         let mut tail = &mut list.next;
 
-        let mut temp = None;
-        while let Some(mut node) = head.take() {
-            head = node.next.take();
-
-            match temp.take() {
-                None => temp = Some(node),
-                Some(temp) => {
-                    node.next = Some(temp);
-                    *tail = Some(node);
-                    tail = &mut tail
-                        .as_mut()
-                        .unwrap()
-                        .next // i.e. node's next
-                        .as_mut()
-                        .unwrap()
-                        .next; // i.e. temp's next
-                }
-            }
+        while let Some(mut first) = head.take() {
+            let Some(mut second) = first.next.take() else {
+                *tail = Some(first);
+                break;
+            };
+            head = second.next.take();
+            first.next = None;
+            second.next = Some(first);
+            *tail = Some(second);
+            tail = &mut tail.as_mut().unwrap().next.as_mut().unwrap().next;
         }
 
-        *tail = temp; // in case there is a leftover
-        list.next.take()
+        list.next
     }
 
     #[allow(unused)]
@@ -49,20 +40,13 @@ impl Solution {
     pub fn swap_pairs_helper<T>(
         head: Option<Box<ListNode<T>>>,
     ) -> Option<Box<ListNode<T>>> {
-        let mut head = head;
-        if let Some(mut first) = head.take() {
-            if let Some(mut second) = first.next.take() {
-                if let Some(next) = second.next.take() {
-                    first.next = Self::swap_pairs_helper(Some(next));
-                } else {
-                    first.next = None;
-                }
-                second.next = Some(first);
-                return Some(second);
-            }
+        let mut first = head?;
+        let Some(mut second) = first.next.take() else {
             return Some(first);
-        }
-        None
+        };
+        first.next = Self::swap_pairs_helper(second.next.take());
+        second.next = Some(first);
+        Some(second)
     }
 }
 

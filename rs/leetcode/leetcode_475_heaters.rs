@@ -20,21 +20,19 @@ impl Solution {
     pub fn find_radius(houses: &[i32], heaters: &[i32]) -> i32 {
         houses
             .iter()
-            .map(
-                |h| {
-                    heaters
-                        .iter()
-                        .map(|ht| (h - ht).abs())
-                        .min() // the smallest absolute difference between current
-                        // house and each heater will be the closest heater to
-                        // that house
-                        .unwrap_or(i32::MIN)
-                }, // if heaters is empty return the smallest possible value
-            )
-            .max() // to cover all the houses the radius must be the largest minimal
-            // distance between any house and its closest heater
-            .unwrap_or(i32::MAX) // if houses is empty return the largest
-                                 // possible value    }
+            .map(|house| {
+                // The closest heater gives the minimum required radius for this
+                // house.
+                heaters
+                    .iter()
+                    .map(|heater| (house - heater).abs())
+                    .min()
+                    .unwrap_or(i32::MIN)
+            })
+            // To cover all houses the radius must be the largest minimum
+            // distance between any house and its closest heater.
+            .max()
+            .unwrap_or(i32::MAX)
     }
 }
 
@@ -44,8 +42,8 @@ mod tests {
 
     #[test]
     fn case1_test() {
-        let houses = vec![1, 2, 3];
-        let heaters = vec![2];
+        let houses = [1, 2, 3];
+        let heaters = [2];
         let ret = Solution::find_radius(&houses, &heaters);
         assert_eq!(ret, 1);
         // The only heater was placed in the position 2, and if we use the
@@ -54,17 +52,18 @@ mod tests {
 
     #[test]
     fn case2_test() {
-        let houses = vec![1, 2, 3, 4];
-        let heaters = vec![1, 4];
+        let houses = [1, 2, 3, 4];
+        let heaters = [1, 4];
         let ret = Solution::find_radius(&houses, &heaters);
         assert_eq!(ret, 1);
         // The two heater was placed in the position 1 and 4. We need to use
         // radius 1 standard, then all the houses can be warmed.
     }
+
     #[test]
     fn case3_test() {
-        let houses = vec![1, 5];
-        let heaters = vec![2];
+        let houses = [1, 5];
+        let heaters = [2];
         let ret = Solution::find_radius(&houses, &heaters);
         assert_eq!(ret, 3);
     }

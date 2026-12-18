@@ -14,9 +14,8 @@ impl Solution {
     pub fn jump(nums: &[i32]) -> i32 {
         let (mut jumps, mut curr_end, mut furthest) = (0, 0, 0);
 
-        #[allow(clippy::needless_range_loop)]
-        for i in 0..nums.len() - 1 {
-            furthest = (nums[i] as usize + i).max(furthest);
+        for (i, &v) in nums.iter().enumerate().take(nums.len() - 1) {
+            furthest = furthest.max(i + v as usize);
 
             if i == curr_end {
                 curr_end = furthest;

@@ -28,7 +28,7 @@ impl Solution {
         for vertex in 0..len_vs {
             if visited[vertex] == Self::NOT_VISITED {
                 let len = Self::dfs(vertex, &mut visited, &mut path, edges);
-                longest = std::cmp::max(longest, len);
+                longest = longest.max(len);
             }
         }
         longest
@@ -37,8 +37,8 @@ impl Solution {
     #[allow(unused)]
     fn dfs(
         cur: usize,
-        visited: &mut Vec<u8>,
-        path: &mut Vec<usize>,
+        visited: &mut [u8],
+        path: &mut [usize],
         edges: &[i32],
     ) -> i32 {
         if visited[cur] == Self::VISITING {
@@ -59,7 +59,7 @@ impl Solution {
             visited[cur] = Self::VISITED;
             return Self::NOT_CYCLIC;
         }
-        let nxt: usize = edges[cur] as usize;
+        let nxt = edges[cur] as usize;
         path[nxt] = cur;
         let len = Self::dfs(nxt, visited, path, edges);
         visited[cur] = Self::VISITED;

@@ -38,7 +38,6 @@ impl Solution {
             let mut ret = pre;
 
             for i in 0..vec.len() {
-                // pass
                 let (curr, len) = vec[i];
                 if curr < len {
                     vec[i].0 += 1;
@@ -52,10 +51,8 @@ impl Solution {
             ret
         }
 
-        let mut vec = vec![(0, 0); piles.len()];
-        for (i, k) in piles.iter().enumerate() {
-            vec[i].1 = k.len();
-        }
+        let mut vec =
+            piles.iter().map(|pile| (0, pile.len())).collect::<Vec<_>>();
         let mut cache = HashMap::new();
 
         my_impl(piles, k, 0, &mut vec, &mut cache)
@@ -63,19 +60,18 @@ impl Solution {
 
     #[allow(unused)]
     pub fn max_value_of_coins_dp(piles: &[Vec<i32>], k: i32) -> i32 {
-        let n = piles.len();
         let k = k as usize;
         let mut f = vec![0; k + 1];
 
-        for i in 1..=n {
-            let m = piles[i - 1].len();
-            for j in (0..=k).rev().step_by(1) {
+        for pile in piles {
+            for j in (0..=k).rev() {
                 let mut sum = 0;
-                for s in 1..=m {
-                    sum += piles[i - 1][s - 1];
+                for (s, &coin) in pile.iter().enumerate() {
+                    sum += coin;
+                    let take = s + 1;
 
-                    if j >= s {
-                        f[j] = f[j].max(f[j - s] + sum);
+                    if j >= take {
+                        f[j] = f[j].max(f[j - take] + sum);
                     }
                 }
             }

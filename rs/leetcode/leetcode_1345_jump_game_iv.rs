@@ -35,36 +35,28 @@ impl Solution {
             }
 
             let mut res = i32::MAX;
-            if (current_index + 1) < len
-                && steps.get(&(current_index + 1)).is_none()
+            if current_index + 1 < len && !steps.contains(&(current_index + 1))
             {
                 steps.insert(current_index + 1);
                 let case1 =
                     my_impl(arr, current_index + 1, cache, equal_map, steps);
-                if case1 < res {
-                    res = case1;
-                }
-
+                res = res.min(case1);
                 steps.remove(&(current_index + 1));
             }
 
-            if current_index >= 1 && steps.get(&(current_index - 1)).is_none() {
+            if current_index >= 1 && !steps.contains(&(current_index - 1)) {
                 steps.insert(current_index - 1);
                 let case2 =
                     my_impl(arr, current_index - 1, cache, equal_map, steps);
-                if case2 < res {
-                    res = case2;
-                }
+                res = res.min(case2);
                 steps.remove(&(current_index - 1));
             }
 
             for &i in equal_map.get(&arr[current_index]).unwrap() {
-                if i != current_index && steps.get(&i).is_none() {
+                if i != current_index && !steps.contains(&i) {
                     steps.insert(i);
                     let case3 = my_impl(arr, i, cache, equal_map, steps);
-                    if case3 < res {
-                        res = case3;
-                    }
+                    res = res.min(case3);
                     steps.remove(&i);
                 }
             }
@@ -77,11 +69,9 @@ impl Solution {
         let mut cache = HashMap::new();
         // equal values to there index
         let equal_map: HashMap<i32, Vec<usize>> = {
-            let mut ret = HashMap::new();
+            let mut ret: HashMap<i32, Vec<usize>> = HashMap::new();
             for (i, &v) in arr.iter().enumerate() {
-                ret.entry(v)
-                    .and_modify(|vec: &mut Vec<usize>| vec.push(i))
-                    .or_insert(vec![i]);
+                ret.entry(v).or_default().push(i);
             }
             ret
         };
@@ -97,29 +87,28 @@ impl Solution {
             return 0;
         }
         let mut graph = Self::build_graph(nums);
-        let mut queue: VecDeque<usize> = VecDeque::new();
-        queue.push_back(0);
-        let mut seen: HashSet<usize> = HashSet::new();
-        seen.insert(0);
+        let mut queue: VecDeque<usize> = VecDeque::from([0]);
+        let mut seen: HashSet<usize> = HashSet::from([0]);
         let mut steps: i32 = 0;
         while !queue.is_empty() {
             let len_q: usize = queue.len();
             for _ in 0..len_q {
-                if let Some(cur) = queue.pop_front() {
-                    if cur == len_n - 1 {
-                        return steps;
+                let Some(cur) = queue.pop_front() else {
+                    break;
+                };
+                if cur == len_n - 1 {
+                    return steps;
+                }
+                if let Some(nxts) = graph.get_mut(&nums[cur]) {
+                    if cur >= 1 {
+                        nxts.push(cur - 1);
                     }
-                    if let Some(nxts) = graph.get_mut(&nums[cur]) {
-                        if cur >= 1 {
-                            nxts.push(cur - 1);
-                        }
-                        if cur + 1 < len_n {
-                            nxts.push(cur + 1);
-                        }
-                        while let Some(nxt) = nxts.pop() {
-                            if seen.insert(nxt) {
-                                queue.push_back(nxt);
-                            }
+                    if cur + 1 < len_n {
+                        nxts.push(cur + 1);
+                    }
+                    while let Some(nxt) = nxts.pop() {
+                        if seen.insert(nxt) {
+                            queue.push_back(nxt);
                         }
                     }
                 }
@@ -192,7 +181,7 @@ mod test {
             let ret = Solution::min_jumps(&arr);
             assert_eq!(ret, output);
         };
-        panic_after(Duration::new(2, 0), test);
+        panic_after(Duration::from_secs(2), test);
     }
 }
 

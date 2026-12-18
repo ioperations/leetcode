@@ -23,7 +23,7 @@ struct Solution;
 impl Solution {
     #[allow(unused)]
     pub fn lexicographically_smallest_array(
-        nums: Vec<i32>,
+        mut nums: Vec<i32>,
         limit: i32,
     ) -> Vec<i32> {
         // Construct a virtual graph where all elements in nums are nodes and
@@ -44,11 +44,11 @@ impl Solution {
         // the current minimum value we have in its connected component and
         // remove that value from the connected component.
 
-        let mut nums_indices: Box<_> =
+        let mut nums_indices: Vec<_> =
             nums.iter().copied().enumerate().collect();
         nums_indices.sort_unstable_by_key(|&(_, num)| num);
         let mut groups = vec![0_usize; nums.len()];
-        let mut chunks: Box<_> = nums_indices
+        let mut chunks: Vec<_> = nums_indices
             .chunk_by(|&(_, a), &(_, b)| b - a <= limit)
             .collect();
         for (i, &chunk) in chunks.iter().enumerate() {
@@ -57,7 +57,6 @@ impl Solution {
             }
         }
 
-        let mut nums = nums;
         for (num, group) in nums.iter_mut().zip(groups) {
             let (&(_, swap_num), new_chunk) =
                 chunks[group].split_first().unwrap();
@@ -78,8 +77,7 @@ mod tests {
         let nums = vec![1, 5, 3, 9, 8];
         let limit = 2;
         let output = vec![1, 3, 5, 8, 9];
-        let ret =
-            Solution::lexicographically_smallest_array(nums, limit);
+        let ret = Solution::lexicographically_smallest_array(nums, limit);
         assert_eq!(output, ret);
         // Apply the operation 2 times:
         // - Swap nums[1] with nums[2]. The array becomes [1,3,5,9,8]
@@ -94,8 +92,7 @@ mod tests {
         let nums = vec![1, 7, 6, 18, 2, 1];
         let limit = 2;
         let output = vec![1, 6, 7, 18, 1, 2];
-        let ret =
-            Solution::lexicographically_smallest_array(nums, limit);
+        let ret = Solution::lexicographically_smallest_array(nums, limit);
         assert_eq!(output, ret);
         // Apply the operation 3 times:
         // - Swap nums[1] with nums[2]. The array becomes [1,6,7,18,2,1]
@@ -110,8 +107,7 @@ mod tests {
         let nums = vec![1, 7, 28, 19, 10];
         let limit = 3;
         let output = vec![1, 7, 28, 19, 10];
-        let ret =
-            Solution::lexicographically_smallest_array(nums, limit);
+        let ret = Solution::lexicographically_smallest_array(nums, limit);
         assert_eq!(output, ret);
         // [1,7,28,19,10] is the lexicographically smallest array we can obtain
         // because we cannot apply the operation on any two indices.

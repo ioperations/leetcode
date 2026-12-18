@@ -10,21 +10,17 @@
 struct Solution;
 impl Solution {
     #[allow(unused)]
-    pub fn max_ice_cream(costs: Vec<i32>, coins: i32) -> i32 {
-        let mut costs = costs;
+    pub fn max_ice_cream(mut costs: Vec<i32>, mut coins: i32) -> i32 {
         costs.sort_unstable();
-        // using scan is a little stupid cause it's not worthwhile in some input
-        costs
-            .into_iter()
-            .scan((coins, 0), |(coins_left, number), acc| {
-                if *coins_left >= acc {
-                    *coins_left -= acc;
-                    *number += 1;
-                }
-                Some(*number)
-            })
-            .last()
-            .unwrap()
+        let mut bought = 0;
+        for cost in costs {
+            if cost > coins {
+                break;
+            }
+            coins -= cost;
+            bought += 1;
+        }
+        bought
     }
 }
 

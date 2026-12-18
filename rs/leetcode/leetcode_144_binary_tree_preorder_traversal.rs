@@ -23,9 +23,10 @@ impl Solution {
         vec: &mut Vec<i32>,
     ) {
         if let Some(root) = root {
-            vec.push(root.borrow().val);
-            Self::preorder_traversal_recursive(&root.borrow().left, vec);
-            Self::preorder_traversal_recursive(&root.borrow().right, vec);
+            let node = root.borrow();
+            vec.push(node.val);
+            Self::preorder_traversal_recursive(&node.left, vec);
+            Self::preorder_traversal_recursive(&node.right, vec);
         }
     }
 }
@@ -37,14 +38,8 @@ mod tests {
 
     #[test]
     fn case1_test() {
-        let null = 1000;
-        let root = [1, null, 2, 3].map(|i| {
-            if i == null {
-                return None;
-            }
-            Some(i)
-        });
-        let output = [1, 2, 3].to_vec();
+        let root = [1, 1000, 2, 3].map(|i| (i != 1000).then_some(i));
+        let output = vec![1, 2, 3];
         let tree = build_binary_tree(&root);
         let ret = Solution::preorder_traversal(&tree);
         assert_eq!(ret, output);
@@ -52,14 +47,8 @@ mod tests {
 
     #[test]
     fn case2_test() {
-        let null = 1000;
-        let root = [].map(|i| {
-            if i == null {
-                return None;
-            }
-            Some(i)
-        });
-        let output: Vec<i32> = [].to_vec();
+        let root: [Option<i32>; 0] = [];
+        let output: Vec<i32> = vec![];
         let tree = build_binary_tree(&root);
         let ret = Solution::preorder_traversal(&tree);
         assert_eq!(ret, output);
@@ -67,14 +56,8 @@ mod tests {
 
     #[test]
     fn case3_test() {
-        let null = 1000;
-        let root = [1].map(|i| {
-            if i == null {
-                return None;
-            }
-            Some(i)
-        });
-        let output = [1].to_vec();
+        let root = [Some(1)];
+        let output = vec![1];
         let tree = build_binary_tree(&root);
         let ret = Solution::preorder_traversal(&tree);
         assert_eq!(ret, output);

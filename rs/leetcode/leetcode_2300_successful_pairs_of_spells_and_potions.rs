@@ -15,7 +15,7 @@ impl Solution {
     #[allow(unused)]
     pub fn successful_pairs(
         spells: &[i32],
-        potions: Vec<i32>,
+        mut potions: Vec<i32>,
         success: i64,
     ) -> Vec<i32> {
         // n == spells.length
@@ -24,30 +24,23 @@ impl Solution {
         // 1 <= spells[i], potions[i] <= 105
         // 1 <= success <= 1010
         fn find_by_binary_search(po: &[i32], value: i64) -> usize {
-            match po.binary_search_by(|probe| probe.cmp(&(value as i32))) {
-                Ok(v) | Err(v) => v,
-            }
-        };
-
-        let mut potions = potions;
+            po.binary_search_by(|probe| probe.cmp(&(value as i32)))
+                .unwrap_or_else(|idx| idx)
+        }
 
         potions.sort_unstable();
 
         let len = potions.len();
-        let mut ret = Vec::with_capacity(spells.len());
-
-        for &k in spells {
-            let divide_fully = |v: i64, to: i64| -> bool { v % to == 0 };
-
-            let c = if divide_fully(success, k as i64) {
-                find_by_binary_search(&potions, success / k as i64)
-            } else {
-                find_by_binary_search(&potions, success / k as i64 + 1)
-            };
-            ret.push((len - c) as i32);
-        }
-
-        ret
+        spells
+            .iter()
+            .map(|&k| {
+                let divisor = i64::from(k);
+                let threshold =
+                    success / divisor + (success % divisor != 0) as i64;
+                let c = find_by_binary_search(&potions, threshold);
+                (len - c) as i32
+            })
+            .collect()
     }
 }
 

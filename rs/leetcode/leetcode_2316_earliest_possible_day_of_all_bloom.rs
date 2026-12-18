@@ -23,17 +23,17 @@ impl Solution {
         plant_time: Vec<i32>,
         grow_time: Vec<i32>,
     ) -> i32 {
-        let mut pairs: Vec<(i32, i32)> =
-            grow_time.into_iter().zip(plant_time).collect();
+        let mut pairs: Vec<_> = grow_time.into_iter().zip(plant_time).collect();
         pairs.sort_unstable();
 
-        let (mut t, mut c) = (0, 0);
-        for (g, p) in pairs.into_iter().rev() {
-            c += p;
-            t = t.max(c + g);
-        }
-
-        t
+        pairs
+            .into_iter()
+            .rev()
+            .fold((0, 0), |(t, c), (g, p)| {
+                let c = c + p;
+                (t.max(c + g), c)
+            })
+            .0
     }
 }
 

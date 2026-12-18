@@ -26,20 +26,18 @@ impl Solution {
         arrive_bob: &str,
         leave_bob: &str,
     ) -> i32 {
+        const DAYS: [i32; 12] =
+            [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
         fn month_to_day(num: i32) -> i32 {
-            let d = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-            d.iter().take((num - 1) as usize).sum()
-        };
+            DAYS.iter().take((num - 1) as usize).sum()
+        }
 
-        fn get_day(str: &str) -> i32 {
-            let p = str
-                .split('-')
-                .collect::<Vec<_>>()
-                .iter()
-                .map(|v| v.parse::<i32>().unwrap())
-                .collect::<Vec<_>>();
-
-            month_to_day(p[0]) + p[1]
+        fn get_day(date: &str) -> i32 {
+            let (month, day) = date.split_once('-').unwrap();
+            let month = month.parse::<i32>().unwrap();
+            let day = day.parse::<i32>().unwrap();
+            month_to_day(month) + day
         }
 
         let arrive_alice = get_day(arrive_alice);

@@ -25,16 +25,17 @@ impl Solution {
             .map(|(idx, a)| (idx, a[0], a[1]))
             .collect();
 
-        tasks.sort_by_key(|(_, a, _)| *a);
-        tasks.reverse();
+        tasks.sort_by_key(|&(_, start, _)| Reverse(start));
         let mut cur = 0;
-        let mut res = vec![];
+        let mut res = Vec::with_capacity(tasks.len());
         let mut pq: BinaryHeap<Reverse<(i32, usize)>> = BinaryHeap::new();
         while !tasks.is_empty() || !pq.is_empty() {
             if pq.is_empty() {
                 // if pq is empty, find smallest num in the tasks, push them
                 // into pq
-                let task = tasks.pop().unwrap();
+                let Some(task) = tasks.pop() else {
+                    break;
+                };
                 cur = task.1;
                 pq.push(Reverse((task.2, task.0)));
                 while let Some(task) = tasks.pop() {
@@ -45,11 +46,10 @@ impl Solution {
                         break;
                     }
                 }
-            } else {
+            } else if let Some(consumed) = pq.pop() {
                 // if pq is not empty, consume pq, then push avaiable tasks
-                let consumed = pq.pop().unwrap();
-                res.push(consumed.0 .1 as i32);
-                cur += consumed.0 .0;
+                res.push(consumed.0.1 as i32);
+                cur += consumed.0.0;
                 while let Some(task) = tasks.pop() {
                     if task.1 <= cur {
                         pq.push(Reverse((task.2, task.0)));

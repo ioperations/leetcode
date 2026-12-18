@@ -26,17 +26,14 @@ impl Solution {
     #[allow(unused)]
     pub fn shortest_beautiful_substring(s: &str, k: i32) -> String {
         let chars: Vec<_> = s.chars().collect();
-        let len = chars.len();
-        let mut vec = vec![];
+        let mut vec = Vec::new();
 
         let mut start = 0;
-        let mut end = 0;
         let mut cur_len = 0;
 
         let mut cur_min_len = usize::MAX;
 
-        while end < len {
-            let c = chars[end];
+        for (end, &c) in chars.iter().enumerate() {
             if c == '1' {
                 cur_len += 1;
             }
@@ -61,7 +58,6 @@ impl Solution {
                     &mut vec,
                 );
             }
-            end += 1;
         }
 
         Self::lexicographically_smallest_beautiful(&mut vec, &chars)
@@ -78,13 +74,9 @@ impl Solution {
             lhs.cmp(rhs)
         });
 
-        if let Some(v) = vec.first() {
-            return (v.0..=v.1).fold(String::new(), |mut acc, v| {
-                acc.push(chars[v]);
-                acc
-            });
-        }
-        String::new()
+        vec.first().map_or_default(|&(start, end)| {
+            chars[start..=end].iter().collect()
+        })
     }
 
     fn move_right(

@@ -1,7 +1,7 @@
 use proc_macro::TokenStream;
 
 use quote::quote;
-use syn::{parse_macro_input, DeriveInput};
+use syn::{DeriveInput, parse_macro_input};
 
 pub fn impl_hello_macro(token_stream: TokenStream) -> TokenStream {
     let ast = parse_macro_input!(token_stream as DeriveInput);

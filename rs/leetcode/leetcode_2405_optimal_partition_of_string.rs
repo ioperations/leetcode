@@ -23,33 +23,29 @@ impl Solution {
                 return 1;
             }
 
-            if let Some(&v) = cache.get(&s.to_vec()) {
+            if let Some(&v) = cache.get(s) {
                 return v;
             }
-            let mut hs = HashSet::new();
-            hs.insert(s[0]);
+            let mut seen = HashSet::from([s[0]]);
             let mut ret = i32::MAX;
 
             for (index, &value) in s.iter().enumerate().skip(1) {
-                if hs.contains(&value) {
-                    // this substring is not allowded anymore
+                if !seen.insert(value) {
+                    // this substring is not allowed anymore
                     let z = my_impl(&s[index..], cache);
                     ret = ret.min(z + 1);
                     break;
                 }
-
-                hs.insert(value);
-                // let z2 = my_impl(&s[index + 1..], cache) + 1;
-                // ret = ret.min(z2);
             }
-            cache.insert(s.into(), ret);
+            cache.insert(s.to_vec(), ret);
             if ret == i32::MAX {
                 return 1;
             }
             ret
         }
         let mut hashmap = HashMap::new();
-        my_impl(&s.chars().collect::<Vec<_>>(), &mut hashmap)
+        let chars: Vec<char> = s.chars().collect();
+        my_impl(&chars, &mut hashmap)
     }
 }
 

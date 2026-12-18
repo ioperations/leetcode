@@ -18,21 +18,17 @@ impl Solution {
             num: i32,
             cache: &mut HashMap<i32, Vec<i32>>,
         ) -> Vec<i32> {
-            for i in (2..) {
-                if i * i > num {
-                    break;
-                }
+            let mut i = 2;
+            while i * i <= num {
                 if num % i == 0 {
                     let mut ret = find_all_sub_expr(num / i, cache);
                     ret.push(i);
-                    cache.entry(num).or_insert(ret.clone());
-                    return ret;
+                    return cache.entry(num).or_insert(ret).clone();
                 }
+                i += 1;
             }
-            let ret = vec![num];
-            cache.entry(num).or_insert(ret.clone());
-            ret
-        };
+            cache.entry(num).or_insert_with(|| vec![num]).clone()
+        }
 
         fn caclculate(
             num: i32,
@@ -42,26 +38,25 @@ impl Solution {
             if let Some(&v) = cache_res.get(&num) {
                 return v;
             }
-            for i in (2..) {
-                if i * i > num {
-                    break;
-                }
+            let mut i = 2;
+            while i * i <= num {
                 if num % i == 0 {
-                    let ret = find_all_sub_expr(num / i, cache);
-                    let ret: i32 = ret.into_iter().sum();
-                    if (i + ret) == num {
+                    let sum: i32 =
+                        find_all_sub_expr(num / i, cache).into_iter().sum();
+                    if i + sum == num {
                         cache_res.entry(num).or_insert(num);
                         return num;
                     }
-                    let ret = caclculate(ret + i, cache, cache_res);
+                    let ret = caclculate(sum + i, cache, cache_res);
                     cache_res.entry(num).or_insert(ret);
                     return ret;
                 }
+                i += 1;
             }
             cache_res.entry(num).or_insert(num);
 
             num
-        };
+        }
 
         let mut cache = HashMap::new();
         let mut cache_res = HashMap::new();

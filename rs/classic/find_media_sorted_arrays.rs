@@ -3,47 +3,35 @@ pub fn find_median_sorted_arrays(
     nums1: &mut Vec<i32>,
     nums2: &[i32],
 ) -> Vec<i32> {
-    for i in nums2 {
-        nums1.push(*i);
-    }
+    nums1.extend_from_slice(nums2);
     nums1.clone()
 }
 
 #[allow(dead_code)]
 pub fn find_median_sorted_arrays2(nums1: &[i32], nums2: &[i32]) -> f64 {
-    let mut merged: Vec<i32> = vec![];
-
-    let size: usize = nums1.len() + nums2.len();
-
+    let mut merged = Vec::with_capacity(nums1.len() + nums2.len());
     let mut i = 0;
     let mut j = 0;
-    for _ in 0..size {
-        if i < nums1.len() && j < nums2.len() {
-            if nums1[i] < nums2[j] {
-                merged.push(nums1[i]);
-                i += 1;
-            } else {
-                merged.push(nums2[j]);
-                j += 1;
-            }
-        } else if i == nums1.len() {
-            merged.push(nums2[j]);
-            j += 1;
-        } else if j == nums2.len() {
+    while i < nums1.len() && j < nums2.len() {
+        if nums1[i] < nums2[j] {
             merged.push(nums1[i]);
             i += 1;
+        } else {
+            merged.push(nums2[j]);
+            j += 1;
         }
     }
+    merged.extend_from_slice(&nums1[i..]);
+    merged.extend_from_slice(&nums2[j..]);
 
-    if size % 2 == 1 {
-        let index = (size - 1) / 2;
-        return merged[index] as f64;
+    let size = merged.len();
+    if size.is_multiple_of(2) {
+        let index1 = (size - 1) / 2;
+        let index2 = size / 2;
+        (merged[index1] + merged[index2]) as f64 / 2.0
+    } else {
+        merged[size / 2] as f64
     }
-    let index1 = (size - 1) / 2;
-    let index2 = size / 2;
-    let fenzi = (merged[index1] + merged[index2]) as f64;
-
-    fenzi / 2.0
 }
 
 #[cfg(test)]

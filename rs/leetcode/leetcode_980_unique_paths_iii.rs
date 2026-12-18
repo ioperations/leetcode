@@ -17,27 +17,14 @@ impl Solution {
     pub fn unique_paths_iii(grid: &[Vec<i32>]) -> i32 {
         let m = grid.len();
         let n = grid[0].len();
-        let cur = (|| {
-            for (i, iter) in grid.iter().enumerate().take(m) {
-                for (j, &v) in iter.iter().enumerate().take(n) {
-                    if v == 1 {
-                        return (i, j);
-                    }
-                }
-            }
-            panic!();
-        })();
-        let target = {
-            let mut res = 0;
-            for iter in grid.iter().take(m) {
-                for &v in iter.iter().take(n) {
-                    if v == 0 {
-                        res += 1;
-                    }
-                }
-            }
-            res + 1
-        };
+        let cur = grid
+            .iter()
+            .enumerate()
+            .find_map(|(i, row)| {
+                row.iter().position(|&v| v == 1).map(|j| (i, j))
+            })
+            .expect("starting square not found");
+        let target = grid.iter().flatten().filter(|&&v| v == 0).count() + 1;
         let mut route = HashSet::new();
         Self::dfs(grid, (m - 1, n - 1), cur, target, &mut route)
     }

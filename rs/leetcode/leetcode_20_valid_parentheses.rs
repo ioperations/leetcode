@@ -15,35 +15,26 @@ impl Solution {
     pub fn is_valid(s: &str) -> bool {
         // 1 <= s.length <= 104
         // s consists of parentheses only '()[]{}'.
-        let mut stack = vec![];
-        for i in s.bytes() {
-            let t = b"{[(".iter().find(|&&x| {
-                x == i
-            });
-
-            if let Some(p) = t {
-                stack.push(p);
-            } else {
-                let Some(v) = stack.pop() else { return false };
-                match v {
-                    b'{' => {
-                        if i != b'}' {
-                            return false;
-                        }
+        let mut stack = Vec::new();
+        for c in s.bytes() {
+            match c {
+                b'(' | b'[' | b'{' => stack.push(c),
+                b')' => {
+                    if stack.pop() != Some(b'(') {
+                        return false;
                     }
-                    b'[' => {
-                        if i != b']' {
-                            return false;
-                        }
-                    }
-
-                    b'(' => {
-                        if i != b')' {
-                            return false;
-                        }
-                    }
-                    _ => return false,
                 }
+                b']' => {
+                    if stack.pop() != Some(b'[') {
+                        return false;
+                    }
+                }
+                b'}' => {
+                    if stack.pop() != Some(b'{') {
+                        return false;
+                    }
+                }
+                _ => return false,
             }
         }
         stack.is_empty()

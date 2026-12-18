@@ -10,13 +10,13 @@ impl Solution {
     // Return the number of good nodes in the binary tree.
     #[allow(unused)]
     fn good_nodes(r: Option<&Rc<RefCell<TreeNode<i32>>>>) -> i32 {
-        if let Some(n) = r {
-            let mut count = 0;
-            let val = n.as_ref().borrow().val;
-            Self::fun(Some(n), val, &mut count);
-            return count;
-        }
-        0
+        let Some(node) = r else {
+            return 0;
+        };
+        let val = node.borrow().val;
+        let mut count = 0;
+        Self::fun(Some(node), val, &mut count);
+        count
     }
 
     fn fun(
@@ -24,16 +24,16 @@ impl Solution {
         val: i32,
         count: &mut i32,
     ) {
-        if node.is_none() {
+        let Some(node) = node else {
             return;
-        }
-        let node = node.unwrap();
-        if node.as_ref().borrow().val >= val {
+        };
+        let node = node.borrow();
+        if node.val >= val {
             *count += 1;
         }
-        let z = node.as_ref().borrow().val.max(val);
-        Self::fun(node.borrow().left.as_ref(), z, count);
-        Self::fun(node.borrow().right.as_ref(), z, count);
+        let max = node.val.max(val);
+        Self::fun(node.left.as_ref(), max, count);
+        Self::fun(node.right.as_ref(), max, count);
     }
 }
 

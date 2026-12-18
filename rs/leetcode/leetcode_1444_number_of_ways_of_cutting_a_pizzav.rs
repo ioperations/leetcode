@@ -25,6 +25,7 @@ impl Solution {
         // 1 <= k <= 10
         // pizza consists of characters 'A' and '.' only.
         fn my_impl(pizza: &[String], k: i32) -> i32 {
+            const LARGE: i32 = 1_000_000_007;
             let h = pizza.len();
             let w = pizza[0].len();
 
@@ -34,7 +35,7 @@ impl Solution {
             // pizza.
             let mut count: Vec<Vec<i32>> = pizza
                 .iter()
-                .map(|s| s.chars().map(|ch| (ch == 'A').into()).collect())
+                .map(|s| s.chars().map(|ch| i32::from(ch == 'A')).collect())
                 .collect();
             for i in (0..h - 1).rev() {
                 count[i][w - 1] += count[i + 1][w - 1];
@@ -53,21 +54,18 @@ impl Solution {
                 .map(|v| v.iter().map(|&x| x.signum()).collect())
                 .collect();
 
-            let large = 1_000_000_007;
             for _ in 1..k {
                 for i in 0..h {
                     for j in 0..w {
                         dp[i][j] = 0;
                         for i2 in i + 1..h {
-                            if count[i][j] > count[i2][j] && count[i2][j] != 0 {
-                                dp[i][j] += dp[i2][j];
-                                dp[i][j] %= large;
+                            if count[i2][j] != 0 && count[i][j] > count[i2][j] {
+                                dp[i][j] = (dp[i][j] + dp[i2][j]) % LARGE;
                             }
                         }
                         for j2 in j + 1..w {
-                            if count[i][j] > count[i][j2] && count[i][j2] != 0 {
-                                dp[i][j] += dp[i][j2];
-                                dp[i][j] %= large;
+                            if count[i][j2] != 0 && count[i][j] > count[i][j2] {
+                                dp[i][j] = (dp[i][j] + dp[i][j2]) % LARGE;
                             }
                         }
                     }
@@ -86,8 +84,7 @@ mod test {
 
     #[test]
     fn case1_test() {
-        let pizza: Vec<_> =
-            ["A..", "AAA", "..."].iter().map(|&a| a.into()).collect();
+        let pizza = ["A..", "AAA", "..."].map(String::from).to_vec();
         let k = 3;
         let output = 3;
         let ret = Solution::ways(pizza, k);
@@ -98,8 +95,7 @@ mod test {
 
     #[test]
     fn case2_test() {
-        let pizza: Vec<_> =
-            ["A..", "AA.", "..."].iter().map(|&a| a.into()).collect();
+        let pizza = ["A..", "AA.", "..."].map(String::from).to_vec();
         let k = 3;
         let output = 1;
         let ret = Solution::ways(pizza, k);
@@ -110,8 +106,7 @@ mod test {
 
     #[test]
     fn case3_test() {
-        let pizza: Vec<_> =
-            ["A..", "A..", "..."].iter().map(|&a| a.into()).collect();
+        let pizza = ["A..", "A..", "..."].map(String::from).to_vec();
         let k = 1;
         let output = 1;
         let ret = Solution::ways(pizza, k);

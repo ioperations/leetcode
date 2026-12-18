@@ -22,42 +22,36 @@ impl Solution {
             if s.is_empty() {
                 return 1;
             }
-            if s.len() == 1 {
-                if s[0] == b'0' {
+            if let [digit] = s {
+                if *digit == b'0' {
                     return 0;
                 }
-
                 if k >= 10 {
                     return 1;
                 }
-
-                if s[0] >= b'1' && s[0] <= (b'0' + k as u8) {
-                    return 1;
-                }
-                return 0;
+                return i32::from(*digit >= b'1' && *digit <= b'0' + k as u8);
             }
-            let str = std::str::from_utf8(s).unwrap().into();
-            if let Some(&v) = cache.get(&str) {
+            let key = std::str::from_utf8(s).unwrap().to_owned();
+            if let Some(&v) = cache.get(&key) {
                 return v;
             }
             let mut ret = 0;
             for i in 1..=s.len() {
-                let s1 = &s[0..i];
-                let s2 = &s[i..];
+                let (s1, s2) = s.split_at(i);
                 if s1[0] == b'0' {
                     continue;
                 }
-                let Ok(n1) = std::str::from_utf8(s1).unwrap().parse::<i32>() else {
+                let Ok(n1) = std::str::from_utf8(s1).unwrap().parse::<i32>()
+                else {
                     continue;
                 };
                 if n1 > k {
                     continue;
                 }
-                let n2 = my_impl(s2, k, cache);
-                ret += n2;
+                ret += my_impl(s2, k, cache);
                 ret %= MOD;
             }
-            cache.insert(str, ret);
+            cache.insert(key, ret);
 
             ret
         }
@@ -71,7 +65,6 @@ impl Solution {
 
         let k = k as usize;
         let n = s.len();
-
         let s_bytes = s.as_bytes();
 
         let mut dp = vec![0; n + 1];
@@ -160,7 +153,7 @@ mod test {
 
     #[test]
     fn case6_test() {
-        let s =  "60891074110764506172567219609341401750508439262831353078571361488325177916612640603310797328738051125\
+        let s = "60891074110764506172567219609341401750508439262831353078571361488325177916612640603310797328738051125\
 12071784613117784120370156131727271143390462814621391437375085466486527129089676218204148839711194278\
 43788392105242650103125305582045204724287392517164139508054145047774846691351834197811271878504058920\
 81722854898697942317901602619966665304800128995218492689014166497572436014469666116123834734835494959\

@@ -12,8 +12,8 @@ struct Solution;
 impl Solution {
     #[allow(unused)]
     pub fn restore_ip_addresses(s: &str) -> Vec<String> {
-        let mut ret = vec![];
-        let mut t = vec![0; 4];
+        let mut ret = Vec::new();
+        let mut t = [0; 4];
         Self::backtrack(0, &mut ret, &mut t, 0, s);
         ret
     }
@@ -22,7 +22,7 @@ impl Solution {
     fn backtrack(
         i: usize,
         ret: &mut Vec<String>,
-        t: &mut Vec<u8>,
+        t: &mut [u8; 4],
         count: usize,
         s: &str,
     ) {
@@ -41,12 +41,11 @@ impl Solution {
             Self::backtrack(i + 1, ret, t, count + 1, s);
         } else {
             for j in i..s.len() {
-                if let Ok(v) = s[i..=j].parse::<u8>() {
-                    t[count] = v;
-                    Self::backtrack(j + 1, ret, t, count + 1, s);
-                } else {
+                let Ok(v) = s[i..=j].parse::<u8>() else {
                     break;
-                }
+                };
+                t[count] = v;
+                Self::backtrack(j + 1, ret, t, count + 1, s);
             }
         }
     }
@@ -62,11 +61,11 @@ mod tests {
     fn case1_test() {
         let s = "25525511135";
         let output = ["255.255.11.135", "255.255.111.35"];
-        let ret = Solution::restore_ip_addresses(s);
-        let ret = ret.into_iter().collect::<HashSet<String>>();
+        let ret: HashSet<String> =
+            Solution::restore_ip_addresses(s).into_iter().collect();
         let output = output
             .into_iter()
-            .map(std::string::ToString::to_string)
+            .map(String::from)
             .collect::<HashSet<String>>();
         assert_eq!(ret, output);
     }
@@ -75,11 +74,11 @@ mod tests {
     fn case2_test() {
         let s = "0000";
         let output = ["0.0.0.0"];
-        let ret = Solution::restore_ip_addresses(s);
-        let ret = ret.into_iter().collect::<HashSet<String>>();
+        let ret: HashSet<String> =
+            Solution::restore_ip_addresses(s).into_iter().collect();
         let output = output
             .into_iter()
-            .map(std::string::ToString::to_string)
+            .map(String::from)
             .collect::<HashSet<String>>();
         assert_eq!(ret, output);
     }
@@ -94,11 +93,11 @@ mod tests {
             "10.10.2.3",
             "101.0.2.3",
         ];
-        let ret = Solution::restore_ip_addresses(s);
-        let ret = ret.into_iter().collect::<HashSet<String>>();
+        let ret: HashSet<String> =
+            Solution::restore_ip_addresses(s).into_iter().collect();
         let output = output
             .into_iter()
-            .map(std::string::ToString::to_string)
+            .map(String::from)
             .collect::<HashSet<String>>();
         assert_eq!(ret, output);
     }

@@ -58,25 +58,23 @@ mod tests {
     use super::super::leetcode_linklist::build_list_from_vec;
     use super::*;
 
+    fn tree(values: &[i32]) -> Option<Rc<RefCell<TreeNode<i32>>>> {
+        let null = -10_000;
+        let values = values
+            .iter()
+            .map(|&value| (value != null).then_some(value))
+            .collect::<Vec<_>>();
+        build_binary_tree(&values)
+    }
+
     #[test]
     fn case1_test() {
         let null = -10_000;
-        let head = [4, 2, 8];
-        let root = [
+        let head = build_list_from_vec(&[4, 2, 8]);
+        let root = tree(&[
             1, 4, 4, null, 2, 2, null, 1, null, 6, 8, null, null, null, null,
             1, 3,
-        ]
-        .iter()
-        .copied()
-        .map(|i| {
-            if i == null {
-                return None;
-            }
-            Some(i)
-        })
-        .collect::<Vec<Option<i32>>>();
-        let head = build_list_from_vec(&head);
-        let root = build_binary_tree(&root);
+        ]);
         let output = true;
         // Explanation: Nodes in blue form a subpath in the binary Tree.
         let ret = Solution::is_sub_path(&head, &root);
@@ -86,22 +84,11 @@ mod tests {
     #[test]
     fn case2_test() {
         let null = -10_000;
-        let head = [1, 4, 2, 6];
-        let root = [
+        let head = build_list_from_vec(&[1, 4, 2, 6]);
+        let root = tree(&[
             1, 4, 4, null, 2, 2, null, 1, null, 6, 8, null, null, null, null,
             1, 3,
-        ]
-        .iter()
-        .copied()
-        .map(|i| {
-            if i == null {
-                return None;
-            }
-            Some(i)
-        })
-        .collect::<Vec<Option<i32>>>();
-        let head = build_list_from_vec(&head);
-        let root = build_binary_tree(&root);
+        ]);
         let output = true;
         let ret = Solution::is_sub_path(&head, &root);
         assert_eq!(ret, output);

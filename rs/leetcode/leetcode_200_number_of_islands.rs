@@ -8,9 +8,9 @@ impl Solution {
         let row = map[0].len();
         let mut visited = vec![vec![0; row]; col];
         let mut count = 0;
-        for i in (0..col) {
-            for j in (0..row) {
-                if (map[i][j] == 1 && visited[i][j] == 0) {
+        for (i, line) in map.iter().enumerate() {
+            for (j, &value) in line.iter().enumerate() {
+                if value == 1 && visited[i][j] == 0 {
                     Solution::dfs(map, &mut visited, i as i32, j as i32);
                     count += 1;
                 }
@@ -26,9 +26,9 @@ impl Solution {
         let row = map[0].len();
         let mut visited = vec![vec![0; row]; col];
         let mut count = 0;
-        for i in (0..col) {
-            for j in (0..row) {
-                if (map[i][j] == 1 && visited[i][j] == 0) {
+        for (i, line) in map.iter().enumerate() {
+            for (j, &value) in line.iter().enumerate() {
+                if value == 1 && visited[i][j] == 0 {
                     Solution::dfs_using_stack(
                         map,
                         &mut visited,
@@ -69,10 +69,8 @@ impl Solution {
         j: i32,
     ) {
         use std::collections::VecDeque;
-        let mut queue = VecDeque::new();
-        queue.push_back((i, j));
-        while !queue.is_empty() {
-            let (col, row) = queue.pop_front().unwrap();
+        let mut queue = VecDeque::from([(i, j)]);
+        while let Some((col, row)) = queue.pop_front() {
             if col < 0
                 || row < 0
                 || col >= (map.len() as i32)

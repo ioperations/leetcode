@@ -23,33 +23,20 @@ impl Solution {
     #![allow(unused)]
     pub fn max_subarray_length(nums: &[i32], k: u32) -> i32 {
         let mut cnt = 0;
-
-        let size = nums.len();
-
         let mut start = 0;
-        let mut end = 0;
-
         let mut fre: HashMap<i32, u32> = HashMap::new();
-        while end < size {
-            let x = nums[end];
 
-            fre.entry(x)
-                .and_modify(|x| {
-                    *x += 1;
-                })
-                .or_insert(1);
+        for (end, &x) in nums.iter().enumerate() {
+            *fre.entry(x).or_insert(0) += 1;
 
-            let entry = fre.get(&x);
-
-            while *(fre.get(&x).unwrap()) == k + 1 {
-                fre.entry(nums[start]).and_modify(|x| {
-                    *x -= 1;
-                });
+            while fre.get(&x).is_some_and(|&count| count > k) {
+                if let Some(count) = fre.get_mut(&nums[start]) {
+                    *count -= 1;
+                }
                 start += 1;
             }
 
             cnt = cnt.max(end - start + 1);
-            end += 1;
         }
 
         cnt as i32

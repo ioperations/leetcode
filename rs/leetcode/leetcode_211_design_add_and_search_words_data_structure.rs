@@ -19,7 +19,7 @@ struct TrieNode {
 impl TrieNode {
     #[allow(unused)]
     fn new(c_byte: u8) -> Self {
-        TrieNode {
+        Self {
             c_byte,
             is_end: false,
             next: Default::default(),
@@ -49,47 +49,35 @@ impl WordDictionary {
 
     #[allow(unused)]
     fn add_word(&mut self, word: &str) {
-        let mut refes = &mut self.root;
-        for i in word.bytes() {
-            let ret = refes.next[(i - b'a') as usize]
-                .get_or_insert(Box::new(TrieNode::new(i)));
-            refes = ret;
+        let mut node = &mut self.root;
+        for ch in word.bytes() {
+            node = node.next[(ch - b'a') as usize]
+                .get_or_insert_with(|| Box::new(TrieNode::new(ch)));
         }
-        refes.is_end = true;
+        node.is_end = true;
     }
 
     #[allow(unused)]
     fn search(&self, word: &str) -> bool {
-        let refes = &self.root;
-        Self::dfs(0, &word.bytes().collect::<Vec<u8>>(), refes.as_ref())
+        Self::dfs(word.as_bytes(), &self.root)
     }
 
     #[allow(unused)]
-    fn dfs(idx: usize, word: &[u8], node: &TrieNode) -> bool {
+    fn dfs(word: &[u8], node: &TrieNode) -> bool {
         const ANY: u8 = b'.';
-        let len_w: usize = word.len();
-        if idx == len_w {
+        let Some((&ch, rest)) = word.split_first() else {
             return node.is_end;
-        }
-        let ch = word[idx];
+        };
         match ch {
-            ANY => {
-                for ele in &node.next {
-                    if let Some(child) = &(*ele).clone()
-                        && Self::dfs(idx + 1, word, child)
-                    {
-                        return true;
-                    }
-                }
-            }
-            _ => match &node.next[ch as usize - 'a' as usize] {
-                Some(child) => {
-                    return Self::dfs(idx + 1, word, child);
-                }
-                None => return false,
-            },
+            ANY => node
+                .next
+                .iter()
+                .flatten()
+                .any(|child| Self::dfs(rest, child)),
+            _ => node.next[(ch - b'a') as usize]
+                .as_deref()
+                .is_some_and(|child| Self::dfs(rest, child)),
         }
-        false
     }
 }
 
@@ -104,13 +92,9 @@ mod test {
         word_dictionary.add_word("bad");
         word_dictionary.add_word("dad");
         word_dictionary.add_word("mad");
-        let mut ret = word_dictionary.search("pad"); // return False
-        assert!(!ret);
-        ret = word_dictionary.search("bad"); // return True
-        assert!(ret);
-        ret = word_dictionary.search(".ad"); // return True
-        assert!(ret);
-        ret = word_dictionary.search("b.."); // return True
-        assert!(ret);
+        assert!(!word_dictionary.search("pad")); // return False
+        assert!(word_dictionary.search("bad")); // return True
+        assert!(word_dictionary.search(".ad")); // return True
+        assert!(word_dictionary.search("b..")); // return True
     }
 }

@@ -17,6 +17,6 @@ mod tests {
     #[test]
     fn vec_to_min_heap_test() {
         let ret = Solution::vec_to_min_heap(vec![1, 2, 3, 4, 5]);
-        assert_eq!(ret.into_sorted_vec(), vec![1, 2, 3, 4, 5]);
+        assert_eq!(ret.into_sorted_vec(), [1, 2, 3, 4, 5]);
     }
 }

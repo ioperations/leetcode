@@ -28,31 +28,27 @@ impl Solution {
         where
             F: Copy,
         {
-            let len = v.len();
-            if len == 0 {
-                return None;
-            }
+            let (&first, rest) = v.split_first()?;
             if T {
                 // left tree
-                let mut ret = Rc::new(RefCell::new(TreeNode::new(v[0])));
+                let mut node = Rc::new(RefCell::new(TreeNode::new(first)));
 
-                for &i in v.iter().take(len).skip(1) {
+                for &i in rest {
                     let sub = Rc::new(RefCell::new(TreeNode::new(i)));
-                    sub.borrow_mut().left = Some(ret);
-                    ret = sub;
+                    sub.borrow_mut().left = Some(node);
+                    node = sub;
                 }
-                Some(ret)
+                Some(node)
             } else {
-                let mut ret = Rc::new(RefCell::new(TreeNode::new(v[0])));
-                let sub = build::<false, F>(&v[1..]);
-                ret.borrow_mut().right = sub;
-                Some(ret)
+                let mut node = Rc::new(RefCell::new(TreeNode::new(first)));
+                node.borrow_mut().right = build::<false, F>(rest);
+                Some(node)
             }
         };
 
         let mut head = head;
         let mut vec = Vec::new();
-        while let Some(v) = head.take() {
+        while let Some(v) = head {
             vec.push(v.val);
             head = v.next;
         }
@@ -82,13 +78,8 @@ mod test {
     fn case1_test() {
         let null = -100;
         let head = [-10, -3, 0, 5, 9];
-        let output = [0, -3, 5, -10, null, null, 9].map(|i| {
-            if i == null {
-                None
-            } else {
-                Some(i)
-            }
-        });
+        let output =
+            [0, -3, 5, -10, null, null, 9].map(|i| (i != null).then_some(i));
         let node = build_list_from_vec(&head);
         let ret = Solution::sorted_list_to_bst(node);
         let output2 = [0, -3, 5, -10, 9].map(Some);
@@ -101,10 +92,8 @@ mod test {
 
     #[test]
     fn case2_test() {
-        let null = -100;
-        let head = [];
-        let output: [Option<i32>; 0] =
-            [].map(|i| if i == null { None } else { Some(i) });
+        let head: [i32; 0] = [];
+        let output: [Option<i32>; 0] = [];
         let node = build_list_from_vec(&head);
         let ret = Solution::sorted_list_to_bst(node);
         expect_binary_tree(&output, &ret);

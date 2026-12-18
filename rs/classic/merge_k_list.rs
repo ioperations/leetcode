@@ -12,7 +12,7 @@ impl ListNode {
         ListNode { next: None, val }
     }
 }
-use std::cmp::Ordering;
+use std::{cmp::Ordering, collections::BinaryHeap};
 
 impl Ord for ListNode {
     fn cmp(&self, other: &Self) -> Ordering {
@@ -32,22 +32,17 @@ impl Solution {
     pub fn merge_k_lists(
         lists: Vec<Option<Box<ListNode>>>,
     ) -> Option<Box<ListNode>> {
-        type BH<T> = std::collections::BinaryHeap<T>;
-        let mut pq: BH<Box<ListNode>> = std::collections::BinaryHeap::new();
-        for list in lists.into_iter().flatten() {
-            pq.push(list);
-        }
+        let mut pq: BinaryHeap<Box<ListNode>> =
+            lists.into_iter().flatten().collect();
 
         let mut dummy = Box::new(ListNode::new(0));
-        let mut z = &mut dummy;
-        while (!pq.is_empty()) {
-            if let Some(a) = z.next.take() {
-                pq.push(a);
+        let mut tail = &mut dummy;
+        while let Some(mut node) = pq.pop() {
+            if let Some(next) = node.next.take() {
+                pq.push(next);
             }
-            if let Some(a) = pq.pop() {
-                z.next = Some(a);
-                z = z.next.as_mut().unwrap();
-            }
+            tail.next = Some(node);
+            tail = tail.next.as_mut().unwrap();
         }
 
         dummy.next
@@ -61,19 +56,9 @@ mod tests {
 
     #[allow(unused)]
     fn build_list_iter(node: &[i32]) -> Option<Box<ListNode>> {
-        if node.is_empty() {
-            return None;
-        }
-        let mut ret: ListNode = ListNode::new(0);
-
-        for i in node.iter().rev() {
-            let thisnode = Box::new(ListNode {
-                val: *i,
-                next: ret.next.take(),
-            });
-            ret.next = Some(thisnode);
-        }
-        ret.next
+        node.iter()
+            .rev()
+            .fold(None, |next, &val| Some(Box::new(ListNode { val, next })))
     }
 
     #[bench]
@@ -86,26 +71,14 @@ mod tests {
 
     /// 将数组转换成自定义链表
     fn convert_vec_to_list(nodes: Vec<Vec<i32>>) -> Vec<Option<Box<ListNode>>> {
-        let mut ret: Vec<Option<Box<ListNode>>> =
-            Vec::with_capacity(nodes.len());
-        for i in nodes {
-            let list = build_list_iter(&i);
-            ret.push(list);
-        }
-        ret
+        nodes.iter().map(|i| build_list_iter(i)).collect()
     }
 
     /// 将数组转换成自定义链表
     fn convert_vec_to_list_iter(
         nodes: Vec<Vec<i32>>,
     ) -> Vec<Option<Box<ListNode>>> {
-        let mut ret: Vec<Option<Box<ListNode>>> =
-            Vec::with_capacity(nodes.len());
-        for i in nodes {
-            let list = build_list_iter(&i);
-            ret.push(list);
-        }
-        ret
+        convert_vec_to_list(nodes)
     }
 
     /// 将自定义链表转换成数组
@@ -114,8 +87,7 @@ mod tests {
     }
 
     /// 将自定义链表转换成数组
-    fn convert_list_to_vec_iter(lists: Option<Box<ListNode>>) -> Vec<i32> {
-        let mut lists = lists;
+    fn convert_list_to_vec_iter(mut lists: Option<Box<ListNode>>) -> Vec<i32> {
         let mut ret = vec![];
         while let Some(node) = lists {
             ret.push(node.val);
@@ -178,13 +150,7 @@ mod tests {
 
     #[test]
     fn basic_3_test() {
-        let mut vec: Vec<Vec<i32>> = vec![vec![]];
-        vec.resize(10, vec![]);
-        for k in &mut vec {
-            for j in 0..1000 {
-                k.push(j);
-            }
-        }
+        let vec: Vec<Vec<i32>> = (0..10).map(|_| (0..1000).collect()).collect();
         let z = vec.clone();
         let list = convert_vec_to_list(vec);
         for (i, k) in list.into_iter().enumerate() {
@@ -195,13 +161,7 @@ mod tests {
 
     #[test]
     fn basic_33_test() {
-        let mut vec: Vec<Vec<i32>> = vec![vec![]];
-        vec.resize(10, vec![]);
-        for k in &mut vec {
-            for j in 0..1000 {
-                k.push(j);
-            }
-        }
+        let vec: Vec<Vec<i32>> = (0..10).map(|_| (0..1000).collect()).collect();
         let z = vec.clone();
         let list = convert_vec_to_list_iter(vec);
         for (i, k) in list.into_iter().enumerate() {

@@ -56,9 +56,9 @@ mod tests {
 
     #[test]
     fn case1_test() {
-        let start_time = vec![1, 2, 3, 3];
-        let end_time = vec![3, 4, 5, 6];
-        let profit = vec![50, 10, 40, 70];
+        let start_time = [1, 2, 3, 3];
+        let end_time = [3, 4, 5, 6];
+        let profit = [50, 10, 40, 70];
         let output = 120;
 
         // Explanation: The subset chosen is the first and fourth job.
@@ -69,9 +69,9 @@ mod tests {
 
     #[test]
     fn case2_test() {
-        let start_time = vec![1, 2, 3, 4, 6];
-        let end_time = vec![3, 5, 10, 6, 9];
-        let profit = vec![20, 20, 100, 70, 60];
+        let start_time = [1, 2, 3, 4, 6];
+        let end_time = [3, 5, 10, 6, 9];
+        let profit = [20, 20, 100, 70, 60];
         let output = 150;
 
         // The subset chosen is the first, fourth and fifth job.
@@ -82,9 +82,9 @@ mod tests {
 
     #[test]
     fn case3_test() {
-        let start_time = vec![1, 1, 1];
-        let end_time = vec![2, 3, 4];
-        let profit = vec![5, 6, 4];
+        let start_time = [1, 1, 1];
+        let end_time = [2, 3, 4];
+        let profit = [5, 6, 4];
         let output = 6;
 
         let ret = Solution::job_scheduling(&start_time, &end_time, &profit);
@@ -93,9 +93,9 @@ mod tests {
 
     #[test]
     fn case4_test() {
-        let start_time = vec![6, 15, 7, 11, 1, 3, 16, 2];
-        let end_time = vec![19, 18, 19, 16, 10, 8, 19, 8];
-        let profit = vec![2, 9, 1, 19, 5, 7, 3, 19];
+        let start_time = [6, 15, 7, 11, 1, 3, 16, 2];
+        let end_time = [19, 18, 19, 16, 10, 8, 19, 8];
+        let profit = [2, 9, 1, 19, 5, 7, 3, 19];
         let output = 41;
 
         let ret = Solution::job_scheduling(&start_time, &end_time, &profit);

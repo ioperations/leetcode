@@ -4,15 +4,13 @@ struct Solution;
 impl Solution {
     #[allow(unused)]
     fn num_squares(n: i32) -> i32 {
-        let mut dp = vec![];
-        dp.resize((n + 1) as usize, i32::MAX);
+        let mut dp = vec![i32::MAX; (n + 1) as usize];
         dp[0] = 0;
         let mut count = 1;
         while count * count <= n {
-            let sq = count * count;
-            for i in sq..=n {
-                dp[i as usize] =
-                    (dp[(i - sq) as usize] + 1).min(dp[i as usize]);
+            let sq = (count * count) as usize;
+            for i in sq..dp.len() {
+                dp[i] = (dp[i - sq] + 1).min(dp[i]);
             }
             count += 1;
         }

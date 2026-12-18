@@ -9,25 +9,7 @@ impl Solution {
     pub fn str_str(haystack: &str, needle: &str) -> i32 {
         // 1 <= haystack.length, needle.length <= 104
         // haystack and needle consist of only lowercase English characters.
-        let myimpl = |haystak: &str, needle: &str| -> i32 {
-            // haystack and needle consist of only lowercase English characters.
-            let haystak_len = haystak.len();
-            let needle_len = needle.len();
-
-            if haystak_len < needle_len {
-                return -1;
-            }
-
-            for i in 0..=(haystak_len - needle_len) {
-                let val = &haystak[i..(i + needle_len)];
-                if *val == *needle {
-                    return i as i32;
-                }
-            }
-
-            -1
-        };
-        myimpl(haystack, needle)
+        haystack.find(needle).map_or(-1, |index| index as i32)
     }
 }
 

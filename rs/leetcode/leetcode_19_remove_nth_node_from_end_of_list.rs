@@ -17,7 +17,7 @@ impl Solution {
         T: Copy + Default,
     {
         let mut dummy = Box::new(ListNode::<T> {
-            val: Default::default(),
+            val: T::default(),
             next: head,
         });
 
@@ -53,7 +53,7 @@ impl Solution {
         T: Copy + Default,
     {
         let mut dummy = Box::new(ListNode::<T> {
-            val: Default::default(),
+            val: T::default(),
             next: head,
         });
 
@@ -81,37 +81,25 @@ mod tests {
     use super::super::leetcode_linklist::{build_list_from_vec, list_into_vec};
     use super::*;
 
+    fn remove_nth(head: &[i32], n: i32) -> Vec<i32> {
+        let root = build_list_from_vec(head);
+        let root = Solution::remove_nth_from_end(root, n);
+        list_into_vec(&root)
+    }
+
     #[test]
     fn case1_test() {
-        let head = [1, 2, 3, 4, 5];
-        let n = 2;
-        let output: [i32; 4] = [1, 2, 3, 5];
-        let root = build_list_from_vec(&head);
-        let root = Solution::remove_nth_from_end(root, n);
-        let ret = list_into_vec(&root);
-        assert_eq!(ret, output);
+        assert_eq!(remove_nth(&[1, 2, 3, 4, 5], 2), [1, 2, 3, 5]);
     }
 
     #[test]
     fn case2_test() {
-        let head = [1];
-        let n = 1;
-        let output: [i32; 0] = [];
-        let root = build_list_from_vec(&head);
-        let root = Solution::remove_nth_from_end(root, n);
-        let ret = list_into_vec(&root);
-        assert_eq!(ret, output);
+        assert_eq!(remove_nth(&[1], 1), []);
     }
 
     #[test]
     fn case3_test() {
-        let head = [1, 2];
-        let n = 1;
-        let output: [i32; 1] = [1];
-        let root = build_list_from_vec(&head);
-        let root = Solution::remove_nth_from_end(root, n);
-        let ret = list_into_vec(&root);
-        assert_eq!(ret, output);
+        assert_eq!(remove_nth(&[1, 2], 1), [1]);
     }
 }
 
@@ -120,33 +108,24 @@ mod tests_middle_node {
     use super::super::leetcode_linklist::{build_list_from_vec, list_into_vec};
     use super::*;
 
+    fn remove_middle(head: &[i32]) -> Vec<i32> {
+        let root = build_list_from_vec(head);
+        let root = Solution::remove_middle_node(root);
+        list_into_vec(&root)
+    }
+
     #[test]
     fn case1_test() {
-        let head = [1, 2, 3, 4, 5];
-        let output: [i32; 4] = [1, 2, 4, 5];
-        let root = build_list_from_vec(&head);
-        let root = Solution::remove_middle_node(root);
-        let ret = list_into_vec(&root);
-        assert_eq!(ret, output);
+        assert_eq!(remove_middle(&[1, 2, 3, 4, 5]), [1, 2, 4, 5]);
     }
 
     #[test]
     fn case2_test() {
-        let head = [1];
-        let output: [i32; 0] = [];
-        let root = build_list_from_vec(&head);
-        let root = Solution::remove_middle_node(root);
-        let ret = list_into_vec(&root);
-        assert_eq!(ret, output);
+        assert_eq!(remove_middle(&[1]), []);
     }
 
     #[test]
     fn case3_test() {
-        let head = [1, 2];
-        let output: [i32; 1] = [1];
-        let root = build_list_from_vec(&head);
-        let root = Solution::remove_middle_node(root);
-        let ret = list_into_vec(&root);
-        assert_eq!(ret, output);
+        assert_eq!(remove_middle(&[1, 2]), [1]);
     }
 }

@@ -28,15 +28,17 @@ struct Solution;
 impl Solution {
     #[allow(unused)]
     pub fn predict_party_victory(senate: &str) -> String {
-        let mut stack: Vec<char> = vec![];
-        let mut queue: Vec<char> = senate.chars().collect();
+        use std::collections::VecDeque;
 
-        while !queue.is_empty() {
-            let top = queue.remove(0);
-            if stack.is_empty() || *stack.last().unwrap() == top {
-                stack.push(top);
-            } else {
-                queue.push(stack.pop().unwrap());
+        let mut stack: Vec<char> = vec![];
+        let mut queue: VecDeque<char> = senate.chars().collect();
+
+        while let Some(top) = queue.pop_front() {
+            match stack.last() {
+                Some(&last) if last != top => {
+                    queue.push_back(stack.pop().unwrap());
+                }
+                _ => stack.push(top),
             }
         }
 

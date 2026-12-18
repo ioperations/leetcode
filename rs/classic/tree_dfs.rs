@@ -7,7 +7,7 @@ struct Tree<T> {
 impl<T> Tree<T> {
     #[allow(unused)]
     pub fn new(value: T) -> Self {
-        Tree {
+        Self {
             children: vec![],
             value,
         }
@@ -19,7 +19,7 @@ impl<T> Tree<T> {
     }
 
     fn dfs_helper<F: Fn(&T)>(&self, f: &F) {
-        (f)(&self.value);
+        f(&self.value);
         for child in &self.children {
             child.dfs_helper(f);
         }
@@ -35,16 +35,10 @@ mod tests {
         let t: Tree<i32> = Tree {
             children: vec![
                 Tree {
-                    children: vec![Tree {
-                        children: vec![],
-                        value: 14,
-                    }],
+                    children: vec![Tree::new(14)],
                     value: 28,
                 },
-                Tree {
-                    children: vec![],
-                    value: 80,
-                },
+                Tree::new(80),
             ],
             value: 50,
         };

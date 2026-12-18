@@ -37,28 +37,20 @@ impl Solution {
 
             hm.insert(i, false);
 
-            for &v in &graph[i as usize] {
-                if !is_safe(&mut *hm, graph, v) {
-                    return false;
-                }
-            }
-
-            hm.insert(i, true);
-            true
+            let safe = graph[i as usize]
+                .iter()
+                .all(|&v| is_safe(&mut *hm, graph, v));
+            hm.insert(i, safe);
+            safe
         }
 
         let len = graph.len();
         let mut hm: HashMap<i32, bool> = HashMap::new();
-        let mut ret = Vec::new();
-
-        for i in 0..len {
-            if is_safe(&mut hm, graph, i as i32) {
-                ret.push(i as i32);
-            }
-        }
-
-        ret.sort_unstable();
-        ret
+        (0..len)
+            .filter_map(|i| {
+                is_safe(&mut hm, graph, i as i32).then_some(i as i32)
+            })
+            .collect()
     }
 }
 

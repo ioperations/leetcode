@@ -18,23 +18,22 @@ impl Solution {
     ) -> i32 {
         let mut left = capacity
             .iter()
-            .zip(rocks.iter())
-            .map(|(&c, &i)| c - i)
+            .zip(rocks)
+            .map(|(&c, &r)| c - r)
             .collect::<Vec<i32>>();
         left.sort_unstable();
         // 用additional_rocks
         // 把left当中所有元素消为零,使得left当中为零的元素最多
         // 应该不用扫完
-        left.into_iter()
-            .scan((0, 0), |(number, sum), acc| {
-                if *sum + acc <= additional_rocks {
-                    *number += 1;
-                    *sum += acc;
+        let (full_bags, _) =
+            left.into_iter().fold((0, 0), |(number, sum), need| {
+                if sum + need <= additional_rocks {
+                    (number + 1, sum + need)
+                } else {
+                    (number, sum)
                 }
-                Some(*number)
-            })
-            .last()
-            .unwrap()
+            });
+        full_bags
     }
 }
 

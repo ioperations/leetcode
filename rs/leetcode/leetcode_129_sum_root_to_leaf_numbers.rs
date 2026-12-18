@@ -16,49 +16,38 @@ impl Solution {
     #[allow(unused)]
     pub fn sum_numbers(root: &Option<Rc<RefCell<TreeNode<i32>>>>) -> i32 {
         type Rn = Rc<RefCell<TreeNode<i32>>>;
-        fn calculate(root: Option<&Rn>, pre: i32) -> (i32, bool) {
-            if let Some(mut v) = root {
-                let v = v.borrow();
-                let (v1, last1) =
-                    calculate(v.left.as_ref(), (pre + v.val) * 10);
-                let (v2, last2) =
-                    calculate(v.right.as_ref(), (pre + v.val) * 10);
-                match (last1, last2) {
-                    (true, true) => (v1 + v2, true),
-                    (true, false) => (v1, true),
-                    (false, true) => (v2, true),
-                    (false, false) => (pre + v.val, true),
-                }
-            } else {
-                (pre, false)
+        fn calculate(root: Option<&Rn>, pre: i32) -> i32 {
+            let Some(node) = root else {
+                return 0;
+            };
+            let node = node.borrow();
+            let current = pre + node.val;
+            if node.left.is_none() && node.right.is_none() {
+                return current;
             }
+            let next = current * 10;
+            calculate(node.left.as_ref(), next)
+                + calculate(node.right.as_ref(), next)
         }
-        calculate(root.as_ref(), 0).0
+        calculate(root.as_ref(), 0)
     }
 }
+
 #[cfg(test)]
 mod test {
+    use super::*;
     use crate::leetcode::leetcode_binary_tree::build_binary_tree;
 
-    use super::*;
-
-    pub trait WrapSome<T> {
-        fn wrap_some(self) -> Vec<Option<T>>;
-    }
-
-    impl<const N: usize, T> WrapSome<T> for [T; N] {
-        fn wrap_some(self) -> Vec<Option<T>> {
-            self.into_iter().map(Some).collect()
-        }
+    fn build_root(values: &[i32]) -> Option<Rc<RefCell<TreeNode<i32>>>> {
+        let values = values.iter().copied().map(Some).collect::<Vec<_>>();
+        build_binary_tree(&values)
     }
 
     #[test]
     fn case0_test() {
-        let root: Vec<_> = [1].wrap_some();
-        let root = build_binary_tree(&root);
-        let output = 1;
+        let root = build_root(&[1]);
         let ret = Solution::sum_numbers(&root);
-        assert_eq!(ret, output);
+        assert_eq!(ret, 1);
         // Explanation:
         // The root-to-leaf path 1->2 represents the number 12.
         // The root-to-leaf path 1->3 represents the number 13.
@@ -67,11 +56,9 @@ mod test {
 
     #[test]
     fn case1_test() {
-        let root: Vec<_> = [1, 2, 3].wrap_some();
-        let root = build_binary_tree(&root);
-        let output = 25;
+        let root = build_root(&[1, 2, 3]);
         let ret = Solution::sum_numbers(&root);
-        assert_eq!(ret, output);
+        assert_eq!(ret, 25);
         // Explanation:
         // The root-to-leaf path 1->2 represents the number 12.
         // The root-to-leaf path 1->3 represents the number 13.
@@ -80,11 +67,9 @@ mod test {
 
     #[test]
     fn case2_test() {
-        let root: Vec<_> = [4, 9, 0, 5, 1].wrap_some();
-        let root = build_binary_tree(&root);
-        let output = 1026;
+        let root = build_root(&[4, 9, 0, 5, 1]);
         let ret = Solution::sum_numbers(&root);
-        assert_eq!(ret, output);
+        assert_eq!(ret, 1026);
         // Explanation:
         // The root-to-leaf path 4->9->5 represents the number 495.
         // The root-to-leaf path 4->9->1 represents the number 491.

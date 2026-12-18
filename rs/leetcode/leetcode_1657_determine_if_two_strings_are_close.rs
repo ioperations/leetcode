@@ -22,24 +22,19 @@ impl Solution {
             return false;
         }
 
-        let mut hm = HashMap::new();
+        let stats = |word: &str| {
+            let mut counts = HashMap::<u8, usize>::new();
+            for b in word.bytes() {
+                *counts.entry(b).or_default() += 1;
+            }
+            let mut frequencies = counts.values().copied().collect::<Vec<_>>();
+            frequencies.sort_unstable();
+            let chars = counts.into_keys().collect::<HashSet<_>>();
+            (chars, frequencies)
+        };
 
-        for i in word1.as_bytes() {
-            hm.entry(*i as char).and_modify(|e| *e += 1).or_insert(0);
-        }
-
-        let mut v = hm.values().copied().collect::<Vec<usize>>();
-        let s1 = hm.keys().copied().collect::<HashSet<char>>();
-        v.sort_unstable();
-
-        let mut hm = HashMap::new();
-        for i in word2.as_bytes() {
-            hm.entry(*i as char).and_modify(|e| *e += 1).or_insert(0);
-        }
-
-        let mut v1 = hm.values().copied().collect::<Vec<usize>>();
-        let s2 = hm.keys().copied().collect::<HashSet<char>>();
-        v1.sort_unstable();
+        let (s1, v) = stats(word1);
+        let (s2, v1) = stats(word2);
         v == v1 && s1 == s2
     }
 
@@ -53,7 +48,11 @@ impl Solution {
         for &b in word2.as_bytes() {
             counts2[(b - b'a') as usize] += 1;
         }
-        if (0..26).any(|i| (counts1[i] > 0) != (counts2[i] > 0)) {
+        if counts1
+            .iter()
+            .zip(&counts2)
+            .any(|(&a, &b)| (a > 0) != (b > 0))
+        {
             return false;
         }
         counts1.sort_unstable();

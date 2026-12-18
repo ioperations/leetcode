@@ -16,7 +16,7 @@
 use std::collections::VecDeque;
 #[allow(unused)]
 struct MyQueue {
-    innner: VecDeque<i32>,
+    inner: VecDeque<i32>,
 }
 
 /// `&self` means the method takes an immutable reference.
@@ -25,28 +25,28 @@ impl MyQueue {
     #[allow(unused)]
     fn new() -> Self {
         Self {
-            innner: VecDeque::new(),
+            inner: VecDeque::new(),
         }
     }
 
     #[allow(unused)]
     fn push(&mut self, x: i32) {
-        self.innner.push_back(x);
+        self.inner.push_back(x);
     }
 
     #[allow(unused)]
     fn pop(&mut self) -> i32 {
-        self.innner.pop_front().unwrap()
+        self.inner.pop_front().unwrap()
     }
 
     #[allow(unused)]
     fn peek(&self) -> i32 {
-        *self.innner.front().unwrap()
+        *self.inner.front().unwrap()
     }
 
     #[allow(unused)]
     fn empty(&self) -> bool {
-        self.innner.is_empty()
+        self.inner.is_empty()
     }
 }
 

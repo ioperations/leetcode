@@ -10,32 +10,23 @@ struct Solution;
 impl Solution {
     #[allow(unused)]
     pub fn max_subarray_sum_circular(nums: &[i32]) -> i32 {
-        let n = nums.len();
-        let mut dp_max = vec![0; n];
-        let mut dp_min = vec![0; n];
-
+        let mut dp_max = nums[0];
+        let mut dp_min = nums[0];
         let mut max = nums[0];
         let mut min = nums[0];
         let mut total = nums[0];
 
-        dp_max[0] = nums[0];
-        dp_min[0] = nums[0];
+        for &num in &nums[1..] {
+            dp_max = (dp_max + num).max(num);
+            dp_min = (dp_min + num).min(num);
 
-        for i in 1..n {
-            dp_max[i] = std::cmp::max(dp_max[i - 1] + nums[i], nums[i]);
-            dp_min[i] = std::cmp::min(dp_min[i - 1] + nums[i], nums[i]);
+            max = max.max(dp_max);
+            min = min.min(dp_min);
 
-            max = std::cmp::max(max, dp_max[i]);
-            min = std::cmp::min(min, dp_min[i]);
-
-            total += nums[i];
+            total += num;
         }
 
-        if max > 0 {
-            std::cmp::max(max, total - min)
-        } else {
-            max
-        }
+        if max > 0 { max.max(total - min) } else { max }
     }
 }
 

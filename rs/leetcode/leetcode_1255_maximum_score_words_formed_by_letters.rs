@@ -3,7 +3,7 @@
 // by using the given letters (words[i] cannot be used two or more times). It is
 // not necessary to use all characters in letters and each letter can only be
 // used once. Score of letters 'a', 'b', 'c', ... ,'z' is given by score[0],
-// score[1], ... , score[25] respectively.
+// score[1], ... ,score[25] respectively.
 
 #![allow(unused)]
 struct Solution;
@@ -19,13 +19,10 @@ fn backtrack(
         return current_score;
     }
 
-    let mut can_take = true;
-    for (j, &cnt) in word_counts[idx].iter().enumerate() {
-        if cnt > 0 && letter_counts[j] < cnt {
-            can_take = false;
-            break;
-        }
-    }
+    let can_take = word_counts[idx]
+        .iter()
+        .enumerate()
+        .all(|(j, &cnt)| cnt == 0 || letter_counts[j] >= cnt);
 
     let skip = backtrack(
         idx + 1,
@@ -36,8 +33,10 @@ fn backtrack(
     );
 
     if can_take {
-        for (j, &cnt) in word_counts[idx].iter().enumerate() {
-            letter_counts[j] -= cnt;
+        for (letter_count, &cnt) in
+            letter_counts.iter_mut().zip(&word_counts[idx])
+        {
+            *letter_count -= cnt;
         }
         let take = backtrack(
             idx + 1,
@@ -46,8 +45,10 @@ fn backtrack(
             letter_counts,
             current_score + word_scores[idx],
         );
-        for (j, &cnt) in word_counts[idx].iter().enumerate() {
-            letter_counts[j] += cnt;
+        for (letter_count, &cnt) in
+            letter_counts.iter_mut().zip(&word_counts[idx])
+        {
+            *letter_count += cnt;
         }
         return take.max(skip);
     }
@@ -62,7 +63,6 @@ impl Solution {
         letters: &[char],
         score: &[i32],
     ) -> i32 {
-        let n = words.len();
         let word_counts: Vec<[i32; 26]> = words
             .iter()
             .map(|w| {
@@ -94,81 +94,48 @@ mod test {
 
     #[test]
     fn case1_test() {
-        let words: Vec<String> = ["dog", "cat", "dad", "good"]
-            .iter()
-            .map(std::string::ToString::to_string)
-            .collect();
-        let letters: Vec<_> = ["a", "a", "c", "d", "d", "d", "g", "o", "o"]
-            .iter()
-            .map(|s| s.bytes().next().unwrap() as char)
-            .collect();
+        let words = ["dog", "cat", "dad", "good"].map(String::from);
+        let letters: Vec<char> = "aacdddgoo".chars().collect();
         let score = [
             1, 0, 9, 5, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0,
             0, 0, 0, 0,
         ];
-        let output = 23;
         // Explanation:
         // Score  a=1, c=9, d=5, g=3, o=2
         // Given letters, we can form the words "dad" (5+1+5) and "good"
         // (3+2+2+5) with a score of 23. Words "dad" and "dog" only get
         // a score of 21.
-        let ret = Solution::max_score_words(
-            words.as_slice(),
-            letters.as_slice(),
-            &score,
-        );
-        assert_eq!(ret, output);
+        let ret = Solution::max_score_words(&words, &letters, &score);
+        assert_eq!(ret, 23);
     }
 
     #[test]
     fn case2_test() {
-        let words: Vec<String> = ["xxxz", "ax", "bx", "cx"]
-            .iter()
-            .map(std::string::ToString::to_string)
-            .collect();
-        let letters: Vec<_> = ["z", "a", "b", "c", "x", "x", "x"]
-            .iter()
-            .map(|s| s.bytes().next().unwrap() as char)
-            .collect();
+        let words = ["xxxz", "ax", "bx", "cx"].map(String::from);
+        let letters: Vec<char> = "zabcxxx".chars().collect();
         let score = [
             4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
             0, 5, 0, 10,
         ];
-        let output = 27;
         // Explanation:
         // Score  a=4, b=4, c=4, x=5, z=10
         // Given letters, we can form the words "ax" (4+5), "bx" (4+5) and "cx"
         // (4+5) with a score of 27. Word "xxxz" only get a score of 25.
-        let ret = Solution::max_score_words(
-            words.as_slice(),
-            letters.as_slice(),
-            &score,
-        );
-        assert_eq!(ret, output);
+        let ret = Solution::max_score_words(&words, &letters, &score);
+        assert_eq!(ret, 27);
     }
 
     #[test]
     fn case3_test() {
-        let words: Vec<_> = ["leetcode"]
-            .iter()
-            .map(std::string::ToString::to_string)
-            .collect();
-        let letters: Vec<_> = ["l", "e", "t", "c", "o", "d"]
-            .iter()
-            .map(|s| s.bytes().next().unwrap() as char)
-            .collect();
+        let words = ["leetcode"].map(String::from);
+        let letters: Vec<char> = "letcod".chars().collect();
         let score = [
             0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0,
             0, 0, 0, 0,
         ];
-        let output = 0;
         // Explanation:
         // Letter "e" can only be used once.
-        let ret = Solution::max_score_words(
-            words.as_slice(),
-            letters.as_slice(),
-            &score,
-        );
-        assert_eq!(ret, output);
+        let ret = Solution::max_score_words(&words, &letters, &score);
+        assert_eq!(ret, 0);
     }
 }

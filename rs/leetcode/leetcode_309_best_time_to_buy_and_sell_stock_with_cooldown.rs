@@ -25,16 +25,16 @@ impl Solution {
     #[allow(unused)]
     pub fn max_profit(prices: &[i32]) -> i32 {
         let l = prices.len();
-        if l == 1 {
+        if l <= 1 {
             return 0;
         }
 
         let (mut buy, mut sell) = (vec![0; l], vec![0; l]);
         buy[0] = -prices[0];
-        buy[1] = -(prices[0].min(prices[1]));
+        buy[1] = -prices[0].min(prices[1]);
         sell[1] = 0.max(buy[0] + prices[1]);
 
-        for (cur_price, i) in prices[2..].iter().zip(2..) {
+        for (i, &cur_price) in prices.iter().enumerate().skip(2) {
             buy[i] = buy[i - 1].max(sell[i - 2] - cur_price);
             sell[i] = sell[i - 1].max(buy[i - 1] + cur_price);
         }
@@ -50,26 +50,23 @@ impl Solution {
         memo: &mut HashMap<(usize, Invested), i32>,
     ) -> i32 {
         if day == prices.len() {
-            0
-        } else if let Some(profit) = memo.get(&(day, invested)) {
-            *profit
-        } else {
-            let rez = match invested {
-                Invested::Yes => Self::dp(prices, day + 1, invested, memo).max(
-                    prices[day]
-                        + Self::dp(prices, day + 1, Invested::Cooldown, memo),
-                ),
-                Invested::No => Self::dp(prices, day + 1, invested, memo).max(
-                    -prices[day]
-                        + Self::dp(prices, day + 1, Invested::Yes, memo),
-                ),
-                Invested::Cooldown => {
-                    Self::dp(prices, day + 1, Invested::No, memo)
-                }
-            };
-            memo.insert((day, invested), rez);
-            rez
+            return 0;
         }
+        if let Some(&profit) = memo.get(&(day, invested)) {
+            return profit;
+        }
+        let rez = match invested {
+            Invested::Yes => Self::dp(prices, day + 1, invested, memo).max(
+                prices[day]
+                    + Self::dp(prices, day + 1, Invested::Cooldown, memo),
+            ),
+            Invested::No => Self::dp(prices, day + 1, invested, memo).max(
+                -prices[day] + Self::dp(prices, day + 1, Invested::Yes, memo),
+            ),
+            Invested::Cooldown => Self::dp(prices, day + 1, Invested::No, memo),
+        };
+        memo.insert((day, invested), rez);
+        rez
     }
 
     // https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/solutions/2520407/rust-dp-solution-evolution-with-comments/?q=rust+dp&orderBy=most_relevant

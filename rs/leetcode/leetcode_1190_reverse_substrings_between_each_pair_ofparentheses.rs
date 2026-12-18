@@ -16,34 +16,24 @@ struct Solution;
 impl Solution {
     #[allow(unused)]
     pub fn reverse_parentheses(s: &str) -> String {
-        let len = s.len();
-        let mut vec: Vec<char> = Vec::with_capacity(len);
-        let c = s.chars().collect::<Vec<_>>();
+        let mut stack = Vec::with_capacity(s.len());
 
-        for i in c {
-            if i == ')' {
-                let mut s = vec![];
-
-                while let Some(v) = vec.pop() {
-                    if v == '(' {
-                        for &p in &s {
-                            vec.push(p);
-                        }
+        for ch in s.chars() {
+            if ch == ')' {
+                let mut reversed = Vec::new();
+                while let Some(top) = stack.pop() {
+                    if top == '(' {
+                        stack.extend(reversed);
                         break;
                     }
-                    s.push(v);
+                    reversed.push(top);
                 }
-                continue;
+            } else {
+                stack.push(ch);
             }
-            vec.push(i);
         }
 
-        let mut ret = String::new();
-        for i in vec {
-            ret.push(i);
-        }
-
-        ret
+        stack.into_iter().collect()
     }
 }
 

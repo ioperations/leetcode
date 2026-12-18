@@ -13,31 +13,20 @@ impl Solution {
     pub fn eval_rpn(tokens: &[String]) -> i32 {
         let mut stack = Vec::with_capacity(tokens.len());
 
-        for i in tokens {
-            match i.as_str() {
-                "+" => {
+        for token in tokens {
+            match token.as_str() {
+                op @ ("+" | "-" | "*" | "/") => {
                     let second = stack.pop().unwrap();
                     let first = stack.pop().unwrap();
-                    stack.push(first + second);
+                    let value = match op {
+                        "+" => first + second,
+                        "-" => first - second,
+                        "*" => first * second,
+                        _ => first / second,
+                    };
+                    stack.push(value);
                 }
-                "-" => {
-                    let second = stack.pop().unwrap();
-                    let first = stack.pop().unwrap();
-                    stack.push(first - second);
-                }
-                "*" => {
-                    let second = stack.pop().unwrap();
-                    let first = stack.pop().unwrap();
-                    stack.push(first * second);
-                }
-                "/" => {
-                    let second = stack.pop().unwrap();
-                    let first = stack.pop().unwrap();
-                    stack.push(first / second);
-                }
-                v => {
-                    stack.push(v.parse::<i32>().unwrap());
-                }
+                v => stack.push(v.parse().unwrap()),
             }
         }
         stack.pop().unwrap()

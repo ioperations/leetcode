@@ -27,35 +27,24 @@ impl Solution {
         max_product: &mut i64,
         sum: i64,
     ) -> i64 {
-        if let Some(n) = node {
-            let left = Self::get_max_product(
-                n.borrow().left.as_ref(),
-                max_product,
-                sum,
-            );
-            let right = Self::get_max_product(
-                n.borrow().right.as_ref(),
-                max_product,
-                sum,
-            );
-            let cur_sum = left + right + n.borrow().val as i64;
-            let product = cur_sum * (sum - cur_sum);
-            if product > *max_product {
-                *max_product = product;
-            }
-            cur_sum
-        } else {
-            0
-        }
+        let Some(n) = node else {
+            return 0;
+        };
+        let n = n.borrow();
+        let left = Self::get_max_product(n.left.as_ref(), max_product, sum);
+        let right = Self::get_max_product(n.right.as_ref(), max_product, sum);
+        let cur_sum = left + right + i64::from(n.val);
+        *max_product = (*max_product).max(cur_sum * (sum - cur_sum));
+        cur_sum
     }
     fn get_sum(node: Option<&Rc<RefCell<TreeNode<i32>>>>) -> i64 {
-        if let Some(n) = node {
-            let left = Self::get_sum(n.borrow().left.as_ref());
-            let right = Self::get_sum(n.borrow().right.as_ref());
-            left + right + n.borrow().val as i64
-        } else {
-            0
-        }
+        let Some(n) = node else {
+            return 0;
+        };
+        let n = n.borrow();
+        let left = Self::get_sum(n.left.as_ref());
+        let right = Self::get_sum(n.right.as_ref());
+        left + right + i64::from(n.val)
     }
 }
 
@@ -77,13 +66,8 @@ mod tests {
 
     #[test]
     fn case2_test() {
-        let null = -1;
-        let root = [1, null, 2, 3, 4, null, null, 5, 6].map(|i| {
-            if i == -1 {
-                return None;
-            }
-            Some(i)
-        });
+        let root =
+            [1, -1, 2, 3, 4, -1, -1, 5, 6].map(|i| (i != -1).then_some(i));
         let root = build_binary_tree(&root);
         let output = 90;
         let ret = Solution::max_product(root.as_ref());

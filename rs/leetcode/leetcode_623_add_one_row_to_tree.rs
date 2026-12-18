@@ -89,38 +89,30 @@ impl Solution {
         }
 
         let mut depth = 1;
-        let mut queue = VecDeque::new();
-        queue.push_back(root.clone());
+        let mut queue = VecDeque::from([root.clone()]);
 
-        while !queue.is_empty() {
-            if depth + 1 == d {
-                while let Some(node) = queue.pop_front() {
-                    let mut borrow = node.borrow_mut();
-                    borrow.left = Some(Rc::new(RefCell::new(TreeNode {
-                        val: v,
-                        left: borrow.left.take(),
-                        right: None,
-                    })));
-                    borrow.right = Some(Rc::new(RefCell::new(TreeNode {
-                        val: v,
-                        left: None,
-                        right: borrow.right.take(),
-                    })));
-                }
-                break;
-            }
-
+        while depth + 1 < d {
             for _ in 0..queue.len() {
                 let node = queue.pop_front().unwrap();
-                if let Some(ref l) = node.clone().borrow().left {
-                    queue.push_back(l.clone());
-                }
-                if let Some(ref r) = node.clone().borrow().right {
-                    queue.push_back(r.clone());
-                }
+                let node = node.borrow();
+                queue.extend(node.left.clone());
+                queue.extend(node.right.clone());
             }
-
             depth += 1;
+        }
+
+        while let Some(node) = queue.pop_front() {
+            let mut borrow = node.borrow_mut();
+            borrow.left = Some(Rc::new(RefCell::new(TreeNode {
+                val: v,
+                left: borrow.left.take(),
+                right: None,
+            })));
+            borrow.right = Some(Rc::new(RefCell::new(TreeNode {
+                val: v,
+                left: None,
+                right: borrow.right.take(),
+            })));
         }
         Some(root)
     }
@@ -134,75 +126,58 @@ mod tests {
     use super::*;
     const NULL: i32 = -1;
 
+    fn tree_values(values: &[i32]) -> Vec<Option<i32>> {
+        values
+            .iter()
+            .map(|&value| (value != NULL).then_some(value))
+            .collect()
+    }
+
     #[test]
     fn case1_test() {
-        let root: Vec<Option<i32>> =
-            [4, 2, 6, 3, 1, 5].into_iter().map(Some).collect();
+        let root = tree_values(&[4, 2, 6, 3, 1, 5]);
         let val = 1;
         let depth = 2;
         let binary_tree = build_binary_tree(&root);
-        let output: Vec<Option<i32>> = [4, 1, 1, 2, NULL, NULL, 6, 3, 1, 5]
-            .into_iter()
-            .map(|i| if i == NULL { None } else { Some(i) })
-            .collect();
+        let output = tree_values(&[4, 1, 1, 2, NULL, NULL, 6, 3, 1, 5]);
         let ret = Solution::add_one_row(binary_tree, val, depth);
 
-        let falttern: Vec<Option<i32>> = flatten_binary_tree(ret);
-        assert_eq!(output, falttern);
+        assert_eq!(output, flatten_binary_tree(ret));
     }
 
     #[test]
     fn case2_test() {
-        let root: Vec<Option<i32>> = [4, 2, NULL, 3, 1]
-            .into_iter()
-            .map(|i| if i == NULL { None } else { Some(i) })
-            .collect();
+        let root = tree_values(&[4, 2, NULL, 3, 1]);
         let val = 1;
         let depth = 3;
         let binary_tree = build_binary_tree(&root);
-        let output: Vec<Option<i32>> = [4, 2, NULL, 1, 1, 3, NULL, NULL, 1]
-            .into_iter()
-            .map(|i| if i == NULL { None } else { Some(i) })
-            .collect();
+        let output = tree_values(&[4, 2, NULL, 1, 1, 3, NULL, NULL, 1]);
         let ret = Solution::add_one_row(binary_tree, val, depth);
 
-        let falttern: Vec<Option<i32>> = flatten_binary_tree(ret);
-        assert_eq!(output, falttern);
+        assert_eq!(output, flatten_binary_tree(ret));
     }
 
     #[test]
     fn case1_test_v1() {
-        let root: Vec<Option<i32>> =
-            [4, 2, 6, 3, 1, 5].into_iter().map(Some).collect();
+        let root = tree_values(&[4, 2, 6, 3, 1, 5]);
         let val = 1;
         let depth = 2;
         let binary_tree = build_binary_tree(&root);
-        let output: Vec<Option<i32>> = [4, 1, 1, 2, NULL, NULL, 6, 3, 1, 5]
-            .into_iter()
-            .map(|i| if i == NULL { None } else { Some(i) })
-            .collect();
+        let output = tree_values(&[4, 1, 1, 2, NULL, NULL, 6, 3, 1, 5]);
         let ret = Solution::add_one_row_bfs(binary_tree, val, depth);
 
-        let falttern: Vec<Option<i32>> = flatten_binary_tree(ret);
-        assert_eq!(output, falttern);
+        assert_eq!(output, flatten_binary_tree(ret));
     }
 
     #[test]
     fn case2_test_v1() {
-        let root: Vec<Option<i32>> = [4, 2, NULL, 3, 1]
-            .into_iter()
-            .map(|i| if i == NULL { None } else { Some(i) })
-            .collect();
+        let root = tree_values(&[4, 2, NULL, 3, 1]);
         let val = 1;
         let depth = 3;
         let binary_tree = build_binary_tree(&root);
-        let output: Vec<Option<i32>> = [4, 2, NULL, 1, 1, 3, NULL, NULL, 1]
-            .into_iter()
-            .map(|i| if i == NULL { None } else { Some(i) })
-            .collect();
+        let output = tree_values(&[4, 2, NULL, 1, 1, 3, NULL, NULL, 1]);
         let ret = Solution::add_one_row_bfs(binary_tree, val, depth);
 
-        let falttern: Vec<Option<i32>> = flatten_binary_tree(ret);
-        assert_eq!(output, falttern);
+        assert_eq!(output, flatten_binary_tree(ret));
     }
 }

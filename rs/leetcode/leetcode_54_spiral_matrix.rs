@@ -3,78 +3,57 @@
 struct Solution;
 
 use std::collections::HashSet;
+
+#[derive(Clone, Copy)]
 enum Direction {
     Left,
     Right,
-    UP,
+    Up,
     Down,
 }
 
 impl Solution {
     #[allow(unused)]
     pub fn spiral_order(matrix: &[Vec<i32>]) -> Vec<i32> {
-        assert_ne!(matrix, <&[Vec<i32>]>::default());
+        if matrix.is_empty() {
+            return Vec::new();
+        }
         let row = matrix.len() as i32;
         let column = matrix[0].len() as i32;
         let mut dir = Direction::Right;
-        let mut index = 0;
-        let mut vec = Vec::with_capacity((row * column) as usize);
-        let mut current_position: (i32, i32) = (0, -1);
-        let mut hasmap = HashSet::new();
+        let mut current_position = (0, -1);
+        let mut visited = HashSet::new();
+        let mut ret = Vec::with_capacity((row * column) as usize);
 
-        while index < row * column {
-            let (x_pos, y_pos) = &mut current_position;
-            match dir {
-                Direction::Right => {
-                    if *y_pos + 1 >= column
-                        || hasmap.contains(&(*x_pos, *y_pos + 1))
-                    {
-                        dir = Direction::Down;
-                    } else {
-                        *y_pos += 1;
-                        vec.push(matrix[*x_pos as usize][*y_pos as usize]);
-                        hasmap.insert((*x_pos, *y_pos));
-                        index += 1;
-                    }
-                }
-                Direction::Down => {
-                    if *x_pos + 1 >= row
-                        || hasmap.contains(&(*x_pos + 1, *y_pos))
-                    {
-                        dir = Direction::Left;
-                    } else {
-                        *x_pos += 1;
-                        vec.push(matrix[*x_pos as usize][*y_pos as usize]);
-                        hasmap.insert((*x_pos, *y_pos));
-                        index += 1;
-                    }
-                }
-                Direction::Left => {
-                    if *y_pos - 1 < 0 || hasmap.contains(&(*x_pos, *y_pos - 1))
-                    {
-                        dir = Direction::UP;
-                    } else {
-                        *y_pos -= 1;
-                        vec.push(matrix[*x_pos as usize][*y_pos as usize]);
-                        hasmap.insert((*x_pos, *y_pos));
-                        index += 1;
-                    }
-                }
-                Direction::UP => {
-                    if *x_pos - 1 < 0 || hasmap.contains(&(*x_pos - 1, *y_pos))
-                    {
-                        dir = Direction::Right;
-                    } else {
-                        *x_pos -= 1;
-                        vec.push(matrix[*x_pos as usize][*y_pos as usize]);
-                        hasmap.insert((*x_pos, *y_pos));
-                        index += 1;
-                    }
-                }
+        while ret.len() < (row * column) as usize {
+            let (dx, dy) = match dir {
+                Direction::Right => (0, 1),
+                Direction::Down => (1, 0),
+                Direction::Left => (0, -1),
+                Direction::Up => (-1, 0),
+            };
+            let next = (current_position.0 + dx, current_position.1 + dy);
+            let (x, y) = next;
+            if x < 0
+                || x >= row
+                || y < 0
+                || y >= column
+                || visited.contains(&next)
+            {
+                dir = match dir {
+                    Direction::Right => Direction::Down,
+                    Direction::Down => Direction::Left,
+                    Direction::Left => Direction::Up,
+                    Direction::Up => Direction::Right,
+                };
+                continue;
             }
+            current_position = next;
+            ret.push(matrix[x as usize][y as usize]);
+            visited.insert(next);
         }
 
-        vec
+        ret
     }
 }
 

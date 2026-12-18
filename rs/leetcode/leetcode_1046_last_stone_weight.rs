@@ -24,27 +24,16 @@ impl Solution {
         use std::collections::BinaryHeap;
         let mut heap = BinaryHeap::from(stones);
 
-        loop {
-            match heap.len() {
-                0 => {
-                    return 0;
-                }
-                1 => {
-                    return heap.pop().unwrap();
-                }
-                _ => {}
-            }
-
-            let v1 = heap.pop().unwrap();
-            let v2 = heap.pop().unwrap();
-
-            let v3 = v1 - v2;
-            if v3 != 0 {
-                heap.push(v3);
+        while let Some(v1) = heap.pop() {
+            let Some(v2) = heap.pop() else {
+                return v1;
+            };
+            if v1 != v2 {
+                heap.push(v1 - v2);
             }
         }
 
-        1
+        0
     }
 }
 
@@ -54,7 +43,7 @@ mod test {
 
     #[test]
     fn case1_test() {
-        let stones = [2, 7, 4, 1, 8, 1];
+        let stones = vec![2, 7, 4, 1, 8, 1];
         let output = 1;
         // Explanation:
         // We combine 7 and 8 to get 1 so the array converts to [2,4,1,1,1]
@@ -62,16 +51,16 @@ mod test {
         // [2,1,1,1] then, we combine 2 and 1 to get 1 so the array
         // converts to [1,1,1] then, we combine 1 and 1 to get 0 so the
         // array converts to [1] then that's the value of the last stone.
-        let ret = Solution::last_stone_weight(stones.into());
+        let ret = Solution::last_stone_weight(stones);
         assert_eq!(ret, output);
     }
 
     #[test]
     fn case2_test() {
-        let stones = [1];
+        let stones = vec![1];
         let output = 1;
         // Explanation:
-        let ret = Solution::last_stone_weight(stones.into());
+        let ret = Solution::last_stone_weight(stones);
         assert_eq!(ret, output);
     }
 }

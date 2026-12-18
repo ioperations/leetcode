@@ -14,46 +14,27 @@ impl Solution {
         // 1 <= words[i].length <= 20
         // order.length == 26
         // All characters in words[i] and order are English lowercase letters.
-        use std::collections::HashMap;
-        use std::iter;
+        use std::cmp::Ordering;
 
-        let mut hm = HashMap::new();
-
-        for (i, j) in order.chars().enumerate() {
-            hm.entry(j).or_insert(i + 1);
+        let mut rank = [0usize; 26];
+        for (i, byte) in order.bytes().enumerate() {
+            rank[(byte - b'a') as usize] = i;
         }
-        hm.entry('0').or_insert(0);
 
-        let less = |i: &str, j: &str| -> bool {
-            // todo
-            let max_len = i.len().max(j.len());
-
-            for (first, second) in i
-                .chars()
-                .chain(iter::repeat('0'))
-                .zip(j.chars().chain(iter::repeat('0')))
-                .take(max_len)
-            {
-                match hm.get(&first).cmp(&hm.get(&second)) {
-                    std::cmp::Ordering::Less => {
-                        return true;
-                    }
-
-                    std::cmp::Ordering::Equal => {}
-                    std::cmp::Ordering::Greater => {
-                        return false;
-                    }
+        let less = |a: &str, b: &str| -> bool {
+            for (&ca, &cb) in a.as_bytes().iter().zip(b.as_bytes()) {
+                match rank[(ca - b'a') as usize]
+                    .cmp(&rank[(cb - b'a') as usize])
+                {
+                    Ordering::Less => return true,
+                    Ordering::Greater => return false,
+                    Ordering::Equal => {}
                 }
             }
-            true
+            a.len() <= b.len()
         };
-        for (&i, &j) in words.iter().zip(words.iter().skip(1)) {
-            if less(i, j) {
-                continue;
-            }
-            return false;
-        }
-        true
+
+        words.windows(2).all(|pair| less(pair[0], pair[1]))
     }
 }
 

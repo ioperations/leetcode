@@ -5,13 +5,13 @@ fn greetings(s: &str) {
 
 #[allow(unused)]
 fn reverse_str(str_slice: &str) -> String {
-    if str_slice.is_empty() {
-        String::new()
-    } else {
-        let mut ret = reverse_str(&str_slice[1..]);
-        ret.push_str(&str_slice[0..1]);
-        ret
-    }
+    let Some(first) = str_slice.chars().next() else {
+        return String::new();
+    };
+    let tail = &str_slice[first.len_utf8()..];
+    let mut reversed = reverse_str(tail);
+    reversed.push(first);
+    reversed
 }
 
 #[cfg(test)]
@@ -21,7 +21,7 @@ mod tests {
     #[test]
     fn function_name_test() {
         let s: Box<str> = "hello, world".into();
-        greetings(s.into_string().as_str());
+        greetings(&s);
     }
 
     #[test]
@@ -39,7 +39,7 @@ mod tests {
         let s1 = String::from("hello,");
         {
             let s2 = String::from("world!");
-            let s3 = String::from(&s1) + s2.as_str();
+            let s3 = format!("{s1}{s2}");
             assert_eq!(s3, "hello,world!");
         }
         println!("{s1}");
@@ -49,6 +49,6 @@ mod tests {
     fn string_revese_test() {
         let s1 = String::from("hello,");
         let ret = reverse_str(s1.as_str());
-        assert_eq!(ret, String::from(",olleh"));
+        assert_eq!(ret, ",olleh");
     }
 }

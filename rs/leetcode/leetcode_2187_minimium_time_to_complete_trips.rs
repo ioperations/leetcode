@@ -13,19 +13,14 @@ struct Solution;
 impl Solution {
     #[allow(unused)]
     pub fn minimum_time(time: &[i32], total_trips: i32) -> i64 {
-        let my_impl = || -> i64 {
-            for i in (1..) {
-                let mut ret = 0;
-                for &j in time {
-                    ret += i / j;
-                    if ret >= total_trips {
-                        return i as i64;
-                    }
-                }
+        let mut t = 1_i64;
+        loop {
+            let trips: i64 = time.iter().map(|&bus| t / i64::from(bus)).sum();
+            if trips >= i64::from(total_trips) {
+                return t;
             }
-            0
-        };
-        my_impl()
+            t += 1;
+        }
     }
 }
 

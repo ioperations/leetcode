@@ -18,33 +18,19 @@ struct Solution;
 impl Solution {
     #[allow(unused)]
     pub fn simplify_path(path: &str) -> String {
-        let s: Vec<&str> = path.split('/').collect();
-        let mut v: Vec<&str> = vec!["/"];
+        let mut components = Vec::new();
 
-        for i in s {
-            if i == ".." {
-                if v.len() >= 2 {
-                    v.pop();
-                    v.pop();
+        for part in path.split('/') {
+            match part {
+                ".." => {
+                    components.pop();
                 }
-                continue;
-            }
-
-            if i == "." {
-                continue;
-            }
-
-            if !i.is_empty() {
-                v.push(i);
-                v.push("/");
+                "" | "." => {}
+                component => components.push(component),
             }
         }
 
-        if v.len() >= 2 {
-            v.pop();
-        }
-
-        v.into_iter().collect::<String>()
+        format!("/{}", components.join("/"))
     }
 }
 

@@ -21,79 +21,66 @@ impl Solution {
     pub fn print_tree(
         root: Option<Rc<RefCell<TreeNode<i32>>>>,
     ) -> Vec<Vec<String>> {
-        if let Some(v) = root {
-            let mut queue = VecDeque::new();
-            queue.push_back((Some(v), 0));
-            let mut value: Vec<Option<i32>> = vec![];
-            let mut height: i32 = 0;
-            while !queue.is_empty() {
-                let (r, count) = queue.pop_front().unwrap();
-                if let Some(n) = r {
-                    height = count;
-                    value.push(Some(n.as_ref().borrow().val));
-                    queue.push_back((
-                        n.as_ref().borrow_mut().left.take(),
-                        count + 1,
-                    ));
-                    queue.push_back((
-                        n.as_ref().borrow_mut().right.take(),
-                        count + 1,
-                    ));
-                } else {
-                    value.push(None);
-                }
-            }
-            let value = value
-                .into_iter()
-                .rev()
-                .skip_while(std::option::Option::is_none)
-                .collect::<Vec<Option<i32>>>()
-                .into_iter()
-                .rev()
-                .collect::<Vec<Option<i32>>>();
+        let Some(root) = root else {
+            return Vec::new();
+        };
 
-            let height = height;
-            let m_v: i32 = height + 1;
-            let n_v: i32 = 2_i32.pow((height + 1) as u32) - 1;
-            let mut matrix =
-                vec![vec![String::new(); n_v as usize]; m_v as usize];
-
-            let v: (i32, i32) = (0, (n_v - 1) / 2);
-
-            let mut index = 0;
-            matrix[v.0 as usize][v.1 as usize] =
-                format!("{}", value[index].unwrap());
-            let mut q = VecDeque::new();
-
-            let len = value.len();
-            q.push_back(v);
-            while !q.is_empty() && (index + 1) < len {
-                let (r_v, c_v) = q.pop_front().unwrap();
-                index += 1;
-                if let Some(v) = value[index] {
-                    let c = c_v - 2_i32.pow((height - r_v - 1) as u32);
-                    let r = r_v + 1;
-                    matrix[r as usize][c as usize] = format!("{v}");
-                    q.push_back((r, c));
-                }
-
-                index += 1;
-                if index >= len {
-                    break;
-                }
-
-                if let Some(v) = value[index] {
-                    let c = c_v + (2_i32.pow((height - r_v - 1) as u32));
-                    let r = r_v + 1;
-                    matrix[r as usize][c as usize] = format!("{v}");
-                    q.push_back((r, c));
-                }
-            }
-
-            matrix
-        } else {
-            std::vec::Vec::default()
+        let mut queue = VecDeque::from([(Some(root), 0)]);
+        let mut value: Vec<Option<i32>> = Vec::new();
+        let mut height: i32 = 0;
+        while let Some((node, count)) = queue.pop_front() {
+            let Some(node) = node else {
+                value.push(None);
+                continue;
+            };
+            height = height.max(count);
+            let mut node = node.borrow_mut();
+            value.push(Some(node.val));
+            queue.push_back((node.left.take(), count + 1));
+            queue.push_back((node.right.take(), count + 1));
         }
+
+        while matches!(value.last(), Some(None)) {
+            value.pop();
+        }
+
+        let m_v = height + 1;
+        let n_v = 2_i32.pow((height + 1) as u32) - 1;
+        let mut matrix = vec![vec![String::new(); n_v as usize]; m_v as usize];
+
+        let center = (n_v - 1) / 2;
+        matrix[0][center as usize] = value[0].unwrap().to_string();
+        let mut q = VecDeque::from([(0_i32, center)]);
+
+        let len = value.len();
+        let mut index = 0;
+        while let Some((r_v, c_v)) = q.pop_front() {
+            if index + 1 >= len {
+                break;
+            }
+            let r = r_v + 1;
+            let offset = 2_i32.pow((height - r_v - 1) as u32);
+
+            index += 1;
+            if let Some(v) = value[index] {
+                let c = c_v - offset;
+                matrix[r as usize][c as usize] = v.to_string();
+                q.push_back((r, c));
+            }
+
+            index += 1;
+            if index >= len {
+                break;
+            }
+
+            if let Some(v) = value[index] {
+                let c = c_v + offset;
+                matrix[r as usize][c as usize] = v.to_string();
+                q.push_back((r, c));
+            }
+        }
+
+        matrix
     }
 }
 

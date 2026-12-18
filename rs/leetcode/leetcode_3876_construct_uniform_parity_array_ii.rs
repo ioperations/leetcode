@@ -23,21 +23,13 @@ impl Solution {
     pub fn uniform_array(nums1: &[i32]) -> bool {
         // odd  奇数
         // even 偶数
-        let smallest_odd = nums1.iter().filter(|&&v| v % 2 == 1).min();
+        let smallest_odd = nums1.iter().filter(|&&v| v % 2 != 0).min();
 
         let all_odd = nums1
             .iter()
-            .all(|&v| {
-                v % 2 == 1
-                    || (smallest_odd.is_some() && v > *smallest_odd.unwrap())
-            })
-            .to_owned();
+            .all(|&v| v % 2 != 0 || smallest_odd.is_some_and(|&min| v > min));
 
-        if all_odd {
-            return true;
-        }
-
-        smallest_odd.is_none()
+        all_odd || smallest_odd.is_none()
     }
 }
 

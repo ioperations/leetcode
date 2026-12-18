@@ -17,11 +17,11 @@ impl Solution {
         let mut table = vec![vec![0; m + 1]; n + 1];
         for (i, ch1) in text1.chars().enumerate() {
             for (j, ch2) in text2.chars().enumerate() {
-                if ch1 == ch2 {
-                    table[i + 1][j + 1] = table[i][j] + 1;
+                table[i + 1][j + 1] = if ch1 == ch2 {
+                    table[i][j] + 1
                 } else {
-                    table[i + 1][j + 1] = table[i][j + 1].max(table[i + 1][j]);
-                }
+                    table[i][j + 1].max(table[i + 1][j])
+                };
             }
         }
         table[n][m]

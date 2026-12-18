@@ -12,18 +12,17 @@ struct Solution {}
 
 impl Solution {
     #[allow(unused)]
+    #[allow(clippy::needless_pass_by_value)]
     pub fn next_greater_elements(nums: Vec<i32>) -> Vec<i32> {
         let size = nums.len();
-        let mut numsz = vec![nums.clone(), nums];
-        let nums: Vec<i32> = numsz.into_iter().flatten().collect();
-        let mut ret: Vec<i32> = vec![(-1); size];
+        let doubled = [nums.as_slice(), nums.as_slice()].concat();
+        let mut ret = vec![-1; size];
 
-        for i in 0..size {
-            for j in 1..size {
-                if nums[i + j] > nums[i] {
-                    ret[i] = nums[i + j];
-                    break;
-                }
+        for (i, &num) in nums.iter().enumerate() {
+            if let Some(&greater) =
+                doubled[i + 1..i + size].iter().find(|&&value| value > num)
+            {
+                ret[i] = greater;
             }
         }
 

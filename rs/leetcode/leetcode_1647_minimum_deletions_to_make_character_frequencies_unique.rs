@@ -14,9 +14,9 @@ struct Solution {}
 impl Solution {
     #[allow(unused)]
     fn min_deletions(s: &str) -> i32 {
-        let mut hash = [0; 26];
-        for ch in s.chars() {
-            let i = ch as usize - 'a' as usize;
+        let mut hash = [0_i32; 26];
+        for &b in s.as_bytes() {
+            let i = usize::from(b - b'a');
             hash[i] += 1;
         }
         hash.sort_unstable();
@@ -26,7 +26,7 @@ impl Solution {
                 break;
             }
             if hash[i] >= hash[i + 1] {
-                let del_to = (hash[i + 1] - 1).max(0);
+                let del_to = hash[i + 1].saturating_sub(1);
                 ans += hash[i] - del_to;
                 hash[i] = del_to;
             }

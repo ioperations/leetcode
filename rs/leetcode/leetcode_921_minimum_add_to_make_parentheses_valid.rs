@@ -15,20 +15,20 @@ struct Solution;
 impl Solution {
     #[allow(unused)]
     pub fn min_add_to_make_valid(s: &str) -> i32 {
-        let mut ret = 0;
+        let mut open = 0;
+        let mut missing = 0;
 
-        let mut preleft_par = 0;
-        for i in s.bytes() {
-            if i == b'(' {
-                preleft_par += 1;
-            } else if preleft_par > 0 {
-                preleft_par -= 1;
+        for c in s.bytes() {
+            if c == b'(' {
+                open += 1;
+            } else if open > 0 {
+                open -= 1;
             } else {
-                ret += 1;
+                missing += 1;
             }
         }
 
-        ret + preleft_par
+        missing + open
     }
 }
 

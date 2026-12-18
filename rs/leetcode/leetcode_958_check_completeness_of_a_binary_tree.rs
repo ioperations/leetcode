@@ -26,8 +26,7 @@ impl Solution {
                 queue.push_back(Node { val: 1, node: v });
             }
             let mut expected = 1;
-            while !queue.is_empty() {
-                let Node { val, node } = queue.pop_front().unwrap();
+            while let Some(Node { val, node }) = queue.pop_front() {
                 if val == expected {
                     if let Some(left) = node.borrow_mut().left.take() {
                         queue.push_back(Node {
@@ -60,7 +59,7 @@ mod test {
 
     #[test]
     fn case1_test() {
-        let root: Vec<_> = [1, 2, 3, 4, 5, 6].into_iter().map(Some).collect();
+        let root = [1, 2, 3, 4, 5, 6].map(Some);
         let root = build_binary_tree(&root);
         let output = true;
         let ret = Solution::is_complete_tree(root);
@@ -73,10 +72,7 @@ mod test {
     #[test]
     fn case2_test() {
         let null = -1;
-        let root: Vec<_> = [1, 2, 3, 4, 5, null, 7]
-            .into_iter()
-            .map(|i| if i == null { None } else { Some(i) })
-            .collect();
+        let root = [1, 2, 3, 4, 5, null, 7].map(|i| (i != null).then_some(i));
         let root = build_binary_tree(&root);
         let output = false;
         let ret = Solution::is_complete_tree(root);
@@ -86,11 +82,7 @@ mod test {
 
     #[test]
     fn case3_test() {
-        let null = -1;
-        let root: Vec<_> = []
-            .into_iter()
-            .map(|i: i32| if i == null { None } else { Some(i) })
-            .collect();
+        let root: [Option<i32>; 0] = [];
         let root = build_binary_tree(&root);
         let output = true;
         let ret = Solution::is_complete_tree(root);

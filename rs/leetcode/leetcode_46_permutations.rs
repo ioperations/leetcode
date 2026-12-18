@@ -13,14 +13,15 @@ impl Solution {
                 res.push(sub.to_vec());
                 return;
             }
-            for (i, v) in nums.iter().enumerate() {
-                let (mut nums_c, mut sub_c) = (nums.to_vec(), sub.to_vec());
+            for (i, &v) in nums.iter().enumerate() {
+                let mut nums_c = nums.to_vec();
                 nums_c.remove(i);
-                sub_c.push(*v);
+                let mut sub_c = sub.to_vec();
+                sub_c.push(v);
                 backtrack(&nums_c, &sub_c, res);
             }
         }
-        let mut res: Vec<Vec<i32>> = vec![];
+        let mut res: Ret = Vec::new();
         backtrack(nums, &[], &mut res);
         res
     }
@@ -32,7 +33,7 @@ mod tests {
 
     #[test]
     fn case1_test() {
-        let nums = vec![1, 2, 3];
+        let nums = [1, 2, 3];
         let output = vec![
             vec![1, 2, 3],
             vec![1, 3, 2],
@@ -47,7 +48,7 @@ mod tests {
 
     #[test]
     fn case2_test() {
-        let nums = vec![0, 1];
+        let nums = [0, 1];
         let output = vec![vec![0, 1], vec![1, 0]];
         let ret = Solution::permute(&nums);
         assert_eq!(ret, output);
@@ -55,7 +56,7 @@ mod tests {
 
     #[test]
     fn case3_test() {
-        let nums = vec![1];
+        let nums = [1];
         let output = vec![vec![1]];
         let ret = Solution::permute(&nums);
         assert_eq!(ret, output);

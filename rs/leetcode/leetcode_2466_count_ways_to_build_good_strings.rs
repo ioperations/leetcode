@@ -72,7 +72,7 @@ impl Solution {
         let mut cache = vec![0; high as usize + 1];
         cache[0] = 1;
         let mut res = 0;
-        for i in (1..=high) {
+        for i in 1..=high {
             if i >= one {
                 cache[i as usize] = cache[(i - one) as usize];
             }

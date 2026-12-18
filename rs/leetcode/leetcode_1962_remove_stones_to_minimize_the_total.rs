@@ -14,12 +14,11 @@ struct Solution;
 impl Solution {
     #[allow(unused)]
     pub fn min_stone_sum(piles: Vec<i32>, k: i32) -> i32 {
-        let mut piles = piles.into_iter().collect::<BinaryHeap<i32>>();
+        let mut piles = BinaryHeap::from(piles);
 
         for _ in 0..k {
             if let Some(v) = piles.pop() {
-                let v = v - (v / 2);
-                piles.push(v);
+                piles.push(v - v / 2);
             }
         }
 

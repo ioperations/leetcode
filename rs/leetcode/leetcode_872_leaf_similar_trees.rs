@@ -22,23 +22,11 @@ impl Solution {
     where
         T: std::cmp::PartialEq + Copy,
     {
-        fn check_tree_node<T>(root: &Option<Rc<RefCell<TreeNode<T>>>>) -> bool {
-            if let Some(v) = root {
-                return v.borrow().left.is_none() && v.borrow().right.is_none();
-            }
-            false
-        };
-        let vec1: Vec<T> = {
-            let mut vec: Vec<T> = Vec::new();
-            Self::preorder(root1, &mut vec);
-            vec
-        };
-        let vec2: Vec<T> = {
-            let mut vec: Vec<T> = Vec::new();
-            Self::preorder(root2, &mut vec);
-            vec
-        };
-        vec1 == vec2
+        let mut leaves1 = Vec::new();
+        Self::preorder(root1, &mut leaves1);
+        let mut leaves2 = Vec::new();
+        Self::preorder(root2, &mut leaves2);
+        leaves1 == leaves2
     }
 
     #[allow(unused)]
@@ -46,13 +34,13 @@ impl Solution {
     where
         T: Copy,
     {
-        if let Some(n) = root {
-            if n.borrow().left.is_none() && n.borrow().right.is_none() {
-                res.push(n.borrow().val);
-            }
-            Self::preorder(&n.borrow().left, res);
-            Self::preorder(&n.borrow().right, res);
+        let Some(n) = root else { return };
+        let n = n.borrow();
+        if n.left.is_none() && n.right.is_none() {
+            res.push(n.val);
         }
+        Self::preorder(&n.left, res);
+        Self::preorder(&n.right, res);
     }
 
     #[allow(unused)]
@@ -67,24 +55,20 @@ impl Solution {
         where
             T: Copy,
         {
-            fn check_tree_node<T>(t: &Rc<RefCell<TreeNode<T>>>) -> bool {
-                t.borrow().left.is_none() && t.borrow().right.is_none()
-            }
             let mut vecdeque = VecDeque::new();
             let mut vec = Vec::new();
 
             if let Some(t) = node {
                 vecdeque.push_back(t);
 
-                while !vecdeque.is_empty() {
-                    let n = vecdeque.pop_front().unwrap();
-                    if check_tree_node(&n) {
+                while let Some(n) = vecdeque.pop_front() {
+                    if n.borrow().left.is_none() && n.borrow().right.is_none() {
                         vec.push(n.borrow().val);
                     } else {
-                        if let Some(t) = n.as_ref().borrow_mut().left.take() {
+                        if let Some(t) = n.borrow_mut().left.take() {
                             vecdeque.push_back(t);
                         }
-                        if let Some(t) = n.as_ref().borrow_mut().right.take() {
+                        if let Some(t) = n.borrow_mut().right.take() {
                             vecdeque.push_back(t);
                         }
                     }
@@ -104,21 +88,12 @@ mod tests {
     #[test]
     fn case1_test() {
         let null = -1;
-        let root1 = [3, 5, 1, 6, 2, 9, 8, null, null, 7, 4].map(|i| {
-            if null == i {
-                return None;
-            }
-            Some(i)
-        });
+        let root1 = [3, 5, 1, 6, 2, 9, 8, null, null, 7, 4]
+            .map(|i| (i != null).then_some(i));
         let root2 = [
             3, 5, 1, 6, 7, 4, 2, null, null, null, null, null, null, 9, 8,
         ]
-        .map(|i| {
-            if null == i {
-                return None;
-            }
-            Some(i)
-        });
+        .map(|i| (i != null).then_some(i));
         let output = true;
         let ret = Solution::leaf_similar(
             &build_binary_tree(&root1),
@@ -131,12 +106,7 @@ mod tests {
     fn case2_test() {
         let null = -1;
         let root1 = [1, 2, 3].map(Some);
-        let root2 = [1, 3, 2].map(|i| {
-            if null == i {
-                return None;
-            }
-            Some(i)
-        });
+        let root2 = [1, 3, 2].map(|i| (i != null).then_some(i));
         let output = false;
         let ret = Solution::leaf_similar(
             &build_binary_tree(&root1),
@@ -154,21 +124,12 @@ mod tests_v2 {
     #[test]
     fn case1_test() {
         let null = -1;
-        let root1 = [3, 5, 1, 6, 2, 9, 8, null, null, 7, 4].map(|i| {
-            if null == i {
-                return None;
-            }
-            Some(i)
-        });
+        let root1 = [3, 5, 1, 6, 2, 9, 8, null, null, 7, 4]
+            .map(|i| (i != null).then_some(i));
         let root2 = [
             3, 5, 1, 6, 7, 4, 2, null, null, null, null, null, null, 9, 8,
         ]
-        .map(|i| {
-            if null == i {
-                return None;
-            }
-            Some(i)
-        });
+        .map(|i| (i != null).then_some(i));
         let output = false;
         let ret = Solution::leaf_similar_v2(
             build_binary_tree(&root1),
@@ -181,12 +142,7 @@ mod tests_v2 {
     fn case2_test() {
         let null = -1;
         let root1 = [1, 2, 3].map(Some);
-        let root2 = [1, 3, 2].map(|i| {
-            if null == i {
-                return None;
-            }
-            Some(i)
-        });
+        let root2 = [1, 3, 2].map(|i| (i != null).then_some(i));
         let output = false;
         let ret = Solution::leaf_similar_v2(
             build_binary_tree(&root1),

@@ -10,7 +10,7 @@
 // called). Each element must have the same probability of being returned.
 // You must implement the functions of the class such that each function works
 // in average O(1) time complexity.
-use rand::{rng, RngExt};
+use rand::{RngExt, rng};
 
 use std::cell::RefCell;
 use std::collections::HashMap;
@@ -25,43 +25,37 @@ struct RandomizedSet {
 impl RandomizedSet {
     #[allow(unused)]
     fn insert(&self, val: i32) -> bool {
-        let contains = self.map.borrow().contains_key(&val);
-
-        if contains {
-            false
-        } else {
-            self.map.borrow_mut().insert(val, self.vec.borrow().len());
-            self.vec.borrow_mut().push(val);
-
-            true
+        let mut map = self.map.borrow_mut();
+        let mut vec = self.vec.borrow_mut();
+        match map.entry(val) {
+            std::collections::hash_map::Entry::Occupied(_) => false,
+            std::collections::hash_map::Entry::Vacant(entry) => {
+                entry.insert(vec.len());
+                vec.push(val);
+                true
+            }
         }
     }
 
     #[allow(unused)]
     fn remove(&self, val: i32) -> bool {
-        let contains = self.map.borrow().contains_key(&val);
-
-        if contains {
-            let len = self.vec.borrow().len();
-            let index = *self.map.borrow().get(&val).unwrap();
-            let last_elem = self.vec.borrow()[len - 1];
-            self.vec.borrow_mut()[index] = last_elem;
-            self.map.borrow_mut().insert(last_elem, index);
-            self.vec.borrow_mut().remove(len - 1);
-            self.map.borrow_mut().remove(&val);
-
-            true
-        } else {
-            false
+        let mut map = self.map.borrow_mut();
+        let mut vec = self.vec.borrow_mut();
+        let Some(index) = map.remove(&val) else {
+            return false;
+        };
+        vec.swap_remove(index);
+        if let Some(&moved) = vec.get(index) {
+            map.insert(moved, index);
         }
+        true
     }
 
     #[allow(unused)]
     fn get_random(&self) -> i32 {
+        let vec = self.vec.borrow();
         let mut rng = rng();
-        let hi = self.vec.borrow().len();
-
-        self.vec.borrow()[rng.random_range(0..hi)]
+        vec[rng.random_range(0..vec.len())]
     }
 }
 
@@ -76,12 +70,12 @@ mod tests {
         assert!(!randomized_set.remove(2)); // Returns false as 2 does not exist in the set.
         assert!(randomized_set.insert(2)); // Inserts 2 to the set, returns true. Set now contains [1,2].
         let ret = randomized_set.get_random(); // getRandom() should return either 1 or 2 randomly.
-        assert!(ret == 1 || ret == 2);
+        assert!(matches!(ret, 1 | 2));
         assert!(randomized_set.remove(1)); // Removes 1 from the set, returns true. Set now contains [2].
         assert!(!randomized_set.insert(2)); // 2 was already in the set, so return false.
         assert_eq!(randomized_set.get_random(), 2); // Since 2 is the only
-                                                    // number in the set,
-                                                    // getRandom() will always
-                                                    // return 2.
+        // number in the set,
+        // getRandom() will always
+        // return 2.
     }
 }

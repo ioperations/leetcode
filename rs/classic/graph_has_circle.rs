@@ -8,44 +8,38 @@ impl Solution {
         let num_courses = num_courses as usize;
 
         // 记录顶点入度
-        let mut indegress = vec![0; num_courses];
+        let mut indegree = vec![0; num_courses];
         // 邻接表
         let mut adjacency_list: Vec<Vec<i32>> = vec![vec![]; num_courses];
-        let len = prerequisites.len();
 
-        for item in prerequisites.iter().take(len) {
+        for item in prerequisites {
             let cur_course = item[0];
             let pre_course = item[1];
             // 计算入度
-            indegress[pre_course as usize] += 1;
+            indegree[pre_course as usize] += 1;
             // 构造邻接表
             adjacency_list[cur_course as usize].push(pre_course);
         }
 
-        let mut queue = VecDeque::new();
-
         // 将所有入度为0的顶点入队列
-        for (i, &indegress_is_zero) in
-            indegress.iter().enumerate().take(num_courses)
-        {
-            if indegress_is_zero == 0 {
-                queue.push_back(i);
-            }
-        }
+        let mut queue: VecDeque<usize> = indegree
+            .iter()
+            .enumerate()
+            .filter_map(|(i, &degree)| (degree == 0).then_some(i))
+            .collect();
 
         // 记录访问过的顶点数
         let mut count = 0;
         // 拓扑排序遍历顶点
-        while !queue.is_empty() {
-            let point = queue.pop_front().unwrap();
+        while let Some(point) = queue.pop_front() {
             count += 1;
 
             // 从邻接表里面访问，把从该顶点出发所能到达人顶点的入度减一
             for &neighbor in &adjacency_list[point] {
                 let pre_course = neighbor as usize;
-                indegress[pre_course] -= 1;
+                indegree[pre_course] -= 1;
                 // 入度为0则加入队列
-                if indegress[pre_course] == 0 {
+                if indegree[pre_course] == 0 {
                     queue.push_back(pre_course);
                 }
             }

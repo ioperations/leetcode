@@ -26,13 +26,9 @@ impl Solution {
     pub fn create_grid(m: i32, n: i32) -> Vec<String> {
         let m = m as usize;
         let n = n as usize;
-        let mut grid = Vec::with_capacity(m);
-
-        grid.push(".".repeat(n));
-        let row = "#".repeat(n - 1) + ".";
-        for _ in 1..m {
-            grid.push(row.clone());
-        }
+        let mut grid = vec![".".repeat(n)];
+        let row = format!("{}.", "#".repeat(n - 1));
+        grid.extend(std::iter::repeat_n(row, m - 1));
 
         grid
     }
@@ -47,10 +43,7 @@ mod tests {
         let m = 2;
         let n = 3;
 
-        let output = ["...", "##."]
-            .iter()
-            .map(|v| v.to_string())
-            .collect::<Vec<_>>();
+        let output = ["...", "##."].map(String::from).to_vec();
 
         let ret = Solution::create_grid(m, n);
         assert_eq!(output, ret);
@@ -61,10 +54,7 @@ mod tests {
     fn case2_test() {
         let m = 3;
         let n = 3;
-        let output = ["...", "##.", "##."]
-            .iter()
-            .map(|v| v.to_string())
-            .collect::<Vec<_>>();
+        let output = ["...", "##.", "##."].map(String::from).to_vec();
         let ret = Solution::create_grid(m, n);
         assert_eq!(output, ret);
         // The only valid path is: (0,0) → (0,1) → (1,1) → (1,2) → (2,2)
@@ -74,7 +64,7 @@ mod tests {
     fn case3_test() {
         let m = 1;
         let n = 4;
-        let output = ["...."].iter().map(|v| v.to_string()).collect::<Vec<_>>();
+        let output = ["...."].map(String::from).to_vec();
         let ret = Solution::create_grid(m, n);
         assert_eq!(output, ret);
         // The only valid path is: (0,0) → (0,1) → (0,2) → (0,3)

@@ -49,7 +49,7 @@ impl Solution {
         // establish Even and Odd lists
         let mut odd_head = head?;
         let mut odd_tail = &mut odd_head.next;
-        let Some(mut even_head)  = odd_tail.take() else {
+        let Some(mut even_head) = odd_tail.take() else {
             return Some(odd_head);
         };
         let mut even_tail = &mut even_head.next;
@@ -89,8 +89,7 @@ mod tests {
         let output = [1, 3, 5, 2, 4];
         let list = build_list_from_vec(&head);
         let ret = Solution::odd_even_list(list);
-        let ret = list_into_vec(&ret);
-        assert_eq!(ret, output.to_vec());
+        assert_eq!(list_into_vec(&ret), output);
     }
 
     #[test]
@@ -99,8 +98,7 @@ mod tests {
         let output = [2, 3, 6, 7, 1, 5, 4];
         let list = build_list_from_vec(&head);
         let ret = Solution::odd_even_list(list);
-        let ret = list_into_vec(&ret);
-        assert_eq!(ret, output.to_vec());
+        assert_eq!(list_into_vec(&ret), output);
     }
 
     #[bench]
@@ -110,8 +108,7 @@ mod tests {
         b.iter(|| {
             let list = build_list_from_vec(&head);
             let ret = Solution::odd_even_list(list);
-            let ret = list_into_vec(&ret);
-            assert_eq!(ret, output.to_vec());
+            assert_eq!(list_into_vec(&ret), output);
         });
     }
 }
@@ -128,8 +125,7 @@ mod tests_dummy {
         let output = [1, 3, 5, 2, 4];
         let list = build_list_from_vec(&head);
         let ret = Solution::odd_even_list_dummy(list);
-        let ret = list_into_vec(&ret);
-        assert_eq!(ret, output.to_vec());
+        assert_eq!(list_into_vec(&ret), output);
     }
 
     #[test]
@@ -138,8 +134,7 @@ mod tests_dummy {
         let output = [2, 3, 6, 7, 1, 5, 4];
         let list = build_list_from_vec(&head);
         let ret = Solution::odd_even_list_dummy(list);
-        let ret = list_into_vec(&ret);
-        assert_eq!(ret, output.to_vec());
+        assert_eq!(list_into_vec(&ret), output);
     }
 
     #[bench]
@@ -149,8 +144,7 @@ mod tests_dummy {
         b.iter(|| {
             let list = build_list_from_vec(&head);
             let ret = Solution::odd_even_list_dummy(list);
-            let ret = list_into_vec(&ret);
-            assert_eq!(ret, output.to_vec());
+            assert_eq!(list_into_vec(&ret), output);
         });
     }
 }

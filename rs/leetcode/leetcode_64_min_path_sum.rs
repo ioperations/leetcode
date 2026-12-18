@@ -10,6 +10,7 @@ impl Solution {
     #[allow(unused)]
     pub fn min_path_sum(grid: &[Vec<i32>]) -> i32 {
         use std::collections::HashMap;
+
         fn dp(
             grid: &[Vec<i32>],
             from: (usize, usize),
@@ -39,7 +40,7 @@ impl Solution {
                     ))
             };
 
-            cache.insert((x, y), val);
+            cache.insert(from, val);
             val
         }
 
@@ -55,17 +56,15 @@ mod test {
     #[test]
     fn case1_test() {
         let grid = [vec![1, 3, 1], vec![1, 5, 1], vec![4, 2, 1]];
-        let output = 7;
         let ret = Solution::min_path_sum(&grid);
-        assert_eq!(ret, output);
+        assert_eq!(ret, 7);
         // Explanation: Because the path 1 → 3 → 1 → 1 → 1 minimizes the sum.
     }
 
     #[test]
     fn case2_test() {
         let grid = [vec![1, 2, 3], vec![4, 5, 6]];
-        let output = 12;
         let ret = Solution::min_path_sum(&grid);
-        assert_eq!(ret, output);
+        assert_eq!(ret, 12);
     }
 }

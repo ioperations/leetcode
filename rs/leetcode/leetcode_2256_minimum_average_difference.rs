@@ -15,39 +15,36 @@
 struct Solution;
 impl Solution {
     #[allow(unused)]
+    #[allow(clippy::needless_pass_by_value)]
     pub fn minimum_average_difference(nums: Vec<i32>) -> i32 {
-        let mut sum: i64 = 0;
-        let mut sum_arr = Vec::with_capacity(nums.len());
-
-        for n in nums {
-            sum += n as i64;
-            sum_arr.push(sum);
-        }
+        let sum_arr: Vec<i64> = nums
+            .iter()
+            .scan(0_i64, |sum, &n| {
+                *sum += i64::from(n);
+                Some(*sum)
+            })
+            .collect();
+        let sum = sum_arr.last().copied().unwrap_or(0);
 
         let mut min = i64::MAX;
         let mut min_index = 0;
 
-        for i in 0..sum_arr.len() {
-            let sum_at_index = sum_arr[i];
-
+        for (i, &sum_at_index) in sum_arr.iter().enumerate() {
             let first_avg = sum_at_index / (i as i64 + 1);
-
-            let last_divisor = if (i < sum_arr.len() - 1) {
-                sum_arr.len() - i - 1
+            let last_divisor = if i + 1 < sum_arr.len() {
+                (sum_arr.len() - i - 1) as i64
             } else {
                 1
-            } as i64;
-
+            };
             let last_avg = (sum - sum_at_index) / last_divisor;
-
             let avg = (first_avg - last_avg).abs();
 
-            if (avg < min) {
+            if avg < min {
                 min = avg;
-                min_index = i;
+                min_index = i as i32;
             }
         }
-        min_index as i32
+        min_index
     }
 }
 #[cfg(test)]

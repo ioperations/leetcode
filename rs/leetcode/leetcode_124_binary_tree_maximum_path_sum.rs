@@ -19,36 +19,25 @@ impl Solution {
         fn helper(
             root: Option<&Rc<RefCell<TreeNode<i32>>>>,
         ) -> (Option<i32>, Option<i32>) {
-            if let Some(v) = root {
-                let left = helper(v.borrow().left.as_ref());
-                let right = helper(v.borrow().right.as_ref());
-                let z = v.borrow().val;
-                return match (left, right) {
-                    ((Some(l), Some(v)), (Some(r), Some(v2))) => {
-                        return (
-                            Some(z.max(l + z).max(r + z)),
-                            Some(
-                                v.max(v2)
-                                    .max(l + r + z)
-                                    .max(z)
-                                    .max(l)
-                                    .max(r)
-                                    .max(l + z)
-                                    .max(r + z),
-                            ),
-                        );
-                    }
-                    ((Some(l), Some(v)), (None, None))
-                    | ((None, None), (Some(l), Some(v))) => {
-                        return (Some(z.max(l + z)), Some(v.max(l + z).max(z)));
-                    }
-                    ((None, None), ((None, None))) => {
-                        return (Some(z), Some(z));
-                    }
-                    (_, _) => todo!(),
-                };
-            }
-            (None, None)
+            let Some(node) = root else {
+                return (None, None);
+            };
+            let node = node.borrow();
+            let (left, right) =
+                (helper(node.left.as_ref()), helper(node.right.as_ref()));
+            let z = node.val;
+            let l = left.0.unwrap_or(0);
+            let r = right.0.unwrap_or(0);
+            let down = z.max(l + z).max(r + z);
+            let through = z + l.max(0) + r.max(0);
+            let best = left
+                .1
+                .into_iter()
+                .chain(right.1)
+                .chain([through])
+                .max()
+                .unwrap();
+            (Some(down), Some(best))
         }
         let (a, b) = helper(root);
         a.unwrap().max(b.unwrap())

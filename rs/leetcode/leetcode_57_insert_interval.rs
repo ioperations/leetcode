@@ -18,22 +18,19 @@ impl Solution {
         new_interval: Vec<i32>,
     ) -> Vec<Vec<i32>> {
         let mut answer: Vec<Vec<i32>> = Vec::with_capacity(intervals.len() + 1);
-        let mut i = 0;
-        while i < intervals.len() && intervals[i][1] < new_interval[0] {
-            answer.push(intervals[i].clone());
-            i += 1;
-        }
+        let start =
+            intervals.partition_point(|interval| interval[1] < new_interval[0]);
+        answer.extend(intervals[..start].iter().cloned());
+
         let mut new_interval = new_interval;
-        while i < intervals.len() && intervals[i][0] <= new_interval[1] {
-            new_interval[0] = std::cmp::min(new_interval[0], intervals[i][0]);
-            new_interval[1] = std::cmp::max(new_interval[1], intervals[i][1]);
-            i += 1;
+        let mut end = start;
+        while end < intervals.len() && intervals[end][0] <= new_interval[1] {
+            new_interval[0] = new_interval[0].min(intervals[end][0]);
+            new_interval[1] = new_interval[1].max(intervals[end][1]);
+            end += 1;
         }
         answer.push(new_interval);
-        while i < intervals.len() {
-            answer.push(intervals[i].clone());
-            i += 1;
-        }
+        answer.extend(intervals[end..].iter().cloned());
         answer
     }
 }

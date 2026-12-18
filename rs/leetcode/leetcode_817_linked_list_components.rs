@@ -15,18 +15,20 @@ impl Solution {
         head: &Option<Box<ListNode<i32>>>,
         nums: &[i32],
     ) -> i32 {
-        let nums: HashSet<_> = nums.iter().collect();
-        (0..)
-            .scan(head, |node, _| {
-                node.as_deref().map(|ListNode { val, next }| {
-                    *node = next;
-                    nums.contains(val)
-                })
-            })
-            .take(1000)
-            .fuse()
-            .fold((0, false), |(cnt, pre), b| (i32::from(b && !pre) + cnt, b))
-            .0
+        let nums: HashSet<_> = nums.iter().copied().collect();
+        let mut count = 0;
+        let mut prev_in_nums = false;
+        let mut node = head.as_ref();
+
+        while let Some(n) = node {
+            let in_nums = nums.contains(&n.val);
+            if in_nums && !prev_in_nums {
+                count += 1;
+            }
+            prev_in_nums = in_nums;
+            node = n.next.as_ref();
+        }
+        count
     }
 }
 

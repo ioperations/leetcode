@@ -9,14 +9,14 @@ struct Solution;
 impl Solution {
     #[allow(unused)]
     pub fn climb_stairs(n: i32) -> i32 {
-        let mut vec = vec![0; (n + 1) as usize];
-        vec[0] = 1;
-        vec[1] = 1;
-        for i in (2..=n) {
-            let i: usize = i as usize;
-            vec[i] = vec[i - 1] + vec[i - 2];
+        let n = n as usize;
+        let mut dp = vec![0; n + 1];
+        dp[0] = 1;
+        dp[1] = 1;
+        for i in 2..=n {
+            dp[i] = dp[i - 1] + dp[i - 2];
         }
-        vec[n as usize]
+        dp[n]
     }
 }
 

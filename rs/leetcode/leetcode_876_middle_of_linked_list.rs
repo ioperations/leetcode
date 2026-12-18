@@ -20,12 +20,12 @@ impl Solution {
         while let Some(node) = iter {
             iter = node.next;
 
-            if count == 1 {
-                if let Some(slow_node) = iter_slow {
-                    iter_slow = slow_node.next;
-                    count = 0;
-                }
-            } else {
+            if count == 1
+                && let Some(slow_node) = iter_slow
+            {
+                iter_slow = slow_node.next;
+                count = 0;
+            } else if count != 1 {
                 count += 1;
             }
         }
@@ -39,24 +39,18 @@ impl Solution {
     where
         T: Copy,
     {
-        head.as_ref()?;
-        let head = head.unwrap();
+        let head = head?;
         let mut fast_p = &head;
         let mut slow_p = &head;
-        let mut jump = 0;
-        loop {
-            match fast_p.next {
-                None => break,
-                Some(ref next_node) => {
-                    jump += 1;
-                    if jump % 2 == 0 {
-                        slow_p = slow_p.next.as_ref().unwrap();
-                    }
-                    fast_p = next_node;
-                }
+        let mut jump = 0usize;
+        while let Some(next_node) = fast_p.next.as_ref() {
+            jump += 1;
+            if jump.is_multiple_of(2) {
+                slow_p = slow_p.next.as_ref().unwrap();
             }
+            fast_p = next_node;
         }
-        if jump % 2 == 1 {
+        if !jump.is_multiple_of(2) {
             slow_p = slow_p.next.as_ref().unwrap();
         }
 
@@ -76,23 +70,17 @@ impl Solution {
     {
         let mut old_head = old_head;
         let mut new_tail = new_head;
-        loop {
-            match old_head.next {
-                None => break,
-                Some(ref next_node) => {
-                    let mut new_node = ListNode::new(next_node.val);
-                    new_tail.next = Some(Box::new(new_node));
+        while let Some(next_node) = old_head.next.as_ref() {
+            let new_node = ListNode::new(next_node.val);
+            new_tail.next = Some(Box::new(new_node));
 
-                    // the '{}' around 'new_tail' is used to move (but not
-                    // borrow) it into a temporary variable,
-                    // so we are free to set new value to the original variable,
-                    // without causing an "already borrowed"
-                    // error. see: https://stackoverflow.com/questions/37986640/cannot-obtain-a-mutable-reference-when-iterating-a-recursive-structure-cannot-b
-                    new_tail = { new_tail }.next.as_mut().unwrap();
+            // the '{}' around 'new_tail' is used to move (but not borrow) it
+            // into a temporary variable, so we are free to set new value to
+            // the original variable, without causing an "already borrowed"
+            // error. see: https://stackoverflow.com/questions/37986640/cannot-obtain-a-mutable-reference-when-iterating-a-recursive-structure-cannot-b
+            new_tail = { new_tail }.next.as_mut().unwrap();
 
-                    old_head = next_node;
-                }
-            }
+            old_head = next_node;
         }
     }
 }
@@ -105,30 +93,28 @@ mod tests {
 
     #[test]
     fn case1_test() {
-        let head = vec![1, 2, 3, 4, 5];
-        let output = vec![3, 4, 5];
+        let head = [1, 2, 3, 4, 5];
+        let output = [3, 4, 5];
         let head = build_list_from_vec(&head);
         let ret = Solution::middle_node(head);
-        let ret = list_into_vec(&ret);
-        assert_eq!(ret, output);
+        assert_eq!(list_into_vec(&ret), output);
         // Explanation: The middle node of the list is node 3.
     }
 
     #[test]
     fn case2_test() {
-        let head = vec![1, 2, 3, 4, 5, 6];
-        let output = vec![4, 5, 6];
+        let head = [1, 2, 3, 4, 5, 6];
+        let output = [4, 5, 6];
         let head = build_list_from_vec(&head);
         let ret = Solution::middle_node(head);
-        let ret = list_into_vec(&ret);
-        assert_eq!(ret, output);
+        assert_eq!(list_into_vec(&ret), output);
         // Explanation: Since the list has two middle nodes with values 3 and 4,
         // we return the second one.
     }
 
     #[bench]
     fn bench_v1(b: &mut test::Bencher) {
-        let head = vec![1, 2, 3, 4, 5, 6];
+        let head = [1, 2, 3, 4, 5, 6];
         b.iter(|| {
             let head = build_list_from_vec(&head);
             Solution::middle_node(head);
@@ -144,30 +130,28 @@ mod testsv2 {
 
     #[test]
     fn case1_test() {
-        let head = vec![1, 2, 3, 4, 5];
-        let output = vec![3, 4, 5];
+        let head = [1, 2, 3, 4, 5];
+        let output = [3, 4, 5];
         let head = build_list_from_vec(&head);
         let ret = Solution::middle_node_v2(head);
-        let ret = list_into_vec(&ret);
-        assert_eq!(ret, output);
+        assert_eq!(list_into_vec(&ret), output);
         // Explanation: The middle node of the list is node 3.
     }
 
     #[test]
     fn case2_test() {
-        let head = vec![1, 2, 3, 4, 5, 6];
-        let output = vec![4, 5, 6];
+        let head = [1, 2, 3, 4, 5, 6];
+        let output = [4, 5, 6];
         let head = build_list_from_vec(&head);
         let ret = Solution::middle_node_v2(head);
-        let ret = list_into_vec(&ret);
-        assert_eq!(ret, output);
+        assert_eq!(list_into_vec(&ret), output);
         // Explanation: Since the list has two middle nodes with values 3 and 4,
         // we return the second one.
     }
 
     #[bench]
     fn bench_v2(b: &mut test::Bencher) {
-        let head = vec![1, 2, 3, 4, 5, 6];
+        let head = [1, 2, 3, 4, 5, 6];
         b.iter(|| {
             let head = build_list_from_vec(&head);
             Solution::middle_node_v2(head);

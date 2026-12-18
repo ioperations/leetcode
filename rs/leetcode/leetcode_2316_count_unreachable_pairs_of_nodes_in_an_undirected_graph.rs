@@ -13,13 +13,9 @@ struct UnionFind {
 impl UnionFind {
     #[allow(unused)]
     fn new(n: i32) -> UnionFind {
-        let mut parent = vec![0; n as _];
-
-        for i in 0..n {
-            parent[i as usize] = i;
+        UnionFind {
+            p: (0..n).collect(),
         }
-
-        UnionFind { p: parent }
     }
 
     #[allow(unused)]
@@ -62,12 +58,12 @@ impl Solution {
                 matrix[from].push(to);
             }
         }
-        let mut ret = 0;
 
-        for (k, v) in edges.iter().enumerate() {
-            ret += (n - k) as i64 - v.len() as i64;
-        }
-        ret
+        edges
+            .iter()
+            .enumerate()
+            .map(|(k, v)| (n - k) as i64 - v.len() as i64)
+            .sum()
     }
 
     #[allow(unused)]
@@ -85,20 +81,20 @@ impl Solution {
             uf.union(u, v);
         }
 
-        let mut counts = vec![0; n as _];
+        let mut counts = vec![0_i32; n as usize];
         for v in 0..n {
             let i = uf.find(v) as usize;
             counts[i] += 1;
         }
 
-        let mut res = 0;
-
-        for v in counts {
-            let (a, b) = (v as i64, n as i64);
-            res += (a * (b - a));
-        }
-
-        res / 2
+        counts
+            .into_iter()
+            .map(|v| {
+                let a = i64::from(v);
+                a * (i64::from(n) - a)
+            })
+            .sum::<i64>()
+            / 2
     }
 }
 

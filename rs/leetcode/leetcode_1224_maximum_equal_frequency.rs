@@ -12,23 +12,23 @@ struct Solution;
 impl Solution {
     #[allow(unused)]
     pub fn max_equal_freq(nums: &[i32]) -> i32 {
-        let mut count = vec![0i32; 100_001];
-        let mut freq = vec![0i32; 100_001];
-        let n = nums.len();
+        let mut count = vec![0_i32; 100_001];
+        let mut freq = vec![0_i32; 100_001];
+        let n = nums.len() as i32;
         let mut ans = 0;
-        for i in 1..=n {
-            let a = nums[i - 1];
-            let mut c = count[a as usize];
-            freq[c as usize] -= 1;
-            c += 1;
+        for (index, &a) in nums.iter().enumerate() {
+            let i = index as i32 + 1;
+            let old = count[a as usize];
+            freq[old as usize] -= 1;
+            let c = old + 1;
             count[a as usize] = c;
             freq[c as usize] += 1;
-            if freq[c as usize] * c == i as i32 && i < n {
-                ans = i as i32 + 1;
+            if freq[c as usize] * c == i && i < n {
+                ans = i + 1;
             }
-            let d = i as i32 - freq[c as usize] * c;
+            let d = i - freq[c as usize] * c;
             if (d == c + 1 || d == 1) && freq[d as usize] == 1 {
-                ans = i as i32;
+                ans = i;
             }
         }
         ans

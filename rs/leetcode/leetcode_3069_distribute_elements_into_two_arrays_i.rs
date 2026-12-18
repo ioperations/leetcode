@@ -29,7 +29,7 @@ impl Solution {
         left.reserve(size);
         right.reserve(size);
 
-        for &v in &nums[2..size] {
+        for &v in nums.iter().skip(2) {
             if left_back > right_back {
                 left.push(v);
                 left_back = v;
@@ -50,7 +50,7 @@ mod tests {
 
     #[test]
     fn case1_test() {
-        let nums = vec![2, 1, 3];
+        let nums = [2, 1, 3];
         let ret = Solution::result_array(&nums);
         let output = vec![2, 3, 1];
         assert_eq!(output, ret);
@@ -63,7 +63,7 @@ mod tests {
 
     #[test]
     fn case2_test() {
-        let nums = vec![5, 4, 3, 8];
+        let nums = [5, 4, 3, 8];
         let ret = Solution::result_array(&nums);
         let output = vec![5, 3, 4, 8];
         assert_eq!(output, ret);

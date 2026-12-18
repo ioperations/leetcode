@@ -18,22 +18,24 @@ struct Solution;
 impl Solution {
     #[allow(unused)]
     pub fn total_fruit(fruits: &[i32]) -> i32 {
-        use std::cmp::max;
         use std::collections::HashMap;
-        let mut ans: i32 = 0;
-        let mut map: HashMap<i32, i32> = HashMap::new();
+
+        let mut ans = 0;
+        let mut counts: HashMap<i32, usize> = HashMap::new();
         let mut left = 0;
-        for right in 0..fruits.len() {
-            let count = map.entry(fruits[right]).or_insert(0);
-            *count += 1;
-            while map.len() > 2 {
-                map.entry(fruits[left]).and_modify(|x| *x -= 1);
-                if *(map.get(&fruits[left]).unwrap()) == 0 {
-                    map.remove(&fruits[left]);
+        for (right, &fruit) in fruits.iter().enumerate() {
+            *counts.entry(fruit).or_insert(0) += 1;
+            while counts.len() > 2 {
+                let left_fruit = fruits[left];
+                if let Some(count) = counts.get_mut(&left_fruit) {
+                    *count -= 1;
+                    if *count == 0 {
+                        counts.remove(&left_fruit);
+                    }
                 }
                 left += 1;
             }
-            ans = max(ans, (right - left + 1) as i32);
+            ans = ans.max((right - left + 1) as i32);
         }
         ans
     }

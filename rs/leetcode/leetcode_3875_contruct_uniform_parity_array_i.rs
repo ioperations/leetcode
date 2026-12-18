@@ -20,7 +20,7 @@ struct Solution;
 
 impl Solution {
     #[allow(unused)]
-    pub fn uniform_array(nums1: &[i32]) -> bool {
+    pub fn uniform_array(_nums1: &[i32]) -> bool {
         true
     }
 }
@@ -31,7 +31,7 @@ mod tests {
 
     #[test]
     fn case1_test() {
-        let nums = vec![2, 3];
+        let nums = [2, 3];
         let output = true;
         let ret = Solution::uniform_array(&nums);
         assert_eq!(output, ret);
@@ -42,7 +42,7 @@ mod tests {
 
     #[test]
     fn case2_test() {
-        let nums = vec![4, 6];
+        let nums = [4, 6];
         let output = true;
         let ret = Solution::uniform_array(&nums);
         assert_eq!(output, ret);

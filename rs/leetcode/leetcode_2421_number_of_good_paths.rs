@@ -49,10 +49,11 @@ impl Solution {
         // only build connection from big val -> small val
         let mut adj = vec![vec![]; n];
         for edge in edges {
-            if vals[edge[0] as usize] >= vals[edge[1] as usize] {
-                adj[edge[0] as usize].push(edge[1] as usize);
+            let (a, b) = (edge[0] as usize, edge[1] as usize);
+            if vals[a] >= vals[b] {
+                adj[a].push(b);
             } else {
-                adj[edge[1] as usize].push(edge[0] as usize);
+                adj[b].push(a);
             }
         }
 
@@ -65,7 +66,7 @@ impl Solution {
         // union find stuff
         let mut uf: Vec<_> = (0..n).collect();
         let mut ret = n;
-        for (val, idx_arr) in val_to_idx {
+        for idx_arr in val_to_idx.into_values() {
             // add new nodes into union
             for &idx in &idx_arr {
                 for &node in &adj[idx] {
@@ -81,11 +82,11 @@ impl Solution {
                     .and_modify(|count| *count += 1)
                     .or_insert(1);
             }
-            for (_, count) in group {
+            for count in group.into_values() {
                 ret += count * (count - 1) / 2;
             }
         }
-        ret as _
+        ret as i32
     }
 }
 

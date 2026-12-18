@@ -9,8 +9,6 @@
 // prefix) Returns true if there is a previously inserted string word that has
 // the prefix prefix, and false otherwise.
 
-use std::boxed::Box;
-
 #[allow(unused)]
 #[derive(Debug)]
 struct TrieNode {
@@ -22,7 +20,7 @@ struct TrieNode {
 impl TrieNode {
     #[allow(unused)]
     fn new(c_byte: u8) -> Self {
-        TrieNode {
+        Self {
             c_byte,
             is_word: false,
             children: Default::default(),
@@ -39,7 +37,7 @@ struct Trie {
 impl Trie {
     #[allow(unused)]
     fn new() -> Self {
-        Trie {
+        Self {
             head: TrieNode::new(b'\0'),
         }
     }
@@ -50,8 +48,8 @@ impl Trie {
         let mut curr: &mut TrieNode = &mut self.head;
         for b in word.bytes() {
             let e_byte = Self::e_byte(b);
-            let node = TrieNode::new(e_byte);
-            curr = curr.children[e_byte as usize].get_or_insert(Box::new(node));
+            curr = curr.children[e_byte as usize]
+                .get_or_insert_with(|| Box::new(TrieNode::new(e_byte)));
         }
         curr.is_word = true;
     }
@@ -59,10 +57,7 @@ impl Trie {
     /// Returns if the word is in the trie.
     #[allow(unused)]
     fn search(&self, word: &str) -> bool {
-        match self.search_node(word) {
-            Some(node) => node.is_word,
-            None => false,
-        }
+        self.search_node(word).is_some_and(|node| node.is_word)
     }
 
     /// Returns if there is any word in the trie that starts with the given
@@ -72,16 +67,12 @@ impl Trie {
         self.search_node(prefix).is_some()
     }
 
-    #[allow(clippy::question_mark)]
     #[allow(unused)]
     fn search_node(&self, prefix: &str) -> Option<&TrieNode> {
         let mut curr: &TrieNode = &self.head;
         for b in prefix.bytes() {
             let e_byte = Self::e_byte(b);
-            match &curr.children[e_byte as usize] {
-                Some(node) => curr = node,
-                None => return None,
-            }
+            curr = curr.children[e_byte as usize].as_deref()?;
         }
 
         Some(curr)
@@ -107,14 +98,10 @@ mod test {
         // null, true] Explanation
         let mut trie = Trie::new();
         trie.insert("apple");
-        let ret = trie.search("apple"); // return True
-        assert!(ret);
-        let ret = trie.search("app"); // return False
-        assert!(!ret);
-        let ret = trie.starts_with("app"); // return True
-        assert!(ret);
+        assert!(trie.search("apple"));
+        assert!(!trie.search("app"));
+        assert!(trie.starts_with("app"));
         trie.insert("app");
-        let ret = trie.search("app"); // return True
-        assert!(ret);
+        assert!(trie.search("app"));
     }
 }

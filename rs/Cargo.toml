@@ -14,18 +14,20 @@ path="lib.rs"
 # rbtree = "0.1"
 # pbr = "1.0.4"
 # reqwest = { version = "0.11", features = ["json"] }
-tokio = { version = "1", features = ["full"] }
 backtrace = "0"
 automod = "1"
 rand = "0"
+tracing = "0"
+itertools = "0.16"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full"] }
 actix = "0"
 futures = "0"
 rayon = "1"
 hashbrown = "0"
-tracing = "0"
 tracing-subscriber = { version = "0"}
 ctor = "1"
-itertools = "0.16"
 
 #
 #[[bin]]

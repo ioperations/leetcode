@@ -52,25 +52,22 @@ mod test {
     use super::super::leetcode_linklist::list_into_vec;
     use super::*;
 
+    fn partition_to_vec(head: &[i32], x: i32) -> Vec<i32> {
+        let root = build_list_from_vec(head);
+        let ret = Solution::partition(root, x);
+        list_into_vec(&ret)
+    }
+
     #[test]
     fn case1_test() {
-        let head = [1, 4, 3, 2, 5, 2];
-        let x = 3;
-        let root = build_list_from_vec(&head);
-        let ret = Solution::partition(root, x);
-        let ret = list_into_vec(&ret);
-        let output: Vec<i32> = [1, 2, 2, 4, 3, 5].into();
-        assert_eq!(output, ret);
+        assert_eq!(
+            partition_to_vec(&[1, 4, 3, 2, 5, 2], 3),
+            [1, 2, 2, 4, 3, 5]
+        );
     }
 
     #[test]
     fn case2_test() {
-        let head = [2, 1];
-        let x = 2;
-        let root = build_list_from_vec(&head);
-        let ret = Solution::partition(root, x);
-        let ret = list_into_vec(&ret);
-        let output: Vec<i32> = [1, 2].into();
-        assert_eq!(output, ret);
+        assert_eq!(partition_to_vec(&[2, 1], 2), [1, 2]);
     }
 }

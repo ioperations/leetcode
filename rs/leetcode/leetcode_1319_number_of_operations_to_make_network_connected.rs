@@ -28,13 +28,8 @@ impl Solution {
             Self::join(con[0] as usize, con[1] as usize, &mut uf);
         }
 
-        let mut count = 0;
-        for i in 0..n {
-            if Self::find(i, &mut uf) == i {
-                count += 1;
-            }
-        }
-        count - 1
+        let count = (0..n).filter(|&i| Self::find(i, &mut uf) == i).count();
+        count as i32 - 1
     }
 
     #[allow(unused)]

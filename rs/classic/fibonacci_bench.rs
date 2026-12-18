@@ -1,6 +1,6 @@
 #[allow(unused)]
 fn fibonacci(n: u32) -> u32 {
-    if n == 0 || n == 1 {
+    if n <= 1 {
         1
     } else {
         let mut i = 0;
@@ -8,13 +8,7 @@ fn fibonacci(n: u32) -> u32 {
         let mut last: i32 = 0;
         let mut curr: i32 = 1;
         while i < n - 1 {
-            sum = {
-                if let Some(sum) = last.checked_add(curr) {
-                    sum
-                } else {
-                    last
-                }
-            };
+            sum = last.checked_add(curr).unwrap_or(last);
             last = curr;
             curr = sum;
             i += 1;
@@ -29,33 +23,23 @@ mod tests {
     use futures::future::join_all;
     extern crate test;
 
-    static BENCH_SIZE: u32 = 1000;
+    const BENCH_SIZE: u32 = 1000;
+
+    fn checked_sum(acc: u32, e: u32) -> u32 {
+        acc.checked_add(e).unwrap_or(acc)
+    }
+
+    fn sum_fibonacci() -> u32 {
+        (0..BENCH_SIZE).map(fibonacci).reduce(checked_sum).unwrap()
+    }
 
     #[bench]
     fn bench_sync(b: &mut test::Bencher) {
-        let value: u32 = (0..BENCH_SIZE)
-            .map(fibonacci)
-            .reduce(|acc, e| {
-                if let Some(res) = acc.checked_add(e) {
-                    res
-                } else {
-                    acc
-                }
-            })
-            .unwrap();
+        let value = sum_fibonacci();
         println!("value is  {value}");
 
         b.iter(|| {
-            let res = (0..BENCH_SIZE)
-                .map(fibonacci)
-                .reduce(|acc, e| {
-                    if let Some(res) = acc.checked_add(e) {
-                        res
-                    } else {
-                        acc
-                    }
-                })
-                .unwrap();
+            let res = sum_fibonacci();
             assert_eq!(res, value);
         });
     }
@@ -64,29 +48,17 @@ mod tests {
 
     #[bench]
     fn bench_simd_sync(b: &mut test::Bencher) {
-        let value: u32 = (0..BENCH_SIZE).into_par_iter().map(fibonacci).reduce(
-            || 0_u32,
-            |acc, e| {
-                if let Some(res) = acc.checked_add(e) {
-                    res
-                } else {
-                    acc
-                }
-            },
-        );
+        let value: u32 = (0..BENCH_SIZE)
+            .into_par_iter()
+            .map(fibonacci)
+            .reduce(|| 0_u32, checked_sum);
         println!("value is  {value}");
 
         b.iter(|| {
-            let res = (0..BENCH_SIZE).into_par_iter().map(fibonacci).reduce(
-                || 0_u32,
-                |acc, e| {
-                    if let Some(res) = acc.checked_add(e) {
-                        res
-                    } else {
-                        acc
-                    }
-                },
-            );
+            let res = (0..BENCH_SIZE)
+                .into_par_iter()
+                .map(fibonacci)
+                .reduce(|| 0_u32, checked_sum);
             assert_eq!(res, value);
         });
     }
@@ -121,16 +93,7 @@ mod tests {
         }
 
         {
-            let value: u32 = (0..BENCH_SIZE)
-                .map(fibonacci)
-                .reduce(|acc, e| {
-                    if let Some(res) = acc.checked_add(e) {
-                        res
-                    } else {
-                        acc
-                    }
-                })
-                .unwrap();
+            let value = sum_fibonacci();
 
             println!("value is  {value}");
             let system = System::new();
@@ -143,13 +106,7 @@ mod tests {
                     .await
                     .into_iter()
                     .map(|v| v.unwrap().unwrap())
-                    .reduce(|acc, e| {
-                        if let Some(res) = acc.checked_add(e) {
-                            res
-                        } else {
-                            acc
-                        }
-                    })
+                    .reduce(checked_sum)
                     .unwrap();
                     assert_eq!(res, value);
                 });

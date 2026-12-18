@@ -8,41 +8,24 @@ mod str {
             return edit_distance_fn(b, a);
         }
         // handle special case of 0 length
-        if len_a == 0 {
-            return len_b;
-        } else if len_b == 0 {
+        if len_b == 0 {
             return len_a;
         }
 
         let len_b = len_b + 1;
 
-        let mut pre;
-        let mut tmp;
-        let mut cur = vec![0; len_b];
-
         // initialize string b
-        #[allow(clippy::needless_range_loop)]
-        for i in 1..len_b {
-            cur[i] = i;
-        }
+        let mut cur: Vec<usize> = (0..len_b).collect();
 
         // calculate edit distance
         for (i, ca) in a.chars().enumerate() {
             // get first column for this row
-            pre = cur[0];
+            let mut pre = cur[0];
             cur[0] = i + 1;
             for (j, cb) in b.chars().enumerate() {
-                tmp = cur[j + 1];
-                cur[j + 1] = std::cmp::min(
-                    // deletion
-                    tmp + 1,
-                    std::cmp::min(
-                        // insertion
-                        cur[j] + 1,
-                        // match or substitution
-                        pre + usize::from(ca != cb),
-                    ),
-                );
+                let tmp = cur[j + 1];
+                cur[j + 1] =
+                    (tmp + 1).min(cur[j] + 1).min(pre + usize::from(ca != cb));
                 pre = tmp;
             }
         }

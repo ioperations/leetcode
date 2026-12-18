@@ -15,28 +15,22 @@ impl Solution {
 
     #[allow(unused)]
     fn max_area(heights: &[i32]) -> i32 {
-        let n = heights.len();
-        if n == 0 {
+        let Some(&first) = heights.first() else {
             return 0;
-        }
-        if n == 1 {
-            return heights[0];
+        };
+        if heights.len() == 1 {
+            return first;
         }
 
-        let i = 0;
-        let j = n - 1;
-        let pivot = {
-            let mut res = usize::midpoint(i, j);
-            for i in 0..n {
-                if heights[i] < heights[res] {
-                    res = i;
-                }
-            }
-            res
-        };
-        let mut res = heights[pivot] * (j - i + 1) as i32;
-        res = res.max(Self::max_area(&heights[i..pivot]));
-        res = res.max(Self::max_area(&heights[(pivot + 1)..=j]));
+        let pivot = heights.iter().enumerate().fold(
+            heights.len() / 2,
+            |res, (i, &h)| {
+                if h < heights[res] { i } else { res }
+            },
+        );
+        let mut res = heights[pivot] * heights.len() as i32;
+        res = res.max(Self::max_area(&heights[..pivot]));
+        res = res.max(Self::max_area(&heights[pivot + 1..]));
         res
     }
 
@@ -46,37 +40,20 @@ impl Solution {
     // Space Complexity:   O(`len_hts`)
     #[allow(unused)]
     pub fn largest_rectangle_area_v2(heights: &[i32]) -> i32 {
-        let len_hts: usize = heights.len();
-        let mut stk: VecDeque<usize> = VecDeque::new();
-        let mut largest: i32 = 0;
-        let mut idx: usize = 0;
-        while idx < len_hts {
-            while !stk.is_empty()
-                && heights[idx] < heights[*stk.back().unwrap()]
-            {
-                let shortest = heights[stk.pop_back().unwrap()];
-                let width = (idx
-                    - if stk.is_empty() {
-                        0
-                    } else {
-                        stk.back().unwrap() + 1
-                    }) as i32;
-                let area = shortest * width;
-                largest = std::cmp::max(largest, area);
+        let len_hts = heights.len();
+        let mut stk = VecDeque::new();
+        let mut largest = 0;
+        for (idx, &height) in heights.iter().enumerate() {
+            while stk.back().is_some_and(|&top| height < heights[top]) {
+                let top = stk.pop_back().unwrap();
+                let left = stk.back().map_or(0, |&i| i + 1);
+                largest = largest.max(heights[top] * (idx - left) as i32);
             }
             stk.push_back(idx);
-            idx += 1;
         }
-        while !stk.is_empty() {
-            let shortest = heights[stk.pop_back().unwrap()];
-            let width = (len_hts
-                - if stk.is_empty() {
-                    0
-                } else {
-                    stk.back().unwrap() + 1
-                }) as i32;
-            let area = shortest * width;
-            largest = std::cmp::max(largest, area);
+        while let Some(top) = stk.pop_back() {
+            let left = stk.back().map_or(0, |&i| i + 1);
+            largest = largest.max(heights[top] * (len_hts - left) as i32);
         }
         largest
     }

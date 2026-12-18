@@ -14,7 +14,7 @@ impl Solution {
     fn sum(mut num: i32) -> usize {
         let mut ret = 0;
         while num > 0 {
-            ret += num as usize % 10;
+            ret += (num % 10) as usize;
             num /= 10;
         }
         ret
@@ -22,12 +22,10 @@ impl Solution {
 
     #[allow(unused)]
     pub fn smallest_index(nums: &[i32]) -> i32 {
-        for (index, &v) in nums.iter().enumerate() {
-            if Solution::sum(v) == index {
-                return index as i32;
-            }
-        }
-        -1
+        nums.iter()
+            .enumerate()
+            .position(|(index, &v)| Solution::sum(v) == index)
+            .map_or(-1, |index| index as i32)
     }
 }
 
@@ -37,7 +35,7 @@ mod test {
 
     #[test]
     fn case1_test() {
-        let nums = vec![1, 3, 2];
+        let nums = [1, 3, 2];
         let output = 2;
         let ret = Solution::smallest_index(&nums);
         assert_eq!(output, ret);
@@ -47,7 +45,7 @@ mod test {
 
     #[test]
     fn case2_test() {
-        let nums = vec![1, 10, 11];
+        let nums = [1, 10, 11];
         let output = 1;
         let ret = Solution::smallest_index(&nums);
         assert_eq!(output, ret);
@@ -59,7 +57,7 @@ mod test {
 
     #[test]
     fn case3_test() {
-        let nums = vec![1, 2, 3];
+        let nums = [1, 2, 3];
         let output = -1;
         let ret = Solution::smallest_index(&nums);
         assert_eq!(output, ret);

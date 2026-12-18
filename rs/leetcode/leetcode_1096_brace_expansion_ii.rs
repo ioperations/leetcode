@@ -48,8 +48,7 @@ impl Solution {
     // A "concat" is a run of one or more factors, glued together with
     // cartesian-product concatenation. It ends when we hit ',', '}', or EOF.
     fn parse_concat(chars: &[char], idx: &mut usize) -> HashSet<String> {
-        let mut result: HashSet<String> = HashSet::new();
-        result.insert(String::new());
+        let mut result = HashSet::from([String::new()]);
 
         while *idx < chars.len() && chars[*idx] != ',' && chars[*idx] != '}' {
             let factor = Self::parse_factor(chars, idx);
@@ -67,8 +66,7 @@ impl Solution {
             *idx += 1; // consume '}'
             set
         } else {
-            let mut s = HashSet::new();
-            s.insert(chars[*idx].to_string());
+            let s = HashSet::from([chars[*idx].to_string()]);
             *idx += 1;
             s
         }
@@ -93,13 +91,9 @@ impl Solution {
         a: &HashSet<String>,
         b: &HashSet<String>,
     ) -> HashSet<String> {
-        let mut result = HashSet::with_capacity(a.len() * b.len());
-        for x in a {
-            for y in b {
-                result.insert(format!("{x}{y}"));
-            }
-        }
-        result
+        a.iter()
+            .flat_map(|x| b.iter().map(move |y| format!("{x}{y}")))
+            .collect()
     }
 }
 
@@ -109,23 +103,19 @@ mod tests {
 
     #[test]
     fn case1_test() {
-        let expression = "{a,b}{c,{d,e}}".to_string();
+        let expression = "{a,b}{c,{d,e}}";
         let output = ["ac", "ad", "ae", "bc", "bd", "be"]
-            .iter()
-            .map(|&v| v.to_string())
-            .collect::<Vec<_>>();
-        let ret = Solution::brace_expansion_ii(&expression);
+            .map(String::from)
+            .to_vec();
+        let ret = Solution::brace_expansion_ii(expression);
         assert_eq!(output, ret);
     }
 
     #[test]
     fn case2_test() {
-        let expression = "{{a,z},a{b,c},{ab,z}}".to_string();
-        let output = ["a", "ab", "ac", "z"]
-            .iter()
-            .map(|&v| v.to_string())
-            .collect::<Vec<_>>();
-        let ret = Solution::brace_expansion_ii(&expression);
+        let expression = "{{a,z},a{b,c},{ab,z}}";
+        let output = ["a", "ab", "ac", "z"].map(String::from).to_vec();
+        let ret = Solution::brace_expansion_ii(expression);
         assert_eq!(output, ret);
         // Each distinct word is written only once in the final answer.
     }

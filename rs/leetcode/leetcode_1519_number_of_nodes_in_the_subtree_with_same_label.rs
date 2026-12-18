@@ -28,35 +28,39 @@ impl Solution {
         use std::collections::{HashMap, HashSet};
 
         fn dfs(
-            map: &mut HashMap<usize, Vec<usize>>,
-            labels: &str,
+            map: &HashMap<usize, Vec<usize>>,
+            labels: &[u8],
             x: usize,
             visited: &mut HashSet<usize>,
-            ans: &mut Vec<i32>,
+            ans: &mut [i32],
         ) -> [i32; 26] {
-            let mut vec = [0; 26];
-            if visited.insert(x) {
-                for e in map.entry(x).or_default().clone() {
-                    let v = dfs(map, labels, e, visited, ans);
-                    for i in 0..26 {
-                        vec[i] += v[i];
+            let mut counts = [0; 26];
+            if !visited.insert(x) {
+                return counts;
+            }
+            if let Some(neighbors) = map.get(&x) {
+                for &e in neighbors {
+                    let child = dfs(map, labels, e, visited, ans);
+                    for (total, count) in counts.iter_mut().zip(child) {
+                        *total += count;
                     }
                 }
-                let ch = labels.as_bytes()[x];
-                vec[(ch - b'a') as usize] += 1;
-                ans[x] = vec[(ch - b'a') as usize];
             }
-            vec
+            let idx = (labels[x] - b'a') as usize;
+            counts[idx] += 1;
+            ans[x] = counts[idx];
+            counts
         }
 
         let mut map = HashMap::<usize, Vec<usize>>::new();
         for e in edges {
-            map.entry(e[0] as usize).or_default().push(e[1] as usize);
-            map.entry(e[1] as usize).or_default().push(e[0] as usize);
+            let (a, b) = (e[0] as usize, e[1] as usize);
+            map.entry(a).or_default().push(b);
+            map.entry(b).or_default().push(a);
         }
         let mut visited = HashSet::<usize>::new();
         let mut ans = vec![0; n as usize];
-        dfs(&mut map, labels, 0, &mut visited, &mut ans);
+        dfs(&map, labels.as_bytes(), 0, &mut visited, &mut ans);
         ans
         // Self::count_sub_trees_clippy(n, &edges, &labels)
     }
@@ -78,7 +82,7 @@ mod tests {
             vec![2, 6],
         ];
         let labels = "abaedcd";
-        let output = [2, 1, 1, 1, 1, 1, 1].to_vec();
+        let output = vec![2, 1, 1, 1, 1, 1, 1];
         // Explanation: Node 0 has label 'a' and its sub-tree has node 2 with
         // label 'a' as well, thus the answer is 2. Notice that any node is part
         // of its sub-tree. Node 1 has a label 'b'. The sub-tree of node
@@ -93,7 +97,7 @@ mod tests {
         let n = 4;
         let edges = [vec![0, 1], vec![1, 2], vec![0, 3]];
         let labels = "bbbb";
-        let output = [4, 2, 1, 1].to_vec();
+        let output = vec![4, 2, 1, 1];
         // The sub-tree of node 2 contains only node 2, so the answer is 1.
         // The sub-tree of node 3 contains only node 3, so the answer is 1.
         // The sub-tree of node 1 contains nodes 1 and 2, both have label 'b',
@@ -108,7 +112,7 @@ mod tests {
         let n = 5;
         let edges = [vec![0, 1], vec![0, 2], vec![1, 3], vec![0, 4]];
         let labels = "aabab";
-        let output = [3, 2, 1, 1, 1].to_vec();
+        let output = vec![3, 2, 1, 1, 1];
         let ret = Solution::count_sub_trees(n, &edges, labels);
         assert_eq!(ret, output);
     }

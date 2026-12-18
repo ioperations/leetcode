@@ -7,15 +7,13 @@ struct Solution;
 
 impl Solution {
     #[allow(unused)]
-    pub fn first_missing_positive(nums: Vec<i32>) -> i32 {
+    pub fn first_missing_positive(mut nums: Vec<i32>) -> i32 {
         // swap method
         // postive -> arr[postive-1]
-
-        let mut nums = nums;
         for i in 0..nums.len() {
-            while (nums[i] > 0)
-                && (nums[i] < nums.len() as i32)
-                && (nums[i] != i as i32 + 1)
+            while nums[i] > 0
+                && nums[i] < nums.len() as i32
+                && nums[i] != i as i32 + 1
             {
                 let j = nums[i] as usize - 1;
                 if nums[j] == nums[i] {
@@ -25,13 +23,12 @@ impl Solution {
             }
         }
 
-        for (i, value) in nums.iter().enumerate() {
-            if i as i32 + 1 != *value {
-                return i as i32 + 1;
-            }
-        }
-
-        nums.len() as i32 + 1
+        nums.iter()
+            .enumerate()
+            .find_map(|(i, &value)| {
+                (value != i as i32 + 1).then_some(i as i32 + 1)
+            })
+            .unwrap_or(nums.len() as i32 + 1)
     }
 }
 

@@ -9,10 +9,10 @@ struct Solution;
 #[allow(unused)]
 impl Solution {
     pub fn daily_temperatures(temperatures: &[i32]) -> Vec<i32> {
-        let mut stack = vec![];
+        let mut stack = Vec::new();
         let mut res = vec![0; temperatures.len()];
 
-        for (j, temp) in temperatures.iter().enumerate() {
+        for (j, &temp) in temperatures.iter().enumerate() {
             while let Some((last_temp, i)) = stack.pop() {
                 if temp > last_temp {
                     res[i] = (j - i) as i32;

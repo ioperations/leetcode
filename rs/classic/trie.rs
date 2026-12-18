@@ -28,40 +28,28 @@ where
 
     #[allow(unused)]
     fn insert(&mut self, path: &[K], v: V) {
-        if path.is_empty() {
-            match self.value {
-                Some(_) => {
-                    let bt = Backtrace::new();
-                    println!("{bt:?}");
-                    panic!("key exists")
-                }
-                None => {
-                    self.value = Some(v);
-                }
+        let Some((first, rest)) = path.split_first() else {
+            if self.value.is_some() {
+                let bt = Backtrace::new();
+                println!("{bt:?}");
+                panic!("key exists");
             }
+            self.value = Some(v);
             return;
-        }
+        };
 
         self.children
-            .entry(path[0].clone())
-            .or_insert_with(|| Trie::new())
-            .insert(&path[1..], v);
+            .entry(first.clone())
+            .or_insert_with(Trie::new)
+            .insert(rest, v);
     }
 
     #[allow(unused)]
     fn fetch(&self, path: &[K]) -> Option<V> {
-        match path.len() {
-            0 => self.value.clone(),
-            _ => self
-                .children
-                .get(&path[0])
-                .and_then(|child| child.fetch(&path[1..])),
-            // _ => self
-            //     .children
-            //     .get(&path[0])
-            //     .unwrap()
-            //     .fetch(path[1..].to_vec()),
-        }
+        let Some((first, rest)) = path.split_first() else {
+            return self.value.clone();
+        };
+        self.children.get(first).and_then(|child| child.fetch(rest))
     }
 }
 
@@ -73,8 +61,7 @@ mod tests {
     fn fetch_works() {
         let mut t = Trie::new();
         t.insert(&[1], 3);
-        let f = t.fetch(&[1]);
-        assert_eq!(f, Some(3));
+        assert_eq!(t.fetch(&[1]), Some(3));
     }
 
     #[test]

@@ -20,7 +20,7 @@ impl Solution {
         let mut ans = 0i64;
         // count subarray in range [l, r)
         // which value in that satisfy: min_k <= value <= max_k
-        let my_impl = |left, right| -> i64 {
+        let my_impl = |left: usize, right: usize| -> i64 {
             let mut min_count = 0;
             let mut max_count = 0;
             let mut l = left;
@@ -70,7 +70,7 @@ impl Solution {
         };
 
         loop {
-            while l < n && (nums[l] > max_k || nums[l] < min_k) {
+            while l < n && !(min_k..=max_k).contains(&nums[l]) {
                 l += 1;
             }
             if l >= n {
@@ -80,7 +80,7 @@ impl Solution {
             r = l;
             let mut min = nums[l];
             let mut max = nums[r];
-            while r < n && nums[r] <= max_k && nums[r] >= min_k {
+            while r < n && (min_k..=max_k).contains(&nums[r]) {
                 min = min.min(nums[r]);
                 max = max.max(nums[r]);
                 r += 1;

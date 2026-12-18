@@ -19,7 +19,8 @@ impl Solution {
         let mut n_accessible = 1;
 
         while let Some(room) = stack.pop() {
-            for key in rooms[room].iter().map(|key| *key as usize) {
+            for &match_key in &rooms[room] {
+                let key = match_key as usize;
                 if !accessible[key] {
                     n_accessible += 1;
                     if n_accessible == rooms.len() {

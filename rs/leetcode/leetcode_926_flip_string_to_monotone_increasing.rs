@@ -11,15 +11,15 @@ impl Solution {
     pub fn min_flips_mono_incr(s: &str) -> i32 {
         let n = s.len();
         let mut f = vec![vec![0; 2]; n + 1];
-        let chars: Vec<char> = s.chars().collect();
+        let bytes = s.as_bytes();
 
         for i in 1..=n {
-            f[i][0] = f[i - 1][0] + i32::from(chars[i - 1] == '1');
-            f[i][1] = std::cmp::min(f[i - 1][0], f[i - 1][1])
-                + i32::from(chars[i - 1] == '0');
+            f[i][0] = f[i - 1][0] + i32::from(bytes[i - 1] == b'1');
+            f[i][1] =
+                f[i - 1][0].min(f[i - 1][1]) + i32::from(bytes[i - 1] == b'0');
         }
 
-        std::cmp::min(f[n][0], f[n][1])
+        f[n][0].min(f[n][1])
     }
 }
 

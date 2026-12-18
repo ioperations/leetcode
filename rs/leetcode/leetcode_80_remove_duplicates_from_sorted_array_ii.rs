@@ -14,21 +14,20 @@
 #[allow(unused)]
 struct Solution;
 impl Solution {
-    #[allow(unused, clippy::mut_range_bound)]
+    #[allow(unused)]
     pub fn remove_duplicates(nums: &mut [i32]) -> i32 {
-        match nums.len() {
-            0 | 1 => nums.len() as i32,
-            _ => {
-                let mut ptr = 2;
-                for i in ptr..nums.len() {
-                    if nums[ptr - 2] != nums[i] {
-                        nums[ptr] = nums[i];
-                        ptr += 1;
-                    }
-                }
-                ptr as i32
+        if nums.len() <= 2 {
+            return nums.len() as i32;
+        }
+
+        let mut ptr = 2;
+        for i in 2..nums.len() {
+            if nums[ptr - 2] != nums[i] {
+                nums[ptr] = nums[i];
+                ptr += 1;
             }
         }
+        ptr as i32
     }
 }
 
@@ -45,11 +44,9 @@ mod tests {
         // not matter what you leave beyond the returned k (hence they are
         // underscores).
         let ret = Solution::remove_duplicates(&mut nums);
-        let nums_expeced = [1, 1, 2, 2, 3];
+        let expected = [1, 1, 2, 2, 3];
         assert_eq!(ret, output);
-        for (i, val) in nums_expeced.iter().enumerate() {
-            assert_eq!(*val, nums[i], "{nums:?}");
-        }
+        assert_eq!(&nums[..ret as usize], &expected[..]);
     }
 
     #[test]
@@ -61,10 +58,8 @@ mod tests {
         // matter what you leave beyond the returned k (hence they are
         // underscores).
         let ret = Solution::remove_duplicates(&mut nums);
-        let nums_expeced = [0, 0, 1, 1, 2, 3, 3];
+        let expected = [0, 0, 1, 1, 2, 3, 3];
         assert_eq!(ret, output);
-        for (i, val) in nums_expeced.iter().enumerate() {
-            assert_eq!(*val, nums[i], "{nums:?}");
-        }
+        assert_eq!(&nums[..ret as usize], &expected[..]);
     }
 }

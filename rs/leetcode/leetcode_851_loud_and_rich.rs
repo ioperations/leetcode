@@ -33,33 +33,32 @@ impl Solution {
             richer2: &HashMap<i32, Vec<i32>>,
             quiet: &[i32],
             i: i32,
-            ans: &mut Vec<i32>,
+            ans: &mut [i32],
         ) -> i32 {
-            if ans[i as usize] >= 0 {
-                return ans[i as usize];
+            let idx = i as usize;
+            if ans[idx] >= 0 {
+                return ans[idx];
             }
-            ans[i as usize] = i;
+            ans[idx] = i;
             for &j in richer2.get(&i).unwrap() {
-                if quiet[ans[i as usize] as usize]
+                if quiet[ans[idx] as usize]
                     > quiet[dfs(richer2, quiet, j, ans) as usize]
                 {
-                    ans[i as usize] = ans[j as usize];
+                    ans[idx] = ans[j as usize];
                 }
             }
-            ans[i as usize]
+            ans[idx]
         }
 
         let n = quiet.len();
         let mut ans = vec![-1; n];
-        let mut richer2 = HashMap::<i32, Vec<i32>>::new();
-        for i in 0..n {
-            richer2.insert(i as i32, Vec::<i32>::new());
-        }
+        let mut richer2: HashMap<i32, Vec<i32>> =
+            (0..n as i32).map(|i| (i, vec![])).collect();
         for v in richer {
             richer2.entry(v[1]).or_default().push(v[0]);
         }
-        for i in 0..n {
-            dfs(&richer2, quiet, i as i32, &mut ans);
+        for i in 0..n as i32 {
+            dfs(&richer2, quiet, i, &mut ans);
         }
         ans
     }

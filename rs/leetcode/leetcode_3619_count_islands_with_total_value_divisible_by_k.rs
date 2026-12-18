@@ -27,7 +27,7 @@ impl Solution {
             for j in 0..column {
                 if grid[i][j] > 0 {
                     let v = Self::q(&mut grid, i, j);
-                    if v % (k as i64) == 0 {
+                    if v % i64::from(k) == 0 {
                         ret += 1;
                     }
                 }
@@ -36,15 +36,16 @@ impl Solution {
         ret
     }
 
-    fn q(grid: &mut Vec<Vec<i32>>, i: usize, j: usize) -> i64 {
-        let mut sum = grid[i][j] as i64;
-        if sum == 0 {
+    fn q(grid: &mut [Vec<i32>], i: usize, j: usize) -> i64 {
+        let value = grid[i][j];
+        if value == 0 {
             return 0;
         }
 
         grid[i][j] = 0;
         let row = grid.len();
         let column = grid[0].len();
+        let mut sum = i64::from(value);
 
         if i + 1 < row {
             sum += Self::q(grid, i + 1, j);
@@ -78,9 +79,8 @@ mod tests {
             [0, 1, 4, 7, 0],
             [0, 2, 0, 0, 8],
         ]
-        .iter()
-        .map(|v| v.to_vec())
-        .collect::<Vec<_>>();
+        .map(|row| row.to_vec())
+        .to_vec();
         let k = 5;
         let ret = Solution::count_islands(grid, k);
         let output = 2;
@@ -93,9 +93,8 @@ mod tests {
     #[test]
     fn case2_test() {
         let grid = [[3, 0, 3, 0], [0, 3, 0, 3], [3, 0, 3, 0]]
-            .iter()
-            .map(|v| v.to_vec())
-            .collect::<Vec<_>>();
+            .map(|row| row.to_vec())
+            .to_vec();
         let k = 3;
         let ret = Solution::count_islands(grid, k);
         let output = 6;

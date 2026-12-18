@@ -5,7 +5,7 @@
 //     any child of a is equal to b or any child of a is an ancestor of b.
 
 use super::leetcode_binary_tree::TreeNode;
-use std::{cell::RefCell, cmp, rc::Rc};
+use std::{cell::RefCell, rc::Rc};
 
 #[allow(unused)]
 struct Solution;
@@ -21,33 +21,29 @@ impl Solution {
     #[allow(unused)]
     fn min_max(node_ref: &Rc<RefCell<TreeNode<i32>>>) -> MinMax {
         let node = node_ref.borrow();
-        let mut a = MinMax {
+        let mut result = MinMax {
             min: node.val,
             max: node.val,
             answer: 0,
         };
-        if node.left.is_none() && node.right.is_none() {
-            a
-        } else {
-            let children = [&node.left, &node.right];
-            for child_option in children.iter().copied().flatten() {
-                let c = Self::min_max(&Rc::clone(child_option));
-                a.answer = cmp::max(a.answer, c.answer);
-                a.answer = cmp::max(a.answer, (node.val - c.min).abs());
-                a.answer = cmp::max(a.answer, (node.val - c.max).abs());
-                a.min = cmp::min(a.min, c.min);
-                a.max = cmp::max(a.max, c.max);
-            }
-            a
+        for child in [node.left.as_ref(), node.right.as_ref()]
+            .into_iter()
+            .flatten()
+        {
+            let c = Self::min_max(child);
+            result.answer = result
+                .answer
+                .max(c.answer)
+                .max((node.val - c.min).abs())
+                .max((node.val - c.max).abs());
+            result.min = result.min.min(c.min);
+            result.max = result.max.max(c.max);
         }
+        result
     }
     #[allow(unused)]
     pub fn max_ancestor_diff(root: &Option<Rc<RefCell<TreeNode<i32>>>>) -> i32 {
-        if let Some(node_ref) = root {
-            Self::min_max(&Rc::clone(node_ref)).answer
-        } else {
-            panic!("bad_input");
-        }
+        Self::min_max(root.as_ref().expect("bad_input")).answer
     }
 }
 
@@ -58,13 +54,8 @@ mod tests {
 
     #[test]
     fn case1_test() {
-        let null = -1;
-        let root = [8, 3, 10, 1, 6, null, 14, null, null, 4, 7, 13].map(|i| {
-            if i == -1 {
-                return None;
-            }
-            Some(i)
-        });
+        let root = [8, 3, 10, 1, 6, -1, 14, -1, -1, 4, 7, 13]
+            .map(|i| (i != -1).then_some(i));
         let output = 7;
         // Explanation: We have various ancestor-node differences, some of which
         // are given below : |8 - 3| = 5
@@ -80,13 +71,7 @@ mod tests {
 
     #[test]
     fn case2_test() {
-        let null = -1;
-        let root = [1, null, 2, null, 0, 3].map(|i| {
-            if i == -1 {
-                return None;
-            }
-            Some(i)
-        });
+        let root = [1, -1, 2, -1, 0, 3].map(|i| (i != -1).then_some(i));
         let output = 3;
         let root = build_binary_tree(&root);
         let ret = Solution::max_ancestor_diff(&root);

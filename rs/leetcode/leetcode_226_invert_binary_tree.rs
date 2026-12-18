@@ -11,14 +11,15 @@ impl Solution {
     pub fn invert_tree<T>(
         root: Option<Rc<RefCell<TreeNode<T>>>>,
     ) -> Option<Rc<RefCell<TreeNode<T>>>> {
-        if let Some(v) = root {
-            let left = Self::invert_tree(v.as_ref().borrow_mut().left.take());
-            let right = Self::invert_tree(v.as_ref().borrow_mut().right.take());
-            v.as_ref().borrow_mut().right = left;
-            v.as_ref().borrow_mut().left = right;
-            return Some(v);
+        let node = root?;
+        let left = Self::invert_tree(node.borrow_mut().left.take());
+        let right = Self::invert_tree(node.borrow_mut().right.take());
+        {
+            let mut node = node.borrow_mut();
+            node.left = right;
+            node.right = left;
         }
-        None
+        Some(node)
     }
 }
 
@@ -53,8 +54,8 @@ mod tests {
 
     #[test]
     fn case3_test() {
-        let root: Vec<Option<i32>> = vec![];
-        let output: Vec<Option<i32>> = vec![];
+        let root: [Option<i32>; 0] = [];
+        let output: [Option<i32>; 0] = [];
 
         let r = build_binary_tree(&root);
         let r = Solution::invert_tree(r);

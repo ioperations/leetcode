@@ -10,13 +10,7 @@ impl Solution {
     pub fn contains_duplicate(nums: &[i32]) -> bool {
         let mut hash_set = HashSet::with_capacity(nums.len());
 
-        for i in nums {
-            if hash_set.contains(&i) {
-                return true;
-            }
-            hash_set.insert(i);
-        }
-        false
+        nums.iter().any(|&num| !hash_set.insert(num))
     }
 
     #[allow(unused)]
@@ -29,7 +23,7 @@ impl Solution {
     #[allow(unused)]
     pub fn contains_duplicate_v3(mut nums: Vec<i32>) -> bool {
         nums.sort_unstable();
-        nums.iter().zip(nums.iter().skip(1)).any(|(&a, &b)| a == b)
+        nums.windows(2).any(|w| w[0] == w[1])
     }
 }
 

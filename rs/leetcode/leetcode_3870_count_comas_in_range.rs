@@ -16,11 +16,7 @@ struct Solution;
 impl Solution {
     #[allow(unused)]
     pub fn count_commas(n: i32) -> i32 {
-        if n >= 1000 {
-            return n - 999;
-        }
-
-        0
+        if n >= 1000 { n - 999 } else { 0 }
     }
 }
 

@@ -1,5 +1,3 @@
-use std::collections::VecDeque;
-
 #[allow(unused)]
 fn bubble_sort<T>(arr: &mut [T])
 where
@@ -69,36 +67,21 @@ where
     merge_sort(&mut seq[0..len / 2]);
     merge_sort(&mut seq[len / 2..]);
 
-    let mut vec = VecDeque::new();
-    let mut i = 0;
+    let mut merged = Vec::with_capacity(len);
     let mut left = 0;
     let mut right = len / 2;
-    while i < len {
-        if left < len / 2 && right < len {
-            if seq[left] < seq[right] {
-                vec.push_back(seq[left]);
-                left += 1;
-            } else {
-                vec.push_back(seq[right]);
-                right += 1;
-            }
-        } else if left < len / 2 {
-            vec.push_back(seq[left]);
+    while left < len / 2 && right < len {
+        if seq[left] < seq[right] {
+            merged.push(seq[left]);
             left += 1;
         } else {
-            vec.push_back(seq[right]);
+            merged.push(seq[right]);
             right += 1;
         }
-        i += 1;
     }
-
-    i = 0;
-
-    while !vec.is_empty() {
-        let v = vec.pop_front().unwrap();
-        seq[i] = v;
-        i += 1;
-    }
+    merged.extend_from_slice(&seq[left..len / 2]);
+    merged.extend_from_slice(&seq[right..len]);
+    seq.copy_from_slice(&merged);
 }
 
 #[cfg(test)]

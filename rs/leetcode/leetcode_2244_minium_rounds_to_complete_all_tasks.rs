@@ -5,82 +5,51 @@
 // or -1 if it is not possible to complete all the tasks.
 
 use std::collections::HashMap;
+
+fn calculate_times(i: i32) -> Option<i32> {
+    match i {
+        0 | 1 => None,
+        2 | 3 => Some(1),
+        4 => Some(2),
+        v => Some(v / 3 + i32::from(v % 3 != 0)),
+    }
+}
+
 #[allow(unused)]
 struct Solution;
 
 impl Solution {
     #[allow(unused)]
     pub fn minimum_rounds(tasks: Vec<i32>) -> i32 {
-        fn calculate_times(i: i32) -> Option<i32> {
-            match i {
-                0 | 1 => None,
-                2 | 3 => Some(1),
-                4 => Some(2),
-                v => match v % 3 {
-                    0 => Some(v / 3),
-                    _ => Some(v / 3 + 1),
-                },
-            }
-        };
-
+        // 1 <= tasks.length <= 105
+        // 1 <= tasks[i] <= 109
         #[cfg(test)]
         {
-            // 1 <= tasks.length <= 105
-            // 1 <= tasks[i] <= 109
             assert!(!tasks.is_empty() && tasks.len() < 100_000);
             for v in &tasks {
                 assert!((1..=1_000_000_000).contains(v));
             }
         }
 
-        let mut tasks = tasks;
-        tasks.sort_unstable();
-        let mut hashmap = HashMap::new();
-
-        {
-            for i in tasks.clone() {
-                hashmap
-                    .entry(i)
-                    .and_modify(|i: &mut i32| {
-                        *i += 1;
-                    })
-                    .or_insert(1);
-            }
+        let mut counts = HashMap::new();
+        for task in tasks {
+            *counts.entry(task).or_insert(0) += 1;
         }
 
-        tasks.clear();
-        for &v in hashmap.values() {
-            tasks.push(v);
-        }
-
-        let mut i: i32 = 0;
-        for v in tasks {
-            if let Some(v) = calculate_times(v) {
-                i += v;
-            } else {
+        let mut rounds = 0;
+        for count in counts.into_values() {
+            let Some(times) = calculate_times(count) else {
                 return -1;
-            }
+            };
+            rounds += times;
         }
-        i
+        rounds
     }
 
     #[allow(unused)]
     pub fn minimum_rounds_v2(tasks: Vec<i32>) -> i32 {
         // 1 <= tasks.length <= 105
         // 1 <= tasks[i] <= 109
-        fn calculate_times(i: i32) -> Option<i32> {
-            match i {
-                0 | 1 => None,
-                2 | 3 => Some(1),
-                4 => Some(2),
-                v => match v % 3 {
-                    0 => Some(v / 3),
-                    _ => Some(v / 3 + 1),
-                },
-            }
-        };
-        use std::collections::HashMap;
-
         #[cfg(test)]
         {
             assert!(!tasks.is_empty() && tasks.len() < 100_000);
@@ -89,23 +58,19 @@ impl Solution {
             }
         }
 
-        let tasks: Vec<i32> = {
-            let mut hash = HashMap::new();
-            for v in tasks {
-                hash.entry(v).and_modify(|k| *k += 1).or_insert(1);
-            }
-            hash.values().copied().collect()
-        };
-
-        let mut i: i32 = 0;
-        for v in tasks {
-            if let Some(v) = calculate_times(v) {
-                i += v;
-            } else {
-                return -1;
-            }
+        let mut counts = HashMap::new();
+        for task in tasks {
+            *counts.entry(task).or_insert(0) += 1;
         }
-        i
+
+        let mut rounds = 0;
+        for count in counts.into_values() {
+            let Some(times) = calculate_times(count) else {
+                return -1;
+            };
+            rounds += times;
+        }
+        rounds
     }
 }
 

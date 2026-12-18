@@ -16,10 +16,12 @@ impl Solution {
 
     #[allow(unused)]
     fn get_max_depth<T>(node: &Option<Rc<RefCell<TreeNode<T>>>>) -> i32 {
-        node.as_ref().map(|node| node.borrow()).map_or(0, |node| {
-            1 + Self::get_max_depth(&node.left)
-                .max(Self::get_max_depth(&node.right))
-        })
+        let Some(node) = node else {
+            return 0;
+        };
+        let node = node.borrow();
+        1 + Self::get_max_depth(&node.left)
+            .max(Self::get_max_depth(&node.right))
     }
 }
 

@@ -6,11 +6,10 @@ struct Solution {}
 
 impl Solution {
     #[allow(unused)]
-    pub fn find_kth_largest(nums: Vec<i32>, k: i32) -> i32 {
-        let mut nums_clone = nums;
-        nums_clone.sort_by(|a, b| b.cmp(a));
-        if k < nums_clone.len() as i32 {
-            return nums_clone[(k - 1) as usize];
+    pub fn find_kth_largest(mut nums: Vec<i32>, k: i32) -> i32 {
+        nums.sort_unstable_by_key(|&x| Reverse(x));
+        if k < nums.len() as i32 {
+            return nums[(k - 1) as usize];
         }
         0
     }
@@ -18,11 +17,9 @@ impl Solution {
     #[allow(unused)]
     pub fn find_kth_largest_min_heap(nums: Vec<i32>, k: i32) -> i32 {
         let k = k as usize;
-        let mut minheap = BinaryHeap::with_capacity(k);
+        let mut minheap: BinaryHeap<Reverse<i32>> =
+            nums.into_iter().map(Reverse).collect();
 
-        for i in nums {
-            minheap.push(Reverse(i));
-        }
         while minheap.len() > k {
             minheap.pop();
         }
@@ -31,15 +28,9 @@ impl Solution {
 
     #[allow(unused)]
     pub fn find_kth_largest_max_heap(nums: Vec<i32>, k: i32) -> i32 {
-        let mut k = k as usize;
-
-        // v1: let mut maxheap = BinaryHeap::with_capacity(k);
-        // nums.into_iter().for_each(|i| maxheap.push(i));
-
         let mut maxheap = BinaryHeap::from(nums);
-        while k > 1 {
+        for _ in 1..k {
             maxheap.pop();
-            k -= 1;
         }
 
         *maxheap.peek().unwrap()
@@ -50,8 +41,7 @@ impl Solution {
         nums: Vec<i32>,
         k: i32,
     ) -> i32 {
-        let mut maxheap = BinaryHeap::from(nums);
-        let mut max = maxheap.into_sorted_vec();
+        let max = BinaryHeap::from(nums).into_sorted_vec();
         max[max.len() - k as usize]
     }
 }

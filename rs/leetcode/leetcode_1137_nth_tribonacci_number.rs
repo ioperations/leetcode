@@ -26,18 +26,11 @@ impl Solution {
             0 => 0,
             1 | 2 => 1,
             _ => {
-                (0..n - 2)
-                    .scan((0, 1, 1), |(v1, v2, v3), _| {
-                        let v = *v1;
-                        *v1 = *v2;
-                        *v2 = *v3;
-
-                        *v3 = *v1 + *v2 + v;
-                        Some((*v1, *v2, *v3))
-                    })
-                    .last()
-                    .unwrap()
-                    .2
+                let (mut a, mut b, mut c) = (0, 1, 1);
+                for _ in 3..=n {
+                    (a, b, c) = (b, c, a + b + c);
+                }
+                c
             }
         }
     }

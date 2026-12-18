@@ -12,14 +12,14 @@ struct Solution;
 impl Solution {
     #[allow(unused)]
     pub fn max_alternating_sum(nums: &[i32]) -> i64 {
-        let mut v: Vec<_> =
-            nums.iter().map(|&v| (v as i64) * (v as i64)).collect();
+        let mut v: Vec<i64> =
+            nums.iter().map(|&v| i64::from(v).pow(2)).collect();
 
         v.sort_unstable();
 
-        let half = v.len() / 2;
+        let (lower, upper) = v.split_at(v.len() / 2);
 
-        v.iter().skip(half).sum::<i64>() - v.iter().take(half).sum::<i64>()
+        upper.iter().sum::<i64>() - lower.iter().sum::<i64>()
     }
 }
 

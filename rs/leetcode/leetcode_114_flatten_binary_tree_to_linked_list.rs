@@ -27,17 +27,21 @@ impl Solution {
     where
         T: Clone + Copy,
     {
-        if vals.is_empty() {
+        let Some((&val, rest)) = vals.split_first() else {
             return;
-        }
+        };
 
-        if root.is_none() {
-            *root = Some(Rc::new(RefCell::new(TreeNode::new(vals[0]))));
+        let node = if let Some(node) = root.as_ref() {
+            node.borrow_mut().val = val;
+            node.clone()
         } else {
-            root.as_mut().unwrap().borrow_mut().val = vals[0];
-        }
-        root.as_mut().unwrap().borrow_mut().left = None;
-        Self::build(&mut root.as_mut().unwrap().borrow_mut().right, &vals[1..]);
+            let node = Rc::new(RefCell::new(TreeNode::new(val)));
+            *root = Some(node.clone());
+            node
+        };
+        let mut node = node.borrow_mut();
+        node.left = None;
+        Self::build(&mut node.right, rest);
     }
 
     #[allow(unused)]
@@ -46,9 +50,10 @@ impl Solution {
         T: Copy,
     {
         if let Some(root) = root {
-            vals.push(root.as_ref().borrow().val);
-            Self::read(&root.as_ref().borrow().left, vals);
-            Self::read(&root.as_ref().borrow().right, vals);
+            let node = root.borrow();
+            vals.push(node.val);
+            Self::read(&node.left, vals);
+            Self::read(&node.right, vals);
         }
     }
 
@@ -59,7 +64,7 @@ impl Solution {
     where
         T: Copy,
     {
-        let mut v: Vec<Option<T>> = vec![];
+        let mut v = vec![];
         Self::pre_order_v1(root, &mut v);
         v
     }
@@ -72,10 +77,10 @@ impl Solution {
         T: Copy,
     {
         if let Some(root) = root {
-            v.push(Some(root.as_ref().borrow().val));
-
-            Self::pre_order_v1(&root.as_ref().borrow().left, v);
-            Self::pre_order_v1(&root.as_ref().borrow().right, v);
+            let node = root.borrow();
+            v.push(Some(node.val));
+            Self::pre_order_v1(&node.left, v);
+            Self::pre_order_v1(&node.right, v);
         }
     }
 }
@@ -87,10 +92,9 @@ mod tests {
 
     #[test]
     fn case1_test() {
-        let t = vec![Some(1), Some(2), Some(5), Some(3), Some(4), Some(6)];
+        let t = [Some(1), Some(2), Some(5), Some(3), Some(4), Some(6)];
         let mut tr = build_binary_tree(&t);
-        let tr1 = build_binary_tree(&t);
-        let expected: Vec<Option<i32>> = Solution::pre_order(&tr1);
+        let expected = Solution::pre_order(&build_binary_tree(&t));
 
         Solution::flatten(&mut tr);
         right_expect(&tr, &expected);
@@ -98,10 +102,9 @@ mod tests {
 
     #[test]
     fn case2_test() {
-        let t: Vec<Option<i32>> = vec![];
+        let t: [Option<i32>; 0] = [];
         let mut tr = build_binary_tree(&t);
-        let tr1 = build_binary_tree(&t);
-        let expected: Vec<Option<i32>> = Solution::pre_order(&tr1);
+        let expected = Solution::pre_order(&build_binary_tree(&t));
 
         Solution::flatten(&mut tr);
         right_expect(&tr, &expected);
@@ -109,10 +112,9 @@ mod tests {
 
     #[test]
     fn case3_test() {
-        let t = vec![Some(0)];
+        let t = [Some(0)];
         let mut tr = build_binary_tree(&t);
-        let tr1 = build_binary_tree(&t);
-        let expected: Vec<Option<i32>> = Solution::pre_order(&tr1);
+        let expected = Solution::pre_order(&build_binary_tree(&t));
 
         Solution::flatten(&mut tr);
         right_expect(&tr, &expected);

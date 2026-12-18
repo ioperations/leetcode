@@ -30,109 +30,57 @@ impl Parser {
     #[allow(unused)]
     fn parse_number(s: &[char]) -> Option<&[char]> {
         if let Some(v) = Self::parse_digitail(s) {
-            if let Some(v) = Self::consume_scitinic(v) {
-                if let Some(v) = Self::parse_integer(v) {
-                    return Some(v);
-                }
-                return None;
-            }
-            return Some(v);
+            return match Self::consume_scitinic(v) {
+                Some(v) => Self::parse_integer(v),
+                None => Some(v),
+            };
         }
-        if let Some(v) = Self::parse_integer(s) {
-            if let Some(v) = Self::consume_scitinic(v) {
-                if let Some(v) = Self::parse_integer(v) {
-                    return Some(v);
-                }
-                return None;
-            }
-            return None;
-        }
-        None
+        Self::parse_integer(s)
+            .and_then(Self::consume_scitinic)
+            .and_then(Self::parse_integer)
     }
 
     #[allow(unused)]
     fn consume_scitinic(s: &[char]) -> Option<&[char]> {
-        if s.is_empty() {
-            return None;
-        }
-        if ['e', 'E'].contains(&s[0]) {
-            return Some(&s[1..]);
-        }
-        None
+        let (&first, rest) = s.split_first()?;
+        matches!(first, 'e' | 'E').then_some(rest)
     }
 
     #[allow(unused)]
     fn consume_dot(s: &[char]) -> Option<&[char]> {
-        if s.is_empty() {
-            return None;
-        }
-        if s[0] == '.' {
-            return Some(&s[1..]);
-        }
-        None
+        let (&first, rest) = s.split_first()?;
+        (first == '.').then_some(rest)
     }
 
     #[allow(unused)]
     fn consume_plus_or_minus(s: &[char]) -> Option<&[char]> {
-        if s.is_empty() {
-            return None;
-        }
-        // consume 'e' && 'E'
-        if ['+', '-'].contains(&s[0]) {
-            Some(&s[1..])
-        } else {
-            None
-        }
+        let (&first, rest) = s.split_first()?;
+        matches!(first, '+' | '-').then_some(rest)
     }
 
     #[allow(unused)]
     fn consume_all_digits(s: &[char]) -> Option<&[char]> {
-        let len = s.len();
-        let mut index = 0;
-        while index < len {
-            if !s[index].is_ascii_digit() {
-                break;
-            }
-            index += 1;
-        }
-        if index == 0 {
-            return None;
-        }
-        Some(&s[index..])
+        let count = s.iter().take_while(|c| c.is_ascii_digit()).count();
+        (count > 0).then(|| &s[count..])
     }
 
     #[allow(unused)]
     fn parse_digitail(s: &[char]) -> Option<&[char]> {
         let s = Self::consume_plus_or_minus(s).unwrap_or(s);
         if let Some(s) = Self::consume_dot(s) {
-            if let Some(left) = Self::consume_all_digits(s) {
-                return Some(left);
-            }
-            return None;
+            return Self::consume_all_digits(s);
         }
-        if let Some(left) = Self::consume_all_digits(s) {
-            if let Some(left) = Self::consume_dot(left) {
-                if let Some(left) = Self::consume_all_digits(left) {
-                    return Some(left);
-                }
-                return Some(left);
-            }
+        let left = Self::consume_all_digits(s)?;
+        let Some(after_dot) = Self::consume_dot(left) else {
             return Some(left);
-        }
-        None
+        };
+        Self::consume_all_digits(after_dot).or(Some(after_dot))
     }
 
     #[allow(unused)]
     fn parse_integer(s: &[char]) -> Option<&[char]> {
-        let s = match Self::consume_plus_or_minus(s) {
-            Some(v) => v,
-            None => s,
-        };
-
-        if let Some(s) = Self::consume_all_digits(s) {
-            return Some(s);
-        }
-        None
+        let s = Self::consume_plus_or_minus(s).unwrap_or(s);
+        Self::consume_all_digits(s)
     }
 }
 
@@ -145,10 +93,8 @@ impl Solution {
         // 1 <= s.length <= 20
         // s consists of only English letters (both uppercase and lowercase),
         // digits (0-9), plus '+', minus '-', or dot '.'.
-        match Parser::parse_number(&s.chars().collect::<Vec<char>>()) {
-            Some(v) => v.is_empty(),
-            None => false,
-        }
+        let chars: Vec<char> = s.chars().collect();
+        Parser::parse_number(&chars).is_some_and(<[char]>::is_empty)
     }
 }
 
@@ -158,36 +104,26 @@ mod parser_test {
 
     #[test]
     fn consume_plus_or_minus_or_return_test() {
-        let s = "0".chars().collect::<Vec<char>>();
+        let s: Vec<char> = "0".chars().collect();
         let ret = Parser::consume_plus_or_minus(&s);
         assert_eq!(ret, None);
 
-        let s = "+".chars().collect::<Vec<char>>();
+        let s: Vec<char> = "+".chars().collect();
         let ret = Parser::consume_plus_or_minus(&s);
-        let expected = "".chars().collect::<Vec<char>>();
-        match ret {
-            Some(v) => {
-                assert_eq!(v, expected);
-            }
-            None => panic!("not expected"),
-        }
+        let expected: &[char] = &[];
+        assert_eq!(ret, Some(expected));
     }
 
     #[test]
     fn consume_all_digits_test() {
-        let s = "0".chars().collect::<Vec<char>>();
+        let s: Vec<char> = "0".chars().collect();
         let ret = Parser::consume_all_digits(&s);
-        let expected = "".chars().collect::<Vec<char>>();
-        match ret {
-            Some(v) => {
-                assert_eq!(v, expected);
-            }
-            None => panic!("not expected"),
-        }
+        let expected: &[char] = &[];
+        assert_eq!(ret, Some(expected));
 
-        let s = "+".chars().collect::<Vec<char>>();
+        let s: Vec<char> = "+".chars().collect();
         let ret = Parser::consume_all_digits(&s);
-        assert_eq!(ret, None, "{}", "ok");
+        assert_eq!(ret, None, "ok");
     }
 }
 

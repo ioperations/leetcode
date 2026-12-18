@@ -12,28 +12,13 @@ struct Solution;
 impl Solution {
     #[allow(unused)]
     pub fn check_divisibility(n: i32) -> bool {
-        fn sum(mut n: i32) -> i32 {
-            let mut digitsum = 0;
-            while n > 0 {
-                digitsum += n % 10;
-                n /= 10;
-            }
-
-            digitsum
+        let (mut remaining, mut sum, mut product) = (n, 0, 1);
+        while remaining > 0 {
+            let digit = remaining % 10;
+            sum += digit;
+            product *= digit;
+            remaining /= 10;
         }
-
-        fn product(mut n: i32) -> i32 {
-            let mut digitsum = 1;
-            while n > 0 {
-                digitsum *= n % 10;
-                n /= 10;
-            }
-
-            digitsum
-        }
-
-        let sum = sum(n);
-        let product = product(n);
         n % (sum + product) == 0
     }
 }

@@ -18,39 +18,28 @@ struct Solution;
 
 impl Solution {
     #[allow(unused)]
-    pub fn max_sum_of_squares(num: i32, sum: i32) -> String {
-        let mut num = num;
-        let mut sum = sum;
+    pub fn max_sum_of_squares(mut num: i32, mut sum: i32) -> String {
         let mut ret = String::new();
 
         while num > 0 {
-            let p = 9.min(sum);
-            sum -= p;
+            let digit = 9.min(sum);
+            sum -= digit;
             num -= 1;
-            let c = char::from_digit(p as u32, 10).unwrap();
-            ret.push(c);
+            ret.push(char::from_digit(digit as u32, 10).unwrap());
         }
 
-        if sum == 0 {
-            return ret;
-        }
-        String::new()
+        if sum == 0 { ret } else { String::new() }
     }
 }
 
 #[cfg(test)]
 mod tests {
-
     use super::*;
 
     #[test]
     fn case1_test() {
-        let num = 2;
-        let sum = 3;
-        let output = "30".to_string();
-
-        let ret = Solution::max_sum_of_squares(num, sum);
-        assert_eq!(output, ret);
+        let ret = Solution::max_sum_of_squares(2, 3);
+        assert_eq!(ret, "30");
         // There are 3 good integers: 12, 21, and 30.
         //
         // The score of 12 is 12 + 22 = 5.
@@ -62,12 +51,8 @@ mod tests {
 
     #[test]
     fn case2_test() {
-        let num = 2;
-        let sum = 17;
-        let output = "98".to_string();
-
-        let ret = Solution::max_sum_of_squares(num, sum);
-        assert_eq!(output, ret);
+        let ret = Solution::max_sum_of_squares(2, 17);
+        assert_eq!(ret, "98");
         // There are 2 good integers: 89 and 98.
         //
         // The score of 89 is 82 + 92 = 145.
@@ -78,12 +63,8 @@ mod tests {
 
     #[test]
     fn case3_test() {
-        let num = 1;
-        let sum = 10;
-        let output = "".to_string();
-
-        let ret = Solution::max_sum_of_squares(num, sum);
-        assert_eq!(output, ret);
+        let ret = Solution::max_sum_of_squares(1, 10);
+        assert_eq!(ret, "");
         // There are no integers that have exactly 1 digit and whose digits sum
         // to 10. Therefore, the answer is "".
     }

@@ -12,26 +12,24 @@ impl Solution {
     pub fn sort_array(nums: &[i32]) -> Vec<i32> {
         fn merge(nums: &[i32], nums2: &[i32]) -> Vec<i32> {
             let mut bh = BinaryHeap::new();
-            for &ele in nums.iter().chain(nums2.iter()) {
-                bh.push(ele);
-            }
+            bh.extend(nums.iter().chain(nums2).copied());
 
             let mut ret = Vec::with_capacity(nums.len() + nums2.len());
-            while !bh.is_empty() {
-                ret.push(bh.pop().unwrap());
+            while let Some(ele) = bh.pop() {
+                ret.push(ele);
             }
             ret.into_iter().rev().collect()
-        };
+        }
 
         fn myimpl(nums: &[i32]) -> Vec<i32> {
-            if nums.len() == 1 {
-                return vec![nums[0]];
+            if nums.len() <= 1 {
+                return nums.to_vec();
             }
-            let half = nums.len() / 2;
-            let left = myimpl(&nums[0..half]);
-            let right = myimpl(&nums[half..]);
+            let (left, right) = nums.split_at(nums.len() / 2);
+            let left = myimpl(left);
+            let right = myimpl(right);
             merge(&left, &right)
-        };
+        }
 
         myimpl(nums)
     }
@@ -40,26 +38,24 @@ impl Solution {
     pub fn sort_array_v2(nums: &[i32]) -> Vec<i32> {
         fn merge(nums: &[i32], nums2: &[i32]) -> Vec<i32> {
             let mut bh = BinaryHeap::new();
-            for &ele in nums.iter().chain(nums2.iter()) {
-                bh.push(Reverse(ele));
-            }
+            bh.extend(nums.iter().chain(nums2).map(|&x| Reverse(x)));
 
             let mut ret = Vec::with_capacity(nums.len() + nums2.len());
             while let Some(Reverse(v)) = bh.pop() {
                 ret.push(v);
             }
             ret
-        };
+        }
 
         fn myimpl(nums: &[i32]) -> Vec<i32> {
-            if nums.len() == 1 {
-                return vec![nums[0]];
+            if nums.len() <= 1 {
+                return nums.to_vec();
             }
-            let half = nums.len() / 2;
-            let left = myimpl(&nums[0..half]);
-            let right = myimpl(&nums[half..]);
+            let (left, right) = nums.split_at(nums.len() / 2);
+            let left = myimpl(left);
+            let right = myimpl(right);
             merge(&left, &right)
-        };
+        }
 
         myimpl(nums)
     }
@@ -67,7 +63,6 @@ impl Solution {
 
 #[cfg(test)]
 mod test {
-
     use super::*;
 
     extern crate test;

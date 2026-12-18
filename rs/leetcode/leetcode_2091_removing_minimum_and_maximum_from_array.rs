@@ -20,33 +20,23 @@ struct Solution;
 impl Solution {
     #[allow(unused)]
     pub fn minimum_deletions(nums: &[i32]) -> i32 {
-        let mut min = (i32::MAX, 0);
-        let mut max = (i32::MIN, 0);
-
-        for (i, &v) in nums.iter().enumerate() {
-            if v <= min.0 {
-                min.1 = i;
-                min.0 = v;
-            }
-
-            if v >= max.0 {
-                max.0 = v;
-                max.1 = i;
-            }
-        }
+        let (min_idx, max_idx) = nums.iter().enumerate().fold(
+            (0, 0),
+            |(min_idx, max_idx), (i, &v)| {
+                let min_idx = if v < nums[min_idx] { i } else { min_idx };
+                let max_idx = if v > nums[max_idx] { i } else { max_idx };
+                (min_idx, max_idx)
+            },
+        );
 
         let len = nums.len();
+        let lo = min_idx.min(max_idx);
+        let hi = min_idx.max(max_idx);
+        let from_front = hi + 1;
+        let from_back = len - lo;
+        let from_both_ends = lo + 1 + len - hi;
 
-        let mut ret = 0;
-
-        let x_min = min.1.min(max.1);
-        let y_max = min.1.max(max.1);
-
-        let x = x_min + 1;
-        let y = y_max - x_min;
-        let z = len - y_max;
-
-        (x + y).min(y + z).min(x + z) as i32
+        from_front.min(from_back).min(from_both_ends) as i32
     }
 }
 
@@ -56,7 +46,7 @@ mod tests {
 
     #[test]
     fn case1_test() {
-        let nums = vec![2, 10, 7, 5, 4, 1, 8, 6];
+        let nums = [2, 10, 7, 5, 4, 1, 8, 6];
         let output = 5;
         // The minimum element in the array is nums[5], which is 1.
         // The maximum element in the array is nums[1], which is 10.
@@ -70,7 +60,7 @@ mod tests {
 
     #[test]
     fn case2_test() {
-        let nums = vec![0, -4, 19, 1, 8, -2, -3, 5];
+        let nums = [0, -4, 19, 1, 8, -2, -3, 5];
         let output = 3;
         // The minimum element in the array is nums[1], which is -4.
         // The maximum element in the array is nums[2], which is 19.
@@ -85,7 +75,7 @@ mod tests {
 
     #[test]
     fn case3_test() {
-        let nums = vec![101];
+        let nums = [101];
         let output = 1;
         // There is only one element in the array, which makes it both the
         // minimum and maximum element. We can remove it with 1

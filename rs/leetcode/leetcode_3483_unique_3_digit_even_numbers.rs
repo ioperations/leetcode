@@ -14,26 +14,20 @@ use itertools::Itertools;
 struct Solution;
 impl Solution {
     #[allow(unused)]
-    pub fn total_numbers(digits: Vec<i32>) -> i32 {
+    pub fn total_numbers(mut digits: Vec<i32>) -> i32 {
         // Use brute force to try all possibilities
-        let mut digits = digits;
         digits.sort_unstable();
 
         let len = digits.len();
-        let ret = digits.iter().permutations(len);
-
         let mut hs = std::collections::HashSet::new();
-        for i in ret {
-            if *i[0] == 0 {
+        for i in digits.iter().permutations(len) {
+            if *i[0] == 0 || i.last().is_some_and(|&&d| d % 2 == 1) {
                 continue;
             }
 
-            if **i.last().unwrap() % 2 == 1 {
-                continue;
-            }
-
-            let v =
-                i.iter().fold(String::new(), |acc, &&v| format!("{v}{acc}"));
+            let v = i
+                .into_iter()
+                .fold(String::new(), |acc, &v| format!("{v}{acc}"));
 
             hs.insert(v);
         }

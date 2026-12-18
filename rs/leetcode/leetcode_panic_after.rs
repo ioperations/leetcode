@@ -16,9 +16,11 @@ where
 
     match done_rx.recv_timeout(d) {
         Ok(()) => handle.join().expect("Thread panicked"),
-        err @ Err(_) => {
-            err.err();
+        Err(mpsc::RecvTimeoutError::Timeout) => {
             panic!("Thread took too long")
+        }
+        Err(mpsc::RecvTimeoutError::Disconnected) => {
+            handle.join().expect("Thread panicked")
         }
     }
 }
@@ -30,8 +32,8 @@ mod test {
     #[should_panic(expected = "Thread took too long")]
     #[test]
     fn test_panic() {
-        let test = || thread::sleep(Duration::new(10, 0));
+        let test = || thread::sleep(Duration::from_secs(10));
 
-        panic_after(Duration::new(2, 0), test);
+        panic_after(Duration::from_secs(2), test);
     }
 }

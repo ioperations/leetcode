@@ -13,31 +13,13 @@ impl Solution {
         // 1 <= arr[i] <= 1000
         // 1 <= k <= 1000
         // arr[i] < arr[j] for 1 <= i < j <= arr.length
-        fn my_impl(arr: &[i32], k: i32) -> i32 {
-            let mut left = Vec::new();
-            let mut expected = 1;
-
-            for &i in arr {
-                if i == expected {
-                    expected += 1;
-                    continue;
-                }
-                for j in (expected..i) {
-                    left.push(j);
-                    let len = left.len();
-                    if k == len as i32 {
-                        return left[len - 1];
-                    }
-                }
-                expected = i + 1;
+        for (i, &value) in arr.iter().enumerate() {
+            let missing = value - i as i32 - 1;
+            if missing >= k {
+                return k + i as i32;
             }
-            let len = left.len();
-            if len != 0 {
-                return arr[arr.len() - 1] + (k - len as i32);
-            }
-            arr[arr.len() - 1] + k
-        };
-        my_impl(arr, k)
+        }
+        k + arr.len() as i32
     }
 }
 
@@ -70,7 +52,7 @@ mod test {
 
     #[test]
     fn case3_test() {
-        let arr: Vec<_> = (1..).take(1000).collect();
+        let arr: Vec<_> = (1..=1000).collect();
         let k = 2;
         let output = 1002;
         // Explanation:

@@ -12,15 +12,15 @@ impl Solution {
         // 3 <= salary.length <= 100
         // 1000 <= salary[i] <= 106
         // All the integers of salary are unique.
-        let len = salary.len() as i64;
         let (mut min, mut max) = (i32::MAX, i32::MIN);
         let mut sum = 0_i64;
         for &x in salary {
             min = min.min(x);
             max = max.max(x);
-            sum += x as i64;
+            sum += i64::from(x);
         }
-        (sum - min as i64 - max as i64) as f64 / (len - 2) as f64
+        (sum - i64::from(min) - i64::from(max)) as f64
+            / (salary.len() - 2) as f64
     }
 }
 

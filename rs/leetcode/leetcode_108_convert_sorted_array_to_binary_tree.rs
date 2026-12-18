@@ -10,28 +10,10 @@ impl Solution {
     where
         T: Copy,
     {
-        // pass
-        Self::helper(nums, 0, (nums.len() - 1) as i32)
-    }
-
-    #[allow(unused)]
-    fn helper<T>(
-        nums: &[T],
-        start: i32,
-        end: i32,
-    ) -> Option<Rc<RefCell<TreeNode<T>>>>
-    where
-        T: Copy,
-    {
-        if start > end {
-            return None;
-        }
-        let mid = start + (end - start) / 2;
-        // println!("start is {}, end is {}, mid is {}", start, end, mid);
-
-        let root = Rc::new(RefCell::new(TreeNode::new(nums[mid as usize])));
-        root.as_ref().borrow_mut().left = Self::helper(nums, start, mid - 1);
-        root.as_ref().borrow_mut().right = Self::helper(nums, mid + 1, end);
+        let mid = (nums.len().checked_sub(1)?) / 2;
+        let root = Rc::new(RefCell::new(TreeNode::new(nums[mid])));
+        root.borrow_mut().left = Self::sorted_array_to_bst(&nums[..mid]);
+        root.borrow_mut().right = Self::sorted_array_to_bst(&nums[mid + 1..]);
 
         Some(root)
     }
@@ -67,15 +49,11 @@ mod tests {
         let v = vec![-10, -3, 0, 5, 9];
         let ret = Solution::sorted_array_to_bst(&v);
         let ret = flatten_binary_tree(ret);
-        println!("ret =>  {ret:?}");
-        let mut hashset = HashSet::new();
-        hashset.insert(
+        let hashset = HashSet::from([
             [Some(0), Some(-3), Some(9), Some(10), None, Some(9)].to_vec(),
-        );
-        hashset.insert(
             [Some(0), Some(-10), Some(5), None, Some(-3), None, Some(9)]
                 .to_vec(),
-        );
+        ]);
 
         assert!(hashset.contains(&ret));
     }

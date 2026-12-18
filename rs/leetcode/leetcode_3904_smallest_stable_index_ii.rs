@@ -42,33 +42,21 @@ impl Solution {
         let mut prefix_max = vec![0; len];
         let mut max = i32::MIN;
         for (idx, &v) in nums.iter().enumerate() {
-            if v > max {
-                max = v;
-            }
-
+            max = max.max(v);
             prefix_max[idx] = max;
         }
 
-        let mut prefix_min = vec![0; len];
+        let mut suffix_min = vec![0; len];
         let mut min = i32::MAX;
-
         for (idx, &v) in nums.iter().rev().enumerate() {
-            if v < min {
-                min = v;
-            }
-            prefix_min[len - 1 - idx] = min;
+            min = min.min(v);
+            suffix_min[len - 1 - idx] = min;
         }
 
         (0..len)
-            .filter_map(|i| {
-                let v = prefix_max[i] - prefix_min[i];
-                if v <= k {
-                    return Some(i as i32);
-                }
-                None
+            .find_map(|i| {
+                (prefix_max[i] - suffix_min[i] <= k).then_some(i as i32)
             })
-            .take(1)
-            .next()
             .unwrap_or(-1)
     }
 }
@@ -79,12 +67,11 @@ mod tests {
 
     #[test]
     fn case1_test() {
-        let nums = vec![5, 0, 1, 4];
+        let nums = [5, 0, 1, 4];
         let k = 3;
 
-        let output = 3;
         let ret = Solution::first_stable_index(&nums, k);
-        assert_eq!(output, ret);
+        assert_eq!(ret, 3);
         // At index 0: The maximum in [5] is 5, and the minimum in [5, 0, 1, 4]
         // is 0, so the instability score is 5 - 0 = 5. At index 1: The
         // maximum in [5, 0] is 5, and the minimum in [0, 1, 4] is 0, so the
@@ -98,12 +85,11 @@ mod tests {
 
     #[test]
     fn case2_test() {
-        let nums = vec![3, 2, 1];
+        let nums = [3, 2, 1];
         let k = 1;
 
-        let output = -1;
         let ret = Solution::first_stable_index(&nums, k);
-        assert_eq!(output, ret);
+        assert_eq!(ret, -1);
         // At index 0, the instability score is 3 - 1 = 2.
         // At index 1, the instability score is 3 - 1 = 2.
         // At index 2, the instability score is 3 - 1 = 2.
@@ -113,24 +99,22 @@ mod tests {
 
     #[test]
     fn case3_test() {
-        let nums = vec![0];
+        let nums = [0];
         let k = 0;
 
-        let output = 0;
         let ret = Solution::first_stable_index(&nums, k);
-        assert_eq!(output, ret);
+        assert_eq!(ret, 0);
         // At index 0, the instability score is 0 - 0 = 0, which is less than or
         // equal to k = 0. Therefore, the answer is 0.
     }
 
     #[test]
     fn case4_test() {
-        let nums = vec![2, 0, 2];
+        let nums = [2, 0, 2];
         let k = 3;
 
-        let output = 0;
         let ret = Solution::first_stable_index(&nums, k);
-        assert_eq!(output, ret);
+        assert_eq!(ret, 0);
         // At index 0, the instability score is 0 - 0 = 0, which is less than or
         // equal to k = 0. Therefore, the answer is 0.
     }

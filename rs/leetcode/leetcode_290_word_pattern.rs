@@ -8,26 +8,31 @@ struct Solution;
 impl Solution {
     #[allow(unused)]
     pub fn word_pattern(pattern: &str, s: &str) -> bool {
-        use std::collections::HashMap;
-        use std::collections::HashSet;
+        use std::collections::{HashMap, HashSet, hash_map::Entry};
 
-        let mut bijection_mapping: HashMap<char, &str> = HashMap::new();
-        let mut words: Vec<&str> = s.split_whitespace().collect();
-        let word_set: HashSet<&str> = words.iter().copied().collect();
-
-        if pattern.len() != words.len() {
+        let words: Vec<&str> = s.split_whitespace().collect();
+        if pattern.chars().count() != words.len() {
             return false;
         }
 
-        for (i, c) in pattern.chars().enumerate() {
-            if let Some(value) = bijection_mapping.get(&c)
-                && value != &words[i]
-            {
-                return false;
+        let mut mapping: HashMap<char, &str> = HashMap::new();
+        let mut used: HashSet<&str> = HashSet::new();
+        for (c, word) in pattern.chars().zip(words) {
+            match mapping.entry(c) {
+                Entry::Occupied(entry) => {
+                    if *entry.get() != word {
+                        return false;
+                    }
+                }
+                Entry::Vacant(entry) => {
+                    if !used.insert(word) {
+                        return false;
+                    }
+                    entry.insert(word);
+                }
             }
-            bijection_mapping.insert(c, words[i]);
         }
-        bijection_mapping.len() == word_set.len()
+        true
     }
 }
 

@@ -35,9 +35,9 @@ impl Solution {
 
         let mut al = nums1
             .iter()
-            .zip(nums2.iter())
-            .map(|(v, f)| (v - f).abs())
-            .collect::<BinaryHeap<i32>>();
+            .zip(nums2)
+            .map(|(&a, &b)| (a - b).abs())
+            .collect::<BinaryHeap<_>>();
 
         let mut p = k1 + k2;
         while p > 0 {
@@ -49,7 +49,7 @@ impl Solution {
             p -= 1;
         }
 
-        al.iter().map(|&v| (v as i64) * (v as i64)).sum::<i64>()
+        al.into_iter().map(|v| i64::from(v) * i64::from(v)).sum()
     }
 }
 
@@ -59,8 +59,8 @@ mod tests {
 
     #[test]
     fn case1_test() {
-        let nums1 = [1, 2, 3, 4].to_vec();
-        let nums2 = [2, 10, 20, 19].to_vec();
+        let nums1 = [1, 2, 3, 4];
+        let nums2 = [2, 10, 20, 19];
         let k1 = 0;
         let k2 = 0;
         let ret = Solution::min_sum_square_diff(&nums1, &nums2, k1, k2);
@@ -73,8 +73,8 @@ mod tests {
 
     #[test]
     fn case2_test() {
-        let nums1 = [1, 4, 10, 12].to_vec();
-        let nums2 = [5, 8, 6, 9].to_vec();
+        let nums1 = [1, 4, 10, 12];
+        let nums2 = [5, 8, 6, 9];
         let k1 = 1;
         let k2 = 1;
         let ret = Solution::min_sum_square_diff(&nums1, &nums2, k1, k2);
@@ -92,8 +92,8 @@ mod tests {
 
     #[test]
     fn case3_test() {
-        let nums1 = [10, 10, 10, 11, 5].to_vec();
-        let nums2 = [1, 0, 6, 6, 1].to_vec();
+        let nums1 = [10, 10, 10, 11, 5];
+        let nums2 = [1, 0, 6, 6, 1];
         let k1 = 11;
         let k2 = 27;
         let ret = Solution::min_sum_square_diff(&nums1, &nums2, k1, k2);

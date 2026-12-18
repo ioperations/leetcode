@@ -5,9 +5,8 @@ struct Solution {}
 
 impl Solution {
     #[allow(unused)]
-    pub fn schedule_course(courses: Vec<Vec<i32>>) -> i32 {
-        let mut courses = courses;
-        courses.sort_by_cached_key(|v| v[1]);
+    pub fn schedule_course(mut courses: Vec<Vec<i32>>) -> i32 {
+        courses.sort_unstable_by_key(|v| v[1]);
         let mut bh = BinaryHeap::new();
         let mut total = 0;
         for course in &courses {

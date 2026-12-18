@@ -40,7 +40,7 @@ impl Solution {
     }
 
     fn update(
-        image: &mut Vec<Vec<i32>>,
+        image: &mut [Vec<i32>],
         sr: i32,
         sc: i32,
         color: i32,
@@ -54,9 +54,10 @@ impl Solution {
         }
         let origin = image[sr as usize][sc as usize];
         if let Some(v) = origin_var
-            && v != origin {
-                return false;
-            }
+            && v != origin
+        {
+            return false;
+        }
         if origin == color {
             return false;
         }
@@ -77,10 +78,7 @@ mod tests {
 
     #[test]
     fn case1_test() {
-        let image = [[1, 1, 1], [1, 1, 0], [1, 0, 1]]
-            .into_iter()
-            .map(Vec::from)
-            .collect::<Vec<Vec<_>>>();
+        let image = vec![vec![1, 1, 1], vec![1, 1, 0], vec![1, 0, 1]];
         let sr = 1;
         let sc = 1;
         let color = 2;
@@ -93,10 +91,7 @@ mod tests {
         // Note the bottom corner is not colored 2, because it is not
         // horizontally or vertically connected to the starting pixel.
 
-        let output = [[2, 2, 2], [2, 2, 0], [2, 0, 1]]
-            .into_iter()
-            .map(Vec::from)
-            .collect::<Vec<Vec<_>>>();
+        let output = vec![vec![2, 2, 2], vec![2, 2, 0], vec![2, 0, 1]];
 
         let ret = Solution::flood_fill(image, sr, sc, color);
         assert_eq!(output, ret);
@@ -104,10 +99,7 @@ mod tests {
 
     #[test]
     fn case2_test() {
-        let image = [[0, 0, 0], [0, 0, 0]]
-            .into_iter()
-            .map(Vec::from)
-            .collect::<Vec<Vec<_>>>();
+        let image = vec![vec![0, 0, 0], vec![0, 0, 0]];
         let sr = 0;
         let sc = 0;
         let color = 0;
@@ -115,10 +107,7 @@ mod tests {
         // The starting pixel is already colored with 0, which is the same as
         // the target color. Therefore, no changes are made to the image.
 
-        let output = [[0, 0, 0], [0, 0, 0]]
-            .into_iter()
-            .map(Vec::from)
-            .collect::<Vec<Vec<_>>>();
+        let output = vec![vec![0, 0, 0], vec![0, 0, 0]];
 
         let ret = Solution::flood_fill(image, sr, sc, color);
         assert_eq!(output, ret);

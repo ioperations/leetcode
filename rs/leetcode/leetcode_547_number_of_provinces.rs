@@ -40,7 +40,7 @@ impl Solution {
     }
 
     #[allow(unused)]
-    fn find(v: &mut Vec<usize>, x: usize) -> usize {
+    fn find(v: &mut [usize], x: usize) -> usize {
         if v[x] != x {
             v[x] = Self::find(v, v[x]);
         }
@@ -48,7 +48,7 @@ impl Solution {
     }
 
     #[allow(unused)]
-    fn update(v: &mut Vec<usize>, i: usize, j: usize) {
+    fn update(v: &mut [usize], i: usize, j: usize) {
         let root_i = Self::find(v, i);
         let root_j = Self::find(v, j);
         if root_i != root_j {
@@ -63,10 +63,8 @@ mod tests {
 
     #[test]
     fn case1_test() {
-        let is_connected = [[1, 1, 0], [1, 1, 0], [0, 0, 1]]
-            .iter()
-            .map(|v| v.into())
-            .collect::<Vec<_>>();
+        let is_connected =
+            [[1, 1, 0], [1, 1, 0], [0, 0, 1]].map(|v| v.to_vec());
 
         let output = 2;
         let ret = Solution::find_circle_num(&is_connected);
@@ -75,10 +73,8 @@ mod tests {
 
     #[test]
     fn case2_test() {
-        let is_connected = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
-            .iter()
-            .map(|v| v.into())
-            .collect::<Vec<_>>();
+        let is_connected =
+            [[1, 0, 0], [0, 1, 0], [0, 0, 1]].map(|v| v.to_vec());
 
         let output = 3;
         let ret = Solution::find_circle_num(&is_connected);
@@ -89,9 +85,7 @@ mod tests {
     fn case3_test() {
         let is_connected =
             [[1, 0, 0, 1], [0, 1, 1, 0], [0, 1, 1, 1], [1, 0, 1, 1]]
-                .iter()
-                .map(|v| v.into())
-                .collect::<Vec<_>>();
+                .map(|v| v.to_vec());
         // [1, 0, 0, 1],
         // [0, 1, 1, 0],
         // [0, 1, 1, 1],

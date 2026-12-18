@@ -27,24 +27,18 @@ mod summary {
     impl Summary for Post {
         fn summary(&self) -> String {
             match &self.sex {
-                Sex::Male => {
-                    format!(
-                        "my name is {}, email is {}, my id id {}, my sex is MALE",
-                        self.name, self.email, self.id
-                    )
-                }
-                Sex::Female => {
-                    format!(
-                        "my name is {}, email is {}, my id id {}, my sex is FAMALE",
-                        self.name, self.email, self.id
-                    )
-                }
-                Sex::Other(_) => {
-                    format!(
-                        "my name is {}, email is {}, my id id {}, my sex is private",
-                        self.name, self.email, self.id
-                    )
-                }
+                Sex::Male => format!(
+                    "my name is {}, email is {}, my id id {}, my sex is MALE",
+                    self.name, self.email, self.id
+                ),
+                Sex::Female => format!(
+                    "my name is {}, email is {}, my id id {}, my sex is FAMALE",
+                    self.name, self.email, self.id
+                ),
+                Sex::Other(_) => format!(
+                    "my name is {}, email is {}, my id id {}, my sex is private",
+                    self.name, self.email, self.id
+                ),
             }
         }
     }
@@ -52,24 +46,18 @@ mod summary {
     impl Summary for Weibo {
         fn summary(&self) -> String {
             match &self.sex {
-                Sex::Male => {
-                    format!(
-                        "my name is {}, my id id {}, my sex is MALE",
-                        self.name, self.id
-                    )
-                }
-                Sex::Female => {
-                    format!(
-                        "my name is {}, my id id {}, my sex is FAMALE",
-                        self.name, self.id
-                    )
-                }
-                Sex::Other(_) => {
-                    format!(
-                        "my name is {}, my id id {}, my sex is private",
-                        self.name, self.id
-                    )
-                }
+                Sex::Male => format!(
+                    "my name is {}, my id id {}, my sex is MALE",
+                    self.name, self.id
+                ),
+                Sex::Female => format!(
+                    "my name is {}, my id id {}, my sex is FAMALE",
+                    self.name, self.id
+                ),
+                Sex::Other(_) => format!(
+                    "my name is {}, my id id {}, my sex is private",
+                    self.name, self.id
+                ),
             }
         }
     }
@@ -78,16 +66,16 @@ mod summary {
     pub fn returns_summarizable(switch: bool) -> Box<dyn Summary> {
         if switch {
             Box::new(Post {
-                email: String::from("unknown@unknown.com"),
-                name: String::from("undefined"),
+                email: "unknown@unknown.com".into(),
+                name: "undefined".into(),
                 id: 0,
-                sex: Sex::Other(String::from("private")),
+                sex: Sex::Other("private".into()),
             })
         } else {
             Box::new(Weibo {
                 id: 0,
-                name: String::from("undefined"),
-                sex: Sex::Other(String::from("private")),
+                name: "undefined".into(),
+                sex: Sex::Other("private".into()),
             })
         }
     }
@@ -95,10 +83,10 @@ mod summary {
     #[allow(dead_code)]
     pub fn return_impl_trait(_: bool) -> impl Summary {
         Post {
-            email: String::from("unknown@unknown.com"),
-            name: String::from("undefined"),
+            email: "unknown@unknown.com".into(),
+            name: "undefined".into(),
             id: 0,
-            sex: Sex::Other(String::from("private")),
+            sex: Sex::Other("private".into()),
         }
     }
 }

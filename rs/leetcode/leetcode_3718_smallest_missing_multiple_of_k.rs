@@ -7,7 +7,7 @@
 // 1 <= nums[i] <= 100
 // 1 <= k <= 100
 
-use std::collections::HashMap;
+use std::collections::HashSet;
 
 #[allow(unused)]
 struct Solution;
@@ -15,18 +15,11 @@ struct Solution;
 impl Solution {
     #[allow(unused)]
     pub fn missing_multiple(nums: &[i32], k: i32) -> i32 {
-        let mut hm = HashMap::new();
-        for &v in nums {
-            hm.entry(v)
-                .and_modify(|v| {
-                    *v += 1;
-                })
-                .or_insert(1);
-        }
+        let present: HashSet<i32> = nums.iter().copied().collect();
 
         for i in 1.. {
             let v = i * k;
-            if !hm.contains_key(&v) {
+            if !present.contains(&v) {
                 return v;
             }
         }

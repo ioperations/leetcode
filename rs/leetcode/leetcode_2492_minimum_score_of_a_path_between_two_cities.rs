@@ -36,8 +36,9 @@ impl Solution {
         // 1. 转换为临接矩阵
         let mut matrix = vec![vec![]; n + 1];
 
-        for i in roads {
-            let (from, to, value) = (i[0] as usize, i[1] as usize, i[2]);
+        for road in roads {
+            let (from, to, value) =
+                (road[0] as usize, road[1] as usize, road[2]);
             matrix[from].push((to, value));
             matrix[to].push((from, value));
         }
@@ -47,12 +48,9 @@ impl Solution {
         this.push_back(1);
 
         let mut ret = i32::MAX;
-        while !this.is_empty() {
-            let cur = this.pop_front().unwrap();
+        while let Some(cur) = this.pop_front() {
             for &(i, value) in &matrix[cur] {
-                if value < ret {
-                    ret = value;
-                }
+                ret = ret.min(value);
                 if !seen.contains(&i) {
                     this.push_back(i);
                     seen.insert(i);

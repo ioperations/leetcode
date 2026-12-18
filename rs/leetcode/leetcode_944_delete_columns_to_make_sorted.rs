@@ -14,6 +14,7 @@
 struct Solution;
 impl Solution {
     #[allow(unused)]
+    #[allow(clippy::needless_pass_by_value)]
     pub fn min_deletion_size(strs: Vec<String>) -> i32 {
         #[cfg(test)]
         {
@@ -24,20 +25,12 @@ impl Solution {
             assert!(!strs.is_empty() && strs.len() <= 1000);
         }
 
-        let strs: Vec<Vec<char>> =
-            { strs.into_iter().map(|ele| ele.chars().collect()).collect() };
-        let n = strs.len();
         let strlen = strs[0].len();
-
         let should_drop = |i: usize| -> bool {
-            for j in 0..(n - 1) {
-                if strs[j + 1][i] < strs[j][i] {
-                    return true;
-                }
-            }
-            false
+            strs.windows(2)
+                .any(|pair| pair[1].as_bytes()[i] < pair[0].as_bytes()[i])
         };
-        (0..strlen).filter(|i: &usize| should_drop(*i)).count() as i32
+        (0..strlen).filter(|&i| should_drop(i)).count() as i32
     }
 }
 
@@ -47,10 +40,7 @@ mod tests {
 
     #[test]
     fn case1_test() {
-        let strs = ["cba", "daf", "ghi"]
-            .iter()
-            .map(|&str| Into::into(str))
-            .collect();
+        let strs = ["cba", "daf", "ghi"].map(String::from).to_vec();
         let output = 1;
         // Explanation: The grid looks as follows:
         //   cba
@@ -64,7 +54,7 @@ mod tests {
 
     #[test]
     fn case2_test() {
-        let strs = ["a", "b"].iter().map(|&str| Into::into(str)).collect();
+        let strs = ["a", "b"].map(String::from).to_vec();
         let output = 0;
         // The grid looks as follows:
         //   a
@@ -77,10 +67,7 @@ mod tests {
 
     #[test]
     fn case3_test() {
-        let strs = ["zyx", "wvu", "tsr"]
-            .iter()
-            .map(|&str| Into::into(str))
-            .collect();
+        let strs = ["zyx", "wvu", "tsr"].map(String::from).to_vec();
         let output = 3;
         // The grid looks as follows:
         //  zyx

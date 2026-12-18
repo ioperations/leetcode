@@ -13,28 +13,23 @@ impl Solution {
         // s consists of lowercase English letters.
         // 1 <= k <= s.length
 
-        let chars: Vec<char> = s.chars().collect();
-        let n = chars.len();
+        let bytes = s.as_bytes();
         let k = k as usize;
-        let mut res = 0;
-        let mut count = 0;
+        let mut count =
+            bytes[..k].iter().filter(|&&c| Self::is_vowel(c)).count();
+        let mut res = count;
 
-        for i in 0..n {
-            if i >= k && Self::is_vowel(chars[i - k]) {
-                count -= 1;
-            }
-            if Self::is_vowel(chars[i]) {
-                count += 1;
-            }
-
+        for i in k..bytes.len() {
+            count -= usize::from(Self::is_vowel(bytes[i - k]));
+            count += usize::from(Self::is_vowel(bytes[i]));
             res = res.max(count);
         }
 
-        res
+        res as i32
     }
 
-    fn is_vowel(c: char) -> bool {
-        c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u'
+    fn is_vowel(c: u8) -> bool {
+        matches!(c, b'a' | b'e' | b'i' | b'o' | b'u')
     }
 }
 

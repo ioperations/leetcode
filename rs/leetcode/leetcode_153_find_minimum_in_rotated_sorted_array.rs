@@ -18,9 +18,9 @@ impl Solution {
         let mut l: usize = 1;
         let mut h: usize = nums.len();
         let n = nums.len();
-        while (l < h) {
+        while l < h {
             let i = usize::midpoint(l, h);
-            if (nums[i] > nums[0]) {
+            if nums[i] > nums[0] {
                 l = i + 1;
             } else {
                 h = i;
@@ -30,10 +30,8 @@ impl Solution {
     }
 
     #[allow(unused)]
-    pub fn find_min_o_n_(nums: Vec<i32>) -> i32 {
-        let mut nums = nums;
-        nums.sort_unstable();
-        nums[0]
+    pub fn find_min_o_n_(nums: &[i32]) -> i32 {
+        *nums.iter().min().unwrap()
     }
 }
 
@@ -101,7 +99,7 @@ mod testsv2 {
         let nums = vec![3, 4, 5, 1, 2];
         let output = 1;
         // Explanation: The original array was [1,2,3,4,5] rotated 3 times.
-        let ret = Solution::find_min_o_n_(nums);
+        let ret = Solution::find_min_o_n_(&nums);
         assert_eq!(ret, output);
     }
 
@@ -111,7 +109,7 @@ mod testsv2 {
         let output = 0;
         // Explanation: The original array was [0,1,2,4,5,6,7] and it was
         // rotated 4 times.
-        let ret = Solution::find_min_o_n_(nums);
+        let ret = Solution::find_min_o_n_(&nums);
         assert_eq!(ret, output);
     }
 
@@ -121,7 +119,7 @@ mod testsv2 {
         let output = 11;
         // Explanation: The original array was [11,13,15,17] and it was rotated
         // 4 times.
-        let ret = Solution::find_min_o_n_(nums);
+        let ret = Solution::find_min_o_n_(&nums);
         assert_eq!(ret, output);
     }
 
@@ -131,15 +129,15 @@ mod testsv2 {
         let output = 2;
         // Explanation: The original array was [2,4,5,6,7] and it was rotated 4
         // times.
-        let ret = Solution::find_min_o_n_(nums);
+        let ret = Solution::find_min_o_n_(&nums);
         assert_eq!(ret, output);
     }
 
     #[bench]
     fn bench_o_n(b: &mut test::Bencher) {
         b.iter(|| {
-            let nums = (8..=999).collect();
-            let val = Solution::find_min_o_n_(nums);
+            let nums: Vec<_> = (8..=999).collect();
+            let val = Solution::find_min_o_n_(&nums);
             assert_eq!(val, 8);
         });
     }

@@ -104,15 +104,10 @@ mod tests {
         let mut generator = || {
             let mut curr: u64 = 1;
             let mut next: u64 = 1;
-            loop {
-                let new_next = curr.checked_add(next);
-                if let Some(new_next) = new_next {
-                    curr = next;
-                    next = new_next;
-                    yield curr; // <-- 新的关键字
-                } else {
-                    return;
-                }
+            while let Some(new_next) = curr.checked_add(next) {
+                curr = next;
+                next = new_next;
+                yield curr; // <-- 新的关键字
             }
         };
         let mut generator = Pin::new(&mut generator);

@@ -21,15 +21,15 @@ impl Solution {
         // 1 <= s.length <= 105
         // s consists of lowercase English letters and stars *.
         // The operation above can be performed on s.
-        let mut stack = vec![];
-        for i in s.bytes() {
-            if i == b'*' {
-                if let Some(v) = stack.pop() {
-                    continue;
+        let mut stack = Vec::new();
+        for byte in s.bytes() {
+            if byte == b'*' {
+                if stack.pop().is_none() {
+                    return String::new();
                 }
-                return String::new();
+            } else {
+                stack.push(byte);
             }
-            stack.push(i);
         }
         String::from_utf8(stack).unwrap()
     }

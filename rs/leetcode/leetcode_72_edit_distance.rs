@@ -15,10 +15,10 @@ impl Solution {
         // 0 <= word1.length, word2.length <= 500
         // word1 and word2 consist of lowercase English letters.
         use std::collections::HashMap;
-        fn my_impl(
-            w1: &[u8],
-            w2: &[u8],
-            cache: &mut HashMap<(Vec<u8>, Vec<u8>), i32>,
+        fn my_impl<'a>(
+            w1: &'a [u8],
+            w2: &'a [u8],
+            cache: &mut HashMap<(&'a [u8], &'a [u8]), i32>,
         ) -> i32 {
             // pass
             if w1.is_empty() {
@@ -28,7 +28,7 @@ impl Solution {
                 return w1.len() as i32;
             }
 
-            let key = (w1.to_vec(), w2.to_vec());
+            let key = (w1, w2);
             if let Some(&v) = cache.get(&key) {
                 return v;
             }
@@ -40,7 +40,7 @@ impl Solution {
                     .min(my_impl(&w1[1..], w2, cache))
                     .min(my_impl(&w1[1..], &w2[1..], cache))
             };
-            cache.entry(key).or_insert(res);
+            cache.insert(key, res);
             res
         };
 

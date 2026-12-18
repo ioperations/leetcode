@@ -27,42 +27,33 @@ impl Solution {
         // colors consists of lowercase English letters.
         // 0 <= aj, bj < n
         use std::collections::VecDeque;
-        let mut degree = vec![0; colors.len()];
+        let n = colors.len();
+        let mut degree = vec![0; n];
+        let mut adj = vec![Vec::new(); n];
 
-        let mut adj = vec![Vec::new(); colors.len()];
-
-        for v in edges {
-            adj[v[0] as usize].push(v[1] as usize);
-
-            degree[v[1] as usize] += 1;
+        for edge in edges {
+            let (from, to) = (edge[0] as usize, edge[1] as usize);
+            adj[from].push(to);
+            degree[to] += 1;
         }
 
-        let mut queue = VecDeque::new();
+        let mut queue: VecDeque<_> =
+            (0..n).filter(|&i| degree[i] == 0).collect();
 
-        (0..adj.len()).for_each(|i| {
-            if degree[i] == 0 {
-                queue.push_back(i);
-            }
-        });
-
-        let mut dp = vec![[0; 26]; adj.len()];
-
+        let mut dp = vec![[0; 26]; n];
         let mut ans = 1;
 
         while let Some(i) = queue.pop_front() {
             let c = (colors.as_bytes()[i] - b'a') as usize;
-
             dp[i][c] += 1;
-
             ans = ans.max(*dp[i].iter().max().unwrap());
 
+            let current = dp[i];
             for &j in &adj[i] {
                 degree[j] -= 1;
-
-                for c in 0..26 {
-                    dp[j][c] = dp[j][c].max(dp[i][c]);
+                for (dst, src) in dp[j].iter_mut().zip(current) {
+                    *dst = (*dst).max(src);
                 }
-
                 if degree[j] == 0 {
                     queue.push_back(j);
                 }
@@ -84,10 +75,7 @@ mod test {
     #[test]
     fn case1_test() {
         let colors = "abaca";
-        let edges: Vec<Vec<i32>> = [[0, 1], [0, 2], [2, 3], [3, 4]]
-            .iter()
-            .map(|v| v.to_vec())
-            .collect();
+        let edges = vec![vec![0, 1], vec![0, 2], vec![2, 3], vec![3, 4]];
         let output = 3;
         let ret = Solution::largest_path_value(colors, &edges);
         assert_eq!(ret, output);
@@ -98,8 +86,7 @@ mod test {
     #[test]
     fn case2_test() {
         let colors = "a";
-        let edges: Vec<Vec<i32>> =
-            [[0, 0]].iter().map(|v| v.to_vec()).collect();
+        let edges = vec![vec![0, 0]];
         let output = -1;
         let ret = Solution::largest_path_value(colors, &edges);
         assert_eq!(ret, output);

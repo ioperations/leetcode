@@ -17,14 +17,13 @@ impl Solution {
         node: &Option<Rc<RefCell<TreeNode<i32>>>>,
         steps: &mut i32,
     ) -> i32 {
-        if let Some(node) = node {
-            let left = Self::helper(&node.as_ref().borrow().left, steps);
-            let right = Self::helper(&node.as_ref().borrow().right, steps);
-            *steps += left.abs() + right.abs();
+        let Some(node) = node else { return 0 };
+        let node = node.borrow();
+        let left = Self::helper(&node.left, steps);
+        let right = Self::helper(&node.right, steps);
+        *steps += left.abs() + right.abs();
 
-            return left + right - 1 + node.as_ref().borrow().val;
-        }
-        0
+        left + right - 1 + node.val
     }
 }
 
@@ -35,16 +34,14 @@ mod tests {
 
     #[test]
     fn case1_test() {
-        let v = vec![Some(3), Some(0), Some(0)];
-        let tree = build_binary_tree(&v);
+        let tree = build_binary_tree(&[Some(3), Some(0), Some(0)]);
         let ret = Solution::distribute_coins(&tree);
         assert_eq!(ret, 2);
     }
 
     #[test]
     fn case2_test() {
-        let v = vec![Some(0), Some(3), Some(0)];
-        let tree = build_binary_tree(&v);
+        let tree = build_binary_tree(&[Some(0), Some(3), Some(0)]);
         let ret = Solution::distribute_coins(&tree);
         assert_eq!(ret, 3);
     }

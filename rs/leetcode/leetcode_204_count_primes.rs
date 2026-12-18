@@ -4,17 +4,18 @@ struct Solution;
 impl Solution {
     #[allow(unused)]
     pub fn count_primes(n: i32) -> i32 {
-        let mut vec = vec![false; n as usize];
+        let n = n as usize;
+        let mut composite = vec![false; n];
 
         let mut count = 0;
         for i in 2..n {
-            if vec[i as usize] {
+            if composite[i] {
                 continue;
             }
             count += 1;
 
-            for j in ((i + 1)..n).step_by(i as usize) {
-                vec[j as usize] = true;
+            for j in ((i + 1)..n).step_by(i) {
+                composite[j] = true;
             }
         }
 

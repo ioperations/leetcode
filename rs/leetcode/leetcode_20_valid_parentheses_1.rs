@@ -13,22 +13,14 @@ struct Solution;
 impl Solution {
     #[allow(unused)]
     pub fn is_valid(s: &str) -> bool {
-        let mut stack = vec![];
-        let chars = s.chars().collect::<Vec<_>>();
-        for char in chars {
-            match char {
-                c @ ('(' | '[' | '{') => {
-                    stack.push(c);
-                }
-                p => {
-                    let ret = stack.pop().unwrap_or('*');
-                    return match p {
-                        ')' => ret == '(',
-                        ']' => ret == '[',
-                        '}' => ret == '{',
-                        _ => false,
-                    }
-                }
+        let mut stack = Vec::new();
+        for c in s.chars() {
+            match c {
+                '(' | '[' | '{' => stack.push(c),
+                ')' => return stack.pop() == Some('('),
+                ']' => return stack.pop() == Some('['),
+                '}' => return stack.pop() == Some('{'),
+                _ => return false,
             }
         }
         stack.is_empty()

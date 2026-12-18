@@ -47,13 +47,13 @@ mod tests {
     #[test]
     fn func1_test() {
         let post = Post {
-            title: "Popular Rust".to_string(),
-            author: "Sunface".to_string(),
-            content: "Rust is awesome!".to_string(),
+            title: "Popular Rust".to_owned(),
+            author: "Sunface".to_owned(),
+            content: "Rust is awesome!".to_owned(),
         };
         let weibo = Weibo {
-            username: "sunface".to_string(),
-            content: "Weibo seems to be worse than Tweet".to_string(),
+            username: "sunface".to_owned(),
+            content: "Weibo seems to be worse than Tweet".to_owned(),
         };
 
         summary(&post);

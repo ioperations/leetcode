@@ -28,20 +28,15 @@ impl<T> TreeBuilder<T>
 where
     T: std::hash::Hash + std::cmp::Eq + Copy,
 {
-    fn new(inorder: &[T], postorder: Vec<T>) -> Self
-    where
-        T: std::hash::Hash + std::cmp::Eq + Copy,
-    {
-        let index = (postorder.len() - 1) as i32;
+    fn new(inorder: &[T], postorder: Vec<T>) -> Self {
+        let post_idx = postorder.len() as i32 - 1;
+        let map: InorderMap<T> =
+            inorder.iter().enumerate().map(|(i, &v)| (v, i)).collect();
 
         Self {
-            map: inorder
-                .iter()
-                .enumerate()
-                .map(|(x, &v)| (v, x))
-                .collect::<InorderMap<T>>(),
+            map,
             postorder,
-            post_idx: index,
+            post_idx,
         }
     }
 
@@ -51,17 +46,15 @@ where
         }
 
         let root = self.postorder[self.post_idx as usize];
-        let inorder_root_index = *self.map.get(&root).unwrap() as i32;
+        let inorder_root_index = self.map[&root] as i32;
         let root_node = Rc::new(RefCell::new(TreeNode::new(root)));
 
         self.post_idx -= 1;
 
         {
-            let mut bor = root_node.borrow_mut();
-
-            bor.right = self.build_tree(inorder_root_index + 1, end);
-
-            bor.left = self.build_tree(start, inorder_root_index - 1);
+            let mut node = root_node.borrow_mut();
+            node.right = self.build_tree(inorder_root_index + 1, end);
+            node.left = self.build_tree(start, inorder_root_index - 1);
         }
 
         Some(root_node)
@@ -91,16 +84,11 @@ mod test {
     use super::*;
     const NULL: i32 = -2;
 
-    pub trait IntoOption<T> {
-        fn into_option(self) -> Vec<Option<T>>;
-    }
-
-    impl<const N: usize> IntoOption<i32> for [i32; N] {
-        fn into_option(self) -> Vec<Option<i32>> {
-            self.into_iter()
-                .map(|i| if i == NULL { None } else { Some(i) })
-                .collect()
-        }
+    fn into_option<const N: usize>(values: [i32; N]) -> Vec<Option<i32>> {
+        values
+            .into_iter()
+            .map(|i| (i != NULL).then_some(i))
+            .collect()
     }
 
     #[test]
@@ -108,7 +96,7 @@ mod test {
         let inorder = [9, 3, 15, 20, 7];
         let postorder = [9, 15, 7, 20, 3];
         let ret = Solution::build_tree(&inorder, postorder.into());
-        let output: Vec<_> = [3, 9, 20, 15, 7].into_option();
+        let output = into_option([3, 9, 20, 15, 7]);
         expect_binary_tree(&output, &ret);
     }
 
@@ -117,7 +105,7 @@ mod test {
         let inorder = [-1];
         let postorder = [-1];
         let ret = Solution::build_tree(&inorder, postorder.into());
-        let output: Vec<_> = [-1].into_option();
+        let output = into_option([-1]);
         expect_binary_tree(&output, &ret);
     }
 }

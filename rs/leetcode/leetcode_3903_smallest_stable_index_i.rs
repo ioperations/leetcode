@@ -51,11 +51,10 @@ mod tests {
 
     #[test]
     fn case1_test() {
-        let nums = vec![5, 0, 1, 4];
+        let nums = [5, 0, 1, 4];
         let k = 3;
-        let output = 3;
         let ret = Solution::first_stable_index(&nums, k);
-        assert_eq!(output, ret);
+        assert_eq!(ret, 3);
         // At index 0: The maximum in [5] is 5, and the minimum in [5, 0, 1, 4]
         // is 0, so the instability score is 5 - 0 = 5. At index 1: The
         // maximum in [5, 0] is 5, and the minimum in [0, 1, 4] is 0, so the
@@ -69,52 +68,44 @@ mod tests {
 
     #[test]
     fn case2_test() {
-        let nums = vec![3, 2, 1];
+        let nums = [3, 2, 1];
         let k = 1;
-        let output = -1;
         let ret = Solution::first_stable_index(&nums, k);
-        assert_eq!(output, ret);
+        assert_eq!(ret, -1);
         // At index 0, the instability score is 3 - 1 = 2.
         // At index 1, the instability score is 3 - 1 = 2.
         // At index 2, the instability score is 3 - 1 = 2.
         // None of these values is less than or equal to k = 1, so the answer is
         // -1.
-        //
     }
 
     #[test]
     fn case3_test() {
-        let nums = vec![0];
+        let nums = [0];
         let k = 0;
-        let output = 0;
         let ret = Solution::first_stable_index(&nums, k);
-        assert_eq!(output, ret);
+        assert_eq!(ret, 0);
         // At index 0, the instability score is 0 - 0 = 0, which is less than or
         // equal to k = 0. Therefore, the answer is 0.
-        //
     }
 
     #[test]
     fn case4_test() {
-        let nums = vec![0, 0];
+        let nums = [0, 0];
         let k = 0;
-        let output = 0;
         let ret = Solution::first_stable_index(&nums, k);
-        assert_eq!(output, ret);
+        assert_eq!(ret, 0);
         // At index 0, the instability score is 0 - 0 = 0, which is less than or
         // equal to k = 0. Therefore, the answer is 0.
-        //
     }
 
     #[test]
     fn case5_test() {
-        let nums = vec![6, 1, 4];
+        let nums = [6, 1, 4];
         let k = 5;
-        let output = 0;
         let ret = Solution::first_stable_index(&nums, k);
-        assert_eq!(output, ret);
+        assert_eq!(ret, 0);
         // At index 0, the instability score is 0 - 0 = 0, which is less than or
         // equal to k = 0. Therefore, the answer is 0.
-        //
     }
 }

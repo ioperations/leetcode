@@ -26,7 +26,7 @@ impl Solution {
         struct Node<T> {
             node: Rc<RefCell<TN<T>>>,
             level: i32,
-        };
+        }
 
         impl<T> PartialEq for Node<T> {
             fn eq(&self, other: &Self) -> bool {
@@ -37,25 +37,23 @@ impl Solution {
         impl<T> Eq for Node<T> {}
         impl<T> Ord for Node<T> {
             fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-                self.level.cmp(&other.level)
+                other.level.cmp(&self.level)
             }
         }
 
-        #[allow(clippy::non_canonical_partial_ord_impl)]
         impl<T> PartialOrd for Node<T> {
             fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-                Some(self.cmp(other).reverse())
+                Some(self.cmp(other))
             }
         }
 
-        if root.is_none() {
+        let Some(root) = root else {
             return vec![];
-        }
+        };
 
-        let mut root = root;
         let mut binary_heap = BinaryHeap::new();
         binary_heap.push(Node {
-            node: root.take().unwrap(),
+            node: root,
             level: 1,
         });
 
@@ -100,15 +98,7 @@ mod tests {
 
     #[test]
     fn case1_test() {
-        let root = [1, 3, 2, 5, 3, NULL, 9]
-            .iter()
-            .map(|&v| {
-                if v == NULL {
-                    return None;
-                }
-                Some(v)
-            })
-            .collect::<Vec<_>>();
+        let root = [1, 3, 2, 5, 3, NULL, 9].map(|v| (v != NULL).then_some(v));
         let tree = build_binary_tree(&root);
         let ret = Solution::largest_values(tree);
         let output = vec![1, 3, 9];
@@ -117,15 +107,7 @@ mod tests {
 
     #[test]
     fn case2_test() {
-        let root = [1, 2, 3]
-            .iter()
-            .map(|&v| {
-                if v == NULL {
-                    return None;
-                }
-                Some(v)
-            })
-            .collect::<Vec<_>>();
+        let root = [1, 2, 3].map(|v| (v != NULL).then_some(v));
         let tree = build_binary_tree(&root);
         let ret = Solution::largest_values(tree);
         let output = vec![1, 3];

@@ -23,22 +23,19 @@ impl Solution {
         s2: &str,
         base_str: &str,
     ) -> String {
-        let mut p = (0..26).collect();
+        let mut p: Vec<usize> = (0..26).collect();
 
-        s1.as_bytes()
-            .iter()
-            .zip(s2.as_bytes().iter())
-            .for_each(|(&k, &v)| {
-                Self::union_join(
-                    &mut p,
-                    (k - b'a') as usize,
-                    (v - b'a') as usize,
-                );
-            });
+        for (&k, &v) in s1.as_bytes().iter().zip(s2.as_bytes()) {
+            Self::union_join(
+                &mut p,
+                usize::from(k - b'a'),
+                usize::from(v - b'a'),
+            );
+        }
 
         let mut mp = HashMap::<usize, BTreeSet<char>>::new();
         for c in 'a'..='z' {
-            let mut k = (c as u8 - b'a') as usize;
+            let k = usize::from(c as u8 - b'a');
             mp.entry(Self::find(&mut p, k)).or_default().insert(c);
         }
 
@@ -46,27 +43,26 @@ impl Solution {
             .as_bytes()
             .iter()
             .map(|&c| {
-                let k = (c - b'a') as usize;
+                let k = usize::from(c - b'a');
                 *mp.get(&Self::find(&mut p, k))
                     .unwrap()
                     .iter()
                     .next()
                     .unwrap()
             })
-            .collect::<String>()
+            .collect()
     }
 
     #[allow(unused)]
-    fn find(p: &mut Vec<usize>, i: usize) -> usize {
-        if p[i] == i {
-            return i;
+    fn find(p: &mut [usize], i: usize) -> usize {
+        if p[i] != i {
+            p[i] = Self::find(p, p[i]);
         }
-        p[i] = Self::find(p, p[i]);
         p[i]
     }
 
     #[allow(unused)]
-    fn union_join(p: &mut Vec<usize>, key: usize, value: usize) {
+    fn union_join(p: &mut [usize], key: usize, value: usize) {
         let (u, v) = (Self::find(p, key), Self::find(p, value));
         p[u] = v;
     }

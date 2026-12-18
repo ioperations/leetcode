@@ -10,36 +10,31 @@ struct Solution;
 
 impl Solution {
     #[allow(unused)]
-    pub fn max_distance(grid: Vec<Vec<i32>>) -> i32 {
-        {
-            // n == grid.length
-            // n == grid[i].length
-            // 1 <= n <= 100
-            // grid[i][j] is 0 or 1
-        }
-        let mut grid = grid;
+    pub fn max_distance(mut grid: Vec<Vec<i32>>) -> i32 {
+        // n == grid.length
+        // n == grid[i].length
+        // 1 <= n <= 100
+        // grid[i][j] is 0 or 1
         let n = grid.len();
         let mut front: Vec<(i32, i32)> = Vec::new();
-        let mut count = 0;
-        for (i, item) in grid.iter().enumerate().take(n) {
-            for (j, &item) in item.iter().enumerate().take(n) {
+        for (i, row) in grid.iter().enumerate() {
+            for (j, &item) in row.iter().enumerate() {
                 if item == 1 {
-                    count += 1;
                     front.push((i as i32, j as i32));
                 }
             }
         }
-        let neighbor = vec![(0, -1), (0, 1), (-1, 0), (1, 0)];
+
+        let neighbor = [(0, -1), (0, 1), (-1, 0), (1, 0)];
+        let bound = n as i32;
         for step in 0.. {
             let mut new_front: Vec<(i32, i32)> = Vec::new();
-            for pt in front {
-                for off in &neighbor {
-                    let new_i = pt.0 + off.0;
-                    let new_j = pt.1 + off.1;
-                    if new_i >= 0
-                        && new_i < n as i32
-                        && new_j >= 0
-                        && new_j < n as i32
+            for &(x, y) in &front {
+                for &(dx, dy) in &neighbor {
+                    let new_i = x + dx;
+                    let new_j = y + dy;
+                    if (0..bound).contains(&new_i)
+                        && (0..bound).contains(&new_j)
                         && grid[new_i as usize][new_j as usize] == 0
                     {
                         new_front.push((new_i, new_j));
@@ -62,21 +57,21 @@ mod tests {
 
     #[test]
     fn case1_test() {
-        let grid = [vec![1, 0, 1], vec![0, 0, 0], vec![1, 0, 1]];
+        let grid = vec![vec![1, 0, 1], vec![0, 0, 0], vec![1, 0, 1]];
         let output = 2;
         //  Explanation: The cell (1, 1) is as far as possible
         // from all the land with distance 2.
-        let ret = Solution::max_distance(grid.into());
+        let ret = Solution::max_distance(grid);
         assert_eq!(ret, output);
     }
 
     #[test]
     fn case2_test() {
-        let grid = [vec![1, 0, 0], vec![0, 0, 0], vec![0, 0, 0]];
+        let grid = vec![vec![1, 0, 0], vec![0, 0, 0], vec![0, 0, 0]];
         let output = 4;
         // The cell (2, 2) is as far as possible from all the land with distance
         // 4.
-        let ret = Solution::max_distance(grid.into());
+        let ret = Solution::max_distance(grid);
         assert_eq!(ret, output);
     }
 }

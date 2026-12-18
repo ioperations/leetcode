@@ -1,7 +1,5 @@
 extern crate test;
 
-use std::mem::replace;
-
 // bench: find the `BENCH_SIZE` first terms of the fibonacci sequence
 #[allow(unused)]
 static BENCH_SIZE: usize = 20;
@@ -26,10 +24,10 @@ impl Iterator for Fibonacci {
     type Item = u32;
     #[allow(unused)]
     fn next(&mut self) -> Option<u32> {
-        let new_next = self.curr + self.next;
-        let new_curr = replace(&mut self.next, new_next);
-
-        Some(replace(&mut self.curr, new_curr))
+        let current = self.curr;
+        self.curr = self.next;
+        self.next += current;
+        Some(current)
     }
 }
 

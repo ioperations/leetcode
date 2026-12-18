@@ -10,34 +10,24 @@ struct Solution {}
 impl Solution {
     #[allow(unused)]
     pub fn maximum_length_substring(s: &str) -> u32 {
-        let mut cnt: i32 = 0;
+        let chars = s.as_bytes();
         let mut start = 0;
-        let mut end = 0;
+        let mut max_len = 0;
 
-        let size = s.len();
-        let chars = s.chars().collect::<Vec<char>>();
-
-        let mut feq: HashMap<char, i32> = HashMap::new();
-        while end < size {
+        let mut freq: HashMap<u8, i32> = HashMap::new();
+        for end in 0..chars.len() {
             let x = chars[end];
-            feq.entry(x)
-                .and_modify(|x| {
-                    *x += 1;
-                })
-                .or_insert(1);
+            *freq.entry(x).or_insert(0) += 1;
 
-            while *feq.get(&x).unwrap() == 3 {
-                let x = chars[start];
-                feq.entry(x).and_modify(|x| {
-                    *x -= 1;
-                });
+            while *freq.get(&x).unwrap() == 3 {
+                let y = chars[start];
+                *freq.entry(y).or_insert(0) -= 1;
                 start += 1;
             }
 
-            cnt = cnt.max((end as i32) - (start as i32) + 1);
-            end += 1;
+            max_len = max_len.max(end - start + 1);
         }
-        cnt as u32
+        max_len as u32
     }
 }
 

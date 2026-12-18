@@ -27,94 +27,41 @@ impl Solution {
             // 还能参与上层路径的建设
             // 第二个元素返回 本root下面能提供的最长长度的路径的值，
             // 不准备参与上层路径的建设了
-            if let Some(n) = root {
-                let n = n.as_ref().borrow();
-                let root_val = n.val;
+            let Some(n) = root else {
+                return (None, None);
+            };
+            let n = n.borrow();
+            let root_val = n.val;
 
-                let (continue_construction_left, stop_construction_left) =
-                    helper(&n.left);
-                let (continue_construction_right, stop_construction_right) =
-                    helper(&n.right);
+            let (continue_construction_left, stop_construction_left) =
+                helper(&n.left);
+            let (continue_construction_right, stop_construction_right) =
+                helper(&n.right);
 
-                let continue_number = {
-                    match (
-                        continue_construction_left,
-                        continue_construction_right,
-                    ) {
-                        (
-                            Some((left_val, left_number)),
-                            Some((right_val, right_number)),
-                        ) => {
-                            if left_val == root_val && left_val == right_val {
-                                left_number.max(right_number) + 1
-                            } else if left_val == root_val {
-                                1 + left_number
-                            } else if right_val == root_val {
-                                1 + right_number
-                            } else {
-                                1
-                            }
-                        }
-                        (None, Some((val, number)))
-                        | (Some((val, number)), None) => {
-                            if val == root_val {
-                                number + 1
-                            } else {
-                                1
-                            }
-                        }
-                        (None, None) => 1,
-                    }
-                };
-                let stop_number = {
-                    match (
-                        continue_construction_left,
-                        continue_construction_right,
-                    ) {
-                        (
-                            Some((left_val, left_number)),
-                            Some((right_val, right_number)),
-                        ) => {
-                            if left_val == root_val && left_val == right_val {
-                                left_number + right_number + 1
-                            } else if left_val == root_val {
-                                1 + left_number
-                            } else if right_val == root_val {
-                                1 + right_number
-                            } else {
-                                1
-                            }
-                        }
-                        (None, Some((val, number)))
-                        | (Some((val, number)), None) => {
-                            if val == root_val {
-                                number + 1
-                            } else {
-                                1
-                            }
-                        }
-                        (None, None) => 1,
-                    }
-                    .max(
-                        match (stop_construction_left, stop_construction_right)
-                        {
-                            (Some(left), Some(right)) => left.max(right),
-                            (Some(l), None) | (None, Some(l)) => l,
-                            (None, None) => 0,
-                        },
-                    )
-                };
+            let matching = |node: Option<(T, i32)>| {
+                node.filter(|&(value, _)| value == root_val)
+                    .map(|(_, count)| count)
+            };
+            let left_same = matching(continue_construction_left);
+            let right_same = matching(continue_construction_right);
 
-                (Some((root_val, continue_number)), Some(stop_number))
-            } else {
-                (None, None)
-            }
+            let continue_number =
+                1 + left_same.unwrap_or(0).max(right_same.unwrap_or(0));
+            let through = 1 + left_same.unwrap_or(0) + right_same.unwrap_or(0);
+            let stop_number = through.max(
+                stop_construction_left
+                    .max(stop_construction_right)
+                    .unwrap_or(0),
+            );
+
+            (Some((root_val, continue_number)), Some(stop_number))
         }
 
-        if let (Some((v, v1)), Some(v2)) = helper(root) {
-            v1.max(v2) - 1
-        } else {
-            0
+        match helper(root) {
+            (Some((_, continue_number)), Some(stop_number)) => {
+                continue_number.max(stop_number) - 1
+            }
+            _ => 0,
         }
     }
 }
@@ -127,12 +74,7 @@ mod tests {
     #[test]
     fn case1_test() {
         let null = 100;
-        let root = [5, 4, 5, 1, 1, null, 5].map(|i| {
-            if i == null {
-                return None;
-            }
-            Some(i)
-        });
+        let root = [5, 4, 5, 1, 1, null, 5].map(|i| (i != null).then_some(i));
         let output = 2;
         let root = build_binary_tree(&root);
         let ret = Solution::longest_univalue_path(&root);
@@ -144,12 +86,7 @@ mod tests {
     #[test]
     fn case2_test() {
         let null = 100;
-        let root = [1, 4, 5, 4, 4, null, 5].map(|i| {
-            if i == null {
-                return None;
-            }
-            Some(i)
-        });
+        let root = [1, 4, 5, 4, 4, null, 5].map(|i| (i != null).then_some(i));
         let output = 2;
         let root = build_binary_tree(&root);
         let ret = Solution::longest_univalue_path(&root);
@@ -161,12 +98,7 @@ mod tests {
     #[test]
     fn case3_test() {
         let null = 100;
-        let root = [1, 2, 2, 2, 2].map(|i| {
-            if i == null {
-                return None;
-            }
-            Some(i)
-        });
+        let root = [1, 2, 2, 2, 2].map(|i| (i != null).then_some(i));
         let output = 2;
         let root = build_binary_tree(&root);
         let ret = Solution::longest_univalue_path(&root);

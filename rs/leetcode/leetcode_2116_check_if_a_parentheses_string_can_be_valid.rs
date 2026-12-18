@@ -22,36 +22,35 @@ struct Solution;
 impl Solution {
     #[allow(unused)]
     pub fn can_be_valid(s: &str, locked: &str) -> bool {
-        if (!s.len().is_multiple_of(2)) {
+        if !s.len().is_multiple_of(2) {
             return false;
         }
         Self::scan(s, locked, '(', ')') && Self::scan(s, locked, ')', '(')
     }
 
     fn scan(s: &str, locked: &str, ch1: char, ch2: char) -> bool {
-        let s = if ch1 == '(' {
-            s.chars().collect::<Vec<char>>()
+        let forward = ch1 == '(';
+        let s: Vec<char> = if forward {
+            s.chars().collect()
         } else {
-            s.chars().rev().collect::<Vec<char>>()
+            s.chars().rev().collect()
+        };
+        let locked: Vec<char> = if forward {
+            locked.chars().collect()
+        } else {
+            locked.chars().rev().collect()
         };
 
-        let locked = if ch1 == '(' {
-            locked.chars().collect::<Vec<char>>()
-        } else {
-            locked.chars().rev().collect::<Vec<char>>()
-        };
+        let (mut balance, mut available) = (0_i32, 0_i32);
 
-        let (mut balance, mut available) = (0i32, 0i32);
-
-        for i in 0..s.len() {
-            if locked[i] == '0' {
+        for (&c, &l) in s.iter().zip(&locked) {
+            if l == '0' {
                 available += 1;
                 continue;
             }
-            if s[i] == ch1 {
+            if c == ch1 {
                 balance += 1;
-            }
-            if s[i] == ch2 {
+            } else if c == ch2 {
                 balance -= 1;
             }
             if balance >= 0 {

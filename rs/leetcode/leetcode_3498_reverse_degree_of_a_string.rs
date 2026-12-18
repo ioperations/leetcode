@@ -16,9 +16,10 @@ struct Solution;
 impl Solution {
     #[allow(unused)]
     pub fn reverse_degree(s: &str) -> i32 {
-        s.chars().enumerate().fold(0, |init, (i, v)| {
-            init + ((i + 1) * ((26 - (v as u8 - b'a')) as usize)) as i32
-        })
+        s.bytes()
+            .enumerate()
+            .map(|(i, b)| ((i + 1) as i32) * i32::from(26 - (b - b'a')))
+            .sum()
     }
 }
 

@@ -10,20 +10,16 @@ struct Solution;
 impl Solution {
     #[allow(unused)]
     pub fn find_kth_largest(nums: &[i32], k: i32) -> i32 {
-        let mut binary_heap = BinaryHeap::new();
+        let mut binary_heap: BinaryHeap<i32> = nums.iter().copied().collect();
 
-        for &i in nums {
-            binary_heap.push(i);
+        for _ in 0..k - 1 {
+            let _ = binary_heap.pop();
         }
 
-        for i in (0..k - 1) {
-            binary_heap.pop();
-        }
-
-        match binary_heap.peek() {
-            Some(i) => *i,
-            None => todo!(),
-        }
+        let Some(&top) = binary_heap.peek() else {
+            todo!()
+        };
+        top
     }
 }
 
@@ -35,17 +31,15 @@ mod test {
     fn case1_test() {
         let nums = [3, 2, 1, 5, 6, 4];
         let k = 2;
-        let output = 5;
         let ret = Solution::find_kth_largest(&nums, k);
-        assert_eq!(output, ret);
+        assert_eq!(ret, 5);
     }
 
     #[test]
     fn case2_test() {
         let nums = [3, 2, 3, 1, 2, 4, 5, 5, 6];
         let k = 4;
-        let output = 4;
         let ret = Solution::find_kth_largest(&nums, k);
-        assert_eq!(output, ret);
+        assert_eq!(ret, 4);
     }
 }
