@@ -1,3 +1,4 @@
+#include <string>
 #include "emit.hpp"
 
 #include <algorithm>

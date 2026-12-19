@@ -1,3 +1,4 @@
+#include <string>
 #include "vm.hpp"
 
 #include <cstdio>

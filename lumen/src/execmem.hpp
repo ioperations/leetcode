@@ -20,7 +20,10 @@ class ExecMem {
  public:
   static constexpr size_t kChunk = 1u << 20;  // 1 MiB
 
+  // 逐个策略实测：真正决定可行性的是「mmap + 写入 + 执行」能不能成，
+  // 而不是 pthread_jit_write_protect_supported_np() 的说法。
   bool Init(std::string* err);
+  std::string ProbeLog() const { return log_; }
   void* Alloc(size_t bytes);
   size_t used() const { return used_; }
   size_t reserved() const { return chunks_.size() * kChunk; }
@@ -55,6 +58,10 @@ class ExecMem {
   size_t used_ = 0;
   int depth_ = 0;
   const char* mode_ = "uninit";
+  bool flip_ = false;  // 该模式下是否用 W^X 动态翻转
+  int prot_ = 0;       // 实测通过的策略，扩容时原样复用
+  int flags_ = 0;
+  std::string log_;
 };
 
 }  // namespace lumen

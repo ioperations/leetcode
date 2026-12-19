@@ -1,3 +1,4 @@
+#include <string>
 #include "lexer.hpp"
 
 #include <cctype>

@@ -102,9 +102,20 @@ scripts/           run_bench.sh、dump_asm.sh
 
 x86-64 后端是刻意推迟的：编码器要重写一遍，而 tier 逻辑与帧 ABI 可以原样复用。
 
-CI：`.github/workflows/lumen.yaml` 在 **macOS arm64** runner 上跑四道闸门——
-`--self-test-jit`（真的执行机器码）→ 单元测试 → 三档端到端差分 → **`--stats` 计数器非零断言**
-（最后一道是防止「差分测试其实三档全走解释器」的假绿）。可选装 `llvm-mc` 让编码器回环校验参与。
+**CI 覆盖范围（重要）**：仓库 CI 跑在 ubuntu（x86-64），对 lumen 只覆盖前端、字节码、
+编码器以及「不执行机器码」的部分——`jit_stub.cc` 会让 JIT 执行相关测试自动 skip。
+**arm64 机器码执行不在 CI 覆盖范围内**：曾加过 macOS runner 作业，但该镜像报告
+`pthread_jit_write_protect_supported_np() == 0`，`--self-test-jit` 必然失败，已撤回。
+所以在 Apple Silicon 本地验证是必需的一步：
+
+```sh
+./cmake_build/lumen/lumen --self-test-jit     # 真的发射并执行机器码
+ctest --test-dir cmake_build -R lumen         # 三档差分 + 编码器 golden + llvm-mc 回环
+```
+
+`--stats` 里 `compile_*` / `exec_*` 非零，是「差分测试不是假绿」的判据：
+若两者为 0，说明三档其实全走了解释器，测试通过也毫无意义。
+
 
 ## 关于加速比的诚实说明
 

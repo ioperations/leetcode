@@ -160,6 +160,13 @@ loop 3e6     tier0 25.5ms   tier1 25.5ms(1.00x)   tier2 19.0ms (1.34x)
 | `test_assembler.cc` | golden 指令字 + **把我们的汇编文本交给 llvm-mc 组装并逐字节比对** |
 | `test_differential.cc` | 同一程序在 tier0/1/2 下输出逐字节相同；错误路径；deopt/compile 计数非零 |
 
+> **CI 边界**：仓库 CI 在 ubuntu x86-64 上，只能覆盖前端、编码器与不执行机器码的部分；
+> 执行 JIT 必须在本机 arm64 上验证。曾尝试 macOS runner，镜像报告
+> `pthread_jit_write_protect_supported_np() == 0`，作业无法通过，已撤回。
+> 也就是说 `--self-test-jit` 是**本地冒烟闸门**，不是 CI 保险。
+> 附带收获：Linux 上的编译失败暴露出 `value.hpp` 缺 `<cstring>`（libc++ 会间接带入、
+> libstdc++ 不会），以及 `MAP_ANON` 在 glibc 下依赖 `__USE_MISC`、不保证可用。
+
 llvm-mc 回环不是多余的：它一次抓住了「编码错」和「文本渲染错」两类问题，
 而且**已经抓到两个真 bug**——shifter 操作数缺逗号（导致 dump 贴不进任何汇编器）、
 以及 `mov` 的规范形式选错导致字节对不上。只测行为的话，这两个都会留到演示当天。

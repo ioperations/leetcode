@@ -9,6 +9,7 @@
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <cstring>  // std::memcpy：libc++ 会间接带入，libstdc++ 不会
 
 namespace lumen {
 

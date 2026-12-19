@@ -1,3 +1,4 @@
+#include <string>
 #include "bytecode.hpp"
 
 #include <cstdio>

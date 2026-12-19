@@ -1,3 +1,4 @@
+#include <string>
 #include "arena.hpp"
 
 #include <sys/mman.h>

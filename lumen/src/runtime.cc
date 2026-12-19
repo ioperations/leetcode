@@ -1,3 +1,4 @@
+#include <string>
 #include "runtime.hpp"
 
 #include <cmath>

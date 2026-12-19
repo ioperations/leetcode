@@ -1,5 +1,6 @@
 // 内建库。它们都是**普通全局闭包**，不设语法特权——这样 GETGLOBAL + 调用点内联缓存
 // 才是真的在被演示，而不是被「特殊形式」绕过去。
+#include <string>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
