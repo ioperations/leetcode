@@ -1,0 +1,93 @@
+name: lumen
+
+# Lumen 的 JIT 只在 arm64 上执行机器码，而 cc.yaml 的 ubuntu runner 是 x86-64：
+# 没有这个 job，整套 JIT 在 CI 里永远不会被真正跑到（Linux 上只编译、测试会 skip）。
+on:
+  push:
+  pull_request:
+  schedule: [cron: "40 1 * * *"]
+  workflow_dispatch:
+    inputs:
+      with_llvm_mc:
+        description: "装 LLVM 工具链，让汇编器的 llvm-mc 回环校验也参与（多花约 2 分钟）"
+        type: boolean
+        default: false
+
+jobs:
+  lumen-macos:
+    name: lumen arm64 jit
+    runs-on: macos-latest # GitHub 的 macos runner 已是 Apple Silicon
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      # 万一默认镜像换成 Intel，JIT 测试会静默 skip，看起来像「全绿」。这里直接挡住。
+      - name: require arm64 runner
+        run: |
+          set -e
+          arch="$(uname -m)"
+          echo "runner arch: $arch"
+          [ "$arch" = "arm64" ] || { echo "::error::非 arm64 runner，JIT 不会被执行"; exit 1; }
+
+      - name: toolchain
+        run: |
+          cmake --version | head -1
+          ninja --version
+          clang++ --version | head -2
+
+      - name: install llvm-mc (optional)
+        if: ${{ inputs.with_llvm_mc }}
+        run: brew install llvm
+
+      - name: configure
+        run: cmake -S . -B build -G Ninja -D CMAKE_BUILD_TYPE=Release
+
+      - name: build
+        run: cmake --build build --target lumen lumen_test lumen_bench -j 3
+
+      # 第一道闸：真的发射并执行一段机器码。MAP_JIT / W^X 翻转 / icache 同步
+      # 任何一环坏了都在这里暴露，而不是在某个远处的差分测试里。
+      - name: jit self test
+        run: ./build/lumen/lumen --self-test-jit
+
+      - name: unit tests
+        run: ctest --test-dir build -R lumen --output-on-failure
+
+      # 端到端第二道闸：同一个程序三档输出必须逐字节相同（gtest 里也有，
+      # 但这里跑真实文件，覆盖 --stats/dump 路径不退化）。
+      - name: differential across tiers
+        run: |
+          set -e
+          fail=0
+          for p in lumen/bench/*.lm lumen/programs/*.lm; do
+            ./build/lumen/lumen --jit=off  "$p" > /tmp/t0.out 2>&1 || fail=1
+            ./build/lumen/lumen --jit=base "$p" > /tmp/t1.out 2>&1 || fail=1
+            ./build/lumen/lumen --jit=spec "$p" > /tmp/t2.out 2>&1 || fail=1
+            cmp /tmp/t0.out /tmp/t1.out || { echo "tier1 不一致: $p"; fail=1; }
+            cmp /tmp/t0.out /tmp/t2.out || { echo "tier2 不一致: $p"; fail=1; }
+            echo "ok: $p"
+          done
+          exit $fail
+
+      # 反「假绿」：编译/执行计数器必须非零，否则差分测试其实是三档全走解释器。
+      - name: jit actually engaged
+        run: |
+          set -e
+          out=$(./build/lumen/lumen --jit=spec --stats lumen/bench/fib.lm)
+          echo "$out"
+          echo "$out" | grep -E "^compile_(base|spec) +[1-9]" || {
+            echo "::error::JIT 从未编译，差分测试是空的"; exit 1; }
+          echo "$out" | grep -E "^exec_(base|spec) +[1-9]" || {
+            echo "::error::JIT 编译了却没执行"; exit 1; }
+
+      - name: bench table
+        if: always()
+        run: LUMEN_BIN=./build/lumen/lumen ./lumen/scripts/run_bench.sh || true
+
+      # googlebenchmark 目标此前从没被 CI 构建过（缺 benchmark_main 的链接错误就是这么漏掉的）
+      - name: micro benchmarks
+        if: always()
+        run: >
+          ./build/lumen/lumen_bench
+          --benchmark_min_time=1ms
+          --benchmark_filter='(Fib|LoopNum|Arrays)(Off|Base|Spec)'
