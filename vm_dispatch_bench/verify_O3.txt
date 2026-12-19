@@ -1,0 +1,17 @@
+VM dispatch benchmark -- switch vs. tail-call threading
+cpu       : AMD Ryzen 9 5900HX with Radeon Graphics
+cores     : 16 visible, pinned to CPU 2
+compiler  : clang++ Clang 23.1.1
+flags     : clang++ -std=c++17 -O3 -Wall -Wextra -Wpedantic -DNDEBUG 
+reps      : 15 per implementation, interleaved A/B/C, median + min
+impl B    : [[clang::musttail]] tail calls (guaranteed tail jump)
+impl C    : computed goto (labels-as-values), optional context
+load avg  : 0.83 / 0.75 / 0.60 (1/5/15 min) on 16 visible CPUs
+
+program             insns    exec'd         state hash  final state
+countdown_sum          16   1500008   26d2285ddfea2bfc  ok: A==B==C, stack depth 1, result 11250075000
+fib_iter               30   2604006   78dc62214cec5564  ok: A==B==C, stack depth 1, result 1346269
+array_sum              27   1599126   e7b828d29de7ba79  ok: A==B==C, stack depth 1, result 8384155955
+branch_heavy           45   2610008   28a626dab54afb86  ok: A==B==C, stack depth 1, result 131069
+call_square_sum        24   2160008   add0bbccadaed068  ok: A==B==C, stack depth 1, result 576007200020000
+opcode_scan           243   1912006   e63e6d2d2f0e16d0  ok: A==B==C, stack depth 1, result 0

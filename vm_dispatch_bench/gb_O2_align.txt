@@ -1,0 +1,418 @@
+--- correctness gate (must pass before any timing) ---
+countdown_sum     insns=16   exec=1500008  hash=26d2285ddfea2bfc result=11250075000  A==B==C
+fib_iter          insns=30   exec=2604006  hash=78dc62214cec5564 result=1346269  A==B==C
+array_sum         insns=27   exec=1599126  hash=e7b828d29de7ba79 result=8384155955  A==B==C
+branch_heavy      insns=45   exec=2610008  hash=28a626dab54afb86 result=131069  A==B==C
+call_square_sum   insns=24   exec=2160008  hash=add0bbccadaed068 result=576007200020000  A==B==C
+opcode_scan       insns=243  exec=1912006  hash=e63e6d2d2f0e16d0 result=0  A==B==C
+--- registering 24 benchmarks ---
+2026-12-19T21:47:56+08:00
+Running ./vm_dispatch_bench_gb
+Run on (16 X 4680 MHz CPU s)
+CPU Caches:
+  L1 Data 32 KiB (x8)
+  L1 Instruction 32 KiB (x8)
+  L2 Unified 512 KiB (x8)
+  L3 Unified 16384 KiB (x1)
+Load Average: 0.34, 0.54, 0.42
+build: O2
+compiler: clang version 23.1.1
+flags: clang++ -std:c++17 -O2 -DNDEBUG
+min_time: 0.2s
+pin: core 5
+repetitions: 11
+***WARNING*** CPU scaling is enabled, the benchmark real time measurements may be noisy and will incur extra overhead.
+***WARNING*** ASLR is enabled, the results may have unreproducible noise in them.
+--------------------------------------------------------------------------------------------------------------------------------
+Benchmark                                             Time             CPU   Iterations      insns items_per_second ns_per_instr
+--------------------------------------------------------------------------------------------------------------------------------
+BM_Tailcall_fib_iter/real_time                  4784744 ns      4780710 ns           61   2.60401M       544.231M/s      1.83748 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Tailcall_fib_iter/real_time                  5096234 ns      5092321 ns           61   2.60401M       510.967M/s      1.95709 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Tailcall_fib_iter/real_time                  4917454 ns      4912575 ns           61   2.60401M       529.544M/s      1.88844 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Tailcall_fib_iter/real_time                  5245742 ns      5241616 ns           61   2.60401M       496.404M/s       2.0145 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Tailcall_fib_iter/real_time                  4816352 ns      4812207 ns           61   2.60401M       540.659M/s      1.84961 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Tailcall_fib_iter/real_time                  4879648 ns      4875317 ns           61   2.60401M       533.646M/s      1.87391 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Tailcall_fib_iter/real_time                  4765907 ns      4761868 ns           61   2.60401M       546.382M/s      1.83023 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Tailcall_fib_iter/real_time                  4806539 ns      4802450 ns           61   2.60401M       541.763M/s      1.84585 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Tailcall_fib_iter/real_time                  4583046 ns      4579712 ns           61   2.60401M       568.182M/s         1.76 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Tailcall_fib_iter/real_time                  4739981 ns      4736558 ns           61   2.60401M       549.371M/s      1.82028 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Tailcall_fib_iter/real_time                  5040142 ns      5036052 ns           61   2.60401M       516.653M/s      1.93554 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Tailcall_fib_iter/real_time_mean             4879617 ns      4875581 ns           11   2.60401M       534.346M/s       1.8739 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Tailcall_fib_iter/real_time_median           4816352 ns      4812207 ns           11   2.60401M       540.659M/s      1.84961 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Tailcall_fib_iter/real_time_stddev            186252 ns       186075 ns           11          0       20.0771M/s    0.0715246 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Tailcall_fib_iter/real_time_cv                  3.82 %          3.82 %            11      0.00%            3.76%        3.82% fib(30) computed 6000 times over (adds, compares, nested loops)
+--------------------------------------------------------------------------------------------------
+Benchmark                                             Time             CPU   Iterations      insns
+--------------------------------------------------------------------------------------------------
+BM_Reset_call_square_sum/real_time                 1024 ns         1023 ns       273542   2.16001M cost of restoring the VM state between iterations
+BM_Reset_call_square_sum/real_time                 1024 ns         1023 ns       273542   2.16001M cost of restoring the VM state between iterations
+BM_Reset_call_square_sum/real_time                 1024 ns         1023 ns       273542   2.16001M cost of restoring the VM state between iterations
+BM_Reset_call_square_sum/real_time                 1024 ns         1023 ns       273542   2.16001M cost of restoring the VM state between iterations
+BM_Reset_call_square_sum/real_time                 1026 ns         1025 ns       273542   2.16001M cost of restoring the VM state between iterations
+BM_Reset_call_square_sum/real_time                 1024 ns         1024 ns       273542   2.16001M cost of restoring the VM state between iterations
+BM_Reset_call_square_sum/real_time                 1025 ns         1024 ns       273542   2.16001M cost of restoring the VM state between iterations
+BM_Reset_call_square_sum/real_time                 1025 ns         1024 ns       273542   2.16001M cost of restoring the VM state between iterations
+BM_Reset_call_square_sum/real_time                 1024 ns         1023 ns       273542   2.16001M cost of restoring the VM state between iterations
+BM_Reset_call_square_sum/real_time                 1024 ns         1023 ns       273542   2.16001M cost of restoring the VM state between iterations
+BM_Reset_call_square_sum/real_time                 1027 ns         1026 ns       273542   2.16001M cost of restoring the VM state between iterations
+BM_Reset_call_square_sum/real_time_mean            1025 ns         1024 ns           11   2.16001M cost of restoring the VM state between iterations
+BM_Reset_call_square_sum/real_time_median          1024 ns         1023 ns           11   2.16001M cost of restoring the VM state between iterations
+BM_Reset_call_square_sum/real_time_stddev          1.05 ns         1.00 ns           11          0 cost of restoring the VM state between iterations
+BM_Reset_call_square_sum/real_time_cv              0.10 %          0.10 %            11      0.00% cost of restoring the VM state between iterations
+--------------------------------------------------------------------------------------------------------------------------------
+Benchmark                                             Time             CPU   Iterations      insns items_per_second ns_per_instr
+--------------------------------------------------------------------------------------------------------------------------------
+BM_Switch_array_sum/real_time                   1993037 ns      1991600 ns          140   1.59913M       802.356M/s      1.24633 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Switch_array_sum/real_time                   1924725 ns      1923250 ns          140   1.59913M       830.834M/s      1.20362 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Switch_array_sum/real_time                   1992272 ns      1990686 ns          140   1.59913M       802.664M/s      1.24586 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Switch_array_sum/real_time                   2136908 ns      2135445 ns          140   1.59913M       748.336M/s       1.3363 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Switch_array_sum/real_time                   2150695 ns      2149302 ns          140   1.59913M       743.539M/s      1.34493 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Switch_array_sum/real_time                   2011219 ns      2009559 ns          140   1.59913M       795.103M/s      1.25771 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Switch_array_sum/real_time                   1887217 ns      1885907 ns          140   1.59913M       847.346M/s      1.18017 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Switch_array_sum/real_time                   1966574 ns      1964932 ns          140   1.59913M       813.153M/s      1.22979 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Switch_array_sum/real_time                   1964778 ns      1962881 ns          140   1.59913M       813.896M/s      1.22866 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Switch_array_sum/real_time                   1967926 ns      1966425 ns          140   1.59913M       812.595M/s      1.23063 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Switch_array_sum/real_time                   1966898 ns      1965192 ns          140   1.59913M       813.019M/s         1.23 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Switch_array_sum/real_time_mean              1996568 ns      1995016 ns           11   1.59913M       802.077M/s      1.24854 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Switch_array_sum/real_time_median            1967926 ns      1966425 ns           11   1.59913M       812.595M/s      1.23063 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Switch_array_sum/real_time_stddev              80266 ns        80291 ns           11          0       31.1974M/s    0.0501924 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Switch_array_sum/real_time_cv                   4.02 %          4.02 %            11      0.00%            3.89%        4.02% sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Switch_countdown_sum/real_time               1868282 ns      1866210 ns          160   1.50001M       802.881M/s      1.24552 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Switch_countdown_sum/real_time               1781664 ns      1779782 ns          160   1.50001M       841.914M/s      1.18778 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Switch_countdown_sum/real_time               1724275 ns      1722847 ns          160   1.50001M       869.936M/s      1.14952 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Switch_countdown_sum/real_time               1876617 ns      1874918 ns          160   1.50001M       799.315M/s      1.25108 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Switch_countdown_sum/real_time               1878233 ns      1876407 ns          160   1.50001M       798.627M/s      1.25215 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Switch_countdown_sum/real_time               1684392 ns      1682767 ns          160   1.50001M       890.534M/s      1.12293 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Switch_countdown_sum/real_time               1579277 ns      1578101 ns          160   1.50001M       949.807M/s      1.05285 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Switch_countdown_sum/real_time               1750024 ns      1748673 ns          160   1.50001M       857.136M/s      1.16669 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Switch_countdown_sum/real_time               1811734 ns      1810350 ns          160   1.50001M        827.94M/s      1.20782 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Switch_countdown_sum/real_time               1879299 ns      1877443 ns          160   1.50001M       798.174M/s      1.25287 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Switch_countdown_sum/real_time               1685140 ns      1683994 ns          160   1.50001M       890.138M/s      1.12343 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Switch_countdown_sum/real_time_mean          1774449 ns      1772863 ns           11   1.50001M       847.855M/s      1.18297 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Switch_countdown_sum/real_time_median        1781664 ns      1779782 ns           11   1.50001M       841.914M/s      1.18778 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Switch_countdown_sum/real_time_stddev          99871 ns        99637 ns           11          0       49.2742M/s    0.0665812 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Switch_countdown_sum/real_time_cv               5.63 %          5.62 %            11      0.00%            5.81%        5.63% acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Goto_array_sum/real_time                     2047735 ns      2046257 ns          100   1.59913M       780.924M/s      1.28054 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Goto_array_sum/real_time                     1999429 ns      1997950 ns          100   1.59913M       799.791M/s      1.25033 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Goto_array_sum/real_time                     2098115 ns      2096364 ns          100   1.59913M       762.173M/s      1.31205 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Goto_array_sum/real_time                     1833411 ns      1832135 ns          100   1.59913M       872.214M/s      1.14651 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Goto_array_sum/real_time                     1937523 ns      1936185 ns          100   1.59913M       825.345M/s      1.21162 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Goto_array_sum/real_time                     2049492 ns      2047770 ns          100   1.59913M       780.255M/s      1.28164 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Goto_array_sum/real_time                     1954532 ns      1953167 ns          100   1.59913M       818.163M/s      1.22226 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Goto_array_sum/real_time                     1909846 ns      1908430 ns          100   1.59913M       837.306M/s      1.19431 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Goto_array_sum/real_time                     2066011 ns      2064588 ns          100   1.59913M       774.016M/s      1.29197 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Goto_array_sum/real_time                     1874153 ns      1872790 ns          100   1.59913M       853.252M/s      1.17199 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Goto_array_sum/real_time                     1971417 ns      1969919 ns          100   1.59913M       811.156M/s      1.23282 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Goto_array_sum/real_time_mean                1976515 ns      1975050 ns           11   1.59913M       810.418M/s        1.236 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Goto_array_sum/real_time_median              1971417 ns      1969919 ns           11   1.59913M       811.156M/s      1.23282 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Goto_array_sum/real_time_stddev                84350 ns        84234 ns           11          0       34.9358M/s    0.0527483 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Goto_array_sum/real_time_cv                     4.27 %          4.26 %            11      0.00%            4.31%        4.27% sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Switch_fib_iter/real_time                    4629913 ns      4627068 ns           58   2.60401M       562.431M/s        1.778 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Switch_fib_iter/real_time                    4610253 ns      4606990 ns           58   2.60401M       564.829M/s      1.77045 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Switch_fib_iter/real_time                    4413185 ns      4410243 ns           58   2.60401M       590.051M/s      1.69478 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Switch_fib_iter/real_time                    4774964 ns      4770510 ns           58   2.60401M       545.346M/s      1.83371 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Switch_fib_iter/real_time                    4552144 ns      4548575 ns           58   2.60401M       572.039M/s      1.74815 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Switch_fib_iter/real_time                    4556410 ns      4553322 ns           58   2.60401M       571.504M/s      1.74978 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Switch_fib_iter/real_time                    4633341 ns      4630002 ns           58   2.60401M       562.015M/s      1.77932 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Switch_fib_iter/real_time                    4363503 ns      4360436 ns           58   2.60401M        596.77M/s       1.6757 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Switch_fib_iter/real_time                    4582450 ns      4579087 ns           58   2.60401M       568.256M/s      1.75978 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Switch_fib_iter/real_time                    4522169 ns      4518504 ns           58   2.60401M       575.831M/s      1.73664 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Switch_fib_iter/real_time                    4678256 ns      4674468 ns           58   2.60401M       556.619M/s      1.79658 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Switch_fib_iter/real_time_mean               4574235 ns      4570837 ns           11   2.60401M       569.608M/s      1.75663 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Switch_fib_iter/real_time_median             4582450 ns      4579087 ns           11   2.60401M       568.256M/s      1.75978 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Switch_fib_iter/real_time_stddev              115296 ns       114998 ns           11          0       14.4746M/s    0.0442762 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Switch_fib_iter/real_time_cv                    2.52 %          2.52 %            11      0.00%            2.54%        2.52% fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Goto_call_square_sum/real_time               2523020 ns      2520957 ns          126   2.16001M        856.12M/s      1.16807 acc += i*i through a VM-level CALL/RET every iteration
+BM_Goto_call_square_sum/real_time               2461321 ns      2459039 ns          126   2.16001M       877.581M/s      1.13951 acc += i*i through a VM-level CALL/RET every iteration
+BM_Goto_call_square_sum/real_time               2631998 ns      2630194 ns          126   2.16001M       820.672M/s      1.21852 acc += i*i through a VM-level CALL/RET every iteration
+BM_Goto_call_square_sum/real_time               2472804 ns      2470609 ns          126   2.16001M       873.506M/s      1.14482 acc += i*i through a VM-level CALL/RET every iteration
+BM_Goto_call_square_sum/real_time               2561893 ns      2559378 ns          126   2.16001M        843.13M/s      1.18607 acc += i*i through a VM-level CALL/RET every iteration
+BM_Goto_call_square_sum/real_time               2484795 ns      2482683 ns          126   2.16001M        869.29M/s      1.15037 acc += i*i through a VM-level CALL/RET every iteration
+BM_Goto_call_square_sum/real_time               2562023 ns      2559822 ns          126   2.16001M       843.087M/s      1.18612 acc += i*i through a VM-level CALL/RET every iteration
+BM_Goto_call_square_sum/real_time               2558563 ns      2556316 ns          126   2.16001M       844.227M/s      1.18453 acc += i*i through a VM-level CALL/RET every iteration
+BM_Goto_call_square_sum/real_time               2567668 ns      2565322 ns          126   2.16001M       841.233M/s      1.18874 acc += i*i through a VM-level CALL/RET every iteration
+BM_Goto_call_square_sum/real_time               2545392 ns      2543381 ns          126   2.16001M       848.595M/s      1.17842 acc += i*i through a VM-level CALL/RET every iteration
+BM_Goto_call_square_sum/real_time               2600719 ns      2598336 ns          126   2.16001M       830.543M/s      1.20404 acc += i*i through a VM-level CALL/RET every iteration
+BM_Goto_call_square_sum/real_time_mean          2542745 ns      2540549 ns           11   2.16001M       849.817M/s       1.1772 acc += i*i through a VM-level CALL/RET every iteration
+BM_Goto_call_square_sum/real_time_median        2558563 ns      2556316 ns           11   2.16001M       844.227M/s      1.18453 acc += i*i through a VM-level CALL/RET every iteration
+BM_Goto_call_square_sum/real_time_stddev          53116 ns        53141 ns           11          0       17.7996M/s    0.0245902 acc += i*i through a VM-level CALL/RET every iteration
+BM_Goto_call_square_sum/real_time_cv               2.09 %          2.09 %            11      0.00%            2.09%        2.09% acc += i*i through a VM-level CALL/RET every iteration
+BM_Tailcall_opcode_scan/real_time                994009 ns       993223 ns          297   1.91201M       1.92353G/s     0.519882 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Tailcall_opcode_scan/real_time                891525 ns       890832 ns          297   1.91201M       2.14465G/s      0.46628 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Tailcall_opcode_scan/real_time                951525 ns       950659 ns          297   1.91201M       2.00941G/s     0.497664 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Tailcall_opcode_scan/real_time                935869 ns       934966 ns          297   1.91201M       2.04303G/s     0.489477 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Tailcall_opcode_scan/real_time                868871 ns       868118 ns          297   1.91201M       2.20056G/s     0.454434 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Tailcall_opcode_scan/real_time                983777 ns       983025 ns          297   1.91201M       1.94354G/s     0.514528 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Tailcall_opcode_scan/real_time                904191 ns       903463 ns          297   1.91201M        2.1146G/s     0.472904 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Tailcall_opcode_scan/real_time                847907 ns       847189 ns          297   1.91201M       2.25497G/s     0.443467 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Tailcall_opcode_scan/real_time                884309 ns       883366 ns          297   1.91201M       2.16215G/s     0.462506 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Tailcall_opcode_scan/real_time                925835 ns       924998 ns          297   1.91201M       2.06517G/s     0.484233 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Tailcall_opcode_scan/real_time                867173 ns       866501 ns          297   1.91201M       2.20487G/s     0.453543 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Tailcall_opcode_scan/real_time_mean           914090 ns       913304 ns           11   1.91201M       2.09695G/s     0.478083 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Tailcall_opcode_scan/real_time_median         904191 ns       903463 ns           11   1.91201M        2.1146G/s     0.472904 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Tailcall_opcode_scan/real_time_stddev          48350 ns        48323 ns           11          0       109.262M/s    0.0252883 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Tailcall_opcode_scan/real_time_cv               5.29 %          5.29 %            11      0.00%            5.21%        5.29% loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Goto_fib_iter/real_time                      4528264 ns      4524218 ns           60   2.60401M       575.056M/s      1.73897 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Goto_fib_iter/real_time                      4915452 ns      4911807 ns           60   2.60401M       529.759M/s      1.88766 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Goto_fib_iter/real_time                      4971053 ns      4966702 ns           60   2.60401M       523.834M/s      1.90901 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Goto_fib_iter/real_time                      5156946 ns      5153036 ns           60   2.60401M       504.951M/s       1.9804 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Goto_fib_iter/real_time                      4355652 ns      4352276 ns           60   2.60401M       597.845M/s       1.6727 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Goto_fib_iter/real_time                      5774649 ns      5769811 ns           60   2.60401M       450.938M/s      2.21761 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Goto_fib_iter/real_time                      5067665 ns      5063948 ns           60   2.60401M       513.847M/s      1.94612 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Goto_fib_iter/real_time                      4700664 ns      4697568 ns           60   2.60401M       553.966M/s      1.80517 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Goto_fib_iter/real_time                      5182571 ns      5178390 ns           60   2.60401M       502.454M/s      1.99024 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Goto_fib_iter/real_time                      4434064 ns      4430689 ns           60   2.60401M       587.273M/s       1.7028 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Goto_fib_iter/real_time                      4352850 ns      4349283 ns           60   2.60401M        598.23M/s      1.67162 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Goto_fib_iter/real_time_mean                 4858166 ns      4854339 ns           11   2.60401M       539.832M/s      1.86566 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Goto_fib_iter/real_time_median               4915452 ns      4911807 ns           11   2.60401M       529.759M/s      1.88766 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Goto_fib_iter/real_time_stddev                437691 ns       437306 ns           11          0       46.9208M/s     0.168081 fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Goto_fib_iter/real_time_cv                      9.01 %          9.01 %            11      0.00%            8.69%        9.01% fib(30) computed 6000 times over (adds, compares, nested loops)
+BM_Goto_countdown_sum/real_time                 1910346 ns      1908600 ns          148   1.50001M       785.202M/s      1.27356 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Goto_countdown_sum/real_time                 1904373 ns      1901911 ns          148   1.50001M       787.665M/s      1.26959 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Goto_countdown_sum/real_time                 1798755 ns      1797267 ns          148   1.50001M       833.915M/s      1.19917 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Goto_countdown_sum/real_time                 1813137 ns      1811839 ns          148   1.50001M         827.3M/s      1.20876 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Goto_countdown_sum/real_time                 1668884 ns      1667607 ns          148   1.50001M       898.809M/s      1.11259 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Goto_countdown_sum/real_time                 1690273 ns      1688828 ns          148   1.50001M       887.436M/s      1.12685 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Goto_countdown_sum/real_time                 1716506 ns      1714983 ns          148   1.50001M       873.873M/s      1.14434 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Goto_countdown_sum/real_time                 1797889 ns      1796233 ns          148   1.50001M       834.316M/s       1.1986 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Goto_countdown_sum/real_time                 1813147 ns      1811722 ns          148   1.50001M       827.295M/s      1.20876 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Goto_countdown_sum/real_time                 1812815 ns      1811575 ns          148   1.50001M       827.447M/s      1.20854 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Goto_countdown_sum/real_time                 1732578 ns      1731091 ns          148   1.50001M       865.767M/s      1.15506 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Goto_countdown_sum/real_time_mean            1787155 ns      1785605 ns           11   1.50001M        840.82M/s      1.19144 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Goto_countdown_sum/real_time_median          1798755 ns      1797267 ns           11   1.50001M       833.915M/s      1.19917 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Goto_countdown_sum/real_time_stddev            79069 ns        78865 ns           11          0       37.1535M/s    0.0527123 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Goto_countdown_sum/real_time_cv                 4.42 %          4.42 %            11      0.00%            4.42%        4.42% acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+--------------------------------------------------------------------------------------------------
+Benchmark                                             Time             CPU   Iterations      insns
+--------------------------------------------------------------------------------------------------
+BM_Reset_opcode_scan/real_time                     1051 ns         1050 ns       266781   1.91201M cost of restoring the VM state between iterations
+BM_Reset_opcode_scan/real_time                     1053 ns         1052 ns       266781   1.91201M cost of restoring the VM state between iterations
+BM_Reset_opcode_scan/real_time                     1053 ns         1052 ns       266781   1.91201M cost of restoring the VM state between iterations
+BM_Reset_opcode_scan/real_time                     1050 ns         1049 ns       266781   1.91201M cost of restoring the VM state between iterations
+BM_Reset_opcode_scan/real_time                     1051 ns         1050 ns       266781   1.91201M cost of restoring the VM state between iterations
+BM_Reset_opcode_scan/real_time                     1053 ns         1053 ns       266781   1.91201M cost of restoring the VM state between iterations
+BM_Reset_opcode_scan/real_time                     1052 ns         1051 ns       266781   1.91201M cost of restoring the VM state between iterations
+BM_Reset_opcode_scan/real_time                     1052 ns         1051 ns       266781   1.91201M cost of restoring the VM state between iterations
+BM_Reset_opcode_scan/real_time                     1051 ns         1050 ns       266781   1.91201M cost of restoring the VM state between iterations
+BM_Reset_opcode_scan/real_time                     1053 ns         1053 ns       266781   1.91201M cost of restoring the VM state between iterations
+BM_Reset_opcode_scan/real_time                     1053 ns         1053 ns       266781   1.91201M cost of restoring the VM state between iterations
+BM_Reset_opcode_scan/real_time_mean                1052 ns         1051 ns           11   1.91201M cost of restoring the VM state between iterations
+BM_Reset_opcode_scan/real_time_median              1052 ns         1051 ns           11   1.91201M cost of restoring the VM state between iterations
+BM_Reset_opcode_scan/real_time_stddev              1.13 ns         1.20 ns           11          0 cost of restoring the VM state between iterations
+BM_Reset_opcode_scan/real_time_cv                  0.11 %          0.11 %            11      0.00% cost of restoring the VM state between iterations
+--------------------------------------------------------------------------------------------------------------------------------
+Benchmark                                             Time             CPU   Iterations      insns items_per_second ns_per_instr
+--------------------------------------------------------------------------------------------------------------------------------
+BM_Switch_call_square_sum/real_time             2695945 ns      2694038 ns          113   2.16001M       801.206M/s      1.24812 acc += i*i through a VM-level CALL/RET every iteration
+BM_Switch_call_square_sum/real_time             2719191 ns      2717078 ns          113   2.16001M       794.357M/s      1.25888 acc += i*i through a VM-level CALL/RET every iteration
+BM_Switch_call_square_sum/real_time             2498715 ns      2496965 ns          113   2.16001M       864.447M/s      1.15681 acc += i*i through a VM-level CALL/RET every iteration
+BM_Switch_call_square_sum/real_time             2445923 ns      2443815 ns          113   2.16001M       883.106M/s      1.13238 acc += i*i through a VM-level CALL/RET every iteration
+BM_Switch_call_square_sum/real_time             2359616 ns      2357812 ns          113   2.16001M       915.406M/s      1.09242 acc += i*i through a VM-level CALL/RET every iteration
+BM_Switch_call_square_sum/real_time             2648029 ns      2646038 ns          113   2.16001M       815.704M/s      1.22594 acc += i*i through a VM-level CALL/RET every iteration
+BM_Switch_call_square_sum/real_time             2593481 ns      2591452 ns          113   2.16001M        832.86M/s      1.20069 acc += i*i through a VM-level CALL/RET every iteration
+BM_Switch_call_square_sum/real_time             2718933 ns      2716933 ns          113   2.16001M       794.432M/s      1.25877 acc += i*i through a VM-level CALL/RET every iteration
+BM_Switch_call_square_sum/real_time             2685420 ns      2683573 ns          113   2.16001M       804.347M/s      1.24326 acc += i*i through a VM-level CALL/RET every iteration
+BM_Switch_call_square_sum/real_time             2592911 ns      2590825 ns          113   2.16001M       833.044M/s      1.20043 acc += i*i through a VM-level CALL/RET every iteration
+BM_Switch_call_square_sum/real_time             2564424 ns      2562506 ns          113   2.16001M       842.297M/s      1.18724 acc += i*i through a VM-level CALL/RET every iteration
+BM_Switch_call_square_sum/real_time_mean        2592963 ns      2591003 ns           11   2.16001M       834.655M/s      1.20045 acc += i*i through a VM-level CALL/RET every iteration
+BM_Switch_call_square_sum/real_time_median      2593481 ns      2591452 ns           11   2.16001M        832.86M/s      1.20069 acc += i*i through a VM-level CALL/RET every iteration
+BM_Switch_call_square_sum/real_time_stddev       118219 ns       118180 ns           11          0       39.3172M/s    0.0547309 acc += i*i through a VM-level CALL/RET every iteration
+BM_Switch_call_square_sum/real_time_cv             4.56 %          4.56 %            11      0.00%            4.71%        4.56% acc += i*i through a VM-level CALL/RET every iteration
+BM_Switch_opcode_scan/real_time                 3285280 ns      3282412 ns           85   1.91201M       581.992M/s      1.71826 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Switch_opcode_scan/real_time                 3284736 ns      3281744 ns           85   1.91201M       582.088M/s      1.71797 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Switch_opcode_scan/real_time                 3279389 ns      3277170 ns           85   1.91201M       583.037M/s      1.71517 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Switch_opcode_scan/real_time                 3370520 ns      3367808 ns           85   1.91201M       567.273M/s      1.76283 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Switch_opcode_scan/real_time                 3283514 ns      3281235 ns           85   1.91201M       582.305M/s      1.71732 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Switch_opcode_scan/real_time                 3223783 ns      3221161 ns           85   1.91201M       593.094M/s      1.68608 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Switch_opcode_scan/real_time                 3265551 ns      3262433 ns           85   1.91201M       585.508M/s      1.70793 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Switch_opcode_scan/real_time                 3290807 ns      3287516 ns           85   1.91201M       581.014M/s      1.72113 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Switch_opcode_scan/real_time                 3284415 ns      3281560 ns           85   1.91201M       582.145M/s      1.71779 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Switch_opcode_scan/real_time                 3229588 ns      3226432 ns           85   1.91201M       592.028M/s      1.68913 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Switch_opcode_scan/real_time                 3251008 ns      3248419 ns           85   1.91201M       588.127M/s      1.70032 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Switch_opcode_scan/real_time_mean            3277144 ns      3274354 ns           11   1.91201M        583.51M/s      1.71399 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Switch_opcode_scan/real_time_median          3283514 ns      3281235 ns           11   1.91201M       582.305M/s      1.71732 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Switch_opcode_scan/real_time_stddev            38800 ns        38826 ns           11          0       6.83696M/s    0.0202933 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Switch_opcode_scan/real_time_cv                 1.18 %          1.19 %            11      0.00%            1.17%        1.18% loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Tailcall_call_square_sum/real_time           1904264 ns      1902970 ns          169   2.16001M        1.1343G/s     0.881603 acc += i*i through a VM-level CALL/RET every iteration
+BM_Tailcall_call_square_sum/real_time           1752085 ns      1750515 ns          169   2.16001M       1.23282G/s     0.811152 acc += i*i through a VM-level CALL/RET every iteration
+BM_Tailcall_call_square_sum/real_time           1544683 ns      1543556 ns          169   2.16001M       1.39835G/s     0.715132 acc += i*i through a VM-level CALL/RET every iteration
+BM_Tailcall_call_square_sum/real_time           1256751 ns      1255643 ns          169   2.16001M       1.71872G/s     0.581834 acc += i*i through a VM-level CALL/RET every iteration
+BM_Tailcall_call_square_sum/real_time           1275306 ns      1274323 ns          169   2.16001M       1.69372G/s      0.59042 acc += i*i through a VM-level CALL/RET every iteration
+BM_Tailcall_call_square_sum/real_time           1316071 ns      1315067 ns          169   2.16001M       1.64126G/s     0.609293 acc += i*i through a VM-level CALL/RET every iteration
+BM_Tailcall_call_square_sum/real_time           1274552 ns      1273475 ns          169   2.16001M       1.69472G/s     0.590071 acc += i*i through a VM-level CALL/RET every iteration
+BM_Tailcall_call_square_sum/real_time           1426557 ns      1425503 ns          169   2.16001M       1.51414G/s     0.660445 acc += i*i through a VM-level CALL/RET every iteration
+BM_Tailcall_call_square_sum/real_time           1283887 ns      1282961 ns          169   2.16001M        1.6824G/s     0.594394 acc += i*i through a VM-level CALL/RET every iteration
+BM_Tailcall_call_square_sum/real_time           1523783 ns      1522550 ns          169   2.16001M       1.41753G/s     0.705456 acc += i*i through a VM-level CALL/RET every iteration
+BM_Tailcall_call_square_sum/real_time           1255716 ns      1254837 ns          169   2.16001M       1.72014G/s     0.581351 acc += i*i through a VM-level CALL/RET every iteration
+BM_Tailcall_call_square_sum/real_time_mean      1437605 ns      1436491 ns           11   2.16001M       1.53165G/s     0.665559 acc += i*i through a VM-level CALL/RET every iteration
+BM_Tailcall_call_square_sum/real_time_median    1316071 ns      1315067 ns           11   2.16001M       1.64126G/s     0.609293 acc += i*i through a VM-level CALL/RET every iteration
+BM_Tailcall_call_square_sum/real_time_stddev     221991 ns       221832 ns           11          0       208.903M/s     0.102773 acc += i*i through a VM-level CALL/RET every iteration
+BM_Tailcall_call_square_sum/real_time_cv          15.44 %         15.44 %            11      0.00%           13.64%       15.44% acc += i*i through a VM-level CALL/RET every iteration
+BM_Switch_branch_heavy/real_time                3686060 ns      3683437 ns           76   2.61001M       708.075M/s      1.41228 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Switch_branch_heavy/real_time                3786497 ns      3783624 ns           76   2.61001M       689.294M/s      1.45077 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Switch_branch_heavy/real_time                3691157 ns      3688537 ns           76   2.61001M       707.098M/s      1.41424 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Switch_branch_heavy/real_time                3240497 ns      3238120 ns           76   2.61001M       805.435M/s      1.24157 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Switch_branch_heavy/real_time                3443602 ns      3440699 ns           76   2.61001M        757.93M/s      1.31939 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Switch_branch_heavy/real_time                3575024 ns      3572202 ns           76   2.61001M       730.067M/s      1.36974 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Switch_branch_heavy/real_time                3670563 ns      3667403 ns           76   2.61001M       711.065M/s      1.40636 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Switch_branch_heavy/real_time                3784456 ns      3782091 ns           76   2.61001M       689.665M/s      1.44999 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Switch_branch_heavy/real_time                3787133 ns      3784262 ns           76   2.61001M       689.178M/s      1.45102 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Switch_branch_heavy/real_time                3786066 ns      3782605 ns           76   2.61001M       689.372M/s       1.4506 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Switch_branch_heavy/real_time                3749122 ns      3746295 ns           76   2.61001M       696.165M/s      1.43645 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Switch_branch_heavy/real_time_mean           3654562 ns      3651752 ns           11   2.61001M       715.758M/s      1.40022 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Switch_branch_heavy/real_time_median         3691157 ns      3688537 ns           11   2.61001M       707.098M/s      1.41424 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Switch_branch_heavy/real_time_stddev          174057 ns       173944 ns           11          0       36.5362M/s    0.0666891 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Switch_branch_heavy/real_time_cv                4.76 %          4.76 %            11      0.00%            5.10%        4.76% 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Tailcall_array_sum/real_time                  762713 ns       762176 ns          367   1.59913M       2.09663G/s     0.476961 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Tailcall_array_sum/real_time                  815341 ns       814654 ns          367   1.59913M        1.9613G/s     0.509869 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Tailcall_array_sum/real_time                  864463 ns       863403 ns          367   1.59913M       1.84985G/s      0.54059 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Tailcall_array_sum/real_time                 1410123 ns      1408841 ns          367   1.59913M       1.13403G/s     0.881812 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Tailcall_array_sum/real_time                 1111459 ns      1110524 ns          367   1.59913M       1.43876G/s     0.695045 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Tailcall_array_sum/real_time                 1325975 ns      1324864 ns          367   1.59913M         1.206G/s      0.82919 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Tailcall_array_sum/real_time                 1304116 ns      1303154 ns          367   1.59913M       1.22621G/s      0.81552 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Tailcall_array_sum/real_time                 1060452 ns      1059675 ns          367   1.59913M       1.50797G/s     0.663147 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Tailcall_array_sum/real_time                 1155123 ns      1154179 ns          367   1.59913M       1.38438G/s     0.722349 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Tailcall_array_sum/real_time                 1222613 ns      1221683 ns          367   1.59913M       1.30796G/s     0.764554 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Tailcall_array_sum/real_time                 1358609 ns      1357628 ns          367   1.59913M       1.17703G/s     0.849598 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Tailcall_array_sum/real_time_mean            1126453 ns      1125526 ns           11   1.59913M       1.48092G/s     0.704421 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Tailcall_array_sum/real_time_median          1155123 ns      1154179 ns           11   1.59913M       1.38438G/s     0.722349 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Tailcall_array_sum/real_time_stddev           227623 ns       227470 ns           11          0       337.764M/s     0.142342 sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+BM_Tailcall_array_sum/real_time_cv                20.21 %         20.21 %            11      0.00%           22.81%       20.21% sum of a 1024-element array, 120 passes (indirect load, 4 KiB set)
+--------------------------------------------------------------------------------------------------
+Benchmark                                             Time             CPU   Iterations      insns
+--------------------------------------------------------------------------------------------------
+BM_Reset_fib_iter/real_time                        1050 ns         1049 ns       266815   2.60401M cost of restoring the VM state between iterations
+BM_Reset_fib_iter/real_time                        1049 ns         1048 ns       266815   2.60401M cost of restoring the VM state between iterations
+BM_Reset_fib_iter/real_time                        1047 ns         1047 ns       266815   2.60401M cost of restoring the VM state between iterations
+BM_Reset_fib_iter/real_time                        1048 ns         1048 ns       266815   2.60401M cost of restoring the VM state between iterations
+BM_Reset_fib_iter/real_time                        1050 ns         1049 ns       266815   2.60401M cost of restoring the VM state between iterations
+BM_Reset_fib_iter/real_time                        1045 ns         1044 ns       266815   2.60401M cost of restoring the VM state between iterations
+BM_Reset_fib_iter/real_time                        1050 ns         1049 ns       266815   2.60401M cost of restoring the VM state between iterations
+BM_Reset_fib_iter/real_time                        1047 ns         1046 ns       266815   2.60401M cost of restoring the VM state between iterations
+BM_Reset_fib_iter/real_time                        1047 ns         1046 ns       266815   2.60401M cost of restoring the VM state between iterations
+BM_Reset_fib_iter/real_time                        1048 ns         1047 ns       266815   2.60401M cost of restoring the VM state between iterations
+BM_Reset_fib_iter/real_time                        1051 ns         1050 ns       266815   2.60401M cost of restoring the VM state between iterations
+BM_Reset_fib_iter/real_time_mean                   1048 ns         1047 ns           11   2.60401M cost of restoring the VM state between iterations
+BM_Reset_fib_iter/real_time_median                 1048 ns         1048 ns           11   2.60401M cost of restoring the VM state between iterations
+BM_Reset_fib_iter/real_time_stddev                 1.89 ns         1.83 ns           11          0 cost of restoring the VM state between iterations
+BM_Reset_fib_iter/real_time_cv                     0.18 %          0.17 %            11      0.00% cost of restoring the VM state between iterations
+BM_Reset_branch_heavy/real_time                    1023 ns         1022 ns       274066   2.61001M cost of restoring the VM state between iterations
+BM_Reset_branch_heavy/real_time                    1023 ns         1022 ns       274066   2.61001M cost of restoring the VM state between iterations
+BM_Reset_branch_heavy/real_time                    1021 ns         1021 ns       274066   2.61001M cost of restoring the VM state between iterations
+BM_Reset_branch_heavy/real_time                    1023 ns         1022 ns       274066   2.61001M cost of restoring the VM state between iterations
+BM_Reset_branch_heavy/real_time                    1022 ns         1021 ns       274066   2.61001M cost of restoring the VM state between iterations
+BM_Reset_branch_heavy/real_time                    1023 ns         1022 ns       274066   2.61001M cost of restoring the VM state between iterations
+BM_Reset_branch_heavy/real_time                    1022 ns         1021 ns       274066   2.61001M cost of restoring the VM state between iterations
+BM_Reset_branch_heavy/real_time                    1023 ns         1022 ns       274066   2.61001M cost of restoring the VM state between iterations
+BM_Reset_branch_heavy/real_time                    1023 ns         1022 ns       274066   2.61001M cost of restoring the VM state between iterations
+BM_Reset_branch_heavy/real_time                    1022 ns         1021 ns       274066   2.61001M cost of restoring the VM state between iterations
+BM_Reset_branch_heavy/real_time                    1022 ns         1021 ns       274066   2.61001M cost of restoring the VM state between iterations
+BM_Reset_branch_heavy/real_time_mean               1022 ns         1022 ns           11   2.61001M cost of restoring the VM state between iterations
+BM_Reset_branch_heavy/real_time_median             1023 ns         1022 ns           11   2.61001M cost of restoring the VM state between iterations
+BM_Reset_branch_heavy/real_time_stddev            0.626 ns        0.578 ns           11          0 cost of restoring the VM state between iterations
+BM_Reset_branch_heavy/real_time_cv                 0.06 %          0.06 %            11      0.00% cost of restoring the VM state between iterations
+--------------------------------------------------------------------------------------------------------------------------------
+Benchmark                                             Time             CPU   Iterations      insns items_per_second ns_per_instr
+--------------------------------------------------------------------------------------------------------------------------------
+BM_Goto_opcode_scan/real_time                   1870576 ns      1869114 ns          159   1.91201M       1.02215G/s     0.978338 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Goto_opcode_scan/real_time                   1845834 ns      1844131 ns          159   1.91201M       1.03585G/s     0.965399 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Goto_opcode_scan/real_time                   1803683 ns      1801999 ns          159   1.91201M       1.06006G/s     0.943355 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Goto_opcode_scan/real_time                   1822956 ns      1821543 ns          159   1.91201M       1.04885G/s     0.953437 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Goto_opcode_scan/real_time                   1813665 ns      1812430 ns          159   1.91201M       1.05422G/s     0.948571 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Goto_opcode_scan/real_time                   1817792 ns      1816124 ns          159   1.91201M       1.05183G/s     0.950733 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Goto_opcode_scan/real_time                   1787367 ns      1785902 ns          159   1.91201M       1.06973G/s     0.934817 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Goto_opcode_scan/real_time                   1796221 ns      1794958 ns          159   1.91201M       1.06446G/s     0.939447 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Goto_opcode_scan/real_time                   1767477 ns      1765858 ns          159   1.91201M       1.08177G/s     0.924414 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Goto_opcode_scan/real_time                   1750081 ns      1748442 ns          159   1.91201M       1.09252G/s      0.91532 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Goto_opcode_scan/real_time                   1768120 ns      1766457 ns          159   1.91201M       1.08138G/s     0.924757 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Goto_opcode_scan/real_time_mean              1803979 ns      1802451 ns           11   1.91201M       1.06026G/s     0.943508 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Goto_opcode_scan/real_time_median            1803683 ns      1801999 ns           11   1.91201M       1.06006G/s     0.943355 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Goto_opcode_scan/real_time_stddev              35625 ns        35657 ns           11          0       20.8404M/s    0.0186322 loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+BM_Goto_opcode_scan/real_time_cv                   1.97 %          1.98 %            11      0.00%            1.97%        1.97% loop body touches all 221 filler opcodes + stack ops (256-target dispatch)
+--------------------------------------------------------------------------------------------------
+Benchmark                                             Time             CPU   Iterations      insns
+--------------------------------------------------------------------------------------------------
+BM_Reset_array_sum/real_time                       1019 ns         1018 ns       274729   1.59913M cost of restoring the VM state between iterations
+BM_Reset_array_sum/real_time                       1020 ns         1019 ns       274729   1.59913M cost of restoring the VM state between iterations
+BM_Reset_array_sum/real_time                       1019 ns         1019 ns       274729   1.59913M cost of restoring the VM state between iterations
+BM_Reset_array_sum/real_time                       1019 ns         1018 ns       274729   1.59913M cost of restoring the VM state between iterations
+BM_Reset_array_sum/real_time                       1020 ns         1019 ns       274729   1.59913M cost of restoring the VM state between iterations
+BM_Reset_array_sum/real_time                       1020 ns         1019 ns       274729   1.59913M cost of restoring the VM state between iterations
+BM_Reset_array_sum/real_time                       1020 ns         1019 ns       274729   1.59913M cost of restoring the VM state between iterations
+BM_Reset_array_sum/real_time                       1019 ns         1018 ns       274729   1.59913M cost of restoring the VM state between iterations
+BM_Reset_array_sum/real_time                       1019 ns         1018 ns       274729   1.59913M cost of restoring the VM state between iterations
+BM_Reset_array_sum/real_time                       1020 ns         1019 ns       274729   1.59913M cost of restoring the VM state between iterations
+BM_Reset_array_sum/real_time                       1021 ns         1020 ns       274729   1.59913M cost of restoring the VM state between iterations
+BM_Reset_array_sum/real_time_mean                  1020 ns         1019 ns           11   1.59913M cost of restoring the VM state between iterations
+BM_Reset_array_sum/real_time_median                1020 ns         1019 ns           11   1.59913M cost of restoring the VM state between iterations
+BM_Reset_array_sum/real_time_stddev               0.665 ns        0.680 ns           11          0 cost of restoring the VM state between iterations
+BM_Reset_array_sum/real_time_cv                    0.07 %          0.07 %            11      0.00% cost of restoring the VM state between iterations
+--------------------------------------------------------------------------------------------------------------------------------
+Benchmark                                             Time             CPU   Iterations      insns items_per_second ns_per_instr
+--------------------------------------------------------------------------------------------------------------------------------
+BM_Tailcall_branch_heavy/real_time              2212624 ns      2210690 ns          151   2.61001M        1.1796G/s     0.847752 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Tailcall_branch_heavy/real_time              2037592 ns      2036129 ns          151   2.61001M       1.28093G/s     0.780687 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Tailcall_branch_heavy/real_time              1969280 ns      1967951 ns          151   2.61001M       1.32536G/s     0.754514 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Tailcall_branch_heavy/real_time              2085527 ns      2084047 ns          151   2.61001M       1.25149G/s     0.799054 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Tailcall_branch_heavy/real_time              2003621 ns      2002107 ns          151   2.61001M       1.30265G/s     0.767674 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Tailcall_branch_heavy/real_time              1984560 ns      1983209 ns          151   2.61001M       1.31516G/s     0.760368 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Tailcall_branch_heavy/real_time              2132409 ns      2130600 ns          151   2.61001M       1.22397G/s     0.817015 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Tailcall_branch_heavy/real_time              2077851 ns      2076289 ns          151   2.61001M       1.25611G/s     0.796113 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Tailcall_branch_heavy/real_time              1875432 ns      1873821 ns          151   2.61001M       1.39168G/s     0.718559 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Tailcall_branch_heavy/real_time              2303614 ns      2301509 ns          151   2.61001M       1.13301G/s     0.882614 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Tailcall_branch_heavy/real_time              1717421 ns      1716227 ns          151   2.61001M       1.51973G/s     0.658017 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Tailcall_branch_heavy/real_time_mean         2036357 ns      2034780 ns           11   2.61001M       1.28906G/s     0.780215 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Tailcall_branch_heavy/real_time_median       2037592 ns      2036129 ns           11   2.61001M       1.28093G/s     0.780687 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Tailcall_branch_heavy/real_time_stddev        158661 ns       158430 ns           11          0        104.43M/s    0.0607902 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Tailcall_branch_heavy/real_time_cv              7.79 %          7.79 %            11      0.00%            8.10%        7.79% 4-way data-dependent branch per iteration (unpredictable control flow)
+--------------------------------------------------------------------------------------------------
+Benchmark                                             Time             CPU   Iterations      insns
+--------------------------------------------------------------------------------------------------
+BM_Reset_countdown_sum/real_time                   1022 ns         1021 ns       273804   1.50001M cost of restoring the VM state between iterations
+BM_Reset_countdown_sum/real_time                   1022 ns         1021 ns       273804   1.50001M cost of restoring the VM state between iterations
+BM_Reset_countdown_sum/real_time                   1023 ns         1022 ns       273804   1.50001M cost of restoring the VM state between iterations
+BM_Reset_countdown_sum/real_time                   1023 ns         1022 ns       273804   1.50001M cost of restoring the VM state between iterations
+BM_Reset_countdown_sum/real_time                   1022 ns         1021 ns       273804   1.50001M cost of restoring the VM state between iterations
+BM_Reset_countdown_sum/real_time                   1023 ns         1022 ns       273804   1.50001M cost of restoring the VM state between iterations
+BM_Reset_countdown_sum/real_time                   1024 ns         1023 ns       273804   1.50001M cost of restoring the VM state between iterations
+BM_Reset_countdown_sum/real_time                   1024 ns         1023 ns       273804   1.50001M cost of restoring the VM state between iterations
+BM_Reset_countdown_sum/real_time                   1022 ns         1021 ns       273804   1.50001M cost of restoring the VM state between iterations
+BM_Reset_countdown_sum/real_time                   1025 ns         1024 ns       273804   1.50001M cost of restoring the VM state between iterations
+BM_Reset_countdown_sum/real_time                   1024 ns         1023 ns       273804   1.50001M cost of restoring the VM state between iterations
+BM_Reset_countdown_sum/real_time_mean              1023 ns         1022 ns           11   1.50001M cost of restoring the VM state between iterations
+BM_Reset_countdown_sum/real_time_median            1023 ns         1022 ns           11   1.50001M cost of restoring the VM state between iterations
+BM_Reset_countdown_sum/real_time_stddev           0.963 ns        0.876 ns           11          0 cost of restoring the VM state between iterations
+BM_Reset_countdown_sum/real_time_cv                0.09 %          0.09 %            11      0.00% cost of restoring the VM state between iterations
+--------------------------------------------------------------------------------------------------------------------------------
+Benchmark                                             Time             CPU   Iterations      insns items_per_second ns_per_instr
+--------------------------------------------------------------------------------------------------------------------------------
+BM_Goto_branch_heavy/real_time                  3453247 ns      3449770 ns           84   2.61001M       755.813M/s      1.32309 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Goto_branch_heavy/real_time                  3480451 ns      3477711 ns           84   2.61001M       749.905M/s      1.33351 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Goto_branch_heavy/real_time                  3416350 ns      3413843 ns           84   2.61001M       763.976M/s      1.30895 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Goto_branch_heavy/real_time                  3408960 ns      3405921 ns           84   2.61001M       765.632M/s      1.30612 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Goto_branch_heavy/real_time                  3312499 ns      3309329 ns           84   2.61001M       787.927M/s      1.26916 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Goto_branch_heavy/real_time                  3134698 ns      3132095 ns           84   2.61001M       832.619M/s      1.20104 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Goto_branch_heavy/real_time                  3282105 ns      3279756 ns           84   2.61001M       795.224M/s      1.25752 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Goto_branch_heavy/real_time                  3426323 ns      3423714 ns           84   2.61001M       761.752M/s      1.31278 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Goto_branch_heavy/real_time                  3339032 ns      3336528 ns           84   2.61001M       781.666M/s      1.27932 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Goto_branch_heavy/real_time                  3317443 ns      3314255 ns           84   2.61001M       786.753M/s      1.27106 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Goto_branch_heavy/real_time                  3366684 ns      3363611 ns           84   2.61001M       775.246M/s      1.28993 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Goto_branch_heavy/real_time_mean             3357981 ns      3355139 ns           11   2.61001M       777.865M/s      1.28659 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Goto_branch_heavy/real_time_median           3366684 ns      3363611 ns           11   2.61001M       775.246M/s      1.28993 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Goto_branch_heavy/real_time_stddev             97216 ns        97121 ns           11          0       23.1756M/s    0.0372477 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Goto_branch_heavy/real_time_cv                  2.90 %          2.89 %            11      0.00%            2.98%        2.90% 4-way data-dependent branch per iteration (unpredictable control flow)
+BM_Tailcall_countdown_sum/real_time             1554726 ns      1553179 ns          182   1.50001M       964.805M/s       1.0365 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Tailcall_countdown_sum/real_time             1295077 ns      1294212 ns          182   1.50001M       1.15824G/s     0.863383 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Tailcall_countdown_sum/real_time              979217 ns       978561 ns          182   1.50001M       1.53184G/s     0.652812 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Tailcall_countdown_sum/real_time             1068937 ns      1068138 ns          182   1.50001M       1.40327G/s     0.712634 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Tailcall_countdown_sum/real_time              804980 ns       804355 ns          182   1.50001M       1.86341G/s     0.536654 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Tailcall_countdown_sum/real_time              736532 ns       736039 ns          182   1.50001M       2.03658G/s     0.491025 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Tailcall_countdown_sum/real_time             1329455 ns      1328112 ns          182   1.50001M       1.12829G/s     0.886302 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Tailcall_countdown_sum/real_time              767328 ns       766670 ns          182   1.50001M       1.95485G/s     0.511552 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Tailcall_countdown_sum/real_time              994662 ns       994023 ns          182   1.50001M       1.50806G/s     0.663111 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Tailcall_countdown_sum/real_time              738687 ns       738144 ns          182   1.50001M       2.03064G/s      0.49246 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Tailcall_countdown_sum/real_time              899516 ns       898800 ns          182   1.50001M       1.66757G/s      0.59968 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Tailcall_countdown_sum/real_time_mean        1015374 ns      1014567 ns           11   1.50001M       1.56796G/s      0.67692 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Tailcall_countdown_sum/real_time_median       979217 ns       978561 ns           11   1.50001M       1.53184G/s     0.652812 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Tailcall_countdown_sum/real_time_stddev       273114 ns       272807 ns           11          0       379.153M/s     0.182078 acc += i; --i until 0 (arithmetic loop, 10 instr/iter)
+BM_Tailcall_countdown_sum/real_time_cv            26.90 %         26.89 %            11      0.00%           24.18%       26.90% acc += i; --i until 0 (arithmetic loop, 10 instr/iter)

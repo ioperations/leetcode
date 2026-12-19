@@ -1,0 +1,42 @@
+VM dispatch benchmark -- switch vs. tail-call threading
+cpu       : AMD Ryzen 9 5900HX with Radeon Graphics
+cores     : 16 visible, pinned to CPU 5
+compiler  : clang++ Clang 23.1.1
+flags     : clang++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -DNDEBUG 
+reps      : 31 per implementation, interleaved A/B/C, median + min
+impl B    : [[clang::musttail]] tail calls (guaranteed tail jump)
+impl C    : computed goto (labels-as-values), optional context
+load avg  : 0.43 / 0.29 / 0.22 (1/5/15 min) on 16 visible CPUs
+
+program               instrs    A med ns  A /instr    B med ns  B /instr    C med ns  C /instr
+countdown_sum        1500008     1747658     1.165     1332954     0.889     1747889     1.165
+fib_iter             2604006     4669611     1.793     4165947     1.600     4745124     1.822
+array_sum            1599126     1938159     1.212     1458662     0.912     2017910     1.262
+branch_heavy         2610008     3718910     1.425     3282355     1.258     3294257     1.262
+call_square_sum      2160008     2717635     1.258     1943218     0.900     2536682     1.174
+opcode_scan          1912006     3385399     1.771     1059926     0.554     1844271     0.965
+
+program           A ns/instr B ns/instr C ns/instr         B/A       C/A
+countdown_sum         1.165     0.889     1.165       1.311     1.000
+fib_iter              1.793     1.600     1.822       1.121     0.984
+array_sum             1.212     0.912     1.262       1.329     0.960
+branch_heavy          1.425     1.258     1.262       1.133     1.129
+call_square_sum       1.258     0.900     1.174       1.399     1.071
+opcode_scan           1.771     0.554     0.965       3.194     1.836
+geometric mean ns/instruction: A 1.415  B 0.966  C 1.251   speedup B/A 1.465x  C/A 1.131x
+
+min / median / max spread per implementation (noise check)
+countdown_sum      A switch: 1.745/1.748/1.760 ms  B tailcall: 1.325/1.333/1.522 ms  C goto: 1.745/1.748/1.758 ms
+fib_iter           A switch: 4.550/4.670/4.859 ms  B tailcall: 3.708/4.166/4.500 ms  C goto: 4.403/4.745/4.755 ms
+array_sum          A switch: 1.936/1.938/1.952 ms  B tailcall: 1.141/1.459/1.567 ms  C goto: 2.015/2.018/2.124 ms
+branch_heavy       A switch: 3.609/3.719/3.729 ms  B tailcall: 3.267/3.282/3.539 ms  C goto: 3.167/3.294/3.467 ms
+call_square_sum    A switch: 2.715/2.718/2.879 ms  B tailcall: 1.699/1.943/2.076 ms  C goto: 2.330/2.537/3.475 ms
+opcode_scan        A switch: 3.377/3.385/3.480 ms  B tailcall: 0.921/1.060/1.112 ms  C goto: 1.771/1.844/1.933 ms
+
+state hashes per program (identical across A/B/C is the gate): 
+countdown_sum      A switch=26d2285ddfea2bfc  B tailcall=26d2285ddfea2bfc  C goto=26d2285ddfea2bfc  equal
+fib_iter           A switch=78dc62214cec5564  B tailcall=78dc62214cec5564  C goto=78dc62214cec5564  equal
+array_sum          A switch=e7b828d29de7ba79  B tailcall=e7b828d29de7ba79  C goto=e7b828d29de7ba79  equal
+branch_heavy       A switch=28a626dab54afb86  B tailcall=28a626dab54afb86  C goto=28a626dab54afb86  equal
+call_square_sum    A switch=add0bbccadaed068  B tailcall=add0bbccadaed068  C goto=add0bbccadaed068  equal
+opcode_scan        A switch=e63e6d2d2f0e16d0  B tailcall=e63e6d2d2f0e16d0  C goto=e63e6d2d2f0e16d0  equal

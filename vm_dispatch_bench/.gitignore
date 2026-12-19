@@ -1,0 +1,4 @@
+# build artifacts and captured measurements are regenerable
+*.o
+vm_dispatch_bench
+vm_dispatch_bench_gb
