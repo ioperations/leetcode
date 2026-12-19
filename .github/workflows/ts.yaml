@@ -16,7 +16,7 @@ jobs:
     container: ${{ matrix.container }}
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: sudo apt update && sudo apt install nodejs npm
       - run: sudo npm install -g typescript
       - run: |

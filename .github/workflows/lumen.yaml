@@ -19,7 +19,7 @@ jobs:
     runs-on: macos-latest # GitHub 的 macos runner 已是 Apple Silicon
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # 万一默认镜像换成 Intel，JIT 测试会静默 skip，看起来像「全绿」。这里直接挡住。
       - name: require arm64 runner
