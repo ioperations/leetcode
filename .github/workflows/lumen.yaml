@@ -45,10 +45,33 @@ jobs:
       - name: build
         run: cmake --build build --target lumen lumen_test lumen_bench -j 3
 
+      # 产物路径由构建结果查出来，不硬编码。两个理由：
+      #   1. 生成器不同产物目录就不同（Xcode 生成器会把可执行丢到 Release/ 子目录里），
+      #      硬编码 build/lumen/lumen 在丢掉 -G Ninja 后会以「找不到文件」的形式失败。
+      #   2. 如果 configure/build 有任何一步没真的产出，这里直接给出明确错误，
+      #      而不是让后面的 self-test 拿一个不存在的二进制去报误导性错误。
+      - name: locate artifacts
+        run: |
+          set -e
+          found=""
+          for t in lumen lumen_test lumen_bench; do
+            hit=$(find build -type f -name "$t" -path "*/lumen/*" -perm -u+x | head -1)
+            if [ -z "$hit" ]; then
+              echo "::error::构建后找不到 $t —— configure/build 步骤没有产出可执行文件"
+              find build -maxdepth 3 -type d | head -20
+              exit 1
+            fi
+            echo "$t -> $hit"
+            if [ "$t" = "lumen" ]; then found="$hit"; fi
+          done
+          echo "LUMEN_BIN=$found" >> "$GITHUB_ENV"
+          echo "LUMEN_DIR=$(dirname "$found")" >> "$GITHUB_ENV"
+          "$found" --version >/dev/null 2>&1 || "$found" --help >/dev/null
+
       # 第一道闸：真的发射并执行一段机器码。MAP_JIT / W^X 翻转 / icache 同步
       # 任何一环坏了都在这里暴露，而不是在某个远处的差分测试里。
       - name: jit self test
-        run: ./build/lumen/lumen --self-test-jit
+        run: $LUMEN_BIN --self-test-jit
 
       - name: unit tests
         run: ctest --test-dir build -R lumen --output-on-failure
@@ -60,9 +83,9 @@ jobs:
           set -e
           fail=0
           for p in lumen/bench/*.lm lumen/programs/*.lm; do
-            ./build/lumen/lumen --jit=off  "$p" > /tmp/t0.out 2>&1 || fail=1
-            ./build/lumen/lumen --jit=base "$p" > /tmp/t1.out 2>&1 || fail=1
-            ./build/lumen/lumen --jit=spec "$p" > /tmp/t2.out 2>&1 || fail=1
+            "$LUMEN_BIN" --jit=off "$p" > /tmp/t0.out 2>&1 || fail=1
+            "$LUMEN_BIN" --jit=base "$p" > /tmp/t1.out 2>&1 || fail=1
+            "$LUMEN_BIN" --jit=spec "$p" > /tmp/t2.out 2>&1 || fail=1
             cmp /tmp/t0.out /tmp/t1.out || { echo "tier1 不一致: $p"; fail=1; }
             cmp /tmp/t0.out /tmp/t2.out || { echo "tier2 不一致: $p"; fail=1; }
             echo "ok: $p"
@@ -73,7 +96,7 @@ jobs:
       - name: jit actually engaged
         run: |
           set -e
-          out=$(./build/lumen/lumen --jit=spec --stats lumen/bench/fib.lm)
+          out=$("$LUMEN_BIN" --jit=spec --stats lumen/bench/fib.lm)
           echo "$out"
           echo "$out" | grep -E "^compile_(base|spec) +[1-9]" || {
             echo "::error::JIT 从未编译，差分测试是空的"; exit 1; }
@@ -82,12 +105,12 @@ jobs:
 
       - name: bench table
         if: always()
-        run: LUMEN_BIN=./build/lumen/lumen ./lumen/scripts/run_bench.sh || true
+        run: ./lumen/scripts/run_bench.sh || true
 
       # googlebenchmark 目标此前从没被 CI 构建过（缺 benchmark_main 的链接错误就是这么漏掉的）
       - name: micro benchmarks
         if: always()
         run: >
-          ./build/lumen/lumen_bench
+          "$LUMEN_DIR/lumen_bench"
           --benchmark_min_time=1ms
           --benchmark_filter='(Fib|LoopNum|Arrays)(Off|Base|Spec)'
