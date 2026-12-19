@@ -12,6 +12,8 @@
 //      一个块里所有操作数合成**一次** cbnz，每操作数摊到 2 条指令。
 //      浮点守卫是不等式（v < kNumBase），折叠不掉——这就是两种守卫形态不同的根因。
 //   3. IC miss 不去优化，只有类型守卫失败才去优化：前者只需降级画像后继续跑。
+#if defined(LUM_JIT_NATIVE)
+
 #include <cstdio>
 #include <string>
 #include <vector>
@@ -629,3 +631,5 @@ bool JitCompileBaseline(Vm* vm, Proto* p) { return JitCompile(vm, p, false); }
 bool JitCompileSpecialize(Vm* vm, Proto* p) { return JitCompile(vm, p, true); }
 
 }  // namespace lumen
+
+#endif  // LUM_JIT_NATIVE

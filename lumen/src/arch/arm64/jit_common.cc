@@ -1,5 +1,7 @@
 // tier1/tier2 共用的代码发布驱动器：分配、写入、绑定、icache 同步、发布入口。
 // 这段代码是「平台纪律」的唯一实现点，两个 tier 不各自重写。
+#if defined(LUM_JIT_NATIVE)
+
 #include <cstdio>
 #include <cstring>
 #include <string>
@@ -98,3 +100,5 @@ void JitDiscard(Proto* p) {
 }
 
 }  // namespace lumen
+
+#endif  // LUM_JIT_NATIVE
