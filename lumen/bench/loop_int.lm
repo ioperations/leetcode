@@ -1,7 +1,0 @@
--- 纯 int32 累加循环（不越过 2^31），tier2 的内联加法 + 特化循环都能命中
-fn sumto(n) {
-  let s = 0
-  for i = 0, n { s = s + i }
-  return s
-}
-print(sumto(60000))

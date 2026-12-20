@@ -1,7 +1,0 @@
--- 累加器越过 int32 → 提升成 double：tier2 走内联浮点路径
-fn sumto(n) {
-  let s = 0
-  for i = 0, n { s = s + i }
-  return s
-}
-print(sumto(3000000))
