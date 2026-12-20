@@ -28,4 +28,3 @@ set(BENCHMARK_ENABLE_TESTING OFF)
 FetchContent_MakeAvailable(gbench)
 
 add_subdirectory(cc)
-add_subdirectory(lumen)
