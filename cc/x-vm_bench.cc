@@ -14,16 +14,17 @@
 
 namespace {
 
-#if defined(__clang__) && __has_attribute(musttail)
-  #define MUSTTAIL __attribute__((musttail))
-#else
-  #define MUSTTAIL
-#endif
-
 #if defined(__clang__) && __has_attribute(preserve_none)
   #define PRESERVE_NONE __attribute__((preserve_none))
 #else
   #define PRESERVE_NONE
+#endif
+
+// musttail 只有 clang 提供: 有的话 handler 之间共享同一个栈帧，链条再长也不涨栈。
+#if defined(__clang__) && __has_attribute(musttail)
+  #define MUSTTAIL __attribute__((musttail))
+#else
+  #define MUSTTAIL
 #endif
 
 constexpr int32_t kSeed = static_cast<int32_t>(0x811c9dc5);
@@ -38,6 +39,20 @@ inline uint32_t MixConst(int k) {
     return (static_cast<uint32_t>(k + 1) * 0x9e3779b1u) ^ 0x85ebca6bu;
 }
 
+struct VM;
+
+// 状态 (ip/sp/steps) 一律走参数，让寄存器把它们在尾跳转之间传递 ——
+// 若改成存在 vm 里，每个操作码都要多几次读写，尾调用分发的优势就被抹平了。
+// 返回值只用来告诉驱动循环「停机」还是「该重启链条」，真正的停机值在 vm->result。
+typedef int32_t (PRESERVE_NONE *Handler)(
+    VM *vm, const uint8_t *ip, int32_t *sp, uint64_t *steps
+);
+
+enum : int32_t {
+    kVmHalt = -0x40000000,  // 已 HALT，结果在 vm->result
+    kVmStep = -0x20000000,  // 链条跑满，游标已写回 vm->ip / vm->sp，继续跑
+};
+
 struct VM {
     const uint8_t *code;
     size_t code_len;
@@ -45,7 +60,10 @@ struct VM {
     int32_t locals[16];
     int32_t globals[64];
     int32_t call_stack[1024];
-    int32_t trap_acc;
+    // 尾调用链重启时暂存的分发游标与停机返回值
+    const uint8_t *ip;
+    int32_t *sp;
+    int32_t result;
 };
 
 // =========================================================================
@@ -123,74 +141,83 @@ int32_t RunSwitchVm(VM *vm, uint64_t *out_steps) {
 // 实现 B: 尾调用消除分发 (Tail-Call Elimination + preserve_none)
 // 优势: 每个操作码末尾都有独立的间接尾跳转，CPU 分支目标缓冲 (BTB) 可独立预测
 //       (opcode_i -> opcode_j) 的转移概率，大幅降低分支预测失败率！
+// 注意: 链条每跑满 kChainLen 步就主动退回 RunTailVm 的驱动循环重启，因此即使
+//       编译器没做尾调用 (GCC 无 musttail，只靠 -O1+ 的兄弟调用优化；-O0 更是
+//       纯递归)，栈深也被钉在 kChainLen 帧以内 —— 这正是 -fsanitize=address 下
+//       不再 stack-overflow 的原因。有 musttail 时这条分支只是每次分发一次可预测
+//       的按位与，开销可忽略。
 // =========================================================================
-typedef int32_t (PRESERVE_NONE *Handler)(
-    VM *vm, const uint8_t *ip, int32_t *sp, uint64_t *steps
-);
-
 Handler tail_table[256];
 
-#define DISPATCH_NEXT(vm, ip, sp, steps)                                       \
+constexpr uint64_t kChainLen = 1024;        // 单次尾调用链的最大步数
+constexpr uint64_t kChainMask = kChainLen - 1;
+
+#define DISPATCH_NEXT()                                                        \
     do {                                                                       \
-        (*steps)++;                                                            \
+        if (((++(*steps)) & kChainMask) == 0) {                                \
+            vm->ip = ip;  /* 指向下一条指令的操作码，交给驱动循环取走 */       \
+            vm->sp = sp;                                                       \
+            return kVmStep;                                                    \
+        }                                                                      \
         uint8_t next_op = *(ip)++;                                             \
         MUSTTAIL return tail_table[next_op]((vm), (ip), (sp), (steps));        \
     } while (0)
 
 PRESERVE_NONE int32_t OpHalt(VM *vm, const uint8_t *ip, int32_t *sp, uint64_t *steps) {
     (void)ip; (void)steps;
-    return sp > vm->stack ? sp[-1] : 0;
+    vm->result = sp > vm->stack ? sp[-1] : 0;
+    return kVmHalt;
 }
 
 PRESERVE_NONE int32_t OpNop(VM *vm, const uint8_t *ip, int32_t *sp, uint64_t *steps) {
-    DISPATCH_NEXT(vm, ip, sp, steps);
+    DISPATCH_NEXT();
 }
 
 PRESERVE_NONE int32_t OpDup(VM *vm, const uint8_t *ip, int32_t *sp, uint64_t *steps) {
     sp[0] = sp[-1]; sp++;
-    DISPATCH_NEXT(vm, ip, sp, steps);
+    DISPATCH_NEXT();
 }
 
 PRESERVE_NONE int32_t OpPop(VM *vm, const uint8_t *ip, int32_t *sp, uint64_t *steps) {
     if (sp > vm->stack) sp--;
-    DISPATCH_NEXT(vm, ip, sp, steps);
+    DISPATCH_NEXT();
 }
 
 PRESERVE_NONE int32_t OpAdd(VM *vm, const uint8_t *ip, int32_t *sp, uint64_t *steps) {
     sp[-2] += sp[-1]; sp--;
-    DISPATCH_NEXT(vm, ip, sp, steps);
+    DISPATCH_NEXT();
 }
 
 PRESERVE_NONE int32_t OpBxor(VM *vm, const uint8_t *ip, int32_t *sp, uint64_t *steps) {
     sp[-2] ^= sp[-1]; sp--;
-    DISPATCH_NEXT(vm, ip, sp, steps);
+    DISPATCH_NEXT();
 }
 
 PRESERVE_NONE int32_t OpLoad1(VM *vm, const uint8_t *ip, int32_t *sp, uint64_t *steps) {
     *sp++ = vm->locals[1];
-    DISPATCH_NEXT(vm, ip, sp, steps);
+    DISPATCH_NEXT();
 }
 
 PRESERVE_NONE int32_t OpLoad2(VM *vm, const uint8_t *ip, int32_t *sp, uint64_t *steps) {
     *sp++ = vm->locals[2];
-    DISPATCH_NEXT(vm, ip, sp, steps);
+    DISPATCH_NEXT();
 }
 
 PRESERVE_NONE int32_t OpStore1(VM *vm, const uint8_t *ip, int32_t *sp, uint64_t *steps) {
     vm->locals[1] = *--sp;
-    DISPATCH_NEXT(vm, ip, sp, steps);
+    DISPATCH_NEXT();
 }
 
 PRESERVE_NONE int32_t OpStore2(VM *vm, const uint8_t *ip, int32_t *sp, uint64_t *steps) {
     vm->locals[2] = *--sp;
-    DISPATCH_NEXT(vm, ip, sp, steps);
+    DISPATCH_NEXT();
 }
 
 PRESERVE_NONE int32_t OpLoopDecJnz(VM *vm, const uint8_t *ip, int32_t *sp, uint64_t *steps) {
     int16_t off = static_cast<int16_t>(ip[0] | (ip[1] << 8));
     ip += 2;
     if (--vm->locals[0] != 0) ip += off;
-    DISPATCH_NEXT(vm, ip, sp, steps);
+    DISPATCH_NEXT();
 }
 
 PRESERVE_NONE int32_t OpHash(VM *vm, const uint8_t *ip, int32_t *sp, uint64_t *steps) {
@@ -199,14 +226,14 @@ PRESERVE_NONE int32_t OpHash(VM *vm, const uint8_t *ip, int32_t *sp, uint64_t *s
     h ^= h >> 13; h *= 0xc2b2ae35u;
     h ^= h >> 16;
     sp[-1] = static_cast<int32_t>(h);
-    DISPATCH_NEXT(vm, ip, sp, steps);
+    DISPATCH_NEXT();
 }
 
 PRESERVE_NONE int32_t OpCrc(VM *vm, const uint8_t *ip, int32_t *sp, uint64_t *steps) {
     uint32_t c = static_cast<uint32_t>(sp[-1]);
     c = (c >> 1) ^ (-(c & 1u) & 0xedb88320u);
     sp[-1] = static_cast<int32_t>(c);
-    DISPATCH_NEXT(vm, ip, sp, steps);
+    DISPATCH_NEXT();
 }
 
 #define DEFINE_MIX(K)                                                          \
@@ -215,7 +242,7 @@ PRESERVE_NONE int32_t OpCrc(VM *vm, const uint8_t *ip, int32_t *sp, uint64_t *st
     ) {                                                                        \
         sp[-1] = static_cast<int32_t>(                                         \
             Rotl32(static_cast<uint32_t>(sp[-1]) ^ MixConst(K), (K%27)+1));    \
-        DISPATCH_NEXT(vm, ip, sp, steps);                                      \
+        DISPATCH_NEXT();                                                       \
     }
 
 DEFINE_MIX(0)  DEFINE_MIX(1)  DEFINE_MIX(2)  DEFINE_MIX(3)  DEFINE_MIX(4)  DEFINE_MIX(5)
@@ -255,8 +282,20 @@ void InitTailTable(void) {
 __attribute__((noinline))
 int32_t RunTailVm(VM *vm, uint64_t *out_steps) {
     const uint8_t *ip = vm->code;
-    *out_steps = 1;
-    return tail_table[*ip++](vm, ip, vm->stack + 1, out_steps);
+    int32_t *sp = vm->stack + 1;
+    uint64_t steps = 1;  // 首条指令自身
+
+    Handler h = tail_table[*ip++];
+    for (;;) {
+        int32_t r = h(vm, ip, sp, &steps);  // 尾调用链在内部自己走完 kChainLen 步
+        if (r == kVmHalt) break;            // 期间返回 kVmStep 只是链条重启信号
+        ip = vm->ip;
+        sp = vm->sp;
+        h = tail_table[*ip++];
+    }
+
+    *out_steps = steps;
+    return vm->result;
 }
 
 // 构建包含 20M 次循环的哈希混洗字节码 (与原 vm_bench.c main 相同)
