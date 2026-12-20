@@ -65,7 +65,7 @@ foreach (CXX_SRC ${source_list})
         target_link_libraries(${T} pthread)
     endif ()
 
-    if (UNIX AND NOT APPLE)
+    if (ENABLE_SANITIZER AND UNIX AND NOT APPLE)
         target_compile_options(${T} PRIVATE "-fsanitize=address")
         target_link_options(${T} PUBLIC "-fsanitize=address")
     endif()

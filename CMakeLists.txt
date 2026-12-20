@@ -1,6 +1,7 @@
 cmake_minimum_required(VERSION 3.19.0)
 project(Leetcode LANGUAGES CXX)
 option(ENABLE_COVERAGE "enable code coverage" OFF)
+option(ENABLE_SANITIZER "enable sanitier" ON)
 if (CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
     add_compile_options(-Wno-c2y-extensions)
 endif()
